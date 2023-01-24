@@ -1,7 +1,5 @@
-package main.java;
-
+package gui;
 import java.awt.EventQueue;
-import main.java.gui.Window;
 
 public class GuiHandler {
   private Window window;
@@ -21,6 +19,6 @@ public class GuiHandler {
   }
 
   public void close() {
-    System.exit(1);
+    System.exit(0);
   }
 }

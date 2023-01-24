@@ -1,4 +1,4 @@
-package main.java.gui.panes;
+package gui.panes;
 
 import javax.swing.*;
 import java.awt.*;

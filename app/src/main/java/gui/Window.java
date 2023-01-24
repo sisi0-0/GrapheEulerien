@@ -1,10 +1,10 @@
-package main.java.gui;
+package gui;
 
 import java.awt.Dimension;
 import javax.swing.*;
 
-import main.java.GuiHandler;
-import main.java.gui.panes.MenuPane;
+import gui.panes.MenuPane;
+
 import java.awt.event.*;
 
 public class Window extends JFrame {
