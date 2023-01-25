@@ -2,7 +2,7 @@ package gui;
 import java.awt.EventQueue;
 
 public class GuiHandler {
-  private Window window;
+  private View window;
 
   public GuiHandler() {
   }
@@ -12,7 +12,7 @@ public class GuiHandler {
     EventQueue.invokeLater(
       new Runnable() {
         public void run() {
-          window = new Window(gh);
+          window = new View(gh);
           window.setVisible(true);
         }
       });

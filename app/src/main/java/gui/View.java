@@ -4,28 +4,28 @@ import java.awt.Dimension;
 import javax.swing.*;
 
 import gui.panes.MenuPane;
+import gui.panes.SandBoxPane;
+import gui.panes.SettingsPane;
 
 import java.awt.event.*;
 
-public class Window extends JFrame {
+public class View extends JFrame {
   private final int WIDTH = 1000;
   private final int HEIGHT = 600;
 
   private JPanel currentPane;
-
   private JMenuBar menuBar;
   private JMenu menu;
   private JMenuItem menuItem;
 
-  public Window(GuiHandler guiHandler) {
+  public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
     setPreferredSize(new Dimension(WIDTH, HEIGHT));
     setResizable(false);
-    setLocationRelativeTo(null);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     menuBar = new JMenuBar();
-    menu = new JMenu("Menu");
+    menu = new JMenu("Utilitaire");
     menu.setMnemonic(KeyEvent.VK_M);
     menuBar.add(menu);
 
@@ -33,7 +33,15 @@ public class Window extends JFrame {
     menuItem.setMnemonic(KeyEvent.VK_S);
     menuItem.addActionListener(
         (ActionEvent e) -> {
-          // TODO
+          goToSandBox();
+        });
+    menu.add(menuItem);
+
+    menuItem = new JMenuItem("Retour au menu");
+    menuItem.setMnemonic(KeyEvent.VK_R);
+    menuItem.addActionListener(
+        (ActionEvent e) -> {
+          goToMenu();
         });
     menu.add(menuItem);
 
@@ -49,8 +57,30 @@ public class Window extends JFrame {
 
     setJMenuBar(menuBar);
 
-    currentPane = new MenuPane();
+    currentPane = new MenuPane(this);
     add(currentPane);
     pack();
   }
+
+  private void goToSandBox() {
+    remove(currentPane);
+    currentPane = new SandBoxPane(this);
+    add(currentPane);
+    revalidate();
+  }
+
+  public void goToMenu() {
+    remove(currentPane);
+    currentPane = new MenuPane(this);
+    add(currentPane);
+    revalidate();
+  }
+
+  public void goToSettings() {
+    remove(currentPane);
+    currentPane = new SettingsPane(this);
+    add(currentPane);
+    revalidate();
+  }
+  
 }
