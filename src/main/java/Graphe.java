@@ -1,3 +1,5 @@
+package main.java;
+
 public class Graphe {
     static int iden;
     private int sommets;
