@@ -1,47 +1,62 @@
-package main.java;
+package model;
 
-public class Graphe {
+import java.util.*;
+
+public class Graphe<T> {
     static int iden;
-    private int sommets;
+    private int sommets; // le nombre de sommets
     private int[][] matrice;
+    private boolean bidirection; // savoir si le graphe est bidirectionelle ou pas
+    // private Map<Sommet<T>, List<Sommet<T>>> map = new HashMap<>();
 
     public Graphe(int sommets) {
         this.sommets = sommets;
         iden++;
         this.matrice = new int[sommets][sommets];
+        bidirection = true;
+        genererMatrice();
     }
 
-    public void createtour() {
-        if (this.sommets == 3) {
-            for (int i = 0; i < 3; i++) {
-                for (int j = 0; j < 3; j++) {
-                    if (i == j) {
-                        matrice[i][j] = 0;
-                    } else {
-                        matrice[i][j] = 1;
-                    }
-                }
+    // methode pour ajouter un nouveau sommet
+
+    public void addSommet(Sommet<T> sommet) {
+
+    }
+
+    public void addArrete(int source, int destination, boolean bidirection) {
+        this.matrice[source][destination] = 1;
+        if (bidirection) {
+            this.matrice[destination][source] = 1;
+        }
+    }
+
+    public boolean checkArrete(int source, int destination) {
+        return matrice[source][destination] == 1;
+    }
+
+    private void genererMatrice() {
+        for (int i = 0; i < sommets; i++) {
+            matrice[i][i] = 0;
+            for (int j = i + 1; j < sommets; j++) {
+                matrice[i][j] = 1;
+                matrice[j][i] = 1;
             }
         }
         if (this.sommets == 4) {
-
+            matrice[0][2] = 0;
+            matrice[2][0] = 0;
+            matrice[1][3] = 0;
+            matrice[3][1] = 0;
         }
     }
 
     public boolean isEulirian() {
         int impaire = 0;
-        int somme;
         if (!allConnected())
             return false;
 
         for (int i = 0; i < sommets; i++) {
-            somme = 0;
-            for (int j = 0; j < sommets; j++) {
-                if (matrice[i][j] == 1) {
-                    somme++;
-                }
-            }
-            if (somme % 2 != 0) {
+            if (nbArrte(i) % 2 != 0) {
                 impaire++;
             }
             if (impaire > 2) {
@@ -52,11 +67,27 @@ public class Graphe {
     }
 
     public boolean allConnected() {
-        return false;
+        return true;
     }
 
-    // public String[] cheminPossible(int id) {
-    //
-    // }
+    public int nbArrte(int source) {
+        int somme = 0;
+        for (int j = 0; j < sommets; j++) {
+            somme = somme + matrice[source][j];
+        }
+        return somme;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < sommets; i++) {
+            for (int j = 0; j < sommets; j++) {
+                builder.append(matrice[i][j] + " ");
+            }
+            builder.append("\n");
+        }
+        return (builder.toString());
+    }
 
 }
