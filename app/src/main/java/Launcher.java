@@ -4,7 +4,7 @@ import model.Graphe;
 public class Launcher {
   public static void main(String[] args) {
     new GuiHandler().run();
-    Graphe<Integer> g = new Graphe<>(3);
-    g.genGraphe();
+    Graphe<Integer> g = new Graphe<>(4);
+    System.out.println(g.toString());
   }
 }

@@ -7,61 +7,56 @@ public class Graphe<T> {
     private int sommets; // le nombre de sommets
     private int[][] matrice;
     private boolean bidirection; // savoir si le graphe est bidirectionelle ou pas
-    private Map<T, List<T>> map = new HashMap<>();
+    // private Map<Sommet<T>, List<Sommet<T>>> map = new HashMap<>();
 
     public Graphe(int sommets) {
         this.sommets = sommets;
         iden++;
         this.matrice = new int[sommets][sommets];
+        bidirection = true;
+        genererMatrice();
     }
 
     // methode pour ajouter un nouveau sommet
-    public void nvSommet(T s) {
-        map.put(s, new LinkedList<T>());
+
+    public void addSommet(Sommet<T> sommet) {
+
     }
 
-    public void nvArete(T source, T destination, boolean bidirection) {
-        if (!map.containsKey(source))
-            nvSommet(source);
-        if (!map.containsKey(destination))
-            nvSommet(destination);
-        map.get(source).add(destination);
-        if (bidirection == true) {
-            map.get(destination).add(source);
+    public void addArrete(int source, int destination, boolean bidirection) {
+        this.matrice[source][destination] = 1;
+        if (bidirection) {
+            this.matrice[destination][source] = 1;
         }
     }
 
-    public void createtour() {
-        if (this.sommets == 3) {
-            for (int i = 0; i < 3; i++) {
-                for (int j = 0; j < 3; j++) {
-                    if (i == j) {
-                        matrice[i][j] = 0;
-                    } else {
-                        matrice[i][j] = 1;
-                    }
-                }
+    public boolean checkArrete(int source, int destination) {
+        return matrice[source][destination] == 1;
+    }
+
+    private void genererMatrice() {
+        for (int i = 0; i < sommets; i++) {
+            matrice[i][i] = 0;
+            for (int j = i + 1; j < sommets; j++) {
+                matrice[i][j] = 1;
+                matrice[j][i] = 1;
             }
         }
         if (this.sommets == 4) {
-
+            matrice[0][2] = 0;
+            matrice[2][0] = 0;
+            matrice[1][3] = 0;
+            matrice[3][1] = 0;
         }
     }
 
     public boolean isEulirian() {
         int impaire = 0;
-        int somme;
         if (!allConnected())
             return false;
 
         for (int i = 0; i < sommets; i++) {
-            somme = 0;
-            for (int j = 0; j < sommets; j++) {
-                if (matrice[i][j] == 1) {
-                    somme++;
-                }
-            }
-            if (somme % 2 != 0) {
+            if (nbArrte(i) % 2 != 0) {
                 impaire++;
             }
             if (impaire > 2) {
@@ -72,68 +67,27 @@ public class Graphe<T> {
     }
 
     public boolean allConnected() {
-        return false;
+        return true;
     }
 
-    public String[] cheminPossible(int id) {
-        return new String[1];
-    }
-
-    public void nbAretes(boolean bidirection) {
-        int count = 0;
-        for (T v : map.keySet()) {
-            count = count + map.get(v).size();
+    public int nbArrte(int source) {
+        int somme = 0;
+        for (int j = 0; j < sommets; j++) {
+            somme = somme + matrice[source][j];
         }
-        if (bidirection == true) {
-            count = count / 2;
-        }
-        System.out.println("le nombre d'aretes: " + count);
-    }
-
-    // s == source et d = destination
-    public void containsArete(T s, T d) {
-        if (map.get(s).contains(d)) {
-            System.out.println("Le graphe a une arete entre  " + s + " et " + d + ".");
-        } else {
-            System.out.println("y a pas d'arete entre " + s + " et " + d + ".");
-        }
+        return somme;
     }
 
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
-        // foreach loop that iterates over the keys
-        for (T v : map.keySet()) {
-            builder.append(v.toString() + ": ");
-            // foreach loop for getting the vertices
-            for (T w : map.get(v)) {
-                builder.append(w.toString() + " ");
+        for (int i = 0; i < sommets; i++) {
+            for (int j = 0; j < sommets; j++) {
+                builder.append(matrice[i][j] + " ");
             }
             builder.append("\n");
         }
         return (builder.toString());
     }
 
-    public Graphe<T> genGraphe() {
-        // creating an object of the Graph class
-        Graphe<Integer> graph = new Graphe<Integer>(3);
-        // adding edges to the graph
-        graph.nvArete(0, 1, true);
-        graph.nvArete(0, 4, true);
-        graph.nvArete(1, 2, true);
-        graph.nvArete(1, 3, true);
-        graph.nvArete(1, 4, true);
-        graph.nvArete(2, 3, true);
-        graph.nvArete(2, 4, true);
-        graph.nvArete(3, 0, true);
-        graph.nvArete(2, 0, true);
-
-        System.out.println("liste adjacente :\n" + graph.toString());
-
-        graph.nbAretes(true);
-        // checks whether an edge is present or not between the two specified vertices
-        graph.containsArete(3, 4);
-        graph.containsArete(2, 4);
-        return null;
-    }
 }
