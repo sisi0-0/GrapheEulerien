@@ -22,7 +22,7 @@ public class View extends JFrame {
     setTitle("2022-AL1-GB");
     setPreferredSize(new Dimension(WIDTH, HEIGHT));
     setResizable(false);
-    setDefaultCloseOperation(EXIT_ON_CLOSE);
+    setDefaultCloseOperation(EXIT_ON_CLOSE);                                                                                                                                                                    
 
     menuBar = new JMenuBar();
     menu = new JMenu("Utilitaire");
@@ -82,5 +82,6 @@ public class View extends JFrame {
     add(currentPane);
     revalidate();
   }
+
   
 }
