@@ -1,6 +1,7 @@
 package model;
 
 import java.util.*;
+import java.util.Random;
 
 public class Graphe<T> {
     static int iden;
@@ -14,7 +15,8 @@ public class Graphe<T> {
         iden++;
         this.matrice = new int[sommets][sommets];
         bidirection = true;
-        genererMatrice();
+        // genererMatrice();
+        genererMatriceRd();
     }
 
     // methode pour ajouter un nouveau sommet
@@ -35,7 +37,7 @@ public class Graphe<T> {
         return matrice[source][destination] == 1;
     }
 
-    private void genererMatrice() { // pour la generation de la matrice
+    public void genererMatrice() { // pour la generation de la matrice
         for (int i = 0; i < sommets; i++) {
             matrice[i][i] = 0;
             for (int j = i + 1; j < sommets; j++) {
@@ -49,6 +51,20 @@ public class Graphe<T> {
             matrice[1][3] = 0;
             matrice[3][1] = 0;
         }
+    }
+
+    public void genererMatriceRd() { // pour la generation de la matrice
+        Random rd = new Random();
+        int tmp;
+        for (int i = 0; i < sommets; i++) {
+            matrice[i][i] = 0;
+            for (int j = i + 1; j < sommets; j++) {
+                tmp = rd.nextInt(2);
+                matrice[i][j] = tmp;
+                matrice[j][i] = tmp;
+            }
+        }
+
     }
 
     public boolean isEulirian() {
@@ -70,17 +86,53 @@ public class Graphe<T> {
 
     public boolean allConnected() { // pour checké si tous nos sommets sont bien relies entre eux
         boolean[] visite = new boolean[sommets];
-        for (int i = 0; i < sommets; i++) {
-            visite[i] = false;
-        }
-        for (int i = 0; i < sommets; i++) {
-            for (int j = 0; j < sommets; j++) {
-                if (matrice[i][j] == 1) {
+        int node = trouveSommetConnecte();
 
-                }
+        if (node == -1)
+            return true;
+        // ------ DFS -------------
+        visite = DFS(node, visite);
+        for (int i = 0; i < sommets; i++) {
+            System.out.println("sommet i " + i + " visite " + visite[i]);
+        }
+
+        for (int i = 0; i < sommets; i++) {
+            if (visite[i] == false && nbArrte(i) > 0) { // si un sommet n'a pas ete visite et il y'a un chemin retourner
+                                                        // faux
+                return false;
             }
         }
         return true;
+    }
+
+    public int trouveSommetConnecte() {
+        for (int i = 0; i < sommets; i++) { // on prend le premier sommet qui n'est pas tout seule
+            for (int j = 0; j < sommets; j++) {
+                if (matrice[i][j] == 1) {
+                    System.out.println("le premier node " + i);
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    private boolean[] DFS(int node, boolean[] v) {
+        v[node] = true;
+        int i = node;
+        int compteur = sommets;
+        while (compteur < sommets) {
+            for (int j = 0; j < sommets; j++) {
+                if (checkArrete(i, j) && !v[j]) {
+                    v[j] = true;
+                    i = j;
+                } else {
+                    compteur++;
+                }
+
+            }
+        }
+        return v;
     }
 
     public String trouveChemin(int debut) {
@@ -105,6 +157,14 @@ public class Graphe<T> {
             builder.append("\n");
         }
         return (builder.toString());
+    }
+
+    public int getNbSommets() {
+        return this.sommets;
+    }
+
+    public int[][] getMatrice() {
+        return this.matrice;
     }
 
 }
