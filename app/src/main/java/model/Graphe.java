@@ -30,11 +30,12 @@ public class Graphe<T> {
         }
     }
 
-    public boolean checkArrete(int source, int destination) {
+    public boolean checkArrete(int source, int destination) { // pour voir si il existe un chemin entre la source et la
+                                                              // destinantion
         return matrice[source][destination] == 1;
     }
 
-    private void genererMatrice() {
+    private void genererMatrice() { // pour la generation de la matrice
         for (int i = 0; i < sommets; i++) {
             matrice[i][i] = 0;
             for (int j = i + 1; j < sommets; j++) {
