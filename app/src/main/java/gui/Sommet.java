@@ -33,24 +33,5 @@ public class Sommet {
 	public void setId(int id) {
 		this.id = id;
 	}
-    
-    //     JPanel panel = new JPanel() {
-    //         @Override
-    //         public void paintComponent(Graphics g) {
-    //             super.paintComponent(g);
-    //             // g.setColor(Color.RED);
-    //             // g.fillRect(50, 50 , 50 , 50);
-    //             // g.setColor(Color.BLUE);
-    //             // g.fillRect(125, 125, 50 , 50);
-    //             // g.setColor(Color.GREEN);
-    //             // g.fillRect(100, 200, 50, 50);
-    //             // g.drawLine(50, 50, 100, 200);
-                
-    //                 g.setColor(Color.black);
-    //                 g.fillRect(x, y, 10, 10);
-    //         }
-    //     };
-        
-	// }
 
 }
