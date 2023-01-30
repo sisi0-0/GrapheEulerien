@@ -1,6 +1,7 @@
 package model;
 
 import java.util.*;
+import java.util.Random;
 
 public class Graphe<T> {
     static int iden;
@@ -14,7 +15,8 @@ public class Graphe<T> {
         iden++;
         this.matrice = new int[sommets][sommets];
         bidirection = true;
-        genererMatrice();
+        // genererMatrice();
+        genererMatriceRd();
     }
 
     // methode pour ajouter un nouveau sommet
@@ -30,11 +32,12 @@ public class Graphe<T> {
         }
     }
 
-    public boolean checkArrete(int source, int destination) {
+    public boolean checkArrete(int source, int destination) { // pour voir si il existe un chemin entre la source et la
+                                                              // destinantion
         return matrice[source][destination] == 1;
     }
 
-    private void genererMatrice() {
+    public void genererMatrice() { // pour la generation de la matrice
         for (int i = 0; i < sommets; i++) {
             matrice[i][i] = 0;
             for (int j = i + 1; j < sommets; j++) {
@@ -50,12 +53,27 @@ public class Graphe<T> {
         }
     }
 
+    public void genererMatriceRd() { // pour la generation de la matrice
+        Random rd = new Random();
+        int tmp;
+        for (int i = 0; i < sommets; i++) {
+            matrice[i][i] = 0;
+            for (int j = i + 1; j < sommets; j++) {
+                tmp = rd.nextInt(2);
+                matrice[i][j] = tmp;
+                matrice[j][i] = tmp;
+            }
+        }
+
+    }
+
     public boolean isEulirian() {
         int impaire = 0;
         if (!allConnected())
             return false;
 
-        for (int i = 0; i < sommets; i++) {
+        for (int i = 0; i < sommets; i++) { // on check si le nombre d'arrtes pour chaque sommet est pair ou on trouve 2
+                                            // impaires
             if (nbArrte(i) % 2 != 0) {
                 impaire++;
             }
@@ -63,11 +81,57 @@ public class Graphe<T> {
                 return false;
             }
         }
+        return true; // si imapire == 1 -> semi eulerian graphe
+    }
+
+    public boolean allConnected() { // pour checké si tous nos sommets sont bien relies entre eux
+        boolean[] visite = new boolean[sommets];
+        int node = trouveSommetConnecte();
+
+        if (node == -1)
+            return true;
+        // ------ DFS -------------
+        DFS(node, visite);
+        for (int i = 0; i < sommets; i++) {
+            System.out.println("sommet i " + i + " visite " + visite[i]);
+        }
+
+        for (int i = 0; i < sommets; i++) {
+            if (!visite[i] && nbArrte(i) > 0) { // si un sommet n'a pas ete visite et il y'a un chemin retourner
+                                                // faux
+                return false;
+            }
+        }
         return true;
     }
 
-    public boolean allConnected() {
-        return true;
+    private int trouveSommetConnecte() {
+        for (int i = 0; i < sommets; i++) { // on prend le premier sommet qui n'est pas tout seule
+            for (int j = 0; j < sommets; j++) {
+                if (matrice[i][j] == 1) {
+                    System.out.println("le premier node " + i);
+                    return i;
+                }
+            }
+        }
+        return -1;
+    }
+
+    private void DFS(int node, boolean[] v) {
+        v[node] = true;
+        for (int j = 0; j < sommets; j++) {
+            if (j != node && checkArrete(node, j) && !v[j]) {
+                DFS(j, v);
+            }
+        }
+    }
+
+    public String trouveCheminEulerian(int debut) {
+        return "";
+    }
+
+    public String trouveCircitEulerian(int debut) {
+        return "";
     }
 
     public int nbArrte(int source) {
@@ -88,6 +152,14 @@ public class Graphe<T> {
             builder.append("\n");
         }
         return (builder.toString());
+    }
+
+    public int getNbSommets() {
+        return this.sommets;
+    }
+
+    public int[][] getMatrice() {
+        return this.matrice;
     }
 
 }
