@@ -55,7 +55,8 @@ public class Graphe<T> {
         if (!allConnected())
             return false;
 
-        for (int i = 0; i < sommets; i++) {
+        for (int i = 0; i < sommets; i++) { // on check si le nombre d'arrtes pour chaque sommet est pair ou on trouve 2
+                                            // impaires
             if (nbArrte(i) % 2 != 0) {
                 impaire++;
             }
@@ -63,11 +64,26 @@ public class Graphe<T> {
                 return false;
             }
         }
+        return true; // si imapire == 1 -> semi eulerian graphe
+    }
+
+    public boolean allConnected() { // pour checké si tous nos sommets sont bien relies entre eux
+        boolean[] visite = new boolean[sommets];
+        for (int i = 0; i < sommets; i++) {
+            visite[i] = false;
+        }
+        for (int i = 0; i < sommets; i++) {
+            for (int j = 0; j < sommets; j++) {
+                if (matrice[i][j] == 1) {
+
+                }
+            }
+        }
         return true;
     }
 
-    public boolean allConnected() {
-        return true;
+    public String trouveChemin(int debut) {
+        return "";
     }
 
     public int nbArrte(int source) {
