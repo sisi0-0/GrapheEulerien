@@ -126,7 +126,11 @@ public class Graphe<T> {
         }
     }
 
-    public String trouveChemin(int debut) {
+    public String trouveCheminEulerian(int debut) {
+        return "";
+    }
+
+    public String trouveCircitEulerian(int debut) {
         return "";
     }
 
