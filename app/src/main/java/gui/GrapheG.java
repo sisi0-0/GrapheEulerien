@@ -1,10 +1,12 @@
 package gui;
 
+import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 import java.util.Random;
 
 import javax.swing.JPanel;
 import javax.swing.event.MouseInputListener;
+import java.awt.Color;
 
 import model.Graphe;
 
@@ -13,11 +15,12 @@ public class GrapheG extends JPanel implements MouseInputListener {
     private SommetG depart;
     private SommetG arrivee;
     private boolean pointDepartChoisi;
+    Graphe<SommetG> courant;
 
     public GrapheG(int nbSommets) {
         // this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(500, 500);
-        Graphe<SommetG> courant = new Graphe<SommetG>(nbSommets);
+        courant = new Graphe<SommetG>(nbSommets);
         this.setLayout(null);
 
         sommets = new SommetG[nbSommets];
@@ -54,6 +57,21 @@ public class GrapheG extends JPanel implements MouseInputListener {
         // arrivee = null;
         // repaint();
         // }
+    }
+
+    @Override
+    public void paint(Graphics g) {
+        super.paint(g);
+        g.setColor(Color.lightGray);
+        for (int i = 0; i < courant.getNbSommets(); i++) {
+            for (int j = i + 1; j < courant.getNbSommets(); j++) {
+                if (courant.checkArrete(i, j)) {
+                    g.drawLine(sommets[i].getX() + 5, sommets[i].getY() + 5, sommets[j].getX() + 5,
+                            sommets[j].getY() + 5);
+                }
+            }
+        }
+        repaint();
     }
 
     @Override
@@ -121,10 +139,6 @@ public class GrapheG extends JPanel implements MouseInputListener {
     public void mouseMoved(MouseEvent arg0) {
         // TODO Auto-generated method stub
 
-    }
-
-    public static void main(String args[]) {
-        GrapheG g = new GrapheG(4);
     }
 
 }

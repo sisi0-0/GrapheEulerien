@@ -15,8 +15,8 @@ public class Graphe<T> {
         iden++;
         this.matrice = new int[sommets][sommets];
         bidirection = true;
-        // genererMatrice();
-        genererMatriceRd();
+        genererMatrice();
+        // genererMatriceRd();
     }
 
     // methode pour ajouter un nouveau sommet
