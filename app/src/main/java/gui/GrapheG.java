@@ -85,18 +85,18 @@ public class GrapheG extends JPanel implements MouseInputListener {
 
     @Override
     public void mousePressed(MouseEvent e) {
-    // System.out.println("mouse pressedn");
-    // for (SommetG s : sommets) {
-    // if (e.getX() >= s.getX() && e.getX() <= s.getX() + 10
-    // && e.getY() >= s.getY() && e.getY() <= s.getY() + 10) {
-    // depart = s;
-    // arrivee = null;
-    // break;
-    // }
-    // }
-    // if (depart != null)
-    // System.out.println("passee");
-    // }
+        // System.out.println("mouse pressedn");
+        // for (SommetG s : sommets) {
+        // if (e.getX() >= s.getX() && e.getX() <= s.getX() + 10
+        // && e.getY() >= s.getY() && e.getY() <= s.getY() + 10) {
+        // depart = s;
+        // arrivee = null;
+        // break;
+        // }
+        // }
+        // if (depart != null)
+        // System.out.println("passee");
+    }
 
     @Override
     public void mouseReleased(MouseEvent arg0) {
