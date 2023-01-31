@@ -48,7 +48,7 @@ public class Player {
     }
 
     public int getScore() {
-        return this.id;
+        return this.score;
     }
 
     public int getbonus() {
