@@ -1,6 +1,5 @@
 import gui.GuiHandler;
 import model.Graphe;
-import gui.Sommet;
 import gui.SommetG;
 
 public class Launcher {
