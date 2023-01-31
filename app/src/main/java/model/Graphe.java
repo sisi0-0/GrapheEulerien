@@ -15,15 +15,15 @@ public class Graphe<T> {
         iden++;
         this.matrice = new int[sommets][sommets];
         bidirection = true;
-        // genererMatrice();
-        genererMatriceRd();
+        genererMatrice();
+        // genererMatriceRd();
     }
 
     // methode pour ajouter un nouveau sommet
 
-    public void addSommet(Sommet<T> sommet) {
-
-    }
+    // public void addSommet(Sommet<T> sommet) {
+    //
+    // }
 
     public void addArrete(int source, int destination, boolean bidirection) {
         this.matrice[source][destination] = 1;
