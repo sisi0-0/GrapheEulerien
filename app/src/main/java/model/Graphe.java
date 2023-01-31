@@ -91,21 +91,21 @@ public class Graphe<T> {
         if (node == -1)
             return true;
         // ------ DFS -------------
-        visite = DFS(node, visite);
+        DFS(node, visite);
         for (int i = 0; i < sommets; i++) {
             System.out.println("sommet i " + i + " visite " + visite[i]);
         }
 
         for (int i = 0; i < sommets; i++) {
-            if (visite[i] == false && nbArrte(i) > 0) { // si un sommet n'a pas ete visite et il y'a un chemin retourner
-                                                        // faux
+            if (!visite[i] && nbArrte(i) > 0) { // si un sommet n'a pas ete visite et il y'a un chemin retourner
+                                                // faux
                 return false;
             }
         }
         return true;
     }
 
-    public int trouveSommetConnecte() {
+    private int trouveSommetConnecte() {
         for (int i = 0; i < sommets; i++) { // on prend le premier sommet qui n'est pas tout seule
             for (int j = 0; j < sommets; j++) {
                 if (matrice[i][j] == 1) {
@@ -117,25 +117,20 @@ public class Graphe<T> {
         return -1;
     }
 
-    private boolean[] DFS(int node, boolean[] v) {
+    private void DFS(int node, boolean[] v) {
         v[node] = true;
-        int i = node;
-        int compteur = sommets;
-        while (compteur < sommets) {
-            for (int j = 0; j < sommets; j++) {
-                if (checkArrete(i, j) && !v[j]) {
-                    v[j] = true;
-                    i = j;
-                } else {
-                    compteur++;
-                }
-
+        for (int j = 0; j < sommets; j++) {
+            if (j != node && checkArrete(node, j) && !v[j]) {
+                DFS(j, v);
             }
         }
-        return v;
     }
 
-    public String trouveChemin(int debut) {
+    public String trouveCheminEulerian(int debut) {
+        return "";
+    }
+
+    public String trouveCircitEulerian(int debut) {
         return "";
     }
 
