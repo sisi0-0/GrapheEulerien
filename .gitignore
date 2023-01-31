@@ -11,3 +11,7 @@ bin
 .project
 .settings
 
+#ignore all class files
+
+**/*.class
+
