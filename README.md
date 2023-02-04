@@ -10,7 +10,7 @@ Enter your Mysql user information in 2022-al1-gb\app\src\main\java\model\Databas
 
 
 ----To run the game----
--open the terminal 
+\n-open the terminal 
 -place in the repesitory where has source code
 -enter commands below:
              ./gradlew build 
