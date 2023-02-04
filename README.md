@@ -3,7 +3,10 @@
 ##Before running game
 
 You have to install MySQL Workbench : https://www.mysql.com/products/workbench/.
-Enter your Mysql user information in 2022-al1-gb\app\src\main\java\model\Database.java .
+
+Create a new Mysql user to use your local database.
+
+Enter your Mysql user information in 2022-al1-gb\app\src\main\java\model\Database.java to connect your local database.
 
  
 
