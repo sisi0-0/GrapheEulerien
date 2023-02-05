@@ -15,12 +15,12 @@ public class GrapheG extends JPanel implements MouseInputListener {
     private SommetG depart;
     private SommetG arrivee;
     private boolean pointDepartChoisi;
-    Graphe<SommetG> courant;
+    Graphe courant;
 
     public GrapheG(int nbSommets) {
         // this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(500, 500);
-        courant = new Graphe<SommetG>(nbSommets);
+        courant = new Graphe(nbSommets, true);
         this.setLayout(null);
 
         sommets = new SommetG[nbSommets];

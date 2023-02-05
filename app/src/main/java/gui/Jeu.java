@@ -3,6 +3,7 @@ package gui;
 import java.awt.Color;
 import java.io.IOException;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import model.Court;
@@ -64,7 +65,10 @@ public class Jeu extends JFrame {
 
         JButton retour = new JButton("Retour");
         retour.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+        // Image img = ImageIO.read(getClass().getResource("./Ressources/retour.png"));
         // Icon icon = new ImageIcon(getClass().getResource("./Ressources/retour.png"));
+        // Icon icon = new
+        // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/retour.png");
         // retour.setIcon(icon);
         retour.addActionListener(e -> {
             System.out.println("retour");
@@ -133,21 +137,20 @@ public class Jeu extends JFrame {
 
     }
 
-    // public static void main(String[] args) {
-    // try {
-    //
-    // Jeu j = new Jeu(1000, 800, 1);
-    // j.pack();
-    // j.setVisible(true);
-    //
-    // EventQueue.invokeLater(() -> {
-    // j.setVisible(true);
-    // });
-    // } catch (Exception e) {
-    // e.printStackTrace();
-    // JOptionPane.showMessageDialog(null, "This Window is not available right now.
-    // ");
-    // }
-    // }
+    public static void main(String[] args) {
+        try {
+
+            Jeu j = new Jeu(1000, 800, 1);
+            j.pack();
+            j.setVisible(true);
+
+            EventQueue.invokeLater(() -> {
+                j.setVisible(true);
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+        }
+    }
 
 }
