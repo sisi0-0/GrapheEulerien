@@ -45,7 +45,7 @@ sourceSets {
 		java {
 			srcDirs = ["src/main/java"]
 		}
-		resources {
+		Ressources {
 			srcDirs = ["src/main/Ressources"]
 		}
 	}
