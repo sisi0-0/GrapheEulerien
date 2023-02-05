@@ -1,40 +1,40 @@
 package model;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.FileReader;
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+
 public class Database {
     private Connection con;
     private Statement stmt;
+    private HashMap<String,String>UserInfo=new HashMap<>();
+    private final String GRAPHCODEFILEPATH="./graph.txt";
+   
     public Database() {
         try {
-           // File file=new File(".");
-            //System.out.println(file.getAbsoluteFile());
+           
             //Class.forName("com.mysql.cj.jdbc.Driver");
 
-            // Connexion de BD en ligne
-            con=DriverManager.getConnection("jdbc:mysql://sql7.freesqldatabase.com:3306/sql7594611","sql7594611","m7k3mLYk65");
-            stmt=con.createStatement();
-            System.out.println("Connexion reussi");
+            // Connexion de BD locale
+            // A remplir avec votre sql username et password
+            connectionBDlocal("root","");
 
-
-            // supprimer le tableau s'il existe
-            String sql="DROP TABLE IF EXISTS User";
-            stmt.execute(sql);
+            //Creer une base de donnée projet
+            createProjetDatabase();
 
             //Creer une tableau nommé User
-            sql="CREATE TABLE IF NOT EXISTS User " +
-                    "(id INTEGER NOT NUll AUTO_INCREMENT,"+
-                    " pseudo VARCHAR(255),"+
-                    " mdp VARCHAR(255), "+
-                    " niveau_actuelle INTEGER,"+
-                    " PRIMARY KEY( id ))";
-            stmt.execute(sql);
-
-            System.out.println("Un tab User est creer");
+            createUserTable();
+             //create a graph table if it not exists
+             createGraphTable();
+            
             //Test
-            sql="INSERT INTO User "+
-                    "VALUES(0,'Test','Test',1)";
-            stmt.execute(sql);
+           signUp("Test", "Test");
 
+            
 
         }catch(Exception e) {
             System.out.println(e);
@@ -53,6 +53,7 @@ public class Database {
     }
 
 
+
     //fonction auxilliaire de Login
     private boolean existUser(String userID,String mdp) {
 
@@ -65,6 +66,10 @@ public class Database {
                 int ID=res.getInt("id");
                 String pseudo=res.getString("pseudo");
                 int niveau=res.getInt("niveau_actuelle");
+                UserInfo.put("id", String.valueOf(ID));
+                UserInfo.put("pseudo",pseudo);
+                UserInfo.put("niveau",String.valueOf(niveau));
+
                 System.out.println("ID : "+ID);
                 System.out.println("Pseudo : "+pseudo);
                 System.out.println("Niveau Actuelle : "+niveau);
@@ -82,12 +87,12 @@ public class Database {
 
 
 
-    public void incription(String pseudo,String mdp) {
-        ajouterUser(pseudo,mdp);
+    public void signUp(String pseudo,String mdp) {
+        addnewUser(pseudo,mdp);
     }
 
 
-    private void ajouterUser(String pseudo,String mdp) {
+    private void addnewUser(String pseudo,String mdp) {
         String sql="INSERT INTO User "+
                 "VALUES(0,'"+pseudo+"','"+mdp+"',0)";
         System.out.println(sql);
@@ -99,6 +104,166 @@ public class Database {
 
 
     }
+    public void createUserTable(){
+        try{
+        // supprimer le tableau s'il existe
+       String sql="DROP TABLE IF EXISTS User";
+       stmt.execute(sql);
+        
+       String sql1="CREATE TABLE IF NOT EXISTS User " +
+                    "(id INTEGER NOT NUll AUTO_INCREMENT,"+
+                    " pseudo VARCHAR(255),"+
+                    " mdp VARCHAR(255), "+
+                    " niveau_actuelle INTEGER,"+
+                    " PRIMARY KEY( id ))";
+            stmt.execute(sql1);
+
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        System.out.println("Un tab User est creer");
+        
+
+    }
+   
+
+    public void connectionBDlocal(String user,String password){
+        try{
+            con=DriverManager.getConnection("jdbc:mysql://localhost:3306?useSSL=false",user,password);
+            stmt=con.createStatement();
+            System.out.println("Connexion reussi BD locale");
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        
+        
+    }
+    public void connectionBDinline(){
+        try{
+            con=DriverManager.getConnection("jdbc:mysql://sql7.freesqldatabase.com:3306/sql7594611","sql7594611","m7k3mLYk65");
+            stmt=con.createStatement();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        
+        System.out.println("Connexion reussi BD en ligne");
+    }
+    public void createProjetDatabase(){
+        try{
+			String sql="CREATE DATABASE IF NOT EXISTS projet";
+			stmt.execute(sql);
+			System.out.println("Le database est creer");
+			
+			//Acceder à la base projet
+			sql="USE PROJET";
+			stmt.execute(sql);
+			System.out.println("Entrer dans la base de donnee projet");
+        }catch(Exception e){
+            System.out.println(e);
+            
+        }
+			
+			
+    }
+    
+    public HashMap<String,String> getUserInfo(){
+        return this.UserInfo;
+    }
+    public void closeConnection(){
+        try{
+            con.close();
+        }catch(Exception e){
+            System.out.println(e);
+
+        }
+        
+    }
+    public void createGraphTable(){
+        try{
+            //String sql="DROP TABLE IF EXISTS Graph";
+            //stmt.execute(sql);
+
+            String sql="CREATE TABLE IF NOT EXISTS graph "
+                     +"(id INTEGER NOT NULL AUTO_INCREMENT,"
+                     +" graphcode VARCHAR(255),"
+                     +" PRIMARY KEY(id))";
+            stmt.execute(sql);
+                       
+
+        }catch(Exception e){
+            System.out.println(e);
+        }
+    }
+    public void createGraphTextFile(){
+        try{
+            File file=new File(GRAPHCODEFILEPATH);
+            if(file.createNewFile()){
+                System.out.println("graph.txt created");
+            }else{
+                System.out.println("graph.txt already existed");
+            }
+            
+
+            
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+    }
+    public void appendLineInFile(String filePath,String lineToAppend){
+        try{
+            FileWriter fw=new FileWriter(filePath,true);
+            lineToAppend="\r\n"+lineToAppend;
+            fw.write(lineToAppend);
+            fw.close();
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+        
+    }
+    //On ajoute chaque ligne du fichier texte dans un arraylist
+    public ArrayList<String> readFile(String filePath){
+        ArrayList <String> graphCodes=new ArrayList<>();
+        try(FileReader fr=new FileReader(filePath)){
+            BufferedReader buffer=new BufferedReader(fr);
+            String line;
+            while((line=buffer.readLine())!=null){
+                graphCodes.add(line);
+            }
+        }catch(Exception e){
+            e.printStackTrace();
+
+        }
+        return graphCodes;
+    }
+    public boolean addGraph(String graphCode){
+        if(!estGraphexist(graphCode)){
+            //add a new graphCode to File 
+            appendLineInFile(GRAPHCODEFILEPATH, graphCode); 
+           
+            String sql="INSERT INTO graph "
+                    +"VALUES(0,'"+graphCode+"')";
+            System.out.println(sql);
+            try{
+                stmt.execute(sql);
+            }catch(Exception e){
+                System.out.println(e);
+            }
+            return true;
+        
+        }
+        return false;
+            
+    }
+ 
+    private boolean estGraphexist(String newgraphCode){
+        ArrayList<String> contenuText=readFile("./graph.txt");
+        for(String tmp:contenuText){
+            if(tmp.equals(newgraphCode)){
+                return true;
+            }
+        }
+        return false;
+    }
 
 
 
@@ -106,11 +271,20 @@ public class Database {
     public static void main(String []args) {
        
         Database bd=new Database();
-        //Test ajouter un
-        bd.ajouterUser("Test2", "Test2");
-        //test pour la fonction login
+        //Test inscription
+        bd.addnewUser("Test2", "Test2");
+        //test login
         bd.Login("1","Test");
-
+        bd.createGraphTextFile();
+        String filePath="./graph.txt";
+        //bd.appendLineInFile(filePath, "Test1");
+        bd.addGraph("Test1");
+        bd.addGraph("Test3");
+        bd.addGraph("Test5");
+        ArrayList <String>textcontenu=bd.readFile(filePath);
+        for(String tmp:textcontenu){
+            System.out.println(tmp);
+        }
 
     }
 }
