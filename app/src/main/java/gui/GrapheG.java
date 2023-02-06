@@ -1,30 +1,26 @@
 package gui;
 
-import java.awt.Graphics;
 import java.awt.event.MouseEvent;
 import java.util.LinkedList;
 import java.util.Random;
 
 import javax.swing.JPanel;
 import javax.swing.event.MouseInputListener;
-import javax.swing.plaf.DimensionUIResource;
 
-import java.awt.Color;
-import java.awt.Dimension;
+import java.awt.*;
 
 import model.Graphe;
 
 public class GrapheG extends JPanel implements MouseInputListener {
     private LinkedList<SommetG> sommets;
-    // private SommetG depart;
-    // private SommetG arrivee;
-    // private boolean pointDepartChoisi;
+    private LinkedList<Arrete> arretes;
     Graphe graphe;
 
     public GrapheG(int width, int height, int nbSommets, boolean direction) {
         // ------------ graphe modele ----------------
 
         graphe = new Graphe(nbSommets, direction);
+        arretes = new LinkedList<>();
         System.out.println(graphe.toString());
         // System.out.println(g.allConnected());
         System.out.println("est eulerian " + graphe.isEulirian());
@@ -38,7 +34,7 @@ public class GrapheG extends JPanel implements MouseInputListener {
         // --------grapheG -----------------------
         this.setPreferredSize(new Dimension(width, height));
         this.setLayout(null);
-        this.setBackground(Color.green);
+        this.setBackground(Color.white);
 
         sommets = new LinkedList<>();
         Random rand = new Random();
@@ -47,9 +43,9 @@ public class GrapheG extends JPanel implements MouseInputListener {
         SommetG s = new SommetG(0, (width - 25) / 2, (height - 25) / 2);
         sommets.add(s);
         this.add(s);
-        repaint();
         int incm = 100;
         boolean gauche = true;
+        Arrete a;
         for (int k = 1; k < nbSommets; k++) {
             int[] t = position(sommets.get(k - 1).getX(), sommets.get(k - 1).getY(), incm, gauche);
             // boolean validPos = false;
@@ -74,15 +70,17 @@ public class GrapheG extends JPanel implements MouseInputListener {
             // fin de création
         }
         // dessiner une ligne entre le point de départ et le point d'arrivée si ces deux
-        // points ont été choisis
-        // if (depart != null && arrivee != null) {
-        // g.setColor(Color.blue);
-        // g.drawLine(depart.getX() + 5, depart.getY() + 5, arrivee.getX() + 5,
-        // arrivee.getY() + 5);
-        // depart = null;
-        // arrivee = null;
-        // repaint();
-        // }
+        for (int i = 0; i < nbSommets; i++) {
+            for (int j = i + 1; j < nbSommets; j++) {
+                if (graphe.checkArrete(i, j)) {
+                    a = new Arrete(sommets.get(i).getX() + 13, sommets.get(i).getY() + 25, sommets.get(j).getX() + 13,
+                            sommets.get(j).getY(), i, j);
+                    arretes.add(a);
+                    this.add(a);
+                }
+            }
+        }
+        this.setVisible(true);
     }
 
     private int[] position(int debutx, int debuty, int incr, boolean gauche) {
@@ -99,7 +97,6 @@ public class GrapheG extends JPanel implements MouseInputListener {
             case 0:
                 tab[0] += incr;
                 break;
-
             case 1:
                 tab[1] += incr;
                 break;
@@ -112,21 +109,18 @@ public class GrapheG extends JPanel implements MouseInputListener {
         return tab;
     }
 
-    // @Override
-    // public void paint(Graphics g) {
-    // super.paint(g);
-    // g.setColor(Color.lightGray);
-    // for (int i = 0; i < graphe.getNbSommets(); i++) {
-    // for (int j = i + 1; j < courant.getNbSommets(); j++) {
-    // if (courant.checkArrete(i, j)) {
-    // g.drawLine(sommets[i].getX() + 5, sommets[i].getY() + 5, sommets[j].getX() +
-    // 5,
-    // sommets[j].getY() + 5);
-    // }
-    // }
-    // }
-    // repaint();
-    // }
+    public void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.setColor(Color.BLACK);
+        for (int i = 0; i < sommets.size(); i++) {
+            for (int j = i + 1; j < sommets.size(); j++) {
+                if (graphe.checkArrete(i, j)) {
+                    g.drawLine(sommets.get(i).getX() + 13, sommets.get(i).getY() + 25, sommets.get(j).getX() + 13,
+                            sommets.get(j).getY());
+                }
+            }
+        }
+    }
 
     @Override
     public void mouseClicked(MouseEvent e) {
