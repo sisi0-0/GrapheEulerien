@@ -8,14 +8,14 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class MenuPane extends JPanel{
+public class MenuPane extends JPanel {
 
   private JLabel title;
   private JButton play, settings;
   private Font titleFont, buttonFont;
 
   public MenuPane(View view) {
-    var layout = new GridLayout(3,0);
+    var layout = new GridLayout(3, 0);
     layout.setHgap(1000);
     layout.setVgap(150);
     setLayout(layout);
@@ -35,12 +35,12 @@ public class MenuPane extends JPanel{
     play.setFont(buttonFont);
     play.setHorizontalAlignment(JButton.CENTER);
     play.setPreferredSize(new Dimension(100, 50));
-//     play.addActionListener(new ActionListener() {
-//       public void actionPerformed(ActionEvent arg0) {
-//         view.goToGame();
-//       }
-// 
-//     });
+    play.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent arg0) {
+        view.goToGame();
+      }
+
+    });
     buttons.add(play);
 
     settings = new JButton("Parametres");
