@@ -24,7 +24,7 @@ public class View extends JFrame {
     setTitle("2022-AL1-GB");
     setPreferredSize(new Dimension(WIDTH, HEIGHT));
     setResizable(false);
-    setDefaultCloseOperation(EXIT_ON_CLOSE);                                                                                                                                                                    
+    setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     menuBar = new JMenuBar();
     menu = new JMenu("Utilitaire");
@@ -65,7 +65,7 @@ public class View extends JFrame {
 
     Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
     this.setLocation(dim.width / 2 - this.getSize().width / 2,
-            dim.height / 2 - this.getSize().height / 2 - 50);
+        dim.height / 2 - this.getSize().height / 2 - 50);
 
   }
 
@@ -90,17 +90,16 @@ public class View extends JFrame {
     revalidate();
   }
 
-  public void goToGame(){
+  public void goToGame() {
     try {
       remove(currentPane);
-      currentPane = new Jeu(WIDTH,HEIGHT,1).getPanel();
+      currentPane = new Jeu(WIDTH, HEIGHT, 1, 5, true).getPanel();
       add(currentPane);
       revalidate();
     } catch (Exception e) {
-        e.printStackTrace();
-        JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+      e.printStackTrace();
+      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
     }
   }
 
-  
 }

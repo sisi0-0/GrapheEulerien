@@ -18,7 +18,7 @@ public class Jeu extends JFrame {
     private GridBagConstraints c;
     private Court court;
 
-    public Jeu(int width, int height, int nb) throws IOException {
+    public Jeu(int width, int height, int nb, int nbSommets, boolean bidirection) throws IOException {
 
         this.court = new Court(nb);
 
@@ -114,9 +114,12 @@ public class Jeu extends JFrame {
         c.gridx++;
         this.bottomBar.add(indice, c);
         // ------------ un panel tomporaire ------------
-        JPanel grapheTmp = new JPanel();
-        grapheTmp.setPreferredSize(new Dimension(width, height - 20 - (navBar.getPreferredSize().height * 2)));
-        grapheTmp.setBackground(Color.WHITE);
+        GrapheG grapheTmp = new GrapheG(width, height - 20 - (navBar.getPreferredSize().height * 2), nbSommets,
+                bidirection);
+        // JPanel grapheTmp = new JPanel();
+        // grapheTmp.setPreferredSize(new Dimension(width, height - 20 -
+        // (navBar.getPreferredSize().height * 2)));
+        // grapheTmp.setBackground(Color.WHITE);
         // this.addMouseListener(g);
         // this.addMouseMotionListener(g);
 
@@ -140,7 +143,7 @@ public class Jeu extends JFrame {
     public static void main(String[] args) {
         try {
 
-            Jeu j = new Jeu(1000, 800, 1);
+            Jeu j = new Jeu(1000, 800, 1, 5, true);
             j.pack();
             j.setVisible(true);
 
@@ -153,9 +156,8 @@ public class Jeu extends JFrame {
         }
     }
 
-public JPanel getPanel(){
-    return this.panel;
-}
-
+    public JPanel getPanel() {
+        return this.panel;
+    }
 
 }
