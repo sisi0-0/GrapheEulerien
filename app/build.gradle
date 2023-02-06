@@ -40,13 +40,4 @@ jar {
   }
 }
 
-sourceSets {
-	main {
-		java {
-			srcDirs = ["src/main/java"]
-		}
-		Ressources {
-			srcDirs = ["src/main/Ressources"]
-		}
-	}
-}
+

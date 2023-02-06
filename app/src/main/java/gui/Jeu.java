@@ -153,4 +153,9 @@ public class Jeu extends JFrame {
         }
     }
 
+public JPanel getPanel(){
+    return this.panel;
+}
+
+
 }

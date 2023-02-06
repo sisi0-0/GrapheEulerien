@@ -35,6 +35,12 @@ public class MenuPane extends JPanel{
     play.setFont(buttonFont);
     play.setHorizontalAlignment(JButton.CENTER);
     play.setPreferredSize(new Dimension(100, 50));
+//     play.addActionListener(new ActionListener() {
+//       public void actionPerformed(ActionEvent arg0) {
+//         view.goToGame();
+//       }
+// 
+//     });
     buttons.add(play);
 
     settings = new JButton("Parametres");
