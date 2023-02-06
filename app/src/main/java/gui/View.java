@@ -3,6 +3,8 @@ package gui;
 import java.awt.Dimension;
 import javax.swing.*;
 
+import java.awt.*;
+
 import gui.panes.MenuPane;
 import gui.panes.SandBoxPane;
 import gui.panes.SettingsPane;
@@ -11,7 +13,7 @@ import java.awt.event.*;
 
 public class View extends JFrame {
   private final int WIDTH = 1000;
-  private final int HEIGHT = 600;
+  private final int HEIGHT = 800;
 
   private JPanel currentPane;
   private JMenuBar menuBar;
@@ -60,6 +62,11 @@ public class View extends JFrame {
     currentPane = new MenuPane(this);
     add(currentPane);
     pack();
+
+    Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
+    this.setLocation(dim.width / 2 - this.getSize().width / 2,
+            dim.height / 2 - this.getSize().height / 2 - 50);
+
   }
 
   private void goToSandBox() {
@@ -81,6 +88,18 @@ public class View extends JFrame {
     currentPane = new SettingsPane(this);
     add(currentPane);
     revalidate();
+  }
+
+  public void goToGame(){
+    try {
+      remove(currentPane);
+      currentPane = new Jeu(WIDTH,HEIGHT,1).getPanel();
+      add(currentPane);
+      revalidate();
+    } catch (Exception e) {
+        e.printStackTrace();
+        JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+    }
   }
 
   

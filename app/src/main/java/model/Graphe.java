@@ -3,19 +3,19 @@ package model;
 import java.util.*;
 import java.util.Random;
 
-public class Graphe<T> {
+public class Graphe {
     static int iden;
     private int sommets; // le nombre de sommets
     private int[][] matrice;
     private boolean bidirection; // savoir si le graphe est bidirectionelle ou pas
     // private Map<Sommet<T>, List<Sommet<T>>> map = new HashMap<>();
 
-    public Graphe(int sommets) {
+    public Graphe(int sommets, boolean bidirection) {
         this.sommets = sommets;
         iden++;
         this.matrice = new int[sommets][sommets];
-        bidirection = true;
-        genererMatrice();
+        this.bidirection = bidirection;
+        // genererMatrice();
         genererMatriceRd();
     }
 
@@ -55,22 +55,33 @@ public class Graphe<T> {
 
     public void genererMatriceRd() { // pour la generation de la matrice
         Random rd = new Random();
-        int tmp;
+        int tmp, direction = 0;
         for (int i = 0; i < sommets; i++) {
             matrice[i][i] = 0;
             for (int j = i + 1; j < sommets; j++) {
                 tmp = rd.nextInt(2);
-                matrice[i][j] = tmp;
-                matrice[j][i] = tmp;
+                if (!bidirection) {
+                    direction = rd.nextInt(2);
+                    if (direction == 1) {
+                        matrice[i][j] = tmp;
+                        matrice[j][i] = 1 - tmp;
+                    } else {
+                        matrice[i][j] = 1 - tmp;
+                        matrice[j][i] = tmp;
+                    }
+                } else {
+                    matrice[i][j] = tmp;
+                    matrice[j][i] = tmp;
+                }
             }
         }
 
     }
 
-    public boolean isEulirian() {
+    public int isEulirian() {
         int impaire = 0;
         if (!allConnected())
-            return false;
+            return 0; // faux
 
         for (int i = 0; i < sommets; i++) { // on check si le nombre d'arrtes pour chaque sommet est pair ou on trouve 2
                                             // impaires
@@ -78,10 +89,13 @@ public class Graphe<T> {
                 impaire++;
             }
             if (impaire > 2) {
-                return false;
+                return 0;
             }
         }
-        return true; // si imapire == 1 -> semi eulerian graphe
+        if (impaire == 0) {
+            return 2; // elerian et tous les sommets ont un nombre d'arete pair
+        }
+        return 1; // y'a deux sommets avec un nombre impaire
     }
 
     public boolean allConnected() { // pour checké si tous nos sommets sont bien relies entre eux
@@ -98,7 +112,8 @@ public class Graphe<T> {
 
         for (int i = 0; i < sommets; i++) {
             if (!visite[i] && nbArrte(i) > 0) { // si un sommet n'a pas ete visite et il y'a un chemin retourner
-                                                // faux
+                // 0
+                // faux
                 return false;
             }
         }
@@ -127,6 +142,11 @@ public class Graphe<T> {
     }
 
     public String trouveCheminEulerian(int debut) {
+        if (isEulirian() == 2) {
+            return "t";
+        } else { // si ils sont pas tous pair on recherche le premier un nombre imapire
+
+        }
         return "";
     }
 

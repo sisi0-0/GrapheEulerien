@@ -1,4 +1,4 @@
-package main.java.gui.panes;
+package gui.panes;
 
 //pas de mouse clicker interface
 
@@ -7,7 +7,7 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class Connexion extends JFrame  {
+public class Connexion extends JFrame {
 
     Container container = getContentPane();
     JLabel userLabel = new JLabel("USERNAME");
@@ -18,12 +18,10 @@ public class Connexion extends JFrame  {
     JButton resetButton = new JButton("RESET");
     JCheckBox showPassword = new JCheckBox("Show Password");
 
-
     Connexion() {
         setLayoutManager();
         setLocationAndSize();
         addComponentsToContainer();
-
 
     }
 
@@ -40,7 +38,6 @@ public class Connexion extends JFrame  {
         loginButton.setBounds(50, 300, 100, 30);
         resetButton.setBounds(200, 300, 100, 30);
 
-
     }
 
     public void addComponentsToContainer() {
@@ -52,15 +49,6 @@ public class Connexion extends JFrame  {
         container.add(loginButton);
         container.add(resetButton);
     }
-
-
-
-
-
-
-
-
-
 
     public static void main(String[] a) {
         Connexion frame = new Connexion();

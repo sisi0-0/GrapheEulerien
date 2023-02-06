@@ -5,10 +5,10 @@ import gui.SommetG;
 public class Launcher {
   public static void main(String[] args) {
     new GuiHandler().run();
-    Graphe<SommetG> g = new Graphe<>(5);
+    Graphe g = new Graphe(5, true);
     System.out.println(g.toString());
-    System.out.println(g.allConnected());
-    System.out.println(g.isEulirian());
+    // System.out.println(g.allConnected());
+    System.out.println("est eulerian " + g.isEulirian());
 
   }
 }
