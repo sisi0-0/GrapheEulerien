@@ -2,14 +2,10 @@ package gui;
 
 import java.awt.Dimension;
 import javax.swing.*;
-
-import java.awt.*;
-
-import gui.panes.MenuPane;
-import gui.panes.SandBoxPane;
-import gui.panes.SettingsPane;
-
+import gui.panes.*;
 import java.awt.event.*;
+import java.awt.Toolkit;
+
 
 public class View extends JFrame {
   private final int WIDTH = 1000;
@@ -59,9 +55,9 @@ public class View extends JFrame {
 
     setJMenuBar(menuBar);
 
-    currentPane = new MenuPane(this);
+    currentPane = new Connexion(this);
     add(currentPane);
-    pack();
+    //pack();
 
     Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
     this.setLocation(dim.width / 2 - this.getSize().width / 2,
@@ -86,6 +82,12 @@ public class View extends JFrame {
   public void goToSettings() {
     remove(currentPane);
     currentPane = new SettingsPane(this);
+    add(currentPane);
+    revalidate();
+  }
+  public void goToConnection(){
+    remove(currentPane);
+    currentPane=new Connexion(this);
     add(currentPane);
     revalidate();
   }
