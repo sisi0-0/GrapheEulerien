@@ -44,11 +44,13 @@ public class Database {
 
     // la fonction Login qui prend en argument deux String : userID et mdp
     // elle vérifie dans la base de données si l'utilisateur existe.
-    public void Login(String userID,String mdp) {
+    public boolean Login(String userID,String mdp) {
         if(existUser(userID,mdp)) {
             System.out.println("Connection succed");
+            return true;
         }else {
             System.out.println("Connection failed");
+            return false;
         }
     }
 
@@ -82,6 +84,8 @@ public class Database {
         return false;
 
     }
+
+    
 
 
 
@@ -178,14 +182,23 @@ public class Database {
         }
         
     }
+    public void dropTable(String tablename){
+        try{
+            String sql="DROP TABLE IF EXISTS "+tablename;
+            stmt.execute(sql);
+        }catch(Exception e){
+            System.out.println(e);
+
+        }
+    }
     public void createGraphTable(){
         try{
-            //String sql="DROP TABLE IF EXISTS Graph";
-            //stmt.execute(sql);
-
+           
             String sql="CREATE TABLE IF NOT EXISTS graph "
                      +"(id INTEGER NOT NULL AUTO_INCREMENT,"
-                     +" graphcode VARCHAR(255),"
+                     +" NbSommet INTEGER,"
+                     +" Matrice VARCHAR(255),"
+                     +" Sommet VARCHAR(255),"
                      +" PRIMARY KEY(id))";
             stmt.execute(sql);
                        
@@ -220,6 +233,8 @@ public class Database {
         }
         
     }
+
+
     //On ajoute chaque ligne du fichier texte dans un arraylist
     public ArrayList<String> readFile(String filePath){
         ArrayList <String> graphCodes=new ArrayList<>();
@@ -235,37 +250,76 @@ public class Database {
         }
         return graphCodes;
     }
-    public boolean addGraph(String graphCode){
-        if(!estGraphexist(graphCode)){
+    public void addGraph(int nbsommet,String Matrice,String sommet){
+        if(!estGraphexistInFile(Matrice)){
             //add a new graphCode to File 
-            appendLineInFile(GRAPHCODEFILEPATH, graphCode); 
-           
+            appendLineInFile(GRAPHCODEFILEPATH, Matrice); 
+        
+        }
+        if(!estGraphexistInData(Matrice)){
             String sql="INSERT INTO graph "
-                    +"VALUES(0,'"+graphCode+"')";
+                    +"VALUES(0,"+nbsommet+",'"+Matrice+"','"+sommet+"')";
             System.out.println(sql);
             try{
                 stmt.execute(sql);
             }catch(Exception e){
                 System.out.println(e);
             }
-            return true;
-        
         }
-        return false;
+        
             
     }
  
-    private boolean estGraphexist(String newgraphCode){
+    private boolean estGraphexistInFile(String Matrice){
         ArrayList<String> contenuText=readFile("./graph.txt");
         for(String tmp:contenuText){
-            if(tmp.equals(newgraphCode)){
+            if(tmp.equals(Matrice)){
                 return true;
             }
         }
         return false;
     }
+    private boolean estGraphexistInData(String Matrice){
+        String sql="SELECT * FROM graph "+
+                   "Where Matrice= '"+Matrice+"'";
+        try{
+            ResultSet resul=stmt.executeQuery(sql);
+            return resul.next();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        return false;
 
-
+    }
+    public String getGraph(int graphID){
+        String sql="SELECT * FROM Graph "+
+                   " Where id = '"+graphID+"'";
+    
+        try{
+            ResultSet resul=stmt.executeQuery(sql);
+            while(resul.next()){
+                return resul.getString("Matrice");
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        return null;
+        
+    }
+    public HashMap<Integer,String> getAllGraph(){
+        String sql="SELECT * FROM Graph ";
+        HashMap<Integer,String>graphs=new HashMap<>();
+        try{
+            ResultSet resul=stmt.executeQuery(sql);
+            while(resul.next()){
+                graphs.put(resul.getInt("id"), resul.getString("Matrice"));
+            }
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        return graphs;
+        
+    }
 
 
     public static void main(String []args) {
@@ -278,13 +332,16 @@ public class Database {
         bd.createGraphTextFile();
         String filePath="./graph.txt";
         //bd.appendLineInFile(filePath, "Test1");
-        bd.addGraph("Test1");
-        bd.addGraph("Test3");
-        bd.addGraph("Test5");
+
+        bd.dropTable("graph");
+        bd.createGraphTable();
+        bd.addGraph(1,"Test1","fsff");
+        bd.addGraph(2,"Test2","fsff");
         ArrayList <String>textcontenu=bd.readFile(filePath);
         for(String tmp:textcontenu){
             System.out.println(tmp);
         }
+        System.out.println(bd.getGraph(1));
 
     }
 }

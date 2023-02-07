@@ -1,13 +1,14 @@
 package gui.panes;
 
 //pas de mouse clicker interface
-
+import gui.*;
+import model.*;
 import javax.swing.*;
 import java.awt.*;
 
-public class Connexion extends JFrame {
 
-    Container container = getContentPane();
+public class Connexion extends JPanel  {
+
     JLabel userLabel = new JLabel("USERNAME");
     JLabel passwordLabel = new JLabel("PASSWORD");
     JTextField userTextField = new JTextField();
@@ -15,17 +16,35 @@ public class Connexion extends JFrame {
     JButton loginButton = new JButton("LOGIN");
     JButton resetButton = new JButton("RESET");
     JCheckBox showPassword = new JCheckBox("Show Password");
+    
+    Database database;
+    View view;
 
-    Connexion() {
-        setLayoutManager();
+
+
+    public Connexion(View view) {
+       
+        database=new Database();
+        this.view=view;
+
+        loginButton.addActionListener(new ActionListener(){
+            public void actionPerformed(ActionEvent e){
+                System.out.println(userTextField.getText());
+                String password="";
+                for(char i:passwordField.getPassword()){
+                    password+=i;
+                }
+                System.out.println(password);
+                login(userTextField.getText(),password);
+            }
+        });
+        
+       this.setLayout(null);
         setLocationAndSize();
         addComponentsToContainer();
 
     }
 
-    public void setLayoutManager() {
-        container.setLayout(null);
-    }
 
     public void setLocationAndSize() {
         userLabel.setBounds(50, 150, 100, 30);
@@ -39,23 +58,23 @@ public class Connexion extends JFrame {
     }
 
     public void addComponentsToContainer() {
-        container.add(userLabel);
-        container.add(passwordLabel);
-        container.add(userTextField);
-        container.add(passwordField);
-        container.add(showPassword);
-        container.add(loginButton);
-        container.add(resetButton);
+        add(userLabel);
+        add(passwordLabel);
+        add(userTextField);
+        add(passwordField);
+        add(showPassword);
+        add(loginButton);
+        add(resetButton);
     }
 
-    public static void main(String[] a) {
-        Connexion frame = new Connexion();
-        frame.setTitle("Login Form");
-        frame.setVisible(true);
-        frame.setBounds(10, 10, 1000, 600);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(false);
-
+    public void login (String userID,String password){
+        if(database.Login(userID, password)){
+            view.goToMenu();
+        }else{
+            userTextField.setText("");
+            passwordField.setText("");
+        }
     }
 
 }
+
