@@ -1,12 +1,11 @@
 package gui;
 
-import javax.swing.ComponentInputMap;
 import javax.swing.JPanel;
 import java.awt.*;
 
 public class Arrete extends JPanel {
     int x0, x1, y0, y1, s, d;
-    Graphics gr;
+    Graphics2D gr;
     boolean clicked;
 
     public Arrete(int x0, int y0, int x1, int y1, int s, int d) {
@@ -25,10 +24,10 @@ public class Arrete extends JPanel {
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.drawLine(x0, y0, x1, y1);
-        g.setColor(Color.BLACK);
-        repaint();
-        System.out.println("looooooooooooooooooo");
+        gr = (Graphics2D) g;
+        gr.drawLine(x0, y0, x1, y1);
+        gr.setColor(Color.LIGHT_GRAY);
+        gr.setStroke(new BasicStroke(10));
     }
 
     public boolean clique() {
@@ -38,5 +37,9 @@ public class Arrete extends JPanel {
             return false;
         }
         return true;
+    }
+
+    public Graphics getG() {
+        return gr;
     }
 }

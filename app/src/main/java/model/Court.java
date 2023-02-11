@@ -5,12 +5,18 @@ import java.util.LinkedList;
 public class Court {
     private int nbPlayers;
     private LinkedList<Player> players;
-    private int timer;
+    private Graphe graphe;
+    private int depart, arrivee;
+    private boolean[][] matriceAretes;
 
-    public Court(int nbPlayers) {
+    public Court(int nbPlayers, int nbSommet, boolean bidirection) {
         this.nbPlayers = nbPlayers;
         this.players = new LinkedList<>();
         this.players.add(new Player());
+        this.graphe = new Graphe(nbSommet, bidirection);
+        this.matriceAretes = new boolean[nbSommet][nbSommet];
+        this.depart = -1;
+        this.arrivee = -1;
     }
 
     public Player getPlayerI(int id) { // recherche d'un joueur d'apres son id et de le renvoyer
@@ -21,4 +27,49 @@ public class Court {
         }
         return null;
     }
+
+    public boolean fini() {
+        for (int i = 0; i < graphe.getNbSommets(); i++) {
+            for (int j = 0; j < graphe.getNbSommets(); j++) {
+                if (graphe.checkArrete(i, j) && !isRoadToken(i, j))
+                    return false;
+            }
+        }
+        return true;
+    }
+
+    public int calculateScore() {
+        return 0;
+    }
+
+    public int getPlayerScore(int id) {
+        return players.get(id).getScore();
+    }
+
+    public Graphe getGraphe() {
+        return this.graphe;
+    }
+
+    public boolean updateSommet(int sId) {
+        System.out.println(" id source " + sId);
+        if (depart == -1) {
+            depart = sId;
+            System.out.println("depart");
+        } else {
+            if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
+                this.matriceAretes[depart][sId] = true;
+                if (!graphe.isOriented())
+                    this.matriceAretes[sId][depart] = true;
+                depart = sId;
+                System.out.println("arrive");
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean isRoadToken(int s, int d) {
+        return this.matriceAretes[s][d]; // si retourne faux == le joueur n'est pas encore passer
+    }
+
 }

@@ -1,6 +1,5 @@
 package model;
 
-import java.util.*;
 import java.util.Random;
 
 public class Graphe {
@@ -16,7 +15,10 @@ public class Graphe {
         this.matrice = new int[sommets][sommets];
         this.bidirection = bidirection;
         // genererMatrice();
-        genererMatriceRd();
+        genererMatrice();
+        while (isEulirian() == 0) {
+            genererMatrice();
+        }
     }
 
     // methode pour ajouter un nouveau sommet
@@ -111,8 +113,8 @@ public class Graphe {
         }
 
         for (int i = 0; i < sommets; i++) {
-            if (!visite[i] && nbArrte(i) > 0) { // si un sommet n'a pas ete visite et il y'a un chemin retourner
-                // 0
+            if (!visite[i]) { // si un sommet n'a pas ete visite et il y'a un chemin retourner
+                // && nbArrte(i) > 0
                 // faux
                 return false;
             }
@@ -180,6 +182,21 @@ public class Graphe {
 
     public int[][] getMatrice() {
         return this.matrice;
+    }
+
+    public String getMatriceStr() {
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < sommets; i++) {
+            for (int j = 0; j < sommets; j++) {
+                builder.append(matrice[i][j] + ",");
+            }
+            builder.append("/");
+        }
+        return (builder.toString());
+    }
+
+    public boolean isOriented() {
+        return !bidirection;
     }
 
 }

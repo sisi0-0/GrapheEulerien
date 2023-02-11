@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.Color;
-
 import javax.swing.JPanel;
 
 public class SommetG extends JPanel {
@@ -14,7 +13,7 @@ public class SommetG extends JPanel {
         this.setX(x);
         this.setY(y);
         this.setBounds(x, y, 25, 25);
-        this.setBackground(Color.BLACK);
+        this.setBackground(Color.LIGHT_GRAY);
     }
 
     public int getY() {
@@ -40,5 +39,4 @@ public class SommetG extends JPanel {
     public void setId(int id) {
         this.id = id;
     }
-
 }

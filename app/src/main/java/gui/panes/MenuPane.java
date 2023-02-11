@@ -1,8 +1,6 @@
 package gui.panes;
 
 import javax.swing.*;
-import javax.swing.border.Border;
-
 import gui.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
