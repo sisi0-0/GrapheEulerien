@@ -13,14 +13,12 @@ import model.Graphe;
 
 public class GrapheG extends JPanel implements MouseInputListener {
     private LinkedList<SommetG> sommets;
-    private LinkedList<Arrete> arretes;
     Graphe graphe;
 
     public GrapheG(int width, int height, int nbSommets, boolean direction) {
         // ------------ graphe modele ----------------
 
         graphe = new Graphe(nbSommets, direction);
-        arretes = new LinkedList<>();
         System.out.println(graphe.toString());
         // System.out.println(g.allConnected());
         System.out.println("est eulerian " + graphe.isEulirian());
@@ -45,7 +43,6 @@ public class GrapheG extends JPanel implements MouseInputListener {
         this.add(s);
         int incm = 100;
         boolean gauche = true;
-        Arrete a;
         for (int k = 1; k < nbSommets; k++) {
             int[] t = position(sommets.get(k - 1).getX(), sommets.get(k - 1).getY(), incm, gauche);
             // boolean validPos = false;
@@ -70,16 +67,16 @@ public class GrapheG extends JPanel implements MouseInputListener {
             // fin de création
         }
         // dessiner une ligne entre le point de départ et le point d'arrivée si ces deux
-        for (int i = 0; i < nbSommets; i++) {
-            for (int j = i + 1; j < nbSommets; j++) {
-                if (graphe.checkArrete(i, j)) {
-                    a = new Arrete(sommets.get(i).getX() + 13, sommets.get(i).getY() + 25, sommets.get(j).getX() + 13,
-                            sommets.get(j).getY(), i, j);
-                    arretes.add(a);
-                    this.add(a);
-                }
-            }
-        }
+        // for (int i = 0; i < nbSommets; i++) {
+        //     for (int j = i + 1; j < nbSommets; j++) {
+        //         if (graphe.checkArrete(i, j)) {
+        //             a = new Arrete(sommets.get(i).getX() + 13, sommets.get(i).getY() + 25, sommets.get(j).getX() + 13,
+        //                     sommets.get(j).getY(), i, j);
+        //             arretes.add(a);
+        //             this.add(a);
+        //         }
+        //     }
+        // }
         this.setVisible(true);
     }
 
