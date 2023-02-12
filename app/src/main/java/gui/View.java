@@ -13,7 +13,7 @@ import java.awt.event.*;
 
 public class View extends JFrame {
   private final int WIDTH = 1000;
-  private final int HEIGHT = 600;
+  private final int HEIGHT = 800;
 
   private JPanel currentPane;
   private JMenuBar menuBar;
@@ -93,7 +93,7 @@ public class View extends JFrame {
   public void goToGame() {
     try {
       remove(currentPane);
-      currentPane = new Jeu(WIDTH, HEIGHT, 1, 5, true).getPanel();
+      currentPane = new Jeu(WIDTH, HEIGHT, 1, 3, true).getPanel();
       add(currentPane);
       revalidate();
     } catch (Exception e) {

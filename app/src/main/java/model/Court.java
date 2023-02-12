@@ -13,7 +13,9 @@ public class Court {
         this.nbPlayers = nbPlayers;
         this.players = new LinkedList<>();
         this.players.add(new Player());
+        this.players.get(0).setScore(100);
         this.graphe = new Graphe(nbSommet, bidirection);
+        // this.graphe = new Graphe(nbSommet, bidirection, "011/101/110");
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
         this.arrivee = -1;
@@ -70,6 +72,24 @@ public class Court {
 
     public boolean isRoadToken(int s, int d) {
         return this.matriceAretes[s][d]; // si retourne faux == le joueur n'est pas encore passer
+    }
+
+    public boolean indice() {
+        if (players.get(0).getScore() >= 50) {
+            players.get(0).incScore(-50);
+            System.out.println(graphe.trouveCheminEulerian());
+            return true;
+        }
+        return false;
+    }
+
+    public boolean annuler() {
+        return false;
+    }
+
+    public void recommencer() {
+        depart = -1;
+        this.matriceAretes = new boolean[graphe.getNbSommets()][graphe.getNbSommets()];
     }
 
 }

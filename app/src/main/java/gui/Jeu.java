@@ -15,6 +15,8 @@ public class Jeu extends JFrame {
     private JPanel bottomBar;
     private GridBagConstraints c;
     private Court court;
+    private JLabel nomP, pointP;
+    private JButton abandon, annuler, indice, recommencer;
 
     public Jeu(int width, int height, int nbplayer, int nbSommets, boolean bidirection) throws IOException {
 
@@ -41,14 +43,14 @@ public class Jeu extends JFrame {
         c.fill = GridBagConstraints.HORIZONTAL;
         c.insets = new Insets(0, 100, 0, 100);
 
-        JLabel nomP = new JLabel(court.getPlayerI(0).getNom());
+        nomP = new JLabel(court.getPlayerI(0).getNom());
         nomP.setFont(new Font("Courier", Font.BOLD, 35));
         nomP.setForeground(new Color(245, 237, 206));
         c.gridx = 0;
         c.gridy = 0;
         this.navBar.add(nomP, c);
 
-        JLabel pointP = new JLabel(Integer.toString(court.getPlayerI(0).getScore()));
+        pointP = new JLabel(Integer.toString(court.getPlayerI(0).getScore()));
         pointP.setFont(new Font("Courier", Font.BOLD, 35));
         pointP.setForeground(new Color(245, 237, 206));
         c.gridx++;
@@ -61,24 +63,24 @@ public class Jeu extends JFrame {
         bottomBar.setBackground(new Color(88, 40, 127));
         this.bottomBar.setLayout(new GridBagLayout());
 
-        JButton retour = new JButton("Retour");
-        retour.setFont(new Font("Courier", Font.BOLD, 20));
-        // Image img = ImageIO.read(getClass().getResource("./Ressources/retour.png"));
-        // Icon icon = new ImageIcon(getClass().getResource("./Ressources/retour.png"));
+        abandon = new JButton("Abandon");
+        abandon.setFont(new Font("Courier", Font.BOLD, 20));
+        // Image img = ImageIO.read(getClass().getResource("./Ressources/abandon.png"));
         // Icon icon = new
-        // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/retour.png");
-        // retour.setIcon(icon);
-        retour.addActionListener(e -> {
-            System.out.println("retour");
-            // dispose();
+        // ImageIcon(getClass().getResource("./Ressources/abandon.png"));
+        // Icon icon = new
+        // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/abandon.png");
+        // abandon.setIcon(icon);
+        abandon.addActionListener(e -> {
+            System.out.println("abandon");
+            Jeu.this.dispose();
         });
         c.gridx = 0;
         c.gridy = 0;
-        this.bottomBar.add(retour, c);
+        this.bottomBar.add(abandon, c);
 
-        JButton annuler = new JButton("Annuler");
+        annuler = new JButton("Annuler");
         annuler.setFont(new Font("Courier", Font.BOLD, 20));
-        // annuler.setPreferredSize(new Dimension(200, 30));
         // Icon icon = new ImageIcon("./Ressources/pause.png");
         // // new ImageIcon("../Ressources/pause.png");
         // // new ImageIcon(getClass().getResource("logoo.png"));
@@ -90,24 +92,30 @@ public class Jeu extends JFrame {
         c.gridx++;
         this.bottomBar.add(annuler, c);
 
-        JButton recommencer = new JButton("Recommencer");
+        recommencer = new JButton("Recommencer");
         recommencer.setFont(new Font("Courier", Font.BOLD, 20));
         // Icon icon = new ImageIcon("./Ressources/recommencer.png");
         // recommencer.setIcon(icon);
         recommencer.addActionListener(e -> {
             System.out.println("recommencer");
-            // dispose();
+            court.recommencer();
+            repaint();
         });
         c.gridx++;
         this.bottomBar.add(recommencer, c);
 
-        JButton indice = new JButton("Indice");
+        indice = new JButton("Indice");
         indice.setFont(new Font("Courier", Font.BOLD, 20));
         // Icon icon = new ImageIcon("./Ressources/indice.png");
         // indice.setIcon(icon);
         indice.addActionListener(e -> {
             System.out.println("indice");
-            // dispose();
+            if (court.indice()) {
+                this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
+                repaint();
+            } else {
+                JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
+            }
         });
         c.gridx++;
         this.bottomBar.add(indice, c);
@@ -137,9 +145,15 @@ public class Jeu extends JFrame {
 
     }
 
+    // @Override
+    // public void paint(Graphics arg0) {
+    // // this.nomP.setText(court.getPlayerI(0).getNom());
+    // this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
+    // super.paint(arg0);
+    // }
+
     public static void main(String[] args) {
         try {
-
             Jeu j = new Jeu(1000, 800, 1, 4, true);
             j.pack();
             j.setVisible(true);

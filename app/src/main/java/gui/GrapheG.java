@@ -115,7 +115,7 @@ public class GrapheG extends JPanel implements MouseInputListener {
         for (SommetG s : sommets) {
             if (x >= (s.getX() + 10) && x <= (s.getX() + 10) + 25 && y >= (s.getY() + 106)
                     && y <= (s.getY() + 106) + 25) {
-                System.out.println("sommet ");
+                System.out.println("sommet " + s.getId());
                 if (court.updateSommet(s.getId())) {
                     repaint();
                     System.out.println("5ra");
