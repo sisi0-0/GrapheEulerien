@@ -116,7 +116,7 @@ public class Jeu extends JFrame {
         indice.addActionListener(e -> {
             System.out.println("indice");
             if (court.indice()) {
-                this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
+                // this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
                 repaint();
             } else {
                 JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
@@ -126,14 +126,9 @@ public class Jeu extends JFrame {
         this.bottomBar.add(indice, c);
         // ------------ un panel tomporaire ------------
         GrapheG grapheTmp = new GrapheG(width, height - 20 - (navBar.getPreferredSize().height * 2), court);
-        // JPanel grapheTmp = new JPanel();
-        // grapheTmp.setPreferredSize(new Dimension(width, height - 20 -
-        // (navBar.getPreferredSize().height * 2)));
-        // grapheTmp.setBackground(Color.WHITE);
         this.addMouseListener(grapheTmp);
         this.addMouseMotionListener(grapheTmp);
-
-        // c.fill = GridBagConstraints.HORIZONTAL;
+        
         c.gridx = 0;
         c.gridy = 0;
         c.fill = GridBagConstraints.VERTICAL;
@@ -150,12 +145,12 @@ public class Jeu extends JFrame {
 
     }
 
-    // @Override
-    // public void paint(Graphics arg0) {
-    // // this.nomP.setText(court.getPlayerI(0).getNom());
-    // this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
-    // super.paint(arg0);
-    // }
+    @Override
+    public void paint(Graphics arg0) {
+    // this.nomP.setText(court.getPlayerI(0).getNom());
+    this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
+    super.paint(arg0);
+    }
 
     // public static void main(String[] args) {
     // try {
