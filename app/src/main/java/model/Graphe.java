@@ -8,23 +8,26 @@ public class Graphe {
     static int iden;
     private int nbSommets; // le nombre de sommets
     private int[][] matrice;
-    private boolean bidirection; // savoir si le graphe est bidirectionelle ou pas
+    private boolean oriente; // savoir si le graphe est orienté ou pas
+    private int in[];
 
-    public Graphe(int nbSommets, boolean bidirection) {
+    public Graphe(int nbSommets, boolean oriente) {
         this.nbSommets = nbSommets;
         iden++;
         this.matrice = new int[nbSommets][nbSommets];
-        this.bidirection = bidirection;
+        this.oriente = oriente;
+        if (oriente)
+            in = new int[nbSommets];
         genererMatriceRd();
         while (isEulirian() == -1) {
             genererMatriceRd();
         }
     }
 
-    public Graphe(int nbSommets, boolean bidirection, String m) {
+    public Graphe(int nbSommets, boolean oriente, String m) {
         this.nbSommets = nbSommets;
         this.matrice = new int[nbSommets][nbSommets];
-        this.bidirection = bidirection;
+        this.oriente = oriente;
         int ligne = 0, colonne = 0;
         for (int i = 0; i < m.length(); i++) {
             if (m.charAt(i) == '/') {
@@ -55,9 +58,9 @@ public class Graphe {
         return (builder.toString());
     }
 
-    public void addArrete(int source, int destination, boolean bidirection) {
+    public void addArrete(int source, int destination, boolean oriente) {
         this.matrice[source][destination] = 1;
-        if (bidirection) {
+        if (!oriente) {
             this.matrice[destination][source] = 1;
         }
     }
@@ -98,7 +101,7 @@ public class Graphe {
             matrice[i][i] = 0;
             for (int j = i + 1; j < nbSommets; j++) {
                 tmp = rd.nextInt(2);
-                if (!bidirection) {
+                if (oriente) {
                     direction = rd.nextInt(2);
                     if (direction == 1) {
                         matrice[i][j] = tmp;
@@ -223,10 +226,6 @@ public class Graphe {
         return this.nbSommets;
     }
 
-    // public int[][] getMatrice() {
-    // return this.matrice;
-    // }
-
     public int[][] getMatrice() {
         int[][] mat = new int[nbSommets][nbSommets];
         for (int i = 0; i < nbSommets; i++) {
@@ -249,7 +248,7 @@ public class Graphe {
     }
 
     public boolean isOriented() {
-        return !bidirection;
+        return oriente;
     }
 
 }

@@ -18,9 +18,9 @@ public class Jeu extends JFrame {
     private JLabel nomP, pointP;
     private JButton abandon, annuler, indice, recommencer;
 
-    public Jeu(int width, int height, int nbplayer, int nbSommets, boolean bidirection) throws IOException {
+    public Jeu(View view, int width, int height, int nbplayer, int nbSommets, boolean oriente) throws IOException {
 
-        this.court = new Court(nbplayer, nbSommets, bidirection); // init court
+        this.court = new Court(nbplayer, nbSommets, oriente); // init court
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setTitle("GAME");
@@ -38,21 +38,21 @@ public class Jeu extends JFrame {
 
         navBar = new JPanel();
         navBar.setPreferredSize(new Dimension(width, 80));
-        navBar.setBackground(new Color(88, 40, 127));
+        navBar.setBackground(new Color(68, 60, 104));
         this.navBar.setLayout(new GridBagLayout());
         c.fill = GridBagConstraints.HORIZONTAL;
         c.insets = new Insets(0, 100, 0, 100);
 
         nomP = new JLabel(court.getPlayerI(0).getNom());
         nomP.setFont(new Font("Courier", Font.BOLD, 35));
-        nomP.setForeground(new Color(245, 237, 206));
+        nomP.setForeground(new Color(238, 238, 238));
         c.gridx = 0;
         c.gridy = 0;
         this.navBar.add(nomP, c);
 
         pointP = new JLabel(Integer.toString(court.getPlayerI(0).getScore()));
         pointP.setFont(new Font("Courier", Font.BOLD, 35));
-        pointP.setForeground(new Color(245, 237, 206));
+        pointP.setForeground(new Color(238, 238, 238));// new Color(245, 237, 206)
         c.gridx++;
         this.navBar.add(pointP, c);
 
@@ -60,11 +60,12 @@ public class Jeu extends JFrame {
         c.insets = new Insets(0, 40, 0, 40);
         bottomBar = new JPanel();
         bottomBar.setPreferredSize(new Dimension(width, 80));
-        bottomBar.setBackground(new Color(88, 40, 127));
+        bottomBar.setBackground(new Color(68, 60, 104));
         this.bottomBar.setLayout(new GridBagLayout());
 
         abandon = new JButton("Abandon");
         abandon.setFont(new Font("Courier", Font.BOLD, 20));
+        abandon.setBackground(new Color(238, 238, 238));
         // Image img = ImageIO.read(getClass().getResource("./Ressources/abandon.png"));
         // Icon icon = new
         // ImageIcon(getClass().getResource("./Ressources/abandon.png"));
@@ -74,6 +75,7 @@ public class Jeu extends JFrame {
         abandon.addActionListener(e -> {
             System.out.println("abandon");
             Jeu.this.dispose();
+            view.setVisible(true);
         });
         c.gridx = 0;
         c.gridy = 0;
@@ -81,6 +83,7 @@ public class Jeu extends JFrame {
 
         annuler = new JButton("Annuler");
         annuler.setFont(new Font("Courier", Font.BOLD, 20));
+        annuler.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/pause.png");
         // // new ImageIcon("../Ressources/pause.png");
         // // new ImageIcon(getClass().getResource("logoo.png"));
@@ -94,6 +97,7 @@ public class Jeu extends JFrame {
 
         recommencer = new JButton("Recommencer");
         recommencer.setFont(new Font("Courier", Font.BOLD, 20));
+        recommencer.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/recommencer.png");
         // recommencer.setIcon(icon);
         recommencer.addActionListener(e -> {
@@ -106,6 +110,7 @@ public class Jeu extends JFrame {
 
         indice = new JButton("Indice");
         indice.setFont(new Font("Courier", Font.BOLD, 20));
+        indice.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/indice.png");
         // indice.setIcon(icon);
         indice.addActionListener(e -> {
@@ -152,20 +157,21 @@ public class Jeu extends JFrame {
     // super.paint(arg0);
     // }
 
-    public static void main(String[] args) {
-        try {
-            Jeu j = new Jeu(1000, 800, 1, 4, true);
-            j.pack();
-            j.setVisible(true);
-
-            EventQueue.invokeLater(() -> {
-                j.setVisible(true);
-            });
-        } catch (Exception e) {
-            e.printStackTrace();
-            JOptionPane.showMessageDialog(null, "This Window is not available right now.");
-        }
-    }
+    // public static void main(String[] args) {
+    // try {
+    // Jeu j = new Jeu(1000, 800, 1, 4, false);
+    // j.pack();
+    // j.setVisible(true);
+    //
+    // EventQueue.invokeLater(() -> {
+    // j.setVisible(true);
+    // });
+    // } catch (Exception e) {
+    // e.printStackTrace();
+    // JOptionPane.showMessageDialog(null, "This Window is not available
+    // rightnow.");
+    // }
+    // }
 
     public JPanel getPanel() {
         return this.panel;
