@@ -19,6 +19,7 @@ public class MenuPane extends JPanel{
     layout.setHgap(1000);
     layout.setVgap(150);
     setLayout(layout);
+    setBounds(0, 0, 1000, 600);
 
     titleFont = new Font("Courier", Font.BOLD, 50);
     buttonFont = new Font("Courier", Font.PLAIN, 20);
@@ -35,6 +36,14 @@ public class MenuPane extends JPanel{
     play.setFont(buttonFont);
     play.setHorizontalAlignment(JButton.CENTER);
     play.setPreferredSize(new Dimension(100, 50));
+
+    play.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent arg0) {
+        view.goToLevelSelection();
+      }
+
+    });
+
     buttons.add(play);
 
     settings = new JButton("Parametres");

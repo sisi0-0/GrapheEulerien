@@ -15,6 +15,7 @@ public class SandBoxPane extends JPanel{
   public SandBoxPane(View view) {
     Border blackline = BorderFactory.createLineBorder(Color.black);
     setLayout(null);
+    setBounds(0,0,1000,600);
 
     controller = new JPanel();
     controller.setBorder(blackline);

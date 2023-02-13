@@ -3,11 +3,14 @@ package gui;
 import java.awt.Dimension;
 import javax.swing.*;
 
+import gui.panes.LevelSelectionPane;
 import gui.panes.MenuPane;
 import gui.panes.SandBoxPane;
 import gui.panes.SettingsPane;
+import model.Level;
 
 import java.awt.event.*;
+import java.util.ArrayList;
 
 public class View extends JFrame {
   private final int WIDTH = 1000;
@@ -18,11 +21,16 @@ public class View extends JFrame {
   private JMenu menu;
   private JMenuItem menuItem;
 
-  public View(GuiHandler guiHandler) {
+  private ArrayList<Level> levels;
+
+  public View(GuiHandler guiHandler, ArrayList<Level> levels) {
+    setLayout(null);
     setTitle("2022-AL1-GB");
     setPreferredSize(new Dimension(WIDTH, HEIGHT));
     setResizable(false);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+    this.levels = levels;
 
     menuBar = new JMenuBar();
     menu = new JMenu("Utilitaire");
@@ -67,6 +75,7 @@ public class View extends JFrame {
     currentPane = new SandBoxPane(this);
     add(currentPane);
     revalidate();
+    repaint();
   }
 
   public void goToMenu() {
@@ -74,6 +83,7 @@ public class View extends JFrame {
     currentPane = new MenuPane(this);
     add(currentPane);
     revalidate();
+    repaint();
   }
 
   public void goToSettings() {
@@ -81,6 +91,15 @@ public class View extends JFrame {
     currentPane = new SettingsPane(this);
     add(currentPane);
     revalidate();
+    repaint();
+  }
+
+  public void goToLevelSelection() {
+    remove(currentPane);
+    currentPane = new LevelSelectionPane(levels, this);
+    add(currentPane);
+    revalidate();
+    repaint();
   }
   
 }
