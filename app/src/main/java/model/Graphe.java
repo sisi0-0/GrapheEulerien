@@ -9,7 +9,6 @@ public class Graphe {
     private int nbSommets; // le nombre de sommets
     private int[][] matrice;
     private boolean bidirection; // savoir si le graphe est bidirectionelle ou pas
-    // private Map<Sommet<T>, List<Sommet<T>>> map = new HashMap<>();e
 
     public Graphe(int nbSommets, boolean bidirection) {
         this.nbSommets = nbSommets;
@@ -172,7 +171,7 @@ public class Graphe {
         return -1;
     }
 
-    private void DFS(int node, boolean[] v) {
+    private void DFS(int node, boolean[] v) { // Depth First Search
         v[node] = true;
         for (int j = 0; j < nbSommets; j++) {
             if (j != node && checkArrete(node, j) && !v[j]) {
