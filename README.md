@@ -2,7 +2,9 @@
 
 ##Before running game
 
-You have to install MySQL Workbench : https://www.mysql.com/products/workbench/.
+You have to install a server :
+
+WampServer : https://www.wampserver.com/
 
 Create a new Mysql user to use your local database.
 
