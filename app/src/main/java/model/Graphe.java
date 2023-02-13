@@ -1,6 +1,8 @@
 package model;
 
+import java.util.LinkedList;
 import java.util.Random;
+import java.util.Stack;
 
 public class Graphe {
     static int iden;
@@ -42,6 +44,17 @@ public class Graphe {
     // public void addSommet(Sommet<T> sommet) {
     //
     // }
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder();
+        for (int i = 0; i < nbSommets; i++) {
+            for (int j = 0; j < nbSommets; j++) {
+                builder.append(matrice[i][j] + " ");
+            }
+            builder.append("\n");
+        }
+        return (builder.toString());
+    }
 
     public void addArrete(int source, int destination, boolean bidirection) {
         this.matrice[source][destination] = 1;
@@ -168,74 +181,61 @@ public class Graphe {
         }
     }
 
-    public String trouveCheminEulerian() {
-        StringBuilder path = new StringBuilder();
-        boolean[] visited = new boolean[nbSommets];
-        int i = 0, j = 0;
+    public LinkedList<Integer> trouveCheminEulerian() {
+        Stack<Integer> pile = new Stack<>();
+        LinkedList<Integer> path = new LinkedList<>();
+        int[][] mat = getMatrice();
+        int courant = 0;
         if (isEulirian() == 1) { // si ils ne sont pas tous pairs on recherche le premier un nombre imapire
             System.out.println("impaaair");
             for (int s = 0; s < nbSommets; s++) {
                 if (nbArete(s) % 2 != 0) {
-                    i = s;
+                    courant = s;
                     break;
                 }
             }
         }
-        path.append(i + ",");
-        int comp = 1;
-        // visited[i] = true;
-        while (comp < nbSommets) {
-            System.out.println(path.toString());
-            if (checkArrete(i, j) && !visited[j]) {
-                i = j;
-                visited[i] = true;
-                path.append(i + ",");
-                comp++;
-                j = 0;
+        while (!pile.isEmpty() || nbArete(courant) != 0) {
+            if (nbArete(courant) == 0) {
+                path.add(courant);
+                courant = pile.pop();
             } else {
-                j++;
-            }
-            if (j >= nbSommets) {
-                j = 0;
+                for (int i = 0; i < nbSommets; i++) {
+                    if (checkArrete(courant, i)) {
+                        pile.add(courant);
+                        matrice[courant][i] = 0;
+                        matrice[i][courant] = 0;
+                        courant = i;
+                        break;
+                    }
+                }
             }
         }
-        return path.toString();
-    }
-    // private void printEulerUtil(Integer u)
-    // {
-    // // Recur for all the vertices adjacent to this
-    // // vertex
-    // for (int i = 0; i < adj[u].size(); i++) {
-    // Integer v = adj[u].get(i);
-    // // If edge u-v is a valid next edge
-    // if (isValidNextEdge(u, v)) {
-    // System.out.print(u + "-" + v + " ");
-    //
-    // // This edge is used so remove it now
-    // removeEdge(u, v);
-    // printEulerUtil(v);
-    // }
-    // }
-    // }
+        for (int ele : path)
+            System.out.print(ele + " -> ");
+        System.out.println(courant);
+        matrice = mat;
+        System.out.println(this.toString());
+        return path;
 
-    @Override
-    public String toString() {
-        StringBuilder builder = new StringBuilder();
-        for (int i = 0; i < nbSommets; i++) {
-            for (int j = 0; j < nbSommets; j++) {
-                builder.append(matrice[i][j] + " ");
-            }
-            builder.append("\n");
-        }
-        return (builder.toString());
     }
 
     public int getNbSommets() {
         return this.nbSommets;
     }
 
+    // public int[][] getMatrice() {
+    // return this.matrice;
+    // }
+
     public int[][] getMatrice() {
-        return this.matrice;
+        int[][] mat = new int[nbSommets][nbSommets];
+        for (int i = 0; i < nbSommets; i++) {
+            for (int j = 0; j < nbSommets; j++) {
+                mat[i][j] = matrice[i][j];
+            }
+        }
+        return mat;
     }
 
     public String getMatriceStr() {

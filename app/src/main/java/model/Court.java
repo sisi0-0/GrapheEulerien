@@ -77,7 +77,7 @@ public class Court {
     public boolean indice() {
         if (players.get(0).getScore() >= 50) {
             players.get(0).incScore(-50);
-            System.out.println(graphe.trouveCheminEulerian());
+            graphe.trouveCheminEulerian();
             return true;
         }
         return false;
