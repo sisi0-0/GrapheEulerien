@@ -144,6 +144,7 @@ public class Database {
         
 
     }
+    
    
 
     public void connectionBDlocal(String user,String password){
@@ -227,6 +228,7 @@ public class Database {
                      +" NbSommet INTEGER,"
                      +" Matrice VARCHAR(255),"
                      +" Sommet VARCHAR(255),"
+                     +" niveau VARCHAR(255),"
                      +" PRIMARY KEY(id))";
             stmt.execute(sql);
                        
@@ -278,7 +280,7 @@ public class Database {
         }
         return graphCodes;
     }
-    public void addGraph(int nbsommet,String Matrice,String sommet){
+    public void addGraph(int nbsommet,String Matrice,String sommet,String niveau){
         if(!estGraphexistInFile(Matrice)){
             //add a new graphCode to File 
             appendLineInFile(GRAPHCODEFILEPATH, Matrice); 
@@ -286,7 +288,7 @@ public class Database {
         }
         if(!estGraphexistInData(Matrice)){
             String sql="INSERT INTO graph "
-                    +"VALUES(0,"+nbsommet+",'"+Matrice+"','"+sommet+"')";
+                    +"VALUES(0,"+nbsommet+",'"+Matrice+"','"+sommet+"','"+niveau+"')";
             System.out.println(sql);
             try{
                 stmt.execute(sql);
@@ -319,7 +321,7 @@ public class Database {
         return false;
 
     }
-    public String getGraph(int graphID){
+    public String getGraphByGraphID(int graphID){
         String sql="SELECT * FROM Graph "+
                    " Where id = '"+graphID+"'";
     
@@ -334,6 +336,7 @@ public class Database {
         return null;
         
     }
+    
     public HashMap<Integer,String> getAllGraph(){
         String sql="SELECT * FROM Graph ";
         HashMap<Integer,String>graphs=new HashMap<>();
@@ -367,6 +370,7 @@ public class Database {
 
     public static void main(String []args) {
        Database db=new Database();
+       db.dropTable("graph");
         
     }
 }
