@@ -7,7 +7,6 @@ import java.io.FileReader;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
-
 public class Database {
     private Connection con;
     private Statement stmt;
@@ -22,7 +21,7 @@ public class Database {
             // Connexion de BD locale
             // A remplir avec votre sql username et password
             connectionBDlocal("root","");
-
+            //connectionFileodb();
             //Creer une base de donnée projet
             createProjetDatabase();
 
@@ -31,8 +30,8 @@ public class Database {
              //create a graph table if it not exists
              createGraphTable();
             
-            //Test
-           signUp("Test", "Test");
+           
+          
 
             
 
@@ -43,46 +42,50 @@ public class Database {
 
 
     // la fonction Login qui prend en argument deux String : userID et mdp
-    // elle vérifie dans la base de données si l'utilisateur existe.
-    public boolean Login(String userID,String mdp) {
-        if(existUser(userID,mdp)) {
-            System.out.println("Connection succed");
-            return true;
-        }else {
-            System.out.println("Connection failed");
-            return false;
+    // elle retourne une message d'erreur si l'user n'existe pas , rien sinon
+    public String Login(String userID,String mdp) {
+        String sql="SELECT * FROM User"+
+                " Where id = '"+userID+"'";
+        try {
+            ResultSet res=stmt.executeQuery(sql);
+            if(!res.next()){
+                return "USERID n'existe pas";
+            }else{
+                if(res.getString("mdp").equals(mdp)){
+                    updateUserInfo(res);
+                }else{
+                    return "PASSWORD incorrect";
+                }
+                
+            }
+
+            
+        }catch(Exception e) {
+            System.out.println(e);
         }
+
+       return "";
     }
 
 
 
-    //fonction auxilliaire de Login
-    private boolean existUser(String userID,String mdp) {
 
-        String sql="SELECT * FROM User"+
-                " Where id = '"+userID+"' AND mdp = '"+mdp+"'";
+    private void updateUserInfo(ResultSet res){
         try {
-            ResultSet res=stmt.executeQuery(sql);
-
-            while(res.next()) {
-                int ID=res.getInt("id");
-                String pseudo=res.getString("pseudo");
-                int niveau=res.getInt("niveau_actuelle");
-                UserInfo.put("id", String.valueOf(ID));
-                UserInfo.put("pseudo",pseudo);
-                UserInfo.put("niveau",String.valueOf(niveau));
-
-                System.out.println("ID : "+ID);
-                System.out.println("Pseudo : "+pseudo);
-                System.out.println("Niveau Actuelle : "+niveau);
-                return true;
-
-            }
-        }catch(Exception e) {
+            int ID=res.getInt("id");
+            String pseudo=res.getString("pseudo");
+            int niveau=res.getInt("niveau_actuelle");
+            int nbr_indice=res.getInt("nbr_indice");
+            UserInfo.put("id", String.valueOf(ID));
+            UserInfo.put("pseudo",pseudo);
+            UserInfo.put("niveau_actuelle",String.valueOf(niveau));
+            UserInfo.put("nbr_indice",String.valueOf(nbr_indice));
+            UserInfo.put("img",res.getString("img"));
+            
+        } catch (Exception e) {
             System.out.println(e);
         }
-        return false;
-
+        
     }
 
     
@@ -91,14 +94,26 @@ public class Database {
 
 
 
-    public void signUp(String pseudo,String mdp) {
-        addnewUser(pseudo,mdp);
+    public String signUp(String pseudo,String mdp,String confirm_mdp,String img) {
+        if(pseudo.length()>0 &&
+           mdp.length()>0 &&
+           img.length()>0 ){
+            if(mdp.equals(confirm_mdp)){
+                addnewUser(pseudo, confirm_mdp, img);
+                return "";
+            }else{
+                return "les deux mot de passe tapés ne sont pas identique";
+            }
+        }else{
+            return "Il faut remplir tous les champs ";
+        }
+        
     }
 
 
-    private void addnewUser(String pseudo,String mdp) {
+    private void addnewUser(String pseudo,String mdp,String img) {
         String sql="INSERT INTO User "+
-                "VALUES(0,'"+pseudo+"','"+mdp+"',0)";
+                "VALUES(0,'"+pseudo+"','"+mdp+"',0,0,'"+img+"')";
         System.out.println(sql);
         try {
             stmt.execute(sql);
@@ -110,15 +125,15 @@ public class Database {
     }
     public void createUserTable(){
         try{
-        // supprimer le tableau s'il existe
-       String sql="DROP TABLE IF EXISTS User";
-       stmt.execute(sql);
+        
         
        String sql1="CREATE TABLE IF NOT EXISTS User " +
                     "(id INTEGER NOT NUll AUTO_INCREMENT,"+
                     " pseudo VARCHAR(255),"+
                     " mdp VARCHAR(255), "+
                     " niveau_actuelle INTEGER,"+
+                    " nbr_indice INTEGER ,"+
+                    " img VARCHAR(255), "+
                     " PRIMARY KEY( id ))";
             stmt.execute(sql1);
 
@@ -151,6 +166,19 @@ public class Database {
         }
         
         System.out.println("Connexion reussi BD en ligne");
+    }
+    public void connectionFileodb(){
+        try{
+            
+            String db_file_name_prefix="./mydbdir/mydb";
+            con=DriverManager.getConnection("jdbc:hsqldb:file:" + db_file_name_prefix, // filenames prefix
+            "sa", // user
+            "");  // pass
+            stmt=con.createStatement();
+        }catch(Exception e){
+            System.out.println(e);
+        }
+
     }
     public void createProjetDatabase(){
         try{
@@ -320,28 +348,25 @@ public class Database {
         return graphs;
         
     }
+    public int getnombreUser(){
+        String sql="SELECT * FROM user ";
+        int nbre=0;
+        try{
+            ResultSet resul=stmt.executeQuery(sql);
+            while(resul.next()){
+                nbre++;
+            }
+
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+        return nbre;
+
+    }
 
 
     public static void main(String []args) {
-       
-        Database bd=new Database();
-        //Test inscription
-        bd.addnewUser("Test2", "Test2");
-        //test login
-        bd.Login("1","Test");
-        bd.createGraphTextFile();
-        String filePath="./graph.txt";
-        //bd.appendLineInFile(filePath, "Test1");
-
-        bd.dropTable("graph");
-        bd.createGraphTable();
-        bd.addGraph(1,"Test1","fsff");
-        bd.addGraph(2,"Test2","fsff");
-        ArrayList <String>textcontenu=bd.readFile(filePath);
-        for(String tmp:textcontenu){
-            System.out.println(tmp);
-        }
-        System.out.println(bd.getGraph(1));
-
+       Database db=new Database();
+        
     }
 }

@@ -2,6 +2,8 @@ package gui.panes;
 
 import javax.swing.*;
 import gui.*;
+import model.Database;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -11,8 +13,10 @@ public class MenuPane extends JPanel {
   private JLabel title;
   private JButton play, settings, exit, editGraphe;
   private Font titleFont, buttonFont;
+  Database database;
 
-  public MenuPane(View view) {
+  public MenuPane(View view,Database data) {
+    this.database=data;
     // var layout = new GridLayout(3, 0);
     // layout.setHgap(1000);
     // layout.setVgap(150);
@@ -66,7 +70,7 @@ public class MenuPane extends JPanel {
     settings.setPreferredSize(new Dimension(300, 60));
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.goToSettings();
+        view.gotoParametrePane(data);
       }
 
     });
