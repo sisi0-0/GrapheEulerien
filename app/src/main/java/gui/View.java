@@ -83,6 +83,11 @@ public class View extends JFrame {
     currentPane=new InfoPane(this, data);
     add(currentPane);
     revalidate();
+<<<<<<< HEAD
+=======
+
+  }
+>>>>>>> 1bbb700 (les changements sur d'autres class)
 
   }
 

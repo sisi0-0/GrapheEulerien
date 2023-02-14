@@ -1,6 +1,12 @@
 package gui.panes;
 
 import javax.swing.*;
+<<<<<<< HEAD
+=======
+import model.*;
+import javax.swing.border.Border;
+
+>>>>>>> 1bbb700 (les changements sur d'autres class)
 import gui.*;
 import model.Database;
 
@@ -16,6 +22,7 @@ public class MenuPane extends JPanel {
   Database database;
 
   public MenuPane(View view,Database data) {
+<<<<<<< HEAD
     this.database=data;
     // var layout = new GridLayout(3, 0);
     // layout.setHgap(1000);
@@ -26,6 +33,13 @@ public class MenuPane extends JPanel {
     this.setBackground(new Color(68, 60, 104));
     // c.fill = GridBagConstraints.VERTICAL;
     c.insets = new Insets(10, 100, 100, 100);
+=======
+    database=data;
+    var layout = new GridLayout(3, 0);
+    layout.setHgap(1000);
+    layout.setVgap(150);
+    setLayout(layout);
+>>>>>>> 1bbb700 (les changements sur d'autres class)
 
     titleFont = new Font("Courier", Font.BOLD, 70);
     buttonFont = new Font("Courier", Font.BOLD, 27);
