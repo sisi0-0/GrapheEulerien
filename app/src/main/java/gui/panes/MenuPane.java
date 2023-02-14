@@ -9,7 +9,7 @@ import java.awt.event.ActionListener;
 public class MenuPane extends JPanel {
 
   private JLabel title;
-  private JButton play, settings, exit;
+  private JButton play, settings, exit, editGraphe;
   private Font titleFont, buttonFont;
 
   public MenuPane(View view) {
@@ -24,7 +24,7 @@ public class MenuPane extends JPanel {
     c.insets = new Insets(10, 100, 100, 100);
 
     titleFont = new Font("Courier", Font.BOLD, 70);
-    buttonFont = new Font("Courier", Font.BOLD, 30);
+    buttonFont = new Font("Courier", Font.BOLD, 27);
 
     title = new JLabel("Menu");
     title.setHorizontalAlignment(JLabel.CENTER);
@@ -37,8 +37,7 @@ public class MenuPane extends JPanel {
     JPanel buttons = new JPanel();
     buttons.setBackground(new Color(68, 60, 104));
     buttons.setLayout(new GridBagLayout());
-    c.gridx = 0;
-    c.gridy = 1;
+    c.gridy++;
     this.add(buttons, c);
 
     c = new GridBagConstraints();
@@ -50,45 +49,56 @@ public class MenuPane extends JPanel {
     play.setFont(buttonFont);
     play.setBackground(new Color(238, 238, 238));
     play.setHorizontalAlignment(JButton.CENTER);
-    play.setPreferredSize(new Dimension(250, 60));
+    play.setPreferredSize(new Dimension(300, 60));
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.goToGame();
       }
 
     });
-    c.gridx = 0;
-    c.gridy = 1;
+    c.gridy++;
     buttons.add(play, c);
 
     settings = new JButton("Parametres");
     settings.setBackground(new Color(238, 238, 238));
     settings.setFont(buttonFont);
     settings.setHorizontalAlignment(JButton.CENTER);
-    settings.setPreferredSize(new Dimension(250, 60));
+    settings.setPreferredSize(new Dimension(300, 60));
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.goToSettings();
       }
 
     });
-    c.gridx = 0;
-    c.gridy = 2;
+    c.gridy++;
     buttons.add(settings, c);
+
+    editGraphe = new JButton("Editer un graphe");
+    editGraphe.setBackground(new Color(238, 238, 238));
+    editGraphe.setFont(buttonFont);
+    editGraphe.setHorizontalAlignment(JButton.CENTER);
+    editGraphe.setPreferredSize(new Dimension(300, 60));
+    editGraphe.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent arg0) {
+        view.goToEditGraphe();
+      }
+
+    });
+    c.gridy++;
+    buttons.add(editGraphe, c);
 
     exit = new JButton("Quitter");
     exit.setBackground(new Color(238, 238, 238));
     exit.setFont(buttonFont);
     exit.setHorizontalAlignment(JButton.CENTER);
-    exit.setPreferredSize(new Dimension(250, 60));
+    exit.setPreferredSize(new Dimension(300, 60));
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.dispose();
       }
 
     });
-    c.gridx = 0;
-    c.gridy = 3;
+    c.gridy++;
     buttons.add(exit, c);
 
     // add(buttons);

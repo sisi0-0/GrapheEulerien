@@ -36,7 +36,7 @@ public class View extends JFrame {
 
   }
 
-  private void goToSandBox() {
+  public void goToEditGraphe() {
     remove(currentPane);
     currentPane = new SandBoxPane(this);
     add(currentPane);
