@@ -3,6 +3,8 @@ package gui;
 import java.awt.Dimension;
 import javax.swing.*;
 import gui.panes.*;
+import model.Database;
+
 import java.awt.event.*;
 import java.awt.Toolkit;
 
@@ -57,7 +59,7 @@ public class View extends JFrame {
 
     currentPane = new Connexion(this);
     add(currentPane);
-    //pack();
+    pack();
 
     Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
     this.setLocation(dim.width / 2 - this.getSize().width / 2,
@@ -72,6 +74,12 @@ public class View extends JFrame {
     revalidate();
   }
 
+  public void goToMenu(Database data) {
+    remove(currentPane);
+    currentPane = new MenuPane(this,data);
+    add(currentPane);
+    revalidate();
+  }
   public void goToMenu() {
     remove(currentPane);
     currentPane = new MenuPane(this);
@@ -90,6 +98,25 @@ public class View extends JFrame {
     currentPane=new Connexion(this);
     add(currentPane);
     revalidate();
+  }
+  public void goToInscription(){
+    remove(currentPane);
+    currentPane=new InscriptionPane(this);
+    add(currentPane);
+    revalidate();
+  }
+  public void gotoParametrePane(Database data){
+    remove(currentPane);
+    currentPane=new ParametrePane(this, data);
+    add(currentPane);
+    revalidate();
+  }
+  public void gotoInfoPane(Database data){
+    remove(currentPane);
+    currentPane=new InfoPane(this, data);
+    add(currentPane);
+    revalidate();
+
   }
 
   public void goToGame(){

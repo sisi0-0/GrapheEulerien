@@ -1,6 +1,7 @@
 package gui.panes;
 
 import javax.swing.*;
+import model.*;
 import javax.swing.border.Border;
 
 import gui.*;
@@ -13,8 +14,10 @@ public class MenuPane extends JPanel {
   private JLabel title;
   private JButton play, settings;
   private Font titleFont, buttonFont;
+  Database database;
 
-  public MenuPane(View view) {
+  public MenuPane(View view,Database data) {
+    database=data;
     var layout = new GridLayout(3, 0);
     layout.setHgap(1000);
     layout.setVgap(150);
@@ -50,7 +53,7 @@ public class MenuPane extends JPanel {
 
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.goToSettings();
+        view.gotoParametrePane(data);
       }
 
     });
