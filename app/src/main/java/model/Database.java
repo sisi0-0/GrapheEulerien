@@ -30,6 +30,9 @@ public class Database {
              //create a graph table if it not exists
              createGraphTable();
             
+             //Ajouter un utilisateur admin
+             addnewUser("admin", "admin", "userIcon1.jpg");
+            
            
           
 
@@ -379,6 +382,7 @@ public class Database {
     public static void main(String []args) {
        Database db=new Database();
        db.dropTable("graph");
+       db.dropTable("user");
         
     }
 }
