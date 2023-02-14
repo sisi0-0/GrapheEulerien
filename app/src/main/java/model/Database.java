@@ -44,9 +44,13 @@ public class Database {
     // la fonction Login qui prend en argument deux String : userID et mdp
     // elle retourne une message d'erreur si l'user n'existe pas , rien sinon
     public String Login(String userID,String mdp) {
+        if(stmt==null){
+            return "Connexion de server a été échouée";
+        }
         String sql="SELECT * FROM User"+
                 " Where id = '"+userID+"'";
         try {
+            
             ResultSet res=stmt.executeQuery(sql);
             if(!res.next()){
                 return "USERID n'existe pas";
@@ -62,6 +66,7 @@ public class Database {
             
         }catch(Exception e) {
             System.out.println(e);
+            
         }
 
        return "";
@@ -95,6 +100,9 @@ public class Database {
 
 
     public String signUp(String pseudo,String mdp,String confirm_mdp,String img) {
+        if(stmt==null){
+            return "Connexion de server failed";
+        }
         if(pseudo.length()>0 &&
            mdp.length()>0 &&
            img.length()>0 ){
@@ -144,6 +152,7 @@ public class Database {
         
 
     }
+    
    
 
     public void connectionBDlocal(String user,String password){
@@ -227,6 +236,7 @@ public class Database {
                      +" NbSommet INTEGER,"
                      +" Matrice VARCHAR(255),"
                      +" Sommet VARCHAR(255),"
+                     +" niveau VARCHAR(255),"
                      +" PRIMARY KEY(id))";
             stmt.execute(sql);
                        
@@ -278,7 +288,7 @@ public class Database {
         }
         return graphCodes;
     }
-    public void addGraph(int nbsommet,String Matrice,String sommet){
+    public void addGraph(int nbsommet,String Matrice,String sommet,String niveau){
         if(!estGraphexistInFile(Matrice)){
             //add a new graphCode to File 
             appendLineInFile(GRAPHCODEFILEPATH, Matrice); 
@@ -286,7 +296,7 @@ public class Database {
         }
         if(!estGraphexistInData(Matrice)){
             String sql="INSERT INTO graph "
-                    +"VALUES(0,"+nbsommet+",'"+Matrice+"','"+sommet+"')";
+                    +"VALUES(0,"+nbsommet+",'"+Matrice+"','"+sommet+"','"+niveau+"')";
             System.out.println(sql);
             try{
                 stmt.execute(sql);
@@ -319,7 +329,7 @@ public class Database {
         return false;
 
     }
-    public String getGraph(int graphID){
+    public String getGraphByGraphID(int graphID){
         String sql="SELECT * FROM Graph "+
                    " Where id = '"+graphID+"'";
     
@@ -334,6 +344,7 @@ public class Database {
         return null;
         
     }
+    
     public HashMap<Integer,String> getAllGraph(){
         String sql="SELECT * FROM Graph ";
         HashMap<Integer,String>graphs=new HashMap<>();
@@ -367,6 +378,7 @@ public class Database {
 
     public static void main(String []args) {
        Database db=new Database();
+       db.dropTable("graph");
         
     }
 }

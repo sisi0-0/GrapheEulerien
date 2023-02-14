@@ -10,6 +10,7 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.awt.event.ActionListener;
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -23,7 +24,7 @@ import java.nio.file.Path;
 public class InscriptionPane extends JPanel {
 
     static final String IconPath="./app/src/main/Ressources/";
-    File imageFile;
+    File imageFile=null;
     
     private JPasswordField password=new JPasswordField();
 	private JPasswordField confirm_password = new JPasswordField();
@@ -62,9 +63,10 @@ public class InscriptionPane extends JPanel {
 
         submit.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
-                copieFile(imageFile);
-                String msg=database.signUp(pseudo.getText(), getPassword(password),getPassword(confirm_password) , imageFile.getName());
+                String nameimg=(imageFile==null)?".":imageFile.getName();
+                String msg=database.signUp(pseudo.getText(), getPassword(password),getPassword(confirm_password) , nameimg);
                 if(msg.length()==0){
+                    copieFile(imageFile);
                     view.goToConnection();
                 }else{
                     msglabel.setText(msg);
@@ -77,6 +79,7 @@ public class InscriptionPane extends JPanel {
             public void actionPerformed(ActionEvent e){
                 openJFileChoose();
                 icon.setIcon(new ImageIcon(imageFile.getAbsolutePath()));
+                imageFile=new File(IconPath+"userIcon"+newUserId+"."+getFileExtension(imageFile));
             }
         });
         retourner.addActionListener(new ActionListener(){
@@ -135,7 +138,8 @@ public class InscriptionPane extends JPanel {
 		
 		submit.setBounds(471, 501, 102, 39);
 
-        msglabel.setBounds(471,550,100,100);
+        msglabel.setBounds(184,550,500,100);
+        msglabel.setFont(new Font("Serif",Font.BOLD,30));
 
 		userid.setBounds(352, 164, 126, 30);
 		
@@ -184,7 +188,8 @@ public class InscriptionPane extends JPanel {
         }catch(Exception e){
             e.printStackTrace();
         }
-        imageFile=new File(IconPath+"userIcon"+newUserId+"."+getFileExtension(f));
+        
+        
     }
     
 
