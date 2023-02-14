@@ -87,6 +87,14 @@ public class Court {
     }
 
     public boolean annuler() {
+        if (sauv.size() > 1) {
+            int arr = sauv.pop();
+            int dep = sauv.getLast();
+            this.matriceAretes[dep][arr] = false;
+            this.depart = dep;
+            return true;
+
+        }
         return false;
     }
 

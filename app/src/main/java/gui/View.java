@@ -61,7 +61,7 @@ public class View extends JFrame {
     try {
 
       dispose();
-      Jeu jeu = new Jeu(this, WIDTH, HEIGHT, 1, 4, false);
+      Jeu jeu = new Jeu(this, WIDTH, HEIGHT, 1, 3, false);
       jeu.pack();
       EventQueue.invokeLater(() -> {
         jeu.setVisible(true);

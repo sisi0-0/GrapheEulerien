@@ -90,6 +90,8 @@ public class Jeu extends JFrame {
         // annuler.setIcon(icon);
         annuler.addActionListener(e -> {
             System.out.println("annuler");
+            court.annuler();
+            repaint();
             // dispose();
         });
         c.gridx++;
@@ -128,7 +130,7 @@ public class Jeu extends JFrame {
         GrapheG grapheTmp = new GrapheG(width, height - 20 - (navBar.getPreferredSize().height * 2), court);
         this.addMouseListener(grapheTmp);
         this.addMouseMotionListener(grapheTmp);
-        
+
         c.gridx = 0;
         c.gridy = 0;
         c.fill = GridBagConstraints.VERTICAL;
@@ -147,9 +149,9 @@ public class Jeu extends JFrame {
 
     @Override
     public void paint(Graphics arg0) {
-    // this.nomP.setText(court.getPlayerI(0).getNom());
-    this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
-    super.paint(arg0);
+        // this.nomP.setText(court.getPlayerI(0).getNom());
+        this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
+        super.paint(arg0);
     }
 
     // public static void main(String[] args) {
