@@ -5,8 +5,8 @@ import javax.swing.*;
 import gui.panes.*;
 import model.Database;
 
-import java.awt.event.*;
 import java.awt.Toolkit;
+import java.awt.EventQueue;
 
 
 public class View extends JFrame {
@@ -14,9 +14,7 @@ public class View extends JFrame {
   private final int HEIGHT = 800;
 
   private JPanel currentPane;
-  private JMenuBar menuBar;
-  private JMenu menu;
-  private JMenuItem menuItem;
+ 
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
@@ -47,12 +45,7 @@ public class View extends JFrame {
     add(currentPane);
     revalidate();
   }
-  public void goToMenu() {
-    remove(currentPane);
-    currentPane = new MenuPane(this);
-    add(currentPane);
-    revalidate();
-  }
+  
 
   public void goToSettings() {
     remove(currentPane);
@@ -83,11 +76,6 @@ public class View extends JFrame {
     currentPane=new InfoPane(this, data);
     add(currentPane);
     revalidate();
-<<<<<<< HEAD
-=======
-
-  }
->>>>>>> 1bbb700 (les changements sur d'autres class)
 
   }
 

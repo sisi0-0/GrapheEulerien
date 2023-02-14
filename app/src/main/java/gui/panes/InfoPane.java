@@ -34,7 +34,8 @@ public class InfoPane  extends JPanel {
         niveau_actuelle.setText(userinfo.get("niveau_actuelle"));
         System.out.println(userinfo.get("img"));
         img.setText("");
-        img.setIcon(new ImageIcon(InscriptionPane.IconPath+userinfo.get("img")));
+        String path="./app/src/main/Ressources/"+userinfo.get("img");
+        img.setIcon(new ImageIcon(path));
         
         this.setLayout(null);
         this.setLocationAndSize();
