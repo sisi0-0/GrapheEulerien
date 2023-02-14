@@ -6,8 +6,9 @@ public class Court {
     private int nbPlayers;
     private LinkedList<Player> players;
     private Graphe graphe;
-    private int depart, arrivee;
+    private int depart;
     private boolean[][] matriceAretes;
+    private LinkedList<Integer> sauv;
 
     public Court(int nbPlayers, int nbSommet, boolean bidirection) {
         this.nbPlayers = nbPlayers;
@@ -18,7 +19,7 @@ public class Court {
         // this.graphe = new Graphe(nbSommet, bidirection, "011/101/110");
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
-        this.arrivee = -1;
+        this.sauv = new LinkedList<>();
     }
 
     public Player getPlayerI(int id) { // recherche d'un joueur d'apres son id et de le renvoyer
@@ -56,6 +57,7 @@ public class Court {
         System.out.println(" id source " + sId);
         if (depart == -1) {
             depart = sId;
+            sauv.add(depart);
             System.out.println("depart");
         } else {
             if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
@@ -63,6 +65,7 @@ public class Court {
                 if (!graphe.isOriented())
                     this.matriceAretes[sId][depart] = true;
                 depart = sId;
+                sauv.add(depart);
                 System.out.println("arrive");
                 return true;
             }
@@ -90,6 +93,8 @@ public class Court {
     public void recommencer() {
         depart = -1;
         this.matriceAretes = new boolean[graphe.getNbSommets()][graphe.getNbSommets()];
+        this.sauv.removeAll(this.sauv);
+        this.sauv = new LinkedList<>();
     }
 
 }
