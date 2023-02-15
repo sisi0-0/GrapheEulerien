@@ -57,7 +57,7 @@ public class Court {
         System.out.println(" id source " + sId);
         if (depart == -1) {
             depart = sId;
-            sauv.add(depart);
+            sauv.addLast(depart);
             System.out.println("depart");
         } else {
             if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
@@ -65,7 +65,7 @@ public class Court {
                 if (!graphe.isOriented())
                     this.matriceAretes[sId][depart] = true;
                 depart = sId;
-                sauv.add(depart);
+                sauv.addLast(depart);
                 System.out.println("arrive");
                 return true;
             }
@@ -87,15 +87,25 @@ public class Court {
     }
 
     public boolean annuler() {
-        if (sauv.size() > 1) {
-            int arr = sauv.pop();
-            int dep = sauv.getLast();
-            this.matriceAretes[dep][arr] = false;
-            this.depart = dep;
-            return true;
-
+        if (!fini()) {
+            if (sauv.size() > 1) {
+                System.out.println(sauv.size());
+                int arr = sauv.removeLast();
+                int dep = sauv.getLast();
+                System.out.println("le depart " + dep + " arrive " + arr);
+                this.matriceAretes[dep][arr] = false;
+                if (!graphe.isOriented())
+                    this.matriceAretes[arr][dep] = false;
+                this.depart = dep;
+                return true;
+            }
+            if (sauv.size() == 1) {
+                sauv.pop();
+                this.depart = -1;
+            }
         }
         return false;
+
     }
 
     public void recommencer() {
