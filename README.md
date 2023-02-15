@@ -2,14 +2,11 @@
 
 ##Before running game
 
-You have to install MySQL Workbench : https://www.mysql.com/products/workbench/.
+You have to install a server :
 
-Create a new Mysql user to use your local database.
+WampServer : https://www.wampserver.com/
 
-Enter your Mysql user information in 2022-al1-gb\app\src\main\java\model\Database.java to connect your local database.
-
- 
-
+start WampServer application
 
 
 

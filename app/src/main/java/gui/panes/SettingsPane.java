@@ -36,7 +36,7 @@ public class SettingsPane extends JPanel{
 
     menu.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-      view.goToMenu();
+      //view.goToMenu();
       }  
     });
 

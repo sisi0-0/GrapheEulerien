@@ -2,23 +2,19 @@ package gui;
 
 import java.awt.Dimension;
 import javax.swing.*;
+import gui.panes.*;
+import model.Database;
 
-import java.awt.*;
+import java.awt.Toolkit;
+import java.awt.EventQueue;
 
-import gui.panes.MenuPane;
-import gui.panes.SandBoxPane;
-import gui.panes.SettingsPane;
-
-import java.awt.event.*;
 
 public class View extends JFrame {
   private final int WIDTH = 1000;
   private final int HEIGHT = 800;
 
   private JPanel currentPane;
-  private JMenuBar menuBar;
-  private JMenu menu;
-  private JMenuItem menuItem;
+ 
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
@@ -26,7 +22,7 @@ public class View extends JFrame {
     setResizable(false);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-    currentPane = new MenuPane(this);
+    currentPane = new Connexion(this);
     add(currentPane);
     pack();
 
@@ -51,18 +47,44 @@ public class View extends JFrame {
 	    }
   }
 
-  public void goToMenu() {
+  public void goToMenu(Database data) {
     remove(currentPane);
-    currentPane = new MenuPane(this);
+    currentPane = new MenuPane(this,data);
     add(currentPane);
     revalidate();
   }
+  
 
   public void goToSettings() {
     remove(currentPane);
     currentPane = new SettingsPane(this);
     add(currentPane);
     revalidate();
+  }
+  public void goToConnection(){
+    remove(currentPane);
+    currentPane=new Connexion(this);
+    add(currentPane);
+    revalidate();
+  }
+  public void goToInscription(){
+    remove(currentPane);
+    currentPane=new InscriptionPane(this);
+    add(currentPane);
+    revalidate();
+  }
+  public void gotoParametrePane(Database data){
+    remove(currentPane);
+    currentPane=new ParametrePane(this, data);
+    add(currentPane);
+    revalidate();
+  }
+  public void gotoInfoPane(Database data){
+    remove(currentPane);
+    currentPane=new InfoPane(this, data);
+    add(currentPane);
+    revalidate();
+
   }
 
   public void goToGame() {
