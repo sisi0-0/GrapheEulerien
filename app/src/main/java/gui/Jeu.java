@@ -1,9 +1,7 @@
 package gui;
 
-import java.awt.Color;
 import java.io.IOException;
 
-import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import model.Court;
@@ -17,10 +15,12 @@ public class Jeu extends JFrame {
     private JPanel bottomBar;
     private GridBagConstraints c;
     private Court court;
+    private JLabel nomP, pointP;
+    private JButton abandon, annuler, indice, recommencer;
 
-    public Jeu(int width, int height, int nb, int nbSommets, boolean bidirection) throws IOException {
+    public Jeu(View view, int width, int height, int nbplayer, int nbSommets, boolean oriente) throws IOException {
 
-        this.court = new Court(nb);
+        this.court = new Court(nbplayer, nbSommets, oriente); // init court
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setTitle("GAME");
@@ -38,21 +38,21 @@ public class Jeu extends JFrame {
 
         navBar = new JPanel();
         navBar.setPreferredSize(new Dimension(width, 80));
-        navBar.setBackground(new Color(88, 40, 127));
+        navBar.setBackground(new Color(68, 60, 104));
         this.navBar.setLayout(new GridBagLayout());
         c.fill = GridBagConstraints.HORIZONTAL;
         c.insets = new Insets(0, 100, 0, 100);
 
-        JLabel nomP = new JLabel(court.getPlayerI(0).getNom());
-        nomP.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 35));
-        nomP.setForeground(new Color(245, 237, 206));
+        nomP = new JLabel(court.getPlayerI(0).getNom());
+        nomP.setFont(new Font("Courier", Font.BOLD, 35));
+        nomP.setForeground(new Color(238, 238, 238));
         c.gridx = 0;
         c.gridy = 0;
         this.navBar.add(nomP, c);
 
-        JLabel pointP = new JLabel(Integer.toString(court.getPlayerI(0).getScore()));
-        pointP.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 35));
-        pointP.setForeground(new Color(245, 237, 206));
+        pointP = new JLabel(Integer.toString(court.getPlayerI(0).getScore()));
+        pointP.setFont(new Font("Courier", Font.BOLD, 35));
+        pointP.setForeground(new Color(238, 238, 238));// new Color(245, 237, 206)
         c.gridx++;
         this.navBar.add(pointP, c);
 
@@ -60,70 +60,77 @@ public class Jeu extends JFrame {
         c.insets = new Insets(0, 40, 0, 40);
         bottomBar = new JPanel();
         bottomBar.setPreferredSize(new Dimension(width, 80));
-        bottomBar.setBackground(new Color(88, 40, 127));
+        bottomBar.setBackground(new Color(68, 60, 104));
         this.bottomBar.setLayout(new GridBagLayout());
 
-        JButton retour = new JButton("Retour");
-        retour.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-        // Image img = ImageIO.read(getClass().getResource("./Ressources/retour.png"));
-        // Icon icon = new ImageIcon(getClass().getResource("./Ressources/retour.png"));
+        abandon = new JButton("Abandon");
+        abandon.setFont(new Font("Courier", Font.BOLD, 20));
+        abandon.setBackground(new Color(238, 238, 238));
+        // Image img = ImageIO.read(getClass().getResource("./Ressources/abandon.png"));
         // Icon icon = new
-        // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/retour.png");
-        // retour.setIcon(icon);
-        retour.addActionListener(e -> {
-            System.out.println("retour");
-            // dispose();
+        // ImageIcon(getClass().getResource("./Ressources/abandon.png"));
+        // Icon icon = new
+        // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/abandon.png");
+        // abandon.setIcon(icon);
+        abandon.addActionListener(e -> {
+            System.out.println("abandon");
+            Jeu.this.dispose();
+            view.setVisible(true);
         });
         c.gridx = 0;
         c.gridy = 0;
-        this.bottomBar.add(retour, c);
+        this.bottomBar.add(abandon, c);
 
-        JButton annuler = new JButton("Annuler");
-        annuler.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-        // annuler.setPreferredSize(new Dimension(200, 30));
+        annuler = new JButton("Annuler");
+        annuler.setFont(new Font("Courier", Font.BOLD, 20));
+        annuler.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/pause.png");
         // // new ImageIcon("../Ressources/pause.png");
         // // new ImageIcon(getClass().getResource("logoo.png"));
         // annuler.setIcon(icon);
         annuler.addActionListener(e -> {
             System.out.println("annuler");
+            court.annuler();
+            repaint();
             // dispose();
         });
         c.gridx++;
         this.bottomBar.add(annuler, c);
 
-        JButton recommencer = new JButton("Recommencer");
-        recommencer.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+        recommencer = new JButton("Recommencer");
+        recommencer.setFont(new Font("Courier", Font.BOLD, 20));
+        recommencer.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/recommencer.png");
         // recommencer.setIcon(icon);
         recommencer.addActionListener(e -> {
             System.out.println("recommencer");
-            // dispose();
+            court.recommencer();
+            repaint();
         });
         c.gridx++;
         this.bottomBar.add(recommencer, c);
 
-        JButton indice = new JButton("Indice");
-        indice.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+        indice = new JButton("Indice");
+        indice.setFont(new Font("Courier", Font.BOLD, 20));
+        indice.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/indice.png");
         // indice.setIcon(icon);
         indice.addActionListener(e -> {
             System.out.println("indice");
-            // dispose();
+            if (court.indice()) {
+                // this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
+                repaint();
+            } else {
+                JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
+            }
         });
         c.gridx++;
         this.bottomBar.add(indice, c);
         // ------------ un panel tomporaire ------------
-        GrapheG grapheTmp = new GrapheG(width, height - 20 - (navBar.getPreferredSize().height * 2), nbSommets,
-                bidirection);
-        // JPanel grapheTmp = new JPanel();
-        // grapheTmp.setPreferredSize(new Dimension(width, height - 20 -
-        // (navBar.getPreferredSize().height * 2)));
-        // grapheTmp.setBackground(Color.WHITE);
-        // this.addMouseListener(g);
-        // this.addMouseMotionListener(g);
+        GrapheG grapheTmp = new GrapheG(width, height - 20 - (navBar.getPreferredSize().height * 2), court);
+        this.addMouseListener(grapheTmp);
+        this.addMouseMotionListener(grapheTmp);
 
-        // c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0;
         c.gridy = 0;
         c.fill = GridBagConstraints.VERTICAL;
@@ -140,21 +147,28 @@ public class Jeu extends JFrame {
 
     }
 
-    public static void main(String[] args) {
-        try {
-
-            Jeu j = new Jeu(1000, 800, 1, 5, true);
-            j.pack();
-            j.setVisible(true);
-
-            EventQueue.invokeLater(() -> {
-                j.setVisible(true);
-            });
-        } catch (Exception e) {
-            e.printStackTrace();
-            JOptionPane.showMessageDialog(null, "This Window is not available right now.");
-        }
+    @Override
+    public void paint(Graphics arg0) {
+        // this.nomP.setText(court.getPlayerI(0).getNom());
+        this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
+        super.paint(arg0);
     }
+
+    // public static void main(String[] args) {
+    // try {
+    // Jeu j = new Jeu(1000, 800, 1, 4, false);
+    // j.pack();
+    // j.setVisible(true);
+    //
+    // EventQueue.invokeLater(() -> {
+    // j.setVisible(true);
+    // });
+    // } catch (Exception e) {
+    // e.printStackTrace();
+    // JOptionPane.showMessageDialog(null, "This Window is not available
+    // rightnow.");
+    // }
+    // }
 
     public JPanel getPanel() {
         return this.panel;

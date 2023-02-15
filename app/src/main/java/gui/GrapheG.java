@@ -4,31 +4,26 @@ import java.awt.event.MouseEvent;
 import java.util.LinkedList;
 import java.util.Random;
 
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.event.MouseInputListener;
 
 import java.awt.*;
 
-import model.Graphe;
+import model.Court;
 
 public class GrapheG extends JPanel implements MouseInputListener {
     private LinkedList<SommetG> sommets;
-    Graphe graphe;
+    Court court;
+    // private LinkedList<Graphics2D> arretes;
 
-    public GrapheG(int width, int height, int nbSommets, boolean direction) {
+    public GrapheG(int width, int height, Court court) {
         // ------------ graphe modele ----------------
+        this.court = court;
+        // this.graphe = graphe; // init graphe avec court.getGraphe()
 
-        graphe = new Graphe(nbSommets, direction);
-        System.out.println(graphe.toString());
-        // System.out.println(g.allConnected());
-        System.out.println("est eulerian " + graphe.isEulirian());
-        while (graphe.isEulirian() == 0) {
-            graphe = new Graphe(nbSommets, direction);
-            System.out.println(graphe.toString());
-            // System.out.println(g.allConnected());
-            System.out.println("est eulerian " + graphe.isEulirian());
-        }
-
+        System.out.println(court.getGraphe().toString());
+        System.out.println("est eulerian " + court.getGraphe().isEulirian());
         // --------grapheG -----------------------
         this.setPreferredSize(new Dimension(width, height));
         this.setLayout(null);
@@ -36,48 +31,21 @@ public class GrapheG extends JPanel implements MouseInputListener {
 
         sommets = new LinkedList<>();
         Random rand = new Random();
-        int[] xPos = new int[nbSommets];
-        int[] yPos = new int[nbSommets];
-        SommetG s = new SommetG(0, (width - 25) / 2, (height - 25) / 2);
+        SommetG s = new SommetG(0, (width - 25) / 2, (height - 25) / 2,false);
         sommets.add(s);
         this.add(s);
-        int incm = 100;
+        int incm = 60;
         boolean gauche = true;
-        for (int k = 1; k < nbSommets; k++) {
-            int[] t = position(sommets.get(k - 1).getX(), sommets.get(k - 1).getY(), incm, gauche);
-            // boolean validPos = false;
-            // while (!validPos) {
-            // xPos[k] = rand.nextInt(250);
-            // yPos[k] = rand.nextInt(250);
-            // validPos = true;
-            // for (int j = 0; j < k; j++) {
-            // if (xPos[k] + 50 > xPos[j] && xPos[k] < xPos[j] + 50 && yPos[k] + 50 >
-            // yPos[j]
-            // && yPos[k] < yPos[j] + 50) {
-            // validPos = false;
-            // break;
-            // }
-            // }
-            // }
-            s = new SommetG(k, t[0], t[1]);
+        for (int k = 1; k < court.getGraphe().getNbSommets(); k++) {
+            int[] t = position(sommets.get(k - 1).getX(), sommets.get(k - 1).getY(), incm * rand.nextInt(1, 5),
+                    gauche);
+            s = new SommetG(k, t[0], t[1],false);
             sommets.add(s);
             this.add(s);
             repaint();
             gauche = !gauche;
             // fin de création
         }
-        // dessiner une ligne entre le point de départ et le point d'arrivée si ces deux
-        // for (int i = 0; i < nbSommets; i++) {
-        //     for (int j = i + 1; j < nbSommets; j++) {
-        //         if (graphe.checkArrete(i, j)) {
-        //             a = new Arrete(sommets.get(i).getX() + 13, sommets.get(i).getY() + 25, sommets.get(j).getX() + 13,
-        //                     sommets.get(j).getY(), i, j);
-        //             arretes.add(a);
-        //             this.add(a);
-        //         }
-        //     }
-        // }
-        this.setVisible(true);
     }
 
     private int[] position(int debutx, int debuty, int incr, boolean gauche) {
@@ -108,11 +76,19 @@ public class GrapheG extends JPanel implements MouseInputListener {
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.setColor(Color.BLACK);
+        Graphics2D gr = (Graphics2D) g;
         for (int i = 0; i < sommets.size(); i++) {
             for (int j = i + 1; j < sommets.size(); j++) {
-                if (graphe.checkArrete(i, j)) {
-                    g.drawLine(sommets.get(i).getX() + 13, sommets.get(i).getY() + 25, sommets.get(j).getX() + 13,
+                if (court.getGraphe().checkArrete(i, j)) {
+                    if (court.isRoadToken(i, j)) {
+                        gr.setColor(Color.RED);
+                        gr.setStroke(new BasicStroke(4));
+                    } else {
+                        gr.setColor(Color.LIGHT_GRAY);
+                        gr.setStroke(new BasicStroke(2));
+                    }
+                    gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
+                            sommets.get(j).getX() + 10,
                             sommets.get(j).getY());
                 }
             }
@@ -121,33 +97,37 @@ public class GrapheG extends JPanel implements MouseInputListener {
 
     @Override
     public void mouseClicked(MouseEvent e) {
-        // System.out.println("mouse clicked");
-        // for (SommetG s : sommets) {
-        // if (e.getX() >= s.getX() && e.getX() <= s.getX() + 10
-        // && e.getY() >= s.getY() && e.getY() <= s.getY() + 10) {
-        // depart = s;
-        // arrivee = null;
-        // break;
-        // }
-        // }
-        // if (depart != null)
-        // System.out.println("passee");
     }
 
     @Override
     public void mouseEntered(MouseEvent arg0) {
-        // TODO Auto-generated method stub
-
     }
 
     @Override
     public void mouseExited(MouseEvent arg0) {
-        // TODO Auto-generated method stub
-
     }
 
     @Override
     public void mousePressed(MouseEvent e) {
+        System.out.println("mouse pressd");
+        int x = e.getX();
+        int y = e.getY();
+        for (SommetG s : sommets) {
+            if (x >= (s.getX() + 10) && x <= (s.getX() + 10) + 25 && y >= (s.getY() + 106)
+                    && y <= (s.getY() + 106) + 25) {
+                System.out.println("sommet " + s.getId());
+                if (court.updateSommet(s.getId())) {
+                    repaint();
+                    System.out.println("5ra");
+                    if (court.fini()) {
+                        court.getPlayerI(0).incScore(50);
+                        repaint();
+                        JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+                        return;
+                    }
+                }
+            }
+        }
     }
 
     @Override

@@ -26,39 +26,6 @@ public class View extends JFrame {
     setResizable(false);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-    menuBar = new JMenuBar();
-    menu = new JMenu("Utilitaire");
-    menu.setMnemonic(KeyEvent.VK_M);
-    menuBar.add(menu);
-
-    menuItem = new JMenuItem("Sandbox");
-    menuItem.setMnemonic(KeyEvent.VK_S);
-    menuItem.addActionListener(
-        (ActionEvent e) -> {
-          goToSandBox();
-        });
-    menu.add(menuItem);
-
-    menuItem = new JMenuItem("Retour au menu");
-    menuItem.setMnemonic(KeyEvent.VK_R);
-    menuItem.addActionListener(
-        (ActionEvent e) -> {
-          goToMenu();
-        });
-    menu.add(menuItem);
-
-    menu.addSeparator();
-
-    menuItem = new JMenuItem("Quitter");
-    menuItem.setMnemonic(KeyEvent.VK_Q);
-    menuItem.addActionListener(
-        (ActionEvent e) -> {
-          guiHandler.close();
-        });
-    menu.add(menuItem);
-
-    setJMenuBar(menuBar);
-
     currentPane = new MenuPane(this);
     add(currentPane);
     pack();
@@ -69,11 +36,19 @@ public class View extends JFrame {
 
   }
 
-  private void goToSandBox() {
-    remove(currentPane);
-    currentPane = new SandBoxPane(this);
-    add(currentPane);
-    revalidate();
+  public void goToEditGraphe() {
+	  try {
+
+	      dispose();
+	      EditGraphe edit = new EditGraphe(this, WIDTH, HEIGHT, 1);
+	      edit.pack();
+	      EventQueue.invokeLater(() -> {
+	    	  edit.setVisible(true);
+	      });
+	    } catch (Exception e) {
+	      e.printStackTrace();
+	      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+	    }
   }
 
   public void goToMenu() {
@@ -92,10 +67,16 @@ public class View extends JFrame {
 
   public void goToGame() {
     try {
-      remove(currentPane);
-      currentPane = new Jeu(WIDTH, HEIGHT, 1, 5, true).getPanel();
-      add(currentPane);
-      revalidate();
+
+      dispose();
+      Jeu jeu = new Jeu(this, WIDTH, HEIGHT, 1, 3, false);
+      jeu.pack();
+      EventQueue.invokeLater(() -> {
+        jeu.setVisible(true);
+      });
+      // currentPane = new Jeu(this,WIDTH, HEIGHT, 1, 4, false).getPanel();
+      // add(currentPane);
+      // revalidate();
     } catch (Exception e) {
       e.printStackTrace();
       JOptionPane.showMessageDialog(null, "This Window is not available right now.");
