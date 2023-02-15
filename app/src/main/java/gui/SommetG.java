@@ -15,7 +15,7 @@ public class SommetG extends JPanel {
     private int id;
     private int x;
     private int y;
-    private final int size=50;
+    private final int size=25;
 //    private Point position;
     private boolean creationEnCours;
 
