@@ -31,7 +31,7 @@ public class GrapheG extends JPanel implements MouseInputListener {
 
         sommets = new LinkedList<>();
         Random rand = new Random();
-        SommetG s = new SommetG(0, (width - 25) / 2, (height - 25) / 2);
+        SommetG s = new SommetG(0, (width - 25) / 2, (height - 25) / 2,false);
         sommets.add(s);
         this.add(s);
         int incm = 60;
@@ -39,7 +39,7 @@ public class GrapheG extends JPanel implements MouseInputListener {
         for (int k = 1; k < court.getGraphe().getNbSommets(); k++) {
             int[] t = position(sommets.get(k - 1).getX(), sommets.get(k - 1).getY(), incm * rand.nextInt(1, 5),
                     gauche);
-            s = new SommetG(k, t[0], t[1]);
+            s = new SommetG(k, t[0], t[1],false);
             sommets.add(s);
             this.add(s);
             repaint();

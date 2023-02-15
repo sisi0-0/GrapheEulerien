@@ -37,10 +37,18 @@ public class View extends JFrame {
   }
 
   public void goToEditGraphe() {
-    remove(currentPane);
-    currentPane = new SandBoxPane(this);
-    add(currentPane);
-    revalidate();
+	  try {
+
+	      dispose();
+	      EditGraphe edit = new EditGraphe(this, WIDTH, HEIGHT, 1);
+	      edit.pack();
+	      EventQueue.invokeLater(() -> {
+	    	  edit.setVisible(true);
+	      });
+	    } catch (Exception e) {
+	      e.printStackTrace();
+	      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+	    }
   }
 
   public void goToMenu() {
