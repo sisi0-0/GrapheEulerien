@@ -10,6 +10,7 @@ import java.io.File;
 import java.util.HashMap;
 
 import javax.swing.border.TitledBorder;
+import javax.swing.plaf.InsetsUIResource;
 import javax.swing.border.EtchedBorder;
 
 public class InfoPane  extends JPanel {
@@ -18,13 +19,21 @@ public class InfoPane  extends JPanel {
     JPanel panel = new JPanel();
     JLabel img = new JLabel("Photo");
     JLabel idlabel = new JLabel("ID :");
-    JLabel pseudolabel = new JLabel("Peudo : ");
+    JLabel pseudolabel = new JLabel("Pseudo : ");
     JLabel niveaulabel = new JLabel("Niveau :");
     JLabel bonuslabel = new JLabel("Bonus :");
     JLabel niveau_actuelle = new JLabel("New label");
     JLabel nbr_indice = new JLabel("New label");
     JLabel ID = new JLabel("New label");
     JLabel pseudo = new JLabel("New label");
+    Font titleFont = new Font("Courier", Font.BOLD, 70);
+    Font buttonFont = new Font("Courier", Font.BOLD, 27);
+    Color backcolor=new Color(68, 60, 104);
+    int TextHeight=60;
+    int TextWight=300;
+    int vgap=50;
+    int hgap=50;
+
 
     public InfoPane(View view , Database data){
         HashMap<String,String> userinfo=data.getUserInfo();
@@ -40,30 +49,33 @@ public class InfoPane  extends JPanel {
         this.setLayout(null);
         this.setLocationAndSize();
         this.addComponentsToContainer();
-        this.setTextFont();
         retourner.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
                view.gotoParametrePane(data);
             }
         });
+        this.setBackground(backcolor);
+        this.setStyle();
         
     }
     public void setLocationAndSize() {
-        retourner.setBounds(10, 11, 78, 34);
-        Title.setBounds(239, 29, 277, 89);
-        panel.setBorder(new TitledBorder(new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)), "Icon", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
-		panel.setBounds(46, 111, 217, 180);
-        panel.add(img);
-        img.setBounds(6, 16, 205, 158);
-        idlabel.setBounds(320, 143, 104, 41);
-        pseudolabel.setBounds(320, 227, 141, 41);
-        niveaulabel.setBounds(97, 333, 70, 34);
-        bonuslabel.setBounds(97, 404, 70, 34);
-        niveau_actuelle.setBounds(320, 333, 78, 41);
-        nbr_indice.setBounds(320, 401, 78, 40);
-        ID.setBounds(467, 143, 104, 41);
-        pseudo.setBounds(467, 227, 124, 47);
+        retourner.setBounds(10, 11, TextWight, TextHeight);
+        Title.setBounds(200, 50+vgap, TextWight+400, TextHeight);
+        vgap+=50;
 
+        panel.setBorder(new TitledBorder(new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)), "Icon", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+        panel.setBounds(46, 111+vgap, 300,300 );
+        panel.add(img);
+        
+        idlabel.setBounds(350+hgap, 143+vgap, TextWight, TextHeight);
+        pseudolabel.setBounds(350+hgap, 227+vgap,TextWight, TextHeight);
+        niveaulabel.setBounds(97, 333+200, TextWight, TextHeight);
+        bonuslabel.setBounds(97, 404+200, TextWight, TextHeight);
+        niveau_actuelle.setBounds(330, 333+200, TextWight, TextHeight);
+        nbr_indice.setBounds(330, 401+200, TextWight, TextHeight);
+        ID.setBounds(467+hgap, 143+vgap, TextWight, TextHeight);
+        pseudo.setBounds(467+hgap, 227+vgap, TextWight, TextHeight);
+    
     }
     public void addComponentsToContainer(){
         add(retourner);
@@ -78,14 +90,20 @@ public class InfoPane  extends JPanel {
         add(ID);
         add(pseudo);
     }
-    public void setTextFont(){
+    public void setStyle(){
+       
+        for(int i=0;i<this.getComponentCount();i++){
+            this.getComponent(i).setFont(buttonFont);
+            this.getComponent(i).setForeground(Color.white);
+            this.getComponent(i).setBackground(backcolor);
+            //panel.getComponent(i).setPreferredSize(new Dimension(300,60));
+        }
         Title.setHorizontalAlignment(SwingConstants.CENTER);
-		Title.setFont(new Font("STHupo", Font.ITALIC, 38));
-
+        Title.setFont(titleFont);
+    
     }
 
-
-
+}
 
 
 
@@ -96,4 +114,4 @@ public class InfoPane  extends JPanel {
 
 
     
-}
+
