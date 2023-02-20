@@ -58,7 +58,7 @@ public class Court {
         if (depart == -1) {
             depart = sId;
             sauv.add(depart);
-            System.out.println("depart");
+            System.out.println("depart : "+depart);
         } else {
             if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
                 this.matriceAretes[depart][sId] = true;
@@ -66,7 +66,7 @@ public class Court {
                     this.matriceAretes[sId][depart] = true;
                 depart = sId;
                 sauv.add(depart);
-                System.out.println("arrive");
+                System.out.println("arrive : "+depart);
                 return true;
             }
         }
@@ -103,6 +103,9 @@ public class Court {
         this.matriceAretes = new boolean[graphe.getNbSommets()][graphe.getNbSommets()];
         this.sauv.removeAll(this.sauv);
         this.sauv = new LinkedList<>();
+    }
+    public LinkedList<Integer>getCheminEuclerien(){
+        return graphe.trouveCheminEulerian();
     }
 
 }

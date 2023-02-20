@@ -2,6 +2,9 @@ package gui;
 
 import java.awt.Dimension;
 import javax.swing.*;
+
+import com.mysql.cj.jdbc.DatabaseMetaData;
+
 import gui.panes.*;
 import model.Database;
 
@@ -14,6 +17,7 @@ public class View extends JFrame {
   private final int HEIGHT = 800;
 
   private JPanel currentPane;
+  private Database database=new Database();
  
 
   public View(GuiHandler guiHandler) {
@@ -22,7 +26,7 @@ public class View extends JFrame {
     setResizable(false);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-    currentPane = new Connexion(this);
+    currentPane = new Connexion(this,database);
     add(currentPane);
     pack();
 
@@ -39,9 +43,9 @@ public class View extends JFrame {
     revalidate();
   }
 
-  public void goToMenu(Database data) {
+  public void goToMenu() {
     remove(currentPane);
-    currentPane = new MenuPane(this,data);
+    currentPane = new MenuPane(this,database);
     add(currentPane);
     revalidate();
   }
@@ -55,25 +59,25 @@ public class View extends JFrame {
   }
   public void goToConnection(){
     remove(currentPane);
-    currentPane=new Connexion(this);
+    currentPane=new Connexion(this,database);
     add(currentPane);
     revalidate();
   }
   public void goToInscription(){
     remove(currentPane);
-    currentPane=new InscriptionPane(this);
+    currentPane=new InscriptionPane(this,database);
     add(currentPane);
     revalidate();
   }
-  public void gotoParametrePane(Database data){
+  public void gotoParametrePane(){
     remove(currentPane);
-    currentPane=new ParametrePane(this, data);
+    currentPane=new ParametrePane(this, database);
     add(currentPane);
     revalidate();
   }
-  public void gotoInfoPane(Database data){
+  public void gotoInfoPane(){
     remove(currentPane);
-    currentPane=new InfoPane(this, data);
+    currentPane=new InfoPane(this, database);
     add(currentPane);
     revalidate();
 

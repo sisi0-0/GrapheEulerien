@@ -31,12 +31,10 @@ public class Database {
              createGraphTable();
             
              //Ajouter un utilisateur admin
-             addnewUser("admin", "admin", "userIcon1.jpg");
-            
-           
-          
+             if(this.getnombreUser()==0){
+                signUp("admin", "admin", "admin", "userIcon1.jpg");
+             }
 
-            
 
         }catch(Exception e) {
             System.out.println(e);
@@ -74,6 +72,7 @@ public class Database {
 
        return "";
     }
+ 
 
 
 
@@ -113,7 +112,7 @@ public class Database {
                 addnewUser(pseudo, confirm_mdp, img);
                 return "";
             }else{
-                return "les deux mot de passe tapés ne sont pas identique";
+                return "les deux mot de passe  ne sont pas identique";
             }
         }else{
             return "Il faut remplir tous les champs ";
@@ -136,6 +135,7 @@ public class Database {
     }
     public void createUserTable(){
         try{
+            dropTable("user");
         
         
        String sql1="CREATE TABLE IF NOT EXISTS User " +
@@ -379,10 +379,4 @@ public class Database {
     }
 
 
-    public static void main(String []args) {
-       Database db=new Database();
-       db.dropTable("graph");
-       db.dropTable("user");
-        
-    }
 }

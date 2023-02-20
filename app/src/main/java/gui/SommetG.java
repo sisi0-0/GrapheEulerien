@@ -39,4 +39,7 @@ public class SommetG extends JPanel {
     public void setId(int id) {
         this.id = id;
     }
+    public String toString(){
+        return "id: "+id+",x : "+x+", y: "+y;
+    }
 }

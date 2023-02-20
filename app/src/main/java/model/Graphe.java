@@ -215,7 +215,9 @@ public class Graphe {
         }
         for (int ele : path)
             System.out.print(ele + " -> ");
-        System.out.println(courant);
+       //On ajoute aussi le sommet courant ; 
+        path.add(courant);
+       System.out.println(courant);
         matrice = mat;
         System.out.println(this.toString());
         return path;
