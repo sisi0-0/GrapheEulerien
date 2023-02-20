@@ -201,7 +201,9 @@ public class GrapheG extends JPanel implements MouseInputListener,ActionListener
     }
     public void updateCoeff(int x1,int y1,int x2,int y2){
         xVelocity=(x2<x1)?-1:1;
-        yVelocity=(y2<y1)?-1:1;
+        int ycoeff=1;
+        if(x2!=x1) ycoeff=(y2-y1)/(x2-x1);
+        yVelocity=ycoeff;
         
     }
     public void afficheindice(){
