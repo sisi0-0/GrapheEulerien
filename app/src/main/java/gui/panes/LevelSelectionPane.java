@@ -6,25 +6,19 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 import gui.*;
 import gui.View;
-import model.Level;
 
 public class LevelSelectionPane extends JPanel{
-
-  private ArrayList<Level> levels = new ArrayList<>();
-
   private JLabel title;
-  private JButton menu;
+  private JButton menu,easy,medium,hard;
   private Font titleFont, buttonFont, levelFont;
 
-  public LevelSelectionPane(ArrayList<Level> levels, View view) {
-    this.levels = levels;
+  public LevelSelectionPane(View view) {
     Border blackline = BorderFactory.createLineBorder(Color.black);
     setLayout(null);
     setBounds(0, 0, 1000, 600);
@@ -58,20 +52,39 @@ public class LevelSelectionPane extends JPanel{
 
     JPanel levelsPanel = new JPanel();
 
-    var layout = new GridLayout(5,5);
+    var layout = new GridLayout(1,3);
     layout.setHgap(50);
     layout.setVgap(10);
 
+    easy = new JButton("easy");
+    easy.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent arg0) {
+        // TODO
+      }
+    });
+
+    medium = new JButton("medium");
+    medium.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent arg0) {
+        // TODO
+      }
+    });
+
+    hard = new JButton("hard");
+    hard.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent arg0) {
+        // TODO
+      }
+    });
+
+    levelsPanel.add(easy);
+    levelsPanel.add(medium);
+    levelsPanel.add(hard);
+
     levelsPanel.setLayout(layout);
     levelsPanel.setBorder(blackline);
-    for (Object level : levels) {
-      JButton button = new JButton("Level " + ((Level) level).getId());
-      button.setPreferredSize(new Dimension(50, 50));
-      button.setFont(levelFont);
-      levelsPanel.add(button);
-    }
     levelsPanel.setPreferredSize(new Dimension(500, 500));
-    levelsPanel.setBounds(100,125,800,325);
+    levelsPanel.setBounds(250,200,500,100);
 
     buttons.add(menu);
     add(levelsPanel);
