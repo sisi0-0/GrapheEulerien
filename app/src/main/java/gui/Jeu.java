@@ -76,11 +76,7 @@ public class Jeu extends JFrame {
         // Icon icon = new
         // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/abandon.png");
         // abandon.setIcon(icon);
-        abandon.addActionListener(e -> {
-            System.out.println("abandon");
-            Jeu.this.dispose();
-            view.setVisible(true);
-        });
+       
         c.gridx = 0;
         c.gridy = 0;
         this.bottomBar.add(abandon, c);
@@ -147,6 +143,13 @@ public class Jeu extends JFrame {
             } else {
                 JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
             }
+        });
+
+        abandon.addActionListener(e -> {
+            System.out.println("abandon");
+            Jeu.this.dispose();
+            view.setVisible(true);
+            grapheTmp.stopTimer();
         });
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
