@@ -1,6 +1,7 @@
 package model;
 
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Random;
 import java.util.Stack;
 
@@ -10,6 +11,7 @@ public class Graphe {
     private int[][] matrice;
     private boolean oriente; // savoir si le graphe est orienté ou pas
     private int in[];
+    // List<Integer> in;
 
     public Graphe(int nbSommets, boolean oriente) {
         this.nbSommets = nbSommets;
@@ -19,15 +21,17 @@ public class Graphe {
         if (oriente)
             in = new int[nbSommets];
         genererMatriceRd();
-        while (isEulirian() == -1) {
-            genererMatriceRd();
-        }
+        // while (isEulirian() == -1) {
+        // genererMatriceRd();
+        // }
     }
 
     public Graphe(int nbSommets, boolean oriente, String m) {
         this.nbSommets = nbSommets;
         this.matrice = new int[nbSommets][nbSommets];
         this.oriente = oriente;
+        if (oriente)
+            in = new int[nbSommets];
         int ligne = 0, colonne = 0;
         for (int i = 0; i < m.length(); i++) {
             if (m.charAt(i) == '/') {
@@ -60,6 +64,7 @@ public class Graphe {
 
     public void addArrete(int source, int destination, boolean oriente) {
         this.matrice[source][destination] = 1;
+        in[destination] += 1;
         if (!oriente) {
             this.matrice[destination][source] = 1;
         }
@@ -106,9 +111,13 @@ public class Graphe {
                     if (direction == 1) {
                         matrice[i][j] = tmp;
                         matrice[j][i] = 1 - tmp;
+                        in[j] += tmp;
+                        in[i] += 1 - tmp;
                     } else {
                         matrice[i][j] = 1 - tmp;
                         matrice[j][i] = tmp;
+                        in[i] += tmp;
+                        in[j] += 1 - tmp;
                     }
                 } else {
                     matrice[i][j] = tmp;
@@ -119,25 +128,54 @@ public class Graphe {
 
     }
 
+    public void printIn() {
+        for (int i = 0; i < nbSommets; i++) {
+            System.out.print(i + " ");
+        }
+        System.out.println();
+        for (int i = 0; i < nbSommets; i++) {
+            System.out.print(in[i] + " ");
+        }
+    }
+
     public int isEulirian() {
-        int impaire = 0;
         if (!allConnected())
             return -1; // faux
+        if (!oriente) {
+            int impaire = 0;
+            for (int i = 0; i < nbSommets; i++) { // on check si le nombre d'arrtes pour chaque sommet est pair ou on
+                                                  // trouve impaires
+                if (nbArete(i) % 2 != 0)
+                    impaire++;
+                if (impaire > 2)
+                    return -1;
+            }
+            if (impaire == 2)
+                return 1; // y'a 2 sommets avec nb impair d'aretes
+            return 0; // tous impaire
+        } else {
+            // le graphe est orienté
+            // a. At most one vertex in the graph has `out-degree = 1 + in-degree`.
+            // b. At most one vertex in the graph has `in-degree = 1 + out-degree`.
+            // c. Rest all vertices have `in-degree == out-degree`.
+            boolean x = false, y = false;
+            for (int i = 0; i < nbSommets; i++) {
+                int out_degree = nbArete(i);
+                int in_degree = in[i];
 
-        for (int i = 0; i < nbSommets; i++) { // on check si le nombre d'arrtes pour chaque sommet est pair ou on trouv
-                                              //
-                                              // impaires
-            if (nbArete(i) % 2 != 0) {
-                impaire++;
+                if (out_degree != in_degree) {
+                    if (!x && out_degree - in_degree == 1) {
+                        x = true;
+                    } else if (!y && in_degree - out_degree == 1) {
+                        y = true;
+                    } else {
+                        return -1;
+                    }
+                }
             }
-            if (impaire > 2) {
-                return -1;
-            }
+            return 0; // grape orienté eulerien
         }
-        if (impaire == 2) {
-            return 1; // y'a 2 sommets avec nb impair d'aretes
-        }
-        return 0; // tous impaire
+
     }
 
     public boolean allConnected() { // pour checké si tous nos sommets sont bien relies entre eux
@@ -250,5 +288,19 @@ public class Graphe {
     public boolean isOriented() {
         return oriente;
     }
+
+    // public static void main(String[] args) {
+    // Graphe g = new Graphe(5, true);
+    // System.out.println(g.toString()); // la matrice
+    // g.addArrete(0, 2, true);
+    // g.addArrete(2, 3, true);
+    // g.addArrete(3, 1, true);
+    // g.addArrete(1, 0, true);
+    // g.addArrete(4, 0, true);
+    // System.out.println(g.toString());
+    // g.printIn();
+    // System.out.println(g.isEulirian());
+    //
+    // }
 
 }
