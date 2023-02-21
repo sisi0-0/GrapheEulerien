@@ -19,7 +19,7 @@ public class LevelSelectionPane extends JPanel{
   private Font titleFont, buttonFont, levelFont;
 
   public LevelSelectionPane(View view) {
-    Border blackline = BorderFactory.createLineBorder(Color.black);
+    //Border blackline = BorderFactory.createLineBorder(Color.black);
     setLayout(null);
     setBounds(0, 0, 1000, 600);
 
@@ -42,7 +42,7 @@ public class LevelSelectionPane extends JPanel{
     menu.setFont(buttonFont);
     //menu.setHorizontalAlignment(JButton.CENTER);
     menu.setPreferredSize(new Dimension(100, 50));
-    menu.setBounds(0,530,100,50);
+    menu.setBounds(0,490,100,50);
 
     menu.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
@@ -82,7 +82,7 @@ public class LevelSelectionPane extends JPanel{
     levelsPanel.add(hard);
 
     levelsPanel.setLayout(layout);
-    levelsPanel.setBorder(blackline);
+    //levelsPanel.setBorder(blackline);
     levelsPanel.setPreferredSize(new Dimension(500, 500));
     levelsPanel.setBounds(250,200,500,100);
 
