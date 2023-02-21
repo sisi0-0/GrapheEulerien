@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.Random;
 
+import javax.lang.model.util.ElementScanner14;
 import javax.swing.*;
 import javax.swing.event.*;
 
@@ -65,7 +66,7 @@ public class GrapheG extends JPanel implements MouseInputListener,ActionListener
         /// charger l'image du pointeur
         File f=new File("src/main/resources/gui/finger.jpg"); 
         finger=new ImageIcon(f.getAbsolutePath()).getImage();
-        timer=new Timer(10,this); // Timer(int delay,ActionListener actionlistener);
+        timer=new Timer(20,this); // Timer(int delay,ActionListener actionlistener);
 
     }
 
@@ -184,15 +185,21 @@ public class GrapheG extends JPanel implements MouseInputListener,ActionListener
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if(x== x2 && y==y2){
+        if(x==x2 && y==y2){
             updateposition(++compt);
         }
         
         if(x!=x2){
             x=x+xVelocity;
+            System.out.println("xvelocity:"+xVelocity);
+        
+            System.out.println("x:"+x+"x2:"+x2);
         } 
         if(y!=y2){
             y=y+yVelocity;
+            System.out.println("yvelocity:"+yVelocity);
+            System.out.println("y:"+y+"y2:"+y2);
+
         }
         
         repaint();
@@ -201,9 +208,24 @@ public class GrapheG extends JPanel implements MouseInputListener,ActionListener
     }
     public void updateCoeff(int x1,int y1,int x2,int y2){
         xVelocity=(x2<x1)?-1:1;
-        int ycoeff=1;
-        if(x2!=x1) ycoeff=(y2-y1)/(x2-x1);
-        yVelocity=ycoeff;
+        
+        if(x2!=x1) {
+            System.out.println("x:"+x1+"x2:"+x2);
+            System.out.println("y:"+y1+"y2:"+y2);
+            double coeff=(double)(y2-y1)/(double)(x2-x1);
+            System.out.println("coeff:"+coeff);
+            if(coeff<0 && coeff>-1.0) yVelocity=-1;
+            else if(coeff>0 && coeff<1.0) yVelocity=1;
+            else yVelocity=(int)coeff;
+            yVelocity*=xVelocity;
+         }else{
+            yVelocity=(y2<y)?-1:1;
+         }
+      
+         System.out.println("yvelocity:"+yVelocity);
+        
+        
+        
         
     }
     public void afficheindice(){
@@ -237,11 +259,13 @@ public class GrapheG extends JPanel implements MouseInputListener,ActionListener
             updateCoeff(x, y, x2, y2);
         }else{
             indice=false;
+            this.compt=-1;
+            stopTimer();
         }
-      
         
-        
-        
+    }
+    public void stopTimer(){
+        timer.stop();
     }
 
 }
