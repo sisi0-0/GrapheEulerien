@@ -43,15 +43,22 @@ public class InscriptionPane extends JPanel {
     JButton submit = new JButton("SUBMIT");
 
     JLabel msglabel=new JLabel();
+    Font titleFont = new Font("Courier", Font.BOLD, 70);
+    Font buttonFont = new Font("Courier", Font.BOLD, 27);
+    Color backcolor=new Color(68, 60, 104);
+    int TextHeight=60;
+    int TextWight=300;
+    int vgap=100;
+    int hgap=120;
     
     View view;
     Database database;
 
 
-    public InscriptionPane(View view){
+    public InscriptionPane(View view,Database data){
         this.setLayout(null);
+        this.database=data;
         this.view=view;
-        database=new Database();
         newUserId=database.getnombreUser()+1;
         System.out.println("Nombre user "+newUserId);
 
@@ -70,7 +77,7 @@ public class InscriptionPane extends JPanel {
                     view.goToConnection();
                 }else{
                     msglabel.setText(msg);
-                    msglabel.setBackground(Color.RED);
+                    msglabel.setForeground(Color.red);
                     reset();
                 }
             }
@@ -90,6 +97,8 @@ public class InscriptionPane extends JPanel {
         userid.setText(""+newUserId);
         addComponentsToContainer();
         setSizeAndLocation();
+        this.setBackground(backcolor);
+        this.setStyle();
 
 
 
@@ -116,36 +125,38 @@ public class InscriptionPane extends JPanel {
 
 
     public void setSizeAndLocation(){
-        retourner.setBounds(10, 11, 89, 23);
+
+        retourner.setBounds(10, 11, TextWight, TextHeight);
 		
-		IconLabel.setBounds(184, 71, 109, 65);
-	
-		IDLabel.setBounds(184, 147, 109, 65);
+		IconLabel.setBounds(184, 71+vgap, TextWight, TextHeight);
 
-		icon.setBounds(352, 11, 130, 125);
+		icon.setBounds(352+hgap, 11+vgap, 200, 200);
+        vgap+=50;
+        IDLabel.setBounds(184, 147+vgap, TextWight, TextHeight);
 
-		PseudoLabel.setBounds(184, 234, 109, 65);
+		PseudoLabel.setBounds(184, 234+vgap, TextWight, TextHeight);
 
-		passwordlabel.setBounds(184, 310, 109, 65);
+		passwordlabel.setBounds(184, 310+vgap, TextWight, TextHeight);
 	
-		password.setBounds(352, 325, 156, 30);
+		password.setBounds(352+hgap, 325+vgap, TextWight, TextHeight);
 
-		confirm_pass.setBounds(184, 396, 126, 52);
+		confirm_pass.setBounds(184, 396+vgap, TextWight, TextHeight);
 	
-		confirm_password.setBounds(352, 407, 156, 30);
+		confirm_password.setBounds(352+hgap, 396+vgap, TextWight, TextHeight);
 	
-		reset.setBounds(184, 501, 102, 39);
+		reset.setBounds(184, 501+vgap, TextWight, TextHeight);
 		
-		submit.setBounds(471, 501, 102, 39);
+		submit.setBounds(471, 501+vgap, TextWight, TextHeight);
 
-        msglabel.setBounds(184,550,500,100);
+        msglabel.setBounds(184,550+vgap,800,100);
+
         msglabel.setFont(new Font("Serif",Font.BOLD,30));
 
-		userid.setBounds(352, 164, 126, 30);
+		userid.setBounds(352+hgap, 147+vgap, TextWight, TextHeight);
 		
 		
 		
-		pseudo.setBounds(352, 251, 130, 30);
+		pseudo.setBounds(352+hgap, 224+vgap, TextWight, TextHeight);
 		pseudo.setColumns(10);
 
     }
@@ -205,6 +216,18 @@ public class InscriptionPane extends JPanel {
         return ex;
 
     } 
+    public void setStyle(){
+       
+        for(int i=0;i<this.getComponentCount();i++){
+            this.getComponent(i).setFont(buttonFont);
+            this.getComponent(i).setForeground(Color.white);
+            this.getComponent(i).setBackground(backcolor);
+            //panel.getComponent(i).setPreferredSize(new Dimension(300,60));
+        }
+        
+
+    
+    }
 
 		
 		

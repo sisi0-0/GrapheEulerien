@@ -40,10 +40,11 @@ public class Connexion extends JPanel  {
     Color backcolor=new Color(68, 60, 104);
 
 
-    public Connexion(View view) {
+    public Connexion(View view,Database data) {
        
-        database=new Database();
+       
         this.view=view;
+        this.database=data;
         
         loginButton.addActionListener(new ActionListener(){
             public void actionPerformed(ActionEvent e){
@@ -139,7 +140,7 @@ public class Connexion extends JPanel  {
     public void login (String userID,String password){
         String msg=database.Login(userID, password);
         if(msg.length()==0){
-            view.goToMenu(database);
+            view.goToMenu();
         }else{    
             reset();
             setMessageErreur(msg);

@@ -73,7 +73,7 @@ public class MenuPane extends JPanel {
     settings.setPreferredSize(new Dimension(300, 60));
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.gotoParametrePane(data);
+        view.gotoParametrePane();
       }
 
     });

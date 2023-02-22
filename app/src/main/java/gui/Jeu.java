@@ -17,6 +17,10 @@ public class Jeu extends JFrame {
     private Court court;
     private JLabel nomP, pointP;
     private JButton abandon, annuler, indice, recommencer;
+    
+    
+
+
 
     public Jeu(View view, int width, int height, int nbplayer, int nbSommets, boolean oriente) throws IOException {
 
@@ -115,15 +119,7 @@ public class Jeu extends JFrame {
         indice.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/indice.png");
         // indice.setIcon(icon);
-        indice.addActionListener(e -> {
-            System.out.println("indice");
-            if (court.indice()) {
-                // this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
-                repaint();
-            } else {
-                JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
-            }
-        });
+        
         c.gridx++;
         this.bottomBar.add(indice, c);
         // ------------ un panel tomporaire ------------
@@ -140,6 +136,18 @@ public class Jeu extends JFrame {
         this.getContentPane().add(grapheTmp, c);
         c.gridy++;
         this.getContentPane().add(bottomBar, c);
+
+
+        indice.addActionListener(e -> {
+            System.out.println("indice");
+            if (court.indice()) {
+                // this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
+                grapheTmp.afficheindice();
+                repaint();
+            } else {
+                JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
+            }
+        });
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
         this.setLocation(dim.width / 2 - this.getSize().width / 2,

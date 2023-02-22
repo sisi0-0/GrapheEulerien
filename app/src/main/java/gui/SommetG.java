@@ -80,6 +80,7 @@ public class SommetG extends JPanel {
     public void setId(int id) {
         this.id = id;
     }
+
     
     
 //    public static void main(String[] args) {
@@ -89,4 +90,7 @@ public class SommetG extends JPanel {
 //        frame.setVisible(true);
 //      }
 
+    public String toString(){
+        return "id: "+id+",x : "+x+", y: "+y;
+    }
 }
