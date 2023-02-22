@@ -19,7 +19,7 @@ public class MenuPane extends JPanel {
     // setLayout(layout);
     this.setLayout(new GridBagLayout());
     GridBagConstraints c = new GridBagConstraints();
-    this.setBackground(new Color(68, 60, 104));
+    this.setBackground(new Color(48, 30, 103)); // new Color(68, 60, 104)(27, 36, 48)(129, 103, 151)
     // c.fill = GridBagConstraints.VERTICAL;
     c.insets = new Insets(10, 100, 100, 100);
 
@@ -35,7 +35,7 @@ public class MenuPane extends JPanel {
     this.add(title, c);
 
     JPanel buttons = new JPanel();
-    buttons.setBackground(new Color(68, 60, 104));
+    buttons.setBackground(new Color(48, 30, 103)); // rgb(3, 0, 28)
     buttons.setLayout(new GridBagLayout());
     c.gridy++;
     this.add(buttons, c);
