@@ -81,15 +81,6 @@ public class SommetG extends JPanel {
         this.id = id;
     }
 
-    
-    
-//    public static void main(String[] args) {
-//        JFrame frame = new JFrame("Circle Drawing Example");
-//        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-//        frame.add(new SommetG(1,100,100,true));
-//        frame.setVisible(true);
-//      }
-
     public String toString(){
         return "id: "+id+",x : "+x+", y: "+y;
     }
