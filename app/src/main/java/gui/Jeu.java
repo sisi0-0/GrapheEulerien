@@ -1,9 +1,13 @@
 package gui;
 
 import java.awt.Color;
+import java.io.File;
 import java.io.IOException;
 
 import javax.imageio.ImageIO;
+
+import java.net.URISyntaxException;
+import java.net.URL;
 import javax.swing.*;
 
 import model.Court;
@@ -18,7 +22,7 @@ public class Jeu extends JFrame {
     private GridBagConstraints c;
     private Court court;
 
-    public Jeu(int width, int height, int nb) throws IOException {
+    public Jeu(int width, int height, int nb) throws IOException, URISyntaxException {
 
         this.court = new Court(nb);
 
@@ -65,6 +69,17 @@ public class Jeu extends JFrame {
 
         JButton retour = new JButton("Retour");
         retour.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+        URL resource = getClass().getClassLoader().getResource("retour.png");
+        if (resource == null) {
+            throw new IllegalArgumentException("file not found!");
+        } else {
+
+            // failed if files have whitespaces or special characters
+            // return new File(resource.getFile());
+
+            new File(resource.toURI());
+            System.out.println("YAAAY");
+        }
         // Image img = ImageIO.read(getClass().getResource("./Ressources/retour.png"));
         // Icon icon = new ImageIcon(getClass().getResource("./Ressources/retour.png"));
         // Icon icon = new
@@ -137,25 +152,25 @@ public class Jeu extends JFrame {
 
     }
 
-    public static void main(String[] args) {
-        try {
+    // public static void main(String[] args) {
+    // try {
+    //
+    // Jeu j = new Jeu(1000, 800, 1);
+    // j.pack();
+    // j.setVisible(true);
+    //
+    // EventQueue.invokeLater(() -> {
+    // j.setVisible(true);
+    // });
+    // } catch (Exception e) {
+    // e.printStackTrace();
+    // JOptionPane.showMessageDialog(null, "This Window is not available right
+    // now.");
+    // }
+    // }
 
-            Jeu j = new Jeu(1000, 800, 1);
-            j.pack();
-            j.setVisible(true);
-
-            EventQueue.invokeLater(() -> {
-                j.setVisible(true);
-            });
-        } catch (Exception e) {
-            e.printStackTrace();
-            JOptionPane.showMessageDialog(null, "This Window is not available right now.");
-        }
+    public JPanel getPanel() {
+        return this.panel;
     }
-
-public JPanel getPanel(){
-    return this.panel;
-}
-
 
 }

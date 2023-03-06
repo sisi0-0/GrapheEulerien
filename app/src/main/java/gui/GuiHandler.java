@@ -1,4 +1,5 @@
 package gui;
+
 import java.awt.EventQueue;
 
 public class GuiHandler {
@@ -10,12 +11,13 @@ public class GuiHandler {
   public void run() {
     GuiHandler gh = this;
     EventQueue.invokeLater(
-      new Runnable() {
-        public void run() {
-          window = new View(gh);
-          window.setVisible(true);
-        }
-      });
+        new Runnable() {
+          public void run() {
+            window = new View(gh);
+            window.setVisible(true);
+            window.pack();
+          }
+        });
   }
 
   public void close() {

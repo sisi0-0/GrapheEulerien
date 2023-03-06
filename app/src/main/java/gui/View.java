@@ -6,7 +6,6 @@ import gui.panes.*;
 import java.awt.event.*;
 import java.awt.Toolkit;
 
-
 public class View extends JFrame {
   private final int WIDTH = 1000;
   private final int HEIGHT = 800;
@@ -20,7 +19,7 @@ public class View extends JFrame {
     setTitle("2022-AL1-GB");
     setPreferredSize(new Dimension(WIDTH, HEIGHT));
     setResizable(false);
-    setDefaultCloseOperation(EXIT_ON_CLOSE);                                                                                                                                                                    
+    setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     menuBar = new JMenuBar();
     menu = new JMenu("Utilitaire");
@@ -57,11 +56,13 @@ public class View extends JFrame {
 
     currentPane = new Connexion(this);
     add(currentPane);
-    //pack();
+    // currentPane = new MenuPane(this);
+    // add(currentPane);
+    // pack();
 
     Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
     this.setLocation(dim.width / 2 - this.getSize().width / 2,
-            dim.height / 2 - this.getSize().height / 2 - 50);
+        dim.height / 2 - this.getSize().height / 2 - 50);
 
   }
 
@@ -85,24 +86,24 @@ public class View extends JFrame {
     add(currentPane);
     revalidate();
   }
-  public void goToConnection(){
+
+  public void goToConnection() {
     remove(currentPane);
-    currentPane=new Connexion(this);
+    currentPane = new Connexion(this);
     add(currentPane);
     revalidate();
   }
 
-  public void goToGame(){
+  public void goToGame() {
     try {
       remove(currentPane);
-      currentPane = new Jeu(WIDTH,HEIGHT,1).getPanel();
+      currentPane = new Jeu(WIDTH, HEIGHT, 1).getPanel();
       add(currentPane);
       revalidate();
     } catch (Exception e) {
-        e.printStackTrace();
-        JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+      e.printStackTrace();
+      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
     }
   }
 
-  
 }
