@@ -27,8 +27,8 @@ public class Player {
         this.bonus += bonus;
     }
 
-    public void incScore() {
-        this.score++;
+    public void incScore(int incm) {
+        this.score += incm;
     }
 
     public void resetScore() {
