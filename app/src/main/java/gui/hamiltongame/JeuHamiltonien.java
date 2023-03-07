@@ -5,7 +5,6 @@ import java.io.IOException;
 import javax.swing.*;
 
 import gui.View;
-import model.Court;
 import model.hamiltongame.CourtHamilton;
 
 import java.awt.*;
@@ -18,7 +17,7 @@ public class JeuHamiltonien extends JFrame {
     private GridBagConstraints c;
     private CourtHamilton court;
     private JLabel nomP, pointP;
-    private JButton abandon, valider, indice, recommencer;
+    private JButton abandon, valider, recommencer;
 
     public JeuHamiltonien(View view, int width, int height) throws IOException {
 

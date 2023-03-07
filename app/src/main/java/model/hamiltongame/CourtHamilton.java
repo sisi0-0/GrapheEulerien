@@ -1,7 +1,6 @@
 package model.hamiltongame;
 
 import java.util.LinkedList;
-import model.Graphe;
 import model.Player;
 
 public class CourtHamilton {
