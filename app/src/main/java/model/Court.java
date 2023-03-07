@@ -4,17 +4,24 @@ import java.util.LinkedList;
 
 public class Court {
     private int nbPlayers;
-    private LinkedList<Player> players;
+    // private LinkedList<Player> players;
+    private Player p;
     private Graphe graphe;
     private int depart;
     private boolean[][] matriceAretes;
     private LinkedList<Integer> sauv;
 
-    public Court(int nbPlayers, int nbSommet, boolean bidirection) {
+    public Court(int nbPlayers, int nbSommet, boolean bidirection, Database data) {
         this.nbPlayers = nbPlayers;
-        this.players = new LinkedList<>();
-        this.players.add(new Player());
-        this.players.get(0).setScore(100);
+        // this.players = new LinkedList<>();
+        String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
+        String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
+        String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
+        p = new Player(Integer.parseInt(id), pseudo);
+        p.setScore(Integer.parseInt(scr));
+        // this.players.add(new Player());
+        // this.players.get(0).setScore(100);
+
         this.graphe = new Graphe(nbSommet, bidirection);
         // this.graphe = new Graphe(nbSommet, bidirection, "011/101/110");
         this.matriceAretes = new boolean[nbSommet][nbSommet];
@@ -23,12 +30,13 @@ public class Court {
     }
 
     public Player getPlayerI(int id) { // recherche d'un joueur d'apres son id et de le renvoyer
-        for (Player p : players) {
-            if (p.getId() == id) {
-                return p;
-            }
-        }
-        return null;
+        // for (Player p : players) {
+        // if (p.getId() == id) {
+        // return p;
+        // }
+        // }
+        // return null;
+        return this.p;
     }
 
     public boolean fini() {
@@ -46,7 +54,8 @@ public class Court {
     }
 
     public int getPlayerScore(int id) {
-        return players.get(id).getScore();
+        // return players.get(id).getScore();
+        return p.getScore();
     }
 
     public Graphe getGraphe() {
@@ -59,17 +68,16 @@ public class Court {
             depart = sId;
 
             sauv.add(depart);
-            System.out.println("depart : "+depart);
+            System.out.println("depart : " + depart);
         } else {
             if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
                 this.matriceAretes[depart][sId] = true;
                 if (!graphe.isOriented())
                     this.matriceAretes[sId][depart] = true;
                 depart = sId;
-                
+
                 sauv.addLast(depart);
                 System.out.println("arrive");
-
 
                 return true;
             }
@@ -82,8 +90,13 @@ public class Court {
     }
 
     public boolean indice() {
-        if (players.get(0).getScore() >= 50) {
-            players.get(0).incScore(-50);
+        // if (players.get(0).getScore() >= 50) {
+        // players.get(0).incScore(-50);
+        // graphe.trouveCheminEulerian();
+        // return true;
+        // }
+        if (p.getScore() >= 50) {
+            p.incScore(-50);
             graphe.trouveCheminEulerian();
             return true;
         }
@@ -118,7 +131,8 @@ public class Court {
         this.sauv.removeAll(this.sauv);
         this.sauv = new LinkedList<>();
     }
-    public LinkedList<Integer>getCheminEuclerien(){
+
+    public LinkedList<Integer> getCheminEuclerien() {
         return graphe.trouveCheminEulerian();
     }
 

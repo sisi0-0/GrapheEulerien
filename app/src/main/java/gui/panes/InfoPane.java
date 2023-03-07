@@ -14,7 +14,7 @@ import javax.swing.border.TitledBorder;
 import javax.swing.border.EtchedBorder;
 
 public class InfoPane extends JPanel {
-    JButton retourner = new JButton("retourner");
+    JButton retourner = Abstract.createbutton("retourner");
     JLabel Title = new JLabel("Info du Joueur");
     JPanel panel = new JPanel();
     JLabel img = new JLabel("Photo");
@@ -26,9 +26,6 @@ public class InfoPane extends JPanel {
     JLabel nbr_indice = new JLabel("New label");
     JLabel ID = new JLabel("New label");
     JLabel pseudo = new JLabel("New label");
-    Font titleFont = new Font("Courier", Font.BOLD, 70);
-    Font buttonFont = new Font("Courier", Font.BOLD, 27);
-    Color backcolor = new Color(68, 60, 104);
     int TextHeight = 60;
     int TextWight = 300;
     int vgap = 50;
@@ -52,7 +49,7 @@ public class InfoPane extends JPanel {
                 view.gotoParametrePane();
             }
         });
-        this.setBackground(backcolor);
+        this.setBackground(Abstract.appColor);
         this.setStyle();
 
     }
@@ -63,8 +60,8 @@ public class InfoPane extends JPanel {
         vgap += 50;
 
         panel.setBorder(new TitledBorder(
-                new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)), "Icon",
-                TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
+                new EtchedBorder(EtchedBorder.RAISED, Color.BLACK, new Color(160, 160, 160)), "Icon",
+                TitledBorder.LEADING, TitledBorder.TOP, Abstract.titleFont1, Abstract.titleColor));
         panel.setBounds(46, 150 + vgap, 300, 300);
         panel.add(img);
 
@@ -96,13 +93,13 @@ public class InfoPane extends JPanel {
     public void setStyle() {
 
         for (int i = 0; i < this.getComponentCount(); i++) {
-            this.getComponent(i).setFont(buttonFont);
-            this.getComponent(i).setForeground(Color.white);
-            this.getComponent(i).setBackground(backcolor);
+            this.getComponent(i).setFont(Abstract.textFont1);
+            this.getComponent(i).setForeground(Abstract.textColor);
+            this.getComponent(i).setBackground(Abstract.appColor);
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
         Title.setHorizontalAlignment(SwingConstants.CENTER);
-        Title.setFont(titleFont);
+        Title.setFont(Abstract.titleFont1);
 
     }
 

@@ -8,78 +8,54 @@ import java.net.URL;
 import javax.swing.*;
 
 import model.Court;
+import model.Database;
 
 import java.awt.*;
 
 public class Jeu extends JFrame {
-    GrapheG g;
+    GrapheG grapheTmp;
     private JPanel panel;
     private JPanel navBar;
     private JPanel bottomBar;
-    private GridBagConstraints c;
     private Court court;
     private JLabel nomP, pointP;
     private JButton abandon, annuler, indice, recommencer;
 
-    public Jeu(View view, int width, int height, int nbplayer, int nbSommets, boolean oriente)
+    public Jeu(View view, int nbplayer, int nbSommets, boolean oriente, Database data)
             throws IOException, URISyntaxException {
 
-        this.court = new Court(nbplayer, nbSommets, oriente); // init court
+        this.court = new Court(nbplayer, nbSommets, oriente, data); // init court
 
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setTitle("GAME");
-        this.setMinimumSize(new Dimension(width, height));
+        this.setMinimumSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         // ----------------------Container pane------------------
         this.panel = new JPanel();
-        this.panel.setBackground(Color.WHITE);
-        this.panel.setLayout(new GridBagLayout());
-        c = new GridBagConstraints();
-
-        this.setContentPane(panel);
+        this.panel.setBackground(Abstract.appColor);
 
         // -----------------navbar ---------------------
 
-        navBar = new JPanel();
-        navBar.setPreferredSize(new Dimension(width, 80));
-        navBar.setBackground(new Color(68, 60, 104));
-        this.navBar.setLayout(new GridBagLayout());
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.insets = new Insets(0, 100, 0, 100);
+        nomP = new JLabel(court.getPlayerI(0).getNom());// data.getUserInfo().get("pseudo")
+        nomP.setFont(Abstract.textFontpix);
+        nomP.setForeground(Abstract.textColor);
 
-        nomP = new JLabel(court.getPlayerI(0).getNom());
-        nomP.setFont(new Font("Courier", Font.BOLD, 35));
-        nomP.setForeground(new Color(238, 238, 238));
-        c.gridx = 0;
-        c.gridy = 0;
-        this.navBar.add(nomP, c);
-
-        pointP = new JLabel(Integer.toString(court.getPlayerI(0).getScore()));
-        pointP.setFont(new Font("Courier", Font.BOLD, 35));
-        pointP.setForeground(new Color(238, 238, 238));// new Color(245, 237, 206)
-        c.gridx++;
-        this.navBar.add(pointP, c);
+        pointP = new JLabel(data.getUserInfo().get("nbr_indice"));// Integer.toString(court.getPlayerI(0).getScore())
+        pointP.setFont(Abstract.textFont2);
+        pointP.setForeground(Abstract.textColor);// new Color(245, 237, 206)
 
         // ------------------------bottomPart -------------------------
-        c.insets = new Insets(0, 40, 0, 40);
-        bottomBar = new JPanel();
-        bottomBar.setPreferredSize(new Dimension(width, 80));
-        bottomBar.setBackground(new Color(68, 60, 104));
-        this.bottomBar.setLayout(new GridBagLayout());
 
-        abandon = new JButton("Abandon");
-        abandon.setFont(new Font("Courier", Font.BOLD, 20));
-        abandon.setBackground(new Color(238, 238, 238));
+        abandon = Abstract.createbuttonJeu("Abandon", "");// "src/main/resources/abandon.png"
+        // abandon.setFont(new Font("Courier", Font.BOLD, 20));
+        // abandon.setBackground(new Color(238, 238, 238));
         URL resource = getClass().getClassLoader().getResource("retour.png");
         if (resource == null) {
             throw new IllegalArgumentException("file not found!");
         } else {
-
-            // failed if files have whitespaces or special characters
             // return new File(resource.getFile());
-
             new File(resource.toURI());
-            System.out.println("YAAAY");
+            System.out.println("YAAAY file");
         }
         // Image img = ImageIO.read(getClass().getResource("./Ressources/abandon.png"));
         // Icon icon = new
@@ -88,13 +64,10 @@ public class Jeu extends JFrame {
         // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/abandon.png");
         // abandon.setIcon(icon);
 
-        c.gridx = 0;
-        c.gridy = 0;
-        this.bottomBar.add(abandon, c);
-
-        annuler = new JButton("Annuler");
-        annuler.setFont(new Font("Courier", Font.BOLD, 20));
-        annuler.setBackground(new Color(238, 238, 238));
+        annuler = Abstract.createbuttonJeu("Annuler", "");
+        // annuler = new JButton("Annuler");
+        // annuler.setFont(new Font("Courier", Font.BOLD, 20));
+        // annuler.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/pause.png");
         // // new ImageIcon("../Ressources/pause.png");
         // // new ImageIcon(getClass().getResource("logoo.png"));
@@ -105,12 +78,10 @@ public class Jeu extends JFrame {
             repaint();
             // dispose();
         });
-        c.gridx++;
-        this.bottomBar.add(annuler, c);
 
-        recommencer = new JButton("Recommencer");
-        recommencer.setFont(new Font("Courier", Font.BOLD, 20));
-        recommencer.setBackground(new Color(238, 238, 238));
+        recommencer = Abstract.createbuttonJeu("Recommencer", "");
+        // recommencer.setFont(new Font("Courier", Font.BOLD, 20));
+        // recommencer.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/recommencer.png");
         // recommencer.setIcon(icon);
         recommencer.addActionListener(e -> {
@@ -118,19 +89,16 @@ public class Jeu extends JFrame {
             court.recommencer();
             repaint();
         });
-        c.gridx++;
-        this.bottomBar.add(recommencer, c);
-
-        indice = new JButton("Indice");
-        indice.setFont(new Font("Courier", Font.BOLD, 20));
-        indice.setBackground(new Color(238, 238, 238));
+        indice = Abstract.createbuttonJeu("Indice", "");
+        // indice.setFont(new Font("Courier", Font.BOLD, 20));
+        // indice.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/indice.png");
         // indice.setIcon(icon);
 
         c.gridx++;
         this.bottomBar.add(indice, c);
         // ------------ un panel tomporaire ------------
-        GrapheG grapheTmp = new GrapheG(width, height - 20 - (navBar.getPreferredSize().height * 2), court);
+        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - 20 - (navBar.getPreferredSize().height * 2), court);
         this.addMouseListener(grapheTmp);
         this.addMouseMotionListener(grapheTmp);
 
@@ -162,6 +130,8 @@ public class Jeu extends JFrame {
             grapheTmp.stopTimer();
         });
 
+        addElementsNav();
+        addElements();
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
         this.setLocation(dim.width / 2 - this.getSize().width / 2,
                 dim.height / 2 - this.getSize().height / 2 - 50);
@@ -173,6 +143,57 @@ public class Jeu extends JFrame {
         // this.nomP.setText(court.getPlayerI(0).getNom());
         this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
         super.paint(arg0);
+    }
+
+    private void addElements() {
+        this.panel.setLayout(new GridBagLayout());
+        this.panel.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+        GridBagConstraints c = new GridBagConstraints();
+        c.fill = GridBagConstraints.VERTICAL;
+        c.gridx = 0;
+        c.gridy = 0;
+        c.insets = new Insets(-100, 0, 0, 0);
+        this.panel.add(navBar, c);
+        c.insets = new Insets(0, 0, 0, 0);
+        c.gridy++;
+        this.panel.add(grapheTmp, c);
+
+        c.gridy++;
+        this.panel.add(bottomBar, c);
+        this.setContentPane(panel);
+    }
+
+    private void addElementsNav() {
+        navBar = new JPanel();
+        navBar.setPreferredSize(new Dimension(Abstract.WIDTH, 80));
+        navBar.setBackground(Abstract.appColor);
+        this.navBar.setLayout(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.insets = new Insets(0, 100, 0, 100);
+        c.gridx = 0;
+        c.gridy = 0;
+        this.navBar.add(nomP, c);
+        c.gridx++;
+        this.navBar.add(pointP, c);
+    }
+
+    private void addElementsbottom() {
+        bottomBar = new JPanel();
+        bottomBar.setPreferredSize(new Dimension(Abstract.WIDTH, 80));
+        bottomBar.setBackground(Abstract.appColor);
+        this.bottomBar.setLayout(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.insets = new Insets(0, 40, 0, 40);
+        c.gridx = 0;
+        c.gridy = 0;
+        this.bottomBar.add(abandon, c);
+        c.gridx++;
+        this.bottomBar.add(annuler, c);
+        c.gridx++;
+        this.bottomBar.add(recommencer, c);
+
     }
 
     // public static void main(String[] args) {

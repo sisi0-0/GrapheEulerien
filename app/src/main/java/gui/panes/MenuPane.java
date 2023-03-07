@@ -14,37 +14,26 @@ public class MenuPane extends JPanel {
   private JLabel title;
   private JButton play, settings, exit, editGraphe;
   private JPanel buttons;
-  private Font titleFont, buttonFont;
+  JLabel ligne = Abstract.getDecoDragon();
   Database database;
 
   public MenuPane(View view, Database data) {
 
     this.database = data;
-    // var layout = new GridLayout(3, 0);
-    // layout.setHgap(1000);
-    // layout.setVgap(150);
-    // setLayout(layout);
     this.setLayout(new GridBagLayout());
-    this.setBackground(new Color(68, 60, 104));
-    // c.fill = GridBagConstraints.VERTICAL;
+    this.setBackground(Abstract.appColor);
+    this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-    titleFont = new Font("Montserrat", Font.BOLD, 70); // Montserrat //Playfair Display //Proxima Nova //Roboto //
-    buttonFont = new Font("Montserrat", Font.BOLD, 27);
-
-    title = new JLabel("Menu");
+    title = new JLabel("MENU ");
     title.setHorizontalAlignment(JLabel.CENTER);
-    title.setFont(titleFont);
-    title.setForeground(Color.white);
+    title.setFont(Abstract.titleFont1);
+    title.setForeground(Abstract.titleColor);
 
     buttons = new JPanel();
-    buttons.setBackground(new Color(68, 60, 104));
+    buttons.setBackground(Abstract.appColor);
     buttons.setLayout(new GridBagLayout());
 
-    play = new JButton("Jouer");
-    play.setFont(buttonFont);
-    play.setBackground(new Color(238, 238, 238));
-    play.setHorizontalAlignment(JButton.CENTER);
-    play.setPreferredSize(new Dimension(300, 60));
+    play = Abstract.createbutton("JOUER");
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.goToGame();
@@ -52,11 +41,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    settings = new JButton("Parametres");
-    settings.setBackground(new Color(238, 238, 238));
-    settings.setFont(buttonFont);
-    settings.setHorizontalAlignment(JButton.CENTER);
-    settings.setPreferredSize(new Dimension(300, 60));
+    settings = Abstract.createbutton("Parametres");
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.gotoParametrePane();
@@ -64,11 +49,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    editGraphe = new JButton("Editer un graphe");
-    editGraphe.setBackground(new Color(238, 238, 238));
-    editGraphe.setFont(buttonFont);
-    editGraphe.setHorizontalAlignment(JButton.CENTER);
-    editGraphe.setPreferredSize(new Dimension(300, 60));
+    editGraphe = Abstract.createbutton("EDITER GRAPHE");
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.goToEditGraphe();
@@ -76,11 +57,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    exit = new JButton("Quitter");
-    exit.setBackground(new Color(238, 238, 238));
-    exit.setFont(buttonFont);
-    exit.setHorizontalAlignment(JButton.CENTER);
-    exit.setPreferredSize(new Dimension(300, 60));
+    exit = Abstract.createbutton("Quitter");
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.dispose();
@@ -94,19 +71,21 @@ public class MenuPane extends JPanel {
 
   private void addElements() {
     GridBagConstraints c = new GridBagConstraints();
-    c.insets = new Insets(10, 100, 100, 100);
     c.gridx = 0;
     c.gridy = 0;
     this.add(title, c);
     c.gridy++;
+    c.gridwidth = 2;
+    this.add(ligne, c);
+    c.insets = new Insets(100, 100, 10, 100);
+    c.gridy++;
+    c.gridwidth = 1;
     this.add(buttons, c);
-
   }
 
   private void addButtons() {
     GridBagConstraints c = new GridBagConstraints();
     c.insets = new Insets(0, 100, 20, 100);
-    // buttons.add(new JLabel());
     c.gridx = 0;
     c.gridy = 0;
     buttons.add(play, c);
