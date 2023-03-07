@@ -11,16 +11,11 @@ import gui.panes.MenuPane;
 import gui.panes.SandBoxPane;
 import gui.panes.SettingsPane;
 
-import java.awt.event.*;
-
 public class View extends JFrame {
   private final int WIDTH = 1000;
   private final int HEIGHT = 800;
 
   private JPanel currentPane;
-  private JMenuBar menuBar;
-  private JMenu menu;
-  private JMenuItem menuItem;
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");

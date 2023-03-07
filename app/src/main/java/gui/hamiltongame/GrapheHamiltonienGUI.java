@@ -2,23 +2,16 @@ package gui.hamiltongame;
 
 import java.awt.event.MouseEvent;
 import java.util.LinkedList;
-import java.util.Random;
-
-import javax.swing.JButton;
-import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.event.MouseInputListener;
-import gui.SommetG;
 import java.awt.*;
-import model.Court;
 import model.hamiltongame.CourtHamilton;
 import model.hamiltongame.SommetHamiltonien;
 import model.hamiltongame.Word;
 
 public class GrapheHamiltonienGUI extends JPanel implements MouseInputListener {
     private LinkedList<SommetHamiltonGUI> sommets;
-    private JButton valider;
     private int width,height;
     CourtHamilton court;
     // private LinkedList<Graphics2D> arretes;

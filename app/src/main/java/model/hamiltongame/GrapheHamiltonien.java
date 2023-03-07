@@ -1,13 +1,11 @@
 package model.hamiltongame;
 
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.LinkedList;
-import java.util.List;
 import java.util.Random;
-import java.util.Stack;
+
 
 public class GrapheHamiltonien {
     private int iden;
@@ -25,36 +23,37 @@ public class GrapheHamiltonien {
         // déjà on importe le fichier où est stocké le graphe
         String path = "src/main/res/hamiltonlvl"+ iden +".txt";
         System.out.println(path);
-        BufferedReader bufReader = new BufferedReader(new FileReader(path));
-        String line = bufReader.readLine(); // la premiere ligne est le nb de sommets
-        nbSommets = Integer.parseInt(line);
-        // le nombre de sommets est initialisé
-        // on peut initialiser la matrice :
-        line = bufReader.readLine();
-        this.matrice = new int[nbSommets][nbSommets];
-        int ligne = 0, colonne = 0;
-        for (int i = 0; i < line.length(); i++) {
-          if (line.charAt(i) == '/') {
-            colonne = 0;
-            ligne++;
-          } else {
-            this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(line.charAt(i)));
-            colonne++;
-          }
-        }
-        // on initialise maintenant la liste des sommets :
-        line = bufReader.readLine();
-        nbWords = Integer.parseInt(line);
-        line = bufReader.readLine();
-        String info[] = line.split("[,]", 0);
-        for (String c : info) {
-          sommets.add(new SommetHamiltonien(c.charAt(0)));
-        }
-        line = bufReader.readLine();
-        for (int i = 0; i < nbWords ; i++) {
-          System.out.println(line);
-          words.add(new Word(line));
+        try (BufferedReader bufReader = new BufferedReader(new FileReader(path))) {
+          String line = bufReader.readLine(); // la premiere ligne est le nb de sommets
+          nbSommets = Integer.parseInt(line);
+          // le nombre de sommets est initialisé
+          // on peut initialiser la matrice :
           line = bufReader.readLine();
+          this.matrice = new int[nbSommets][nbSommets];
+          int ligne = 0, colonne = 0;
+          for (int i = 0; i < line.length(); i++) {
+            if (line.charAt(i) == '/') {
+              colonne = 0;
+              ligne++;
+            } else {
+              this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(line.charAt(i)));
+              colonne++;
+            }
+          }
+          // on initialise maintenant la liste des sommets :
+          line = bufReader.readLine();
+          nbWords = Integer.parseInt(line);
+          line = bufReader.readLine();
+          String info[] = line.split("[,]", 0);
+          for (String c : info) {
+            sommets.add(new SommetHamiltonien(c.charAt(0)));
+          }
+          line = bufReader.readLine();
+          for (int i = 0; i < nbWords ; i++) {
+            System.out.println(line);
+            words.add(new Word(line));
+            line = bufReader.readLine();
+          }
         }
 
       } catch (NumberFormatException | IOException e) {
@@ -201,17 +200,20 @@ public class GrapheHamiltonien {
         String path = "src/main/res/hamiltonlvl"+ this.iden +".txt";
         int [][] res = new int[nbSommets][2];
         try {
-            BufferedReader bufReader = new BufferedReader(new FileReader(path));
-            String line = bufReader.readLine();
-            for (int i = 0; i < nbWords+4; i++) {
-                line = bufReader.readLine();
-                System.out.println(line);
-            }
-            for (int j = 0; j < nbSommets; j++) {
-                String info[] = line.split("[,]",0);
-                res[j][0] = Integer.parseInt(info[0]);
-                res[j][1] = Integer.parseInt(info[1]);
-                line = bufReader.readLine();
+            try (BufferedReader bufReader = new BufferedReader(new FileReader(path))) {
+              String line = bufReader.readLine();
+              for (int i = 0; i < nbWords+4; i++) {
+                  line = bufReader.readLine();
+                  System.out.println(line);
+              }
+              for (int j = 0; j < nbSommets; j++) {
+                  String info[] = line.split("[,]",0);
+                  res[j][0] = Integer.parseInt(info[0]);
+                  res[j][1] = Integer.parseInt(info[1]);
+                  line = bufReader.readLine();
+              }
+            } catch (NumberFormatException e) {
+              e.printStackTrace();
             }
         } catch (IOException e) {
             e.printStackTrace();

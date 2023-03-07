@@ -115,4 +115,12 @@ public class Court {
         this.sauv = new LinkedList<>();
     }
 
+    public int getNbPlayers() {
+      return nbPlayers;
+    }
+
+    public void setNbPlayers(int nbPlayers) {
+      this.nbPlayers = nbPlayers;
+    }
+
 }
