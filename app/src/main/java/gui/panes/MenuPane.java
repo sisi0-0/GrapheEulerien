@@ -52,7 +52,7 @@ public class MenuPane extends JPanel {
     play.setPreferredSize(new Dimension(300, 60));
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.goToGame();
+        view.goToSelection();
       }
 
     });

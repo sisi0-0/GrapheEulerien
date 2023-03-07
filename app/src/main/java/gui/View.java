@@ -5,6 +5,8 @@ import javax.swing.*;
 
 import java.awt.*;
 
+import gui.hamiltongame.JeuHamiltonien;
+import gui.panes.GameSelectionPane;
 import gui.panes.MenuPane;
 import gui.panes.SandBoxPane;
 import gui.panes.SettingsPane;
@@ -59,7 +61,6 @@ public class View extends JFrame {
 
   public void goToGame() {
     try {
-
       dispose();
       Jeu jeu = new Jeu(this, WIDTH, HEIGHT, 1, 5, true);
       jeu.pack();
@@ -74,6 +75,31 @@ public class View extends JFrame {
       e.printStackTrace();
       JOptionPane.showMessageDialog(null, "This Window is not available right now.");
     }
+  }
+
+  public void goToHamilton() {
+    try {
+      dispose();
+      JeuHamiltonien jeu = new JeuHamiltonien(this, WIDTH, HEIGHT);
+      jeu.pack();
+      jeu.setVisible(true);
+      EventQueue.invokeLater(() -> {
+        jeu.setVisible(true);
+      });
+      // currentPane = new Jeu(this,WIDTH, HEIGHT, 1, 4, false).getPanel();
+      // add(currentPane);
+      // revalidate();
+    } catch (Exception e) {
+      e.printStackTrace();
+      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+    }
+  }
+
+  public void goToSelection() {
+    remove(currentPane);
+    currentPane = new GameSelectionPane(this);
+    add(currentPane);
+    revalidate();
   }
 
 }
