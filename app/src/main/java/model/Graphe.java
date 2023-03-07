@@ -18,10 +18,10 @@ public class Graphe {
         this.oriente = oriente;
         if (oriente)
             in = new int[nbSommets];
-        // genererMatriceRd();
-        // while (isEulirian() == -1) {
-        // genererMatriceRd();
-        // }
+        genererMatriceRd();
+        while (isEulirian() == -1) {
+            genererMatriceRd();
+        }
     }
 
     public Graphe(int nbSommets, boolean oriente, String m) {
