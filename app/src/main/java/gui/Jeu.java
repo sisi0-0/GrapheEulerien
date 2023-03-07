@@ -32,7 +32,7 @@ public class Jeu extends JFrame {
 
         // ----------------------Container pane------------------
         this.panel = new JPanel();
-        this.panel.setBackground(Abstract.appColor);
+        // this.panel.setBackground(Abstract.appColor);
 
         // -----------------navbar ---------------------
 
@@ -95,22 +95,7 @@ public class Jeu extends JFrame {
         // Icon icon = new ImageIcon("./Ressources/indice.png");
         // indice.setIcon(icon);
 
-        c.gridx++;
-        this.bottomBar.add(indice, c);
-        // ------------ un panel tomporaire ------------
-        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - 20 - (navBar.getPreferredSize().height * 2), court);
-        this.addMouseListener(grapheTmp);
-        this.addMouseMotionListener(grapheTmp);
-
-        c.gridx = 0;
-        c.gridy = 0;
-        c.fill = GridBagConstraints.VERTICAL;
-        c.insets = new Insets(0, 0, 0, 0);
-        this.getContentPane().add(navBar, c);
-        c.gridy++;
-        this.getContentPane().add(grapheTmp, c);
-        c.gridy++;
-        this.getContentPane().add(bottomBar, c);
+        // ------------ panel GRAPHE------------
 
         indice.addActionListener(e -> {
             System.out.println("indice");
@@ -131,6 +116,12 @@ public class Jeu extends JFrame {
         });
 
         addElementsNav();
+
+        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - 20 - (navBar.getPreferredSize().height * 2), court);
+        this.addMouseListener(grapheTmp);
+        this.addMouseMotionListener(grapheTmp);
+        addElementsbottom();
+
         addElements();
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
         this.setLocation(dim.width / 2 - this.getSize().width / 2,
@@ -193,6 +184,8 @@ public class Jeu extends JFrame {
         this.bottomBar.add(annuler, c);
         c.gridx++;
         this.bottomBar.add(recommencer, c);
+        c.gridx++;
+        this.bottomBar.add(indice, c);
 
     }
 

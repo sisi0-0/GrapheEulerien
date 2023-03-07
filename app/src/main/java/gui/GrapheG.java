@@ -98,8 +98,10 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         for (int i = 0; i < sommets.size(); i++) {
             for (int j = i + 1; j < sommets.size(); j++) {
                 if (court.getGraphe().checkArrete(i, j)) {
+                    System.out.println("iddd");
                     if (court.isRoadToken(i, j)) {
                         gr.setColor(Color.RED);
+                        System.out.println("reed");
                         gr.setStroke(new BasicStroke(4));
                     } else {
                         gr.setColor(Color.LIGHT_GRAY);
@@ -114,7 +116,6 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         }
         if (indice) {
             g.drawImage(finger, x, y, null);
-
         }
 
         // updateCheminIndice();
@@ -145,7 +146,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
                 System.out.println("sommet " + s.getId());
                 if (court.updateSommet(s.getId())) {
                     repaint();
-                    // System.out.println("5ra");
+                    System.out.println("5ra");
                     if (court.fini()) {
                         court.getPlayerI(0).incScore(50);
                         repaint();
