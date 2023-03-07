@@ -47,8 +47,6 @@ public class Jeu extends JFrame {
         // ------------------------bottomPart -------------------------
 
         abandon = Abstract.createbuttonJeu("Abandon", "");// "src/main/resources/abandon.png"
-        // abandon.setFont(new Font("Courier", Font.BOLD, 20));
-        // abandon.setBackground(new Color(238, 238, 238));
         URL resource = getClass().getClassLoader().getResource("retour.png");
         if (resource == null) {
             throw new IllegalArgumentException("file not found!");
@@ -65,9 +63,6 @@ public class Jeu extends JFrame {
         // abandon.setIcon(icon);
 
         annuler = Abstract.createbuttonJeu("Annuler", "");
-        // annuler = new JButton("Annuler");
-        // annuler.setFont(new Font("Courier", Font.BOLD, 20));
-        // annuler.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/pause.png");
         // // new ImageIcon("../Ressources/pause.png");
         // // new ImageIcon(getClass().getResource("logoo.png"));
@@ -80,8 +75,6 @@ public class Jeu extends JFrame {
         });
 
         recommencer = Abstract.createbuttonJeu("Recommencer", "");
-        // recommencer.setFont(new Font("Courier", Font.BOLD, 20));
-        // recommencer.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/recommencer.png");
         // recommencer.setIcon(icon);
         recommencer.addActionListener(e -> {
@@ -90,8 +83,6 @@ public class Jeu extends JFrame {
             repaint();
         });
         indice = Abstract.createbuttonJeu("Indice", "");
-        // indice.setFont(new Font("Courier", Font.BOLD, 20));
-        // indice.setBackground(new Color(238, 238, 238));
         // Icon icon = new ImageIcon("./Ressources/indice.png");
         // indice.setIcon(icon);
 
@@ -143,7 +134,6 @@ public class Jeu extends JFrame {
         c.gridy = 0;
         c.insets = new Insets(0, 0, 0, 0);
         this.panel.add(navBar, c);
-        c.insets = new Insets(0, 0, 0, 0);
         c.gridy++;
         this.panel.add(grapheTmp, c);
         this.panel.addMouseListener(grapheTmp);
@@ -167,6 +157,12 @@ public class Jeu extends JFrame {
         this.navBar.add(nomP, c);
         c.gridx++;
         this.navBar.add(pointP, c);
+        JLabel deco = new JLabel("99");
+        deco.setForeground(Abstract.textColor);
+        deco.setFont(Abstract.textFontFantasy);
+        // c.gridx++;
+        c.insets = new Insets(0, 160, 0, 0);
+        this.navBar.add(deco, c);
     }
 
     private void addElementsbottom() {

@@ -154,11 +154,10 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/FantasyClipart-ZEGZ.ttf"))
-                    .deriveFont(30f);
+                    .deriveFont(45f);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
-
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, 30);
         }
@@ -227,7 +226,7 @@ public class Abstract {
     }
 
     public static JLabel getDecoDragon() {
-        JLabel text = new JLabel("II  II  II  II  II");
+        JLabel text = new JLabel("II  II  II  II ");
         text.setFont(textFontFantasy);
         text.setForeground(new Color(253, 240, 213));
         return text;

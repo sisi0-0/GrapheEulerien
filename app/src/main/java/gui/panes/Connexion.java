@@ -11,14 +11,14 @@ import java.awt.event.*;
 
 public class Connexion extends JPanel {
 
-    JLabel userLabel = new JLabel("USERNAME");
-    JLabel passwordLabel = new JLabel("PASSWORD");
+    JLabel userLabel = new JLabel("PSEUDO :");
+    JLabel passwordLabel = new JLabel("mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();
-    JButton loginButton = Abstract.createbutton("LOGIN");
+    JButton loginButton = Abstract.createbutton("enter");
     JButton resetButton = Abstract.createbutton("RESET");
-    JButton inscriButton = Abstract.createbutton("Sign Up");
-    JCheckBox showPassword = new JCheckBox("Show Password");
+    JButton inscriButton = Abstract.createbutton("Nouveau?");
+    JCheckBox showPassword = new JCheckBox("afficher");
 
     JLabel ligne = Abstract.getDecoDragon();
     Database database;
