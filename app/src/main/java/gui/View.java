@@ -24,8 +24,8 @@ public class View extends JFrame {
     // } catch (Exception e) {
     // currentPane = new Connexion(this, database);
     // }
-    // currentPane = new Connexion(this, database);
-    currentPane = new MenuPane(this, database);
+    currentPane = new Connexion(this, database);
+    // currentPane = new MenuPane(this, database);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
 
@@ -91,7 +91,7 @@ public class View extends JFrame {
   public void goToGame() {
     try {
       dispose();
-      Jeu jeu = new Jeu(this, 1, 4, false, database);
+      Jeu jeu = new Jeu(this, 1, 2, false, database);
       jeu.pack();
       jeu.setVisible(true);
       EventQueue.invokeLater(() -> {

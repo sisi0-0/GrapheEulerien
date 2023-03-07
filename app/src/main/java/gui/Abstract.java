@@ -213,7 +213,7 @@ public class Abstract {
             btn.setPreferredSize(new Dimension(150, 30));
             btn.setBackground(Abstract.btnColor);// new Color(238, 238, 238)
         }
-        btn.setBorder(new RoundedBorder(50));
+        btn.setBorder(new RoundedBorder(10));
         btn.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent evt) {
                 btn.setBackground(new Color(0, 8, 20));

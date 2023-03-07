@@ -60,7 +60,7 @@ public class InfoPane extends JPanel {
         vgap += 50;
 
         panel.setBorder(new TitledBorder(
-                new EtchedBorder(EtchedBorder.RAISED, Color.BLACK, new Color(160, 160, 160)), "Icon",
+                new EtchedBorder(EtchedBorder.RAISED, Color.BLACK, Abstract.appColor), "Icon",
                 TitledBorder.LEADING, TitledBorder.TOP, Abstract.titleFont1, Abstract.titleColor));
         panel.setBounds(46, 150 + vgap, 300, 300);
         panel.add(img);
@@ -77,8 +77,8 @@ public class InfoPane extends JPanel {
     }
 
     public void addComponentsToContainer() {
-        add(retourner);
         add(Title);
+        add(retourner);
         add(panel);
         add(idlabel);
         add(pseudolabel);
@@ -92,7 +92,7 @@ public class InfoPane extends JPanel {
 
     public void setStyle() {
 
-        for (int i = 0; i < this.getComponentCount(); i++) {
+        for (int i = 1; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.textFont1);
             this.getComponent(i).setForeground(Abstract.textColor);
             this.getComponent(i).setBackground(Abstract.appColor);

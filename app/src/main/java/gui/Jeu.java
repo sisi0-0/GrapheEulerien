@@ -118,8 +118,6 @@ public class Jeu extends JFrame {
         addElementsNav();
 
         grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - 20 - (navBar.getPreferredSize().height * 2), court);
-        this.addMouseListener(grapheTmp);
-        this.addMouseMotionListener(grapheTmp);
         addElementsbottom();
 
         addElements();
@@ -138,16 +136,18 @@ public class Jeu extends JFrame {
 
     private void addElements() {
         this.panel.setLayout(new GridBagLayout());
-        this.panel.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+        // this.panel.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.VERTICAL;
         c.gridx = 0;
         c.gridy = 0;
-        c.insets = new Insets(-100, 0, 0, 0);
+        c.insets = new Insets(0, 0, 0, 0);
         this.panel.add(navBar, c);
         c.insets = new Insets(0, 0, 0, 0);
         c.gridy++;
         this.panel.add(grapheTmp, c);
+        this.panel.addMouseListener(grapheTmp);
+        this.panel.addMouseMotionListener(grapheTmp);
 
         c.gridy++;
         this.panel.add(bottomBar, c);
