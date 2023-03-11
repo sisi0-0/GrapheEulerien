@@ -291,6 +291,7 @@ public class Graphe {
         return oriente;
     }
 
+    //fonction qui compte le degreeIn et degreeOut de chaque sommet
 
     public void countInOutDegrees(){
         for (int i=0;i<matrice.length;i++){
@@ -312,15 +313,23 @@ public class Graphe {
         
 
     }
+
+
+    //fonction qui affiche le contenu d'un tableau .
+
     public void afficheTab(int []tab){
         for (int i=0;i<nbSommets;i++){
             System.out.println(tab[i]+" ");
         }
     }
-    
-    public boolean isEulerianDG(){ //verifie s'il existe un chemin eulerien dans un graph orienté
-        int vertexOut=0; // verifie s'il existe au plus un sommet qui a out[i]-in[i]==1
-        int vertexIn=0; //verifie s'il existe au plus un sommet qui a in[i]-out[i]==1
+    //fonction qui verifie s'il existe un chemin eulerien dans un graph orienté
+    // 
+    //Retourne true si il existe au plus un sommet i avec out[i]-in[i]==1 et  au plus un sommet j qui a in[j]-out[j]==1
+    // (On a un circuit eulerien si tous les sommets ont leur out[i]=in[i]). 
+    // Retounne false sinon
+    public boolean isEulerianDG(){ 
+        int vertexOut=0; 
+        int vertexIn=0; 
         
         for (int i=0;i<matrice.length;i++){
             if(in[i]-out[i]>1 || out[i]-in[i]>1){
@@ -340,11 +349,19 @@ public class Graphe {
             }
            
         }
+        if( (vertexIn==1 && vertexOut==0) || (vertexOut==1 || vertexIn==0) ){
+            return false;
+
+        }
         
         return true;
 
     }
-    public int findStartNode(){
+
+    // fonction pour trouver le sommet de depart dans un graphe orienté 
+    // si il y a un sommet i où le degreeout - degreein =1 retourne i 
+      // sinon retourne un sommet quelconque.
+    public int findStartNode(){ 
         int start=0;
         for(int i=0;i<nbSommets;i++){
             if(out[i]-in[i]==1){
