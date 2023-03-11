@@ -14,7 +14,7 @@ public class SommetG extends JPanel {
     private int id;
     private int x;
     private int y;
-    private final int size = 25;
+    private final int size = 30;
     // private Point position;
     private boolean creationEnCours;
 
@@ -25,17 +25,34 @@ public class SommetG extends JPanel {
         this.setY(y);
         this.setId(id);
 
-        if (c) {
-            addMouseListener(new MouseAdapter() {
-                @Override
-                public void mousePressed(MouseEvent e) {
-                    SommetG.this.x = e.getX();
-                    SommetG.this.y = e.getY();
-                }
-            });
-        }
+//        if (c) {
+//            addMouseListener(new MouseAdapter() {
+//                @Override
+//                public void mousePressed(MouseEvent e) {
+//                    SommetG.this.x = e.getX();
+//                    SommetG.this.y = e.getY();
+//                }
+//            });
+//        }
         this.setBounds(x, y, size, size);
         this.setBackground(Color.BLACK);
+    }
+    
+    public void dessiner(Graphics g) {
+//        g.drawRect(x - size/2, y - size/2, size, size);
+        this.setBackground(Color.BLACK);
+        g.setColor(Color.BLACK);
+	    g.fillOval(x , y , size,size);
+    }
+    public boolean contient(int x, int y) {
+        return (x >= this.x - size/2 && x <= this.x + size/2 &&
+                y >= this.y - size/2 && y <= this.y + size/2);
+    }
+    
+
+    public void deplacer(int x, int y) {
+        this.x = x;
+        this.y = y;
     }
 
     // @Override
@@ -77,12 +94,12 @@ public class SommetG extends JPanel {
         this.id = id;
     }
 
-
-    // public static void main(String[] args) {
-    // JFrame frame = new JFrame("Circle Drawing Example");
-    // frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    // frame.add(new SommetG(1,100,100,true));
-    // frame.setVisible(true);
-    // }
+//
+//     public static void main(String[] args) {
+//     JFrame frame = new JFrame("Circle Drawing Example");
+//     frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+//     frame.add(new SommetG(1,100,100,true));
+//     frame.setVisible(true);
+//     }
 
 }
