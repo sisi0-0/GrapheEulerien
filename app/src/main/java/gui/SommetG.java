@@ -2,24 +2,27 @@ package gui;
 
 import java.awt.Color;
 
+import java.awt.*;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import javax.swing.JPanel;
-
-public class SommetG extends JPanel {
+public class SommetG extends Abstract.CircleButton {
     private int id;
     private int x;
     private int y;
-    private final int size = 25;
+    private final int size = 40;
     // private Point position;
     private boolean creationEnCours;
+    private boolean taken;
 
     public SommetG(int id, int x, int y, boolean c) {
+        super("", Integer.toString(id));
+        this.setFont(Abstract.loadFontBtn());
+        this.setForeground(Abstract.textColor);
+        // this.setBackground(Abstract.appColor);
         this.creationEnCours = c;
-        // position = new Point(x, y);
-        this.setX(x);
-        this.setY(y);
+
         this.setId(id);
 
         if (c) {
@@ -31,16 +34,30 @@ public class SommetG extends JPanel {
                 }
             });
         }
-        this.setBounds(x, y, size, size);
-        this.setBackground(Color.BLACK);
+        this.setBounds(x, y, this.getPreferredSize().width, this.getPreferredSize().height);
+        this.addMouseListener(new MouseAdapter() {
+            public void mouseEntered(MouseEvent evt) {
+                if (!taken)
+                    setBackground(Abstract.appColor);
+            }
+
+            public void mouseExited(MouseEvent evt) {
+                if (!taken)
+                    setBackground(Abstract.btnColor);
+            }
+
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                taken = !taken;
+                if (taken)
+                    setBackground(Color.RED);
+            }
+        });
     }
 
-    // @Override
-    // protected void paintComponent(Graphics g) {
-    // super.paintComponent(g);
-    // g.setColor(Color.BLACK);
-    // g.fillOval(0, 0, size, size);
-    // }
+    public boolean isTaken() {
+        return taken;
+    }
 
     public boolean getCreationEnCours() {
         return this.creationEnCours;
@@ -50,16 +67,8 @@ public class SommetG extends JPanel {
         this.creationEnCours = setC;
     }
 
-    public int getY() {
-        return y;
-    }
-
     public void setY(int y) {
         this.y = y;
-    }
-
-    public int getX() {
-        return x;
     }
 
     public void setX(int x) {

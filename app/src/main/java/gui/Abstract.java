@@ -55,6 +55,19 @@ public class Abstract {
     // Gamingdice-Brz3 // des dés
     // Gamingdicestandard-8532
     // Pixelbroidery-0n0G
+    public static Font loadFontBtn() {
+        try {
+            Font customFont = Font
+                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Pixelbroidery-0n0G.ttf"))
+                    .deriveFont(12f);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(customFont);
+            // return new Font("Montserrat", Font.BOLD, 10);
+            return customFont;
+        } catch (Exception e) {
+            return new Font("Montserrat", Font.BOLD, 10);
+        }
+    }
 
     private static Font loadTitleFont() {
         try {
@@ -116,9 +129,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Gamingdicestandard-8532.ttf"))
-                    .deriveFont(30f);
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(customFont);
+                    .deriveFont(20f);
             return customFont;
 
         } catch (Exception e) {
@@ -143,9 +154,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/CelestialBold-01Kv.ttf"))
-                    .deriveFont(30f);
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(customFont);
+                    .deriveFont(10f);
             return customFont;
 
         } catch (Exception e) {
@@ -170,7 +179,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/HeraldicCrests-YE5a.ttf"))
-                    .deriveFont(30f);
+                    .deriveFont(20f);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
@@ -232,7 +241,7 @@ public class Abstract {
     }
 
     public static JButton createbuttonJeu2(String url) {
-        JButton btn = new CircleButton(url);
+        JButton btn = new CircleButton(url, "");
         return btn;
     }
 
@@ -257,12 +266,17 @@ public class Abstract {
         }
     }
 
-    private static class CircleButton extends JButton {
+    public static class CircleButton extends JButton {
         Color btnC;
 
-        public CircleButton(String url) {
-            File file = new File(url);
-            setIcon(new ImageIcon(file.getAbsolutePath()));
+        public CircleButton(String url, String txt) {
+            super(txt);
+            this.setBackground(appColor);
+            if (url != "") {
+                File file = new File(url);
+                setIcon(new ImageIcon(file.getAbsolutePath()));
+            }
+
             setFocusable(false);
             btnC = appColor;
 

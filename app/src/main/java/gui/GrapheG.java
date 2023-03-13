@@ -135,26 +135,27 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     @Override
     public void mousePressed(MouseEvent e) {
         // System.out.println("mouse pressd");
-        int x = e.getX();
-        int y = e.getY();
-        System.out.println("x:" + x + " y : " + y);
-        for (SommetG s : sommets) {
-            System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " + s.getY());
-            if (x >= (s.getX()) && x <= (s.getX()) + 25 && y >= (s.getY() + 80)
-                    && y <= (s.getY() + 80) + 25) {
-                System.out.println("sommet " + s.getId());
-                if (court.updateSommet(s.getId())) {
-                    repaint();
-                    // System.out.println("5ra");
-                    if (court.fini()) {
-                        court.getPlayerI(0).incScore(50);
-                        repaint();
-                        JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-                        return;
-                    }
-                }
-            }
-        }
+        // int x = e.getX();
+        // int y = e.getY();
+        // System.out.println("x:" + x + " y : " + y);
+        // for (SommetG s : sommets) {
+        // System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " +
+        // s.getY());
+        // if (x >= (s.getX()) && x <= (s.getX()) + 25 && y >= (s.getY() + 80)
+        // && y <= (s.getY() + 80) + 25) {
+        // System.out.println("sommet " + s.getId());
+        // if (court.updateSommet(s.getId())) {
+        // repaint();
+        // // System.out.println("5ra");
+        // if (court.fini()) {
+        // court.getPlayerI(0).incScore(50);
+        // repaint();
+        // JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+        // return;
+        // }
+        // }
+        // }
+        // }
     }
 
     @Override
