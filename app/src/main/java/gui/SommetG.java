@@ -14,7 +14,7 @@ public class SommetG extends JPanel {
     private int id;
     private int x;
     private int y;
-    private final int size = 30;
+    private final int size = 35;
     // private Point position;
     private boolean creationEnCours;
 
@@ -38,11 +38,19 @@ public class SommetG extends JPanel {
         this.setBackground(Color.BLACK);
     }
     
+//    public void dessiner(Graphics g) {
+////        g.drawRect(x - size/2, y - size/2, size, size);
+//        this.setBackground(Color.BLACK);
+//        g.setColor(Color.BLACK);
+//	    g.fillOval(x , y , size,size);
+//    }
     public void dessiner(Graphics g) {
-//        g.drawRect(x - size/2, y - size/2, size, size);
-        this.setBackground(Color.BLACK);
+//      g.drawRect(x - size/2, y - size/2, size, size);
+     //   this.setBackground(Color.GRAY);
         g.setColor(Color.BLACK);
-	    g.fillOval(x , y , size,size);
+        g.fillOval(x, y, size, size);
+        g.setColor(Color.WHITE);
+        g.drawString(Integer.toString(id), x + size/2 - 4, y + size/2 + 5);
     }
     public boolean contient(int x, int y) {
         return (x >= this.x - size/2 && x <= this.x + size/2 &&
