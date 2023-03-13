@@ -14,7 +14,7 @@ import javax.swing.border.TitledBorder;
 import javax.swing.border.EtchedBorder;
 
 public class InfoPane extends JPanel {
-    JButton retourner = Abstract.createbutton("retourner");
+    JButton retourner;
     JLabel Title = new JLabel("Info du Joueur");
     JPanel panel = new JPanel();
     JLabel img = new JLabel("Photo");
@@ -44,6 +44,8 @@ public class InfoPane extends JPanel {
         this.setLayout(null);
         this.setLocationAndSize();
         this.addComponentsToContainer();
+
+        retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 view.gotoParametrePane();
@@ -55,7 +57,11 @@ public class InfoPane extends JPanel {
     }
 
     public void setLocationAndSize() {
-        retourner.setBounds(10, 11, TextWight, TextHeight);
+        retourner.setIcon(Abstract.iconRetour);
+        retourner.setBackground(Abstract.appColor);
+        retourner.setBorderPainted(false);
+        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
+        this.retourner.setFocusable(false);
         Title.setBounds(200, 50 + vgap, TextWight + 400, TextHeight);
         vgap += 50;
 
@@ -77,8 +83,8 @@ public class InfoPane extends JPanel {
     }
 
     public void addComponentsToContainer() {
-        add(Title);
         add(retourner);
+        add(Title);
         add(panel);
         add(idlabel);
         add(pseudolabel);

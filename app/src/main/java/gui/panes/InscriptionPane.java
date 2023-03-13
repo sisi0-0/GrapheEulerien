@@ -115,9 +115,12 @@ public class InscriptionPane extends JPanel {
     }
 
     private void setSizeAndLocation() {
-        // retourner.setLocation(10, 11);
-        retourner.setBounds(10, 11, TextWight, TextHeight);
-        // icon.setLocation(352 + hgap, 11 + vgap);
+        retourner.setIcon(Abstract.iconRetour);
+        retourner.setBackground(Abstract.appColor);
+        retourner.setBorderPainted(false);
+        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
+        this.retourner.setFocusable(false);
+
         icon.setBounds(370 + hgap, 11 + vgap, 200, 200);
         // IconLabel.setLocation(120, 71 + vgap);
         IconLabel.setBounds(120, 71 + vgap, TextWight, TextHeight);
@@ -150,6 +153,7 @@ public class InscriptionPane extends JPanel {
     }
 
     private void addComponentsToContainer() {
+        add(retourner);
         add(IconLabel);
         add(icon);
         add(IDLabel);
@@ -160,7 +164,6 @@ public class InscriptionPane extends JPanel {
         add(password);
         add(confirm_pass);
         add(confirm_password);
-        add(retourner);
         add(msglabel);
         add(reset);
         add(submit);
@@ -207,7 +210,7 @@ public class InscriptionPane extends JPanel {
 
     public void setStyle() {
 
-        for (int i = 0; i < this.getComponentCount() - 2; i++) {
+        for (int i = 1; i < this.getComponentCount() - 2; i++) {
             this.getComponent(i).setFont(Abstract.textFontG);
             this.getComponent(i).setForeground(Abstract.textColor);
             this.getComponent(i).setBackground(Abstract.appColor);

@@ -6,8 +6,7 @@ import gui.*;
 import model.Database;
 
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 
 public class MenuPane extends JPanel {
 
@@ -16,11 +15,12 @@ public class MenuPane extends JPanel {
   private JPanel buttons;
   JLabel ligne = Abstract.getDecoDragon();
   Database database;
+  private JButton sonBtn;
 
   public MenuPane(View view, Database data) {
 
     this.database = data;
-    this.setLayout(new GridBagLayout());
+    this.setLayout(null);
     this.setBackground(Abstract.appColor);
     this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
@@ -60,32 +60,50 @@ public class MenuPane extends JPanel {
     exit = Abstract.createbutton("Quitter");
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.dispose();
+        view.goToConnection();
       }
 
     });
+    this.sonBtn = new JButton();
     addButtons();
     addElements();
 
   }
 
   private void addElements() {
-    GridBagConstraints c = new GridBagConstraints();
-    c.gridx = 0;
-    c.gridy = 0;
-    this.add(title, c);
-    c.gridy++;
-    c.gridwidth = 2;
-    this.add(ligne, c);
-    c.insets = new Insets(100, 100, 10, 100);
-    c.gridy++;
-    c.gridwidth = 1;
-    this.add(buttons, c);
+    this.sonBtn.setBackground(Abstract.appColor);
+    this.sonBtn.setIcon(Abstract.iconSoundOff);
+    this.sonBtn.setBounds(Abstract.WIDTH - 60, 10, Abstract.iconSoundOn.getIconWidth() + 10,
+        Abstract.iconSoundOn.getIconHeight() + 10);
+    this.sonBtn.setFocusable(false);
+    sonBtn.addMouseListener(new MouseAdapter() {
+      public void mouseClicked(MouseEvent evt) {
+        View.soundBool = !View.soundBool;
+        if (!View.soundBool) {
+          sonBtn.setIcon(Abstract.iconSoundOff);
+        } else {
+          sonBtn.setIcon(Abstract.iconSoundOn);
+        }
+
+      }
+    });
+    this.sonBtn.setBorderPainted(false);
+    this.add(sonBtn);
+
+    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
+    this.add(title);
+
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+    this.add(ligne);
+
+    this.buttons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 40, 400, 400);
+    this.add(buttons);
   }
 
   private void addButtons() {
     GridBagConstraints c = new GridBagConstraints();
     c.insets = new Insets(0, 100, 20, 100);
+    c.fill = GridBagConstraints.HORIZONTAL;
     c.gridx = 0;
     c.gridy = 0;
     buttons.add(play, c);
@@ -95,6 +113,5 @@ public class MenuPane extends JPanel {
     buttons.add(editGraphe, c);
     c.gridy++;
     buttons.add(exit, c);
-
   }
 }

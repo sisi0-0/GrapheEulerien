@@ -37,37 +37,20 @@ public class JeuPane extends JPanel {
 
         // ------------------------bottomPart -------------------------
 
-        abandon = Abstract.createbuttonJeu("Abandon", "");// "src/main/resources/abandon.png"
-        // Image img = ImageIO.read(getClass().getResource("./Ressources/abandon.png"));
-        // Icon icon = new
-        // ImageIcon(getClass().getResource("./Ressources/abandon.png"));
-        // Icon icon = new
-        // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/abandon.png");
-        // abandon.setIcon(icon);
-
-        annuler = Abstract.createbuttonJeu("Annuler", "");
-        // Icon icon = new ImageIcon("./Ressources/pause.png");
-        // // new ImageIcon("../Ressources/pause.png");
-        // // new ImageIcon(getClass().getResource("logoo.png"));
-        // annuler.setIcon(icon);
+        annuler = Abstract.createbuttonJeu2("src/main/resources/annuler.png");
         annuler.addActionListener(e -> {
             System.out.println("annuler");
             court.annuler();
             repaint();
-            // dispose();
         });
 
-        recommencer = Abstract.createbuttonJeu("Recommencer", "");
-        // Icon icon = new ImageIcon("./Ressources/recommencer.png");
-        // recommencer.setIcon(icon);
+        recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
         recommencer.addActionListener(e -> {
             System.out.println("recommencer");
             court.recommencer();
             repaint();
         });
-        indice = Abstract.createbuttonJeu("Indice", "");
-        // Icon icon = new ImageIcon("./Ressources/indice.png");
-        // indice.setIcon(icon);
+        indice = Abstract.createbuttonJeu2("src/main/resources/indice.png");
 
         // ------------ panel GRAPHE------------
 
@@ -81,7 +64,7 @@ public class JeuPane extends JPanel {
                 JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
             }
         });
-
+        abandon = Abstract.createbuttonJeu2("src/main/resources/exit.png");
         abandon.addActionListener(e -> {
             System.out.println("abandon");
             view.goToMenu();
@@ -90,9 +73,10 @@ public class JeuPane extends JPanel {
 
         addElementsNav();
 
-        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - 170, court); // - 20 -
-                                                                               // (navBar.getPreferredSize().height * 2)
+        bottomBar = new JPanel();
         addElementsbottom();
+
+        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - navBar.getHeight() - bottomBar.getHeight(), court);
 
         addElements();
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
@@ -110,18 +94,10 @@ public class JeuPane extends JPanel {
 
     private void addElements() {
         this.setLayout(null);
-        GridBagConstraints c = new GridBagConstraints();
-        c.fill = GridBagConstraints.VERTICAL;
-        c.gridx = 0;
-        c.gridy = 0;
-        c.insets = new Insets(0, 0, 0, 0);
         this.add(navBar);
-        c.gridy++;
         this.add(grapheTmp);
         this.addMouseListener(grapheTmp);
         this.addMouseMotionListener(grapheTmp);
-
-        c.gridy++;
         this.add(bottomBar);
     }
 
@@ -137,7 +113,7 @@ public class JeuPane extends JPanel {
         this.navBar.add(nomP, c);
         c.gridx++;
         this.navBar.add(pointP, c);
-        JLabel deco = new JLabel("99");
+        JLabel deco = new JLabel("999");
         deco.setForeground(Abstract.textColor);
         deco.setFont(Abstract.textFontFantasy);
         // c.gridx++;
@@ -147,12 +123,12 @@ public class JeuPane extends JPanel {
     }
 
     private void addElementsbottom() {
-        bottomBar = new JPanel();
         bottomBar.setBackground(Abstract.appColor);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 120, Abstract.WIDTH, 120);
         this.bottomBar.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;
-        c.insets = new Insets(0, 40, 0, 40);
+        c.insets = new Insets(-40, 40, 0, 40);
         c.gridx = 0;
         c.gridy = 0;
         this.bottomBar.add(abandon, c);
@@ -162,7 +138,6 @@ public class JeuPane extends JPanel {
         this.bottomBar.add(recommencer, c);
         c.gridx++;
         this.bottomBar.add(indice, c);
-        this.bottomBar.setBounds(0, Abstract.HEIGHT - 100, Abstract.WIDTH, 80);
 
     }
 

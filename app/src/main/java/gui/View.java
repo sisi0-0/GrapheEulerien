@@ -11,6 +11,7 @@ public class View extends JFrame {
 
   private JPanel currentPane;
   private Database database;
+  public static boolean soundBool;
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
@@ -19,13 +20,8 @@ public class View extends JFrame {
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
-    // try {
-    // currentPane = (JPanel) new Jeu(this, 1, 5, false).getContentPane();
-    // } catch (Exception e) {
-    // currentPane = new Connexion(this, database);
-    // }
-    // currentPane = new Connexion(this, database);
-    currentPane = new MenuPane(this, database);
+    currentPane = new Connexion(this, database);
+    // currentPane = new MenuPane(this, database);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
 
@@ -104,7 +100,7 @@ public class View extends JFrame {
     // JOptionPane.ERROR_MESSAGE);
     // }
     remove(currentPane);
-    currentPane = new JeuPane(this, 1, 2, false, database);
+    currentPane = new JeuPane(this, 1, 5, false, database);
     add(currentPane);
     revalidate();
   }

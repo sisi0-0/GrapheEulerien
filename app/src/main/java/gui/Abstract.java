@@ -3,7 +3,6 @@ package gui;
 import java.awt.*;
 import java.io.File;
 
-import javax.imageio.ImageIO;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -36,6 +35,14 @@ public class Abstract {
     public static int titleSize = 90;
     public static int textSize = 30;
 
+    public static File fileSoundOn = new File("src/main/resources/sonOn.png");
+    public static Icon iconSoundOn = new ImageIcon(fileSoundOn.getAbsolutePath());
+
+    public static File fileSoundOff = new File("src/main/resources/sonOff.png");
+    public static Icon iconSoundOff = new ImageIcon(fileSoundOff.getAbsolutePath());
+
+    public static Icon iconRetour = new ImageIcon(new File("src/main/resources/retour.png").getAbsolutePath());
+
     // AncientModernTales-a7Po
     // TheWildBreathOfZelda-15Lv
     // OldSchoolAdventures-42j9
@@ -48,9 +55,6 @@ public class Abstract {
     // Gamingdice-Brz3 // des dés
     // Gamingdicestandard-8532
     // Pixelbroidery-0n0G
-    // Montserrat
-    // Playfair Display
-    // Proxima Nova //Roboto
 
     private static Font loadTitleFont() {
         try {
@@ -85,7 +89,6 @@ public class Abstract {
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AncientModernTales-a7Po.ttf"))
                     .deriveFont(30f);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            System.out.println("FOOOOOOOOONT");
             // register the font
             ge.registerFont(customFont);
             return customFont;
@@ -176,17 +179,24 @@ public class Abstract {
         }
     }
 
+    public static JLabel getDecoDragon() {
+        JLabel text = new JLabel("II  II  II  II ");
+        text.setFont(textFontFantasy);
+        text.setForeground(new Color(253, 240, 213));
+        return text;
+    }
+
     public static JButton createbutton(String text) {
         JButton btn = new JButton(text);
         btn.setForeground(Abstract.textColor);
         btn.setFont(Abstract.textFontG);
-        btn.setBackground(Abstract.btnColor);// new Color(238, 238, 238)
+        btn.setBackground(Abstract.btnColor);
         btn.setHorizontalAlignment(JButton.CENTER);
         btn.setBorder(new RoundedBorder(20));
         btn.setPreferredSize(new Dimension(350, 60));
         btn.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent evt) {
-                btn.setBackground(new Color(0, 8, 20));
+                btn.setBackground(appColor);
             }
 
             public void mouseExited(MouseEvent evt) {
@@ -199,11 +209,7 @@ public class Abstract {
     public static JButton createbuttonJeu(String text, String url) {
         JButton btn = new JButton(text);
         btn.setForeground(Abstract.textColor);
-        // btn.setFont(Abstract.textFontpix);
         btn.setHorizontalAlignment(JButton.CENTER);
-        // Image img = ImageIO.read(getClass().getResource(url));
-        // Icon icon = new
-        // ImageIcon(getClass().getResource("./Ressources/abandon.png"));
         if (url != "") {
             System.out.println("urlllll ");
             Icon icon = new ImageIcon(url);
@@ -225,11 +231,9 @@ public class Abstract {
         return btn;
     }
 
-    public static JLabel getDecoDragon() {
-        JLabel text = new JLabel("II  II  II  II ");
-        text.setFont(textFontFantasy);
-        text.setForeground(new Color(253, 240, 213));
-        return text;
+    public static JButton createbuttonJeu2(String url) {
+        JButton btn = new CircleButton(url);
+        return btn;
     }
 
     static class RoundedBorder implements Border {
@@ -250,6 +254,43 @@ public class Abstract {
         public void paintBorder(Component c, Graphics g, int x, int y,
                 int width, int height) {
             g.drawRoundRect(x, y, width - 1, height - 1, r, r);
+        }
+    }
+
+    private static class CircleButton extends JButton {
+        Color btnC;
+
+        public CircleButton(String url) {
+            File file = new File(url);
+            setIcon(new ImageIcon(file.getAbsolutePath()));
+            setFocusable(false);
+            btnC = appColor;
+
+            Dimension size = getPreferredSize();
+            size.width = size.height = Math.max(size.width, size.height);
+            setPreferredSize(size);
+
+            setContentAreaFilled(false);
+            this.addMouseListener(new MouseAdapter() {
+                public void mouseEntered(MouseEvent evt) {
+                    btnC = btnColor;
+                }
+
+                public void mouseExited(MouseEvent evt) {
+                    btnC = appColor;
+                }
+            });
+        }
+
+        protected void paintComponent(Graphics g) {
+            g.setColor(btnC);
+            g.fillOval(0, 0, getSize().width - 1, getSize().height - 1);
+            super.paintComponent(g);
+        }
+
+        protected void paintBorder(Graphics g) {
+            g.setColor(textColor);
+            g.drawOval(0, 0, getSize().width - 1, getSize().height - 1);
         }
     }
 }

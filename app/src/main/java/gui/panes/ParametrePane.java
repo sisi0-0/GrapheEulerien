@@ -8,88 +8,94 @@ import java.awt.event.ActionListener;
 import java.awt.*;
 
 public class ParametrePane extends JPanel {
-    JLabel Title = new JLabel("Parametre ");
-    JButton retourner = Abstract.createbutton("retourner");
-    JButton son = Abstract.createbutton("SON");
-    JButton indefini = Abstract.createbutton("A voir");
-    JButton infoButton = Abstract.createbutton("Info");
+    JLabel title = new JLabel("Parametre ");
+    JLabel ligne = Abstract.getDecoDragon();
+    JButton retourner, son, indefini, infoButton;
     View view;
     Database database;
-    private JPanel buttons;
-    // int TextHeight = 60;
-    // int TextWight = 300;
-    // int vgap = 100;
-    // int hgap = 50;
+    private JPanel boutons;
 
     public ParametrePane(View view, Database data) {
         this.view = view;
         database = data;
-        this.setLayout(new GridBagLayout());
+        this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+        this.retourner = new JButton("retourner");
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 view.goToMenu();
             }
         });
+
+        title.setFont(Abstract.titleFont1);
+        title.setForeground(Abstract.titleColor);
+        title.setHorizontalAlignment(JLabel.CENTER);
+
+        this.son = Abstract.createbutton("SON");
+        this.son.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                View.soundBool = !View.soundBool;
+            }
+        });
+
+        indefini = Abstract.createbutton("A voir");
+        indefini.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("indefini");
+            }
+        });
+
+        infoButton = Abstract.createbutton("Information");
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 view.gotoInfoPane();
             }
         });
 
-        buttons = new JPanel();
-        buttons.setBackground(Abstract.appColor);
-        buttons.setLayout(new GridBagLayout());
+        boutons = new JPanel();
 
-        addButtons();
         setStyle();
         addElements();
 
     }
 
-    public void setStyle() {
-        Title.setFont(Abstract.titleFont1);
-        Title.setForeground(Abstract.titleColor);
-        Title.setHorizontalAlignment(JLabel.CENTER);
-        // retourner.setBounds(10 + hgap, 11, TextWight, TextHeight);
-        // Title.setBounds(198 + hgap, 25 + vgap, TextWight + 200, TextHeight);
-        // son.setBounds(268 + hgap, 172 + vgap, TextWight, TextHeight);
-        // indefini.setBounds(268 + hgap, 285 + vgap, TextWight, TextHeight);
-        // infoButton.setBounds(268 + hgap, 395 + vgap, TextWight, TextHeight);
+    private void setStyle() {
+        retourner.setIcon(Abstract.iconRetour);
+        retourner.setBackground(Abstract.appColor);
+        retourner.setBorderPainted(false);
+        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
+        this.retourner.setFocusable(false);
+
+        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+        this.add(ligne);
+
+        boutons.setBackground(Abstract.appColor);
+        boutons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 40, 400, 400);
 
     }
 
     private void addButtons() {
+        boutons.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(0, 100, 20, 100);
+        c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0;
         c.gridy = 0;
-        buttons.add(son, c);
+        boutons.add(son, c);
         c.gridy++;
-        buttons.add(indefini, c);
+        boutons.add(indefini, c);
         c.gridy++;
-        buttons.add(infoButton, c);
+        boutons.add(infoButton, c);
     }
 
     private void addElements() {
-        GridBagConstraints c = new GridBagConstraints();
-        // c.insets = new Insets(0, 0, 10, 0);
-        c.gridx = 0;
-        c.gridy = 0;
-        this.add(retourner, c);
-        c.gridy++;
-        c.insets = new Insets(100, 100, 10, 100);
-        c.gridx++;
-        c.gridwidth = 2;
-        this.add(Title, c);
-        c.gridy++;
-        c.gridx--;
-        c.gridwidth = 1;
-        this.add(buttons, c);
-        c.gridx++;
-        this.add(new JLabel("    "), c);
+        addButtons();
+        this.add(retourner);
+        this.add(title);
+        this.add(boutons);
     }
 
 }
