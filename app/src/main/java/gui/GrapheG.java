@@ -37,7 +37,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         System.out.println(court.getGraphe().toString());
         System.out.println("est eulerian " + court.getGraphe().isEulirian());
         // --------grapheG -----------------------
-        this.setPreferredSize(new Dimension(width, height));
+        this.setBounds(0, 80, width, height);
         this.setLayout(null);
         this.setBackground(Color.white);
 
@@ -60,7 +60,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         }
 
         /// charger l'image du pointeur
-        File f = new File("src/main/resources/gui/finger.jpg");
+        File f = new File("src/main/resources/finger.jpg");
         finger = new ImageIcon(f.getAbsolutePath()).getImage();
         timer = new Timer(20, this); // Timer(int delay,ActionListener actionlistener);
 
@@ -98,10 +98,8 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         for (int i = 0; i < sommets.size(); i++) {
             for (int j = i + 1; j < sommets.size(); j++) {
                 if (court.getGraphe().checkArrete(i, j)) {
-                    System.out.println("iddd");
                     if (court.isRoadToken(i, j)) {
                         gr.setColor(Color.RED);
-                        System.out.println("reed");
                         gr.setStroke(new BasicStroke(4));
                     } else {
                         gr.setColor(Color.LIGHT_GRAY);
@@ -141,9 +139,9 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         int y = e.getY();
         System.out.println("x:" + x + " y : " + y);
         for (SommetG s : sommets) {
-            System.out.println("SSid == " + s.getId() + " x " + s.getX() + " Sy : " + s.getY());
-            if (x >= (s.getX()) && x <= (s.getX()) + 25 && y >= (s.getY() + 79)
-                    && y <= (s.getY() + 79) + 25) {
+            System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " + s.getY());
+            if (x >= (s.getX()) && x <= (s.getX()) + 25 && y >= (s.getY() + 80)
+                    && y <= (s.getY() + 80) + 25) {
                 System.out.println("sommet " + s.getId());
                 if (court.updateSommet(s.getId())) {
                     repaint();
@@ -165,15 +163,6 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
     @Override
     public void mouseDragged(MouseEvent e) {
-        // for (SommetG s : sommets) {
-        // if (e.getX() >= s.getX() && e.getX() <= s.getX() + 10
-        // && e.getY() >= s.getY() && e.getY() <= s.getY() + 10) {
-        // arrivee = s;
-        // if (arrivee != null)
-        // System.out.println("arrivv");
-        // break;
-        // }
-        // }
     }
 
     @Override

@@ -114,7 +114,7 @@ public class InscriptionPane extends JPanel {
 
     }
 
-    public void setSizeAndLocation() {
+    private void setSizeAndLocation() {
         // retourner.setLocation(10, 11);
         retourner.setBounds(10, 11, TextWight, TextHeight);
         // icon.setLocation(352 + hgap, 11 + vgap);
@@ -149,7 +149,7 @@ public class InscriptionPane extends JPanel {
 
     }
 
-    public void addComponentsToContainer() {
+    private void addComponentsToContainer() {
         add(IconLabel);
         add(icon);
         add(IDLabel);

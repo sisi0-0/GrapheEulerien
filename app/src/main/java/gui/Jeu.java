@@ -32,7 +32,8 @@ public class Jeu extends JFrame {
 
         // ----------------------Container pane------------------
         this.panel = new JPanel();
-        // this.panel.setBackground(Abstract.appColor);
+        this.panel.setLayout(null);
+        this.panel.setBackground(Color.RED);
 
         // -----------------navbar ---------------------
 
@@ -108,7 +109,9 @@ public class Jeu extends JFrame {
 
         addElementsNav();
 
-        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - 20 - (navBar.getPreferredSize().height * 2), court);
+        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - 170, court); // - 20 -
+                                                                               // (navBar.getPreferredSize().height * 2)
+        // grapheTmp.setLocation(0, 80);
         addElementsbottom();
 
         addElements();
@@ -126,27 +129,31 @@ public class Jeu extends JFrame {
     }
 
     private void addElements() {
-        this.panel.setLayout(new GridBagLayout());
+        // this.panel.setLayout(new GridBagLayout());
+        this.panel.setLayout(null);
         // this.panel.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.VERTICAL;
         c.gridx = 0;
         c.gridy = 0;
         c.insets = new Insets(0, 0, 0, 0);
-        this.panel.add(navBar, c);
+        // this.panel.add(navBar, c);
+        this.panel.add(navBar);
         c.gridy++;
-        this.panel.add(grapheTmp, c);
+        // this.panel.add(grapheTmp, c);
+        this.panel.add(grapheTmp);
         this.panel.addMouseListener(grapheTmp);
         this.panel.addMouseMotionListener(grapheTmp);
 
         c.gridy++;
-        this.panel.add(bottomBar, c);
+        // this.panel.add(bottomBar, c);
+        this.panel.add(bottomBar);
         this.setContentPane(panel);
     }
 
     private void addElementsNav() {
         navBar = new JPanel();
-        navBar.setPreferredSize(new Dimension(Abstract.WIDTH, 80));
+        // navBar.setPreferredSize(new Dimension(Abstract.WIDTH, 80));
         navBar.setBackground(Abstract.appColor);
         this.navBar.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
@@ -163,11 +170,12 @@ public class Jeu extends JFrame {
         // c.gridx++;
         c.insets = new Insets(0, 160, 0, 0);
         this.navBar.add(deco, c);
+        this.navBar.setBounds(0, 0, Abstract.WIDTH, 80);
     }
 
     private void addElementsbottom() {
         bottomBar = new JPanel();
-        bottomBar.setPreferredSize(new Dimension(Abstract.WIDTH, 80));
+        // bottomBar.setPreferredSize(new Dimension(Abstract.WIDTH, 80));
         bottomBar.setBackground(Abstract.appColor);
         this.bottomBar.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
@@ -182,6 +190,9 @@ public class Jeu extends JFrame {
         this.bottomBar.add(recommencer, c);
         c.gridx++;
         this.bottomBar.add(indice, c);
+
+        // this.setLocation(0, Abstract.HEIGHT - 80);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 100, Abstract.WIDTH, 80);
 
     }
 
