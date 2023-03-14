@@ -4,133 +4,138 @@ package gui.panes;
 import gui.*;
 import model.*;
 import javax.swing.*;
+import javax.swing.border.*;
 
-import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.*;
+import java.awt.event.*;
 
+public class Connexion extends JPanel {
 
-public class Connexion extends JPanel  {
-
-    final int HEIGHT=800;
-    final int WEIGHT=1000;
-    JLabel userLabel = new JLabel("USERNAME");
-    JLabel passwordLabel = new JLabel("PASSWORD");
+    JLabel userLabel = new JLabel("PSEUDO :");
+    JLabel passwordLabel = new JLabel("mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();
-    JButton loginButton = new JButton("LOGIN");
-    JButton resetButton = new JButton("RESET");
-    JButton inscriButton=new JButton("Sign Up");
-    JCheckBox showPassword = new JCheckBox("Show Password");
+    JButton loginButton = Abstract.createbutton("enter");
+    JButton resetButton = Abstract.createbutton("RESET");
+    JButton inscriButton = Abstract.createbutton("Nouveau?");
+    JCheckBox showPassword = new JCheckBox("afficher");
 
-    JLabel messagLabel=new JLabel();
-    JButton confirmeButton=new JButton("CONFIRMER");
-    
+    JLabel ligne = Abstract.getDecoDragon();
     Database database;
     View view;
-    JFrame erreurJFrame=new JFrame();
 
+    JPanel panel = new JPanel();
+    int TextHeight = 60;
+    int TextWight = 300;
 
+    public Connexion(View view, Database data) {
 
-    public Connexion(View view) {
-       
-        database=new Database();
-        this.view=view;
-        
+        this.view = view;
+        this.database = data;
 
-        loginButton.addActionListener(new ActionListener(){
-            public void actionPerformed(ActionEvent e){
+        loginButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
                 System.out.println(userTextField.getText());
-                String password="";
-                for(char i:passwordField.getPassword()){
-                    password+=i;
+                String password = "";
+                for (char i : passwordField.getPassword()) {
+                    password += i;
                 }
                 System.out.println(password);
-                login(userTextField.getText(),password);
+                try {
+                    login(userTextField.getText(), password);
+                } catch (FontFormatException e1) {
+                    e1.printStackTrace();
+                }
             }
         });
-        confirmeButton.addActionListener(new ActionListener(){
-            public void actionPerformed(ActionEvent e){
-               erreurJFrame.dispose();
-            }
-        });
-        inscriButton.addActionListener(new ActionListener(){
-            public void actionPerformed(ActionEvent e){
+
+        inscriButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
                 view.goToInscription();
             }
         });
-        
-       this.setLayout(null);
-        setLocationAndSize();
+        this.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+        this.add(panel);
+        this.setBackground(Abstract.appColor);
+        panel.setLayout(new GridBagLayout());
+        panel.setBackground(Abstract.appColor);
+        panel.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.RAISED, Color.black, Color.white), "Connexion",
+                TitledBorder.LEADING, TitledBorder.TOP, Abstract.titleFont1, Abstract.titleColor));
+
         addComponentsToContainer();
-        
+        this.setStyle();
 
     }
 
+    public void addComponentsToContainer() {
+        GridBagConstraints c = new GridBagConstraints();
+        c.gridx = 0;
+        c.gridy = 0;
+        c.gridwidth = 2;
+        panel.add(ligne, c);
+        c.insets = new Insets(10, 10, 15, 10);
+        c.gridwidth = 1;
+        c.gridy++;
+        panel.add(userLabel, c);
 
-    public void setLocationAndSize() {
-        userLabel.setBounds(50, 150, 100, 30);
-        passwordLabel.setBounds(50, 220, 100, 30);
-        userTextField.setBounds(150, 150, 150, 30);
-        passwordField.setBounds(150, 220, 150, 30);
-        showPassword.setBounds(150, 250, 150, 30);
-        loginButton.setBounds(50, 300, 100, 30);
-        resetButton.setBounds(200, 300, 100, 30);
-    
-        inscriButton.setBounds(100,350,100,30);
+        c.gridx = 1;
+        panel.add(userTextField, c);
 
+        c.gridx = 0;
+        c.gridy++;
+        panel.add(passwordLabel, c);
 
-        messagLabel.setBounds(0,0,200,100);
-        confirmeButton.setBounds(0,100,100,30);
-    
+        c.gridx = 1;
+        panel.add(passwordField, c);
+
+        c.gridx = 1;
+        c.gridy++;
+        panel.add(showPassword, c);
+
+        c.gridx = 0;
+        c.gridy++;
+        panel.add(inscriButton, c);
+
+        c.gridx++;
+        panel.add(resetButton, c);
+
+        c.gridx = 0;
+        c.gridy++;
+        c.fill = GridBagConstraints.HORIZONTAL;
+        c.gridwidth = 2;
+        panel.add(loginButton, c);
 
     }
 
-    public void addComponentsToContainer(){
-        add(userLabel);
-        add(passwordLabel);
-        add(userTextField);
-        add(passwordField);
-        add(showPassword);
-        add(loginButton);
-        add(resetButton);
-        add(inscriButton);
-       
-    }
-   
+    public void setStyle() {
+        for (int i = 1; i < panel.getComponentCount() - 3; i++) {
+            panel.getComponent(i).setFont(Abstract.textFontG);
+            panel.getComponent(i).setForeground(Abstract.textColor);
+            panel.getComponent(i).setBackground(Abstract.appColor);
+            panel.getComponent(i).setPreferredSize(new Dimension(350, 60));
+        }
 
-    public void addComponentToErreurJframe(){
-        erreurJFrame.getContentPane().setLayout(null);
-        erreurJFrame.getContentPane().add(messagLabel);
-        erreurJFrame.getContentPane().add(confirmeButton);
-        
     }
 
-    public void setMessageErreur(String msg){
-        messagLabel.setText(msg);
-        messagLabel.setFont(new Font("Serif",Font.BOLD,20));
+    public void setMessageErreur(String msg) {
+        JOptionPane.showMessageDialog(view, msg, "ERREUR", JOptionPane.ERROR_MESSAGE);
     }
 
-    public void login (String userID,String password){
-        String msg=database.Login(userID, password);
-        if(msg.length()==0){
-            view.goToMenu(database);
-        }else{    
+    public void login(String userID, String password) throws FontFormatException {
+        String msg = database.Login(userID, password);
+        if (msg.length() == 0) {
+            view.goToMenu();
+        } else {
             reset();
-            addComponentToErreurJframe();
             setMessageErreur(msg);
-            erreurJFrame.setAlwaysOnTop(true);
-            erreurJFrame.setVisible(true);
-            erreurJFrame.setSize(500, 500);
-            
-            
         }
     }
-    public void reset(){
+
+    public void reset() {
         userTextField.setText("");
         passwordField.setText("");
     }
-    
 
 }
-

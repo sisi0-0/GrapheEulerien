@@ -1,6 +1,6 @@
 package gui;
 
-import java.awt.EventQueue;
+import java.awt.*;
 
 public class GuiHandler {
   private View window;
@@ -16,6 +16,9 @@ public class GuiHandler {
             window = new View(gh);
             window.setVisible(true);
             window.pack();
+            Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
+            window.setLocation(dim.width / 2 - window.getSize().width / 2,
+                dim.height / 2 - window.getSize().height / 2 - 50);
           }
         });
   }

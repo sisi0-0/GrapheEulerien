@@ -2,112 +2,116 @@ package gui.panes;
 
 import javax.swing.*;
 
-
 import gui.*;
 import model.Database;
 
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 
 public class MenuPane extends JPanel {
 
   private JLabel title;
   private JButton play, settings, exit, editGraphe;
-  private Font titleFont, buttonFont;
+  private JPanel buttons;
+  JLabel ligne = Abstract.getDecoDragon();
   Database database;
+  private JButton sonBtn;
 
-  public MenuPane(View view,Database data) {
+  public MenuPane(View view, Database data) {
 
-    this.database=data;
-    // var layout = new GridLayout(3, 0);
-    // layout.setHgap(1000);
-    // layout.setVgap(150);
-    // setLayout(layout);
-    this.setLayout(new GridBagLayout());
-    GridBagConstraints c = new GridBagConstraints();
-    this.setBackground(new Color(68, 60, 104));
-    // c.fill = GridBagConstraints.VERTICAL;
-    c.insets = new Insets(10, 100, 100, 100);
+    this.database = data;
+    this.setLayout(null);
+    this.setBackground(Abstract.appColor);
+    this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-    titleFont = new Font("Courier", Font.BOLD, 70);
-    buttonFont = new Font("Courier", Font.BOLD, 27);
-
-    title = new JLabel("Menu");
+    title = new JLabel("MENU ");
     title.setHorizontalAlignment(JLabel.CENTER);
-    title.setFont(titleFont);
-    title.setForeground(Color.white);
-    c.gridx = 0;
-    c.gridy = 0;
-    this.add(title, c);
+    title.setFont(Abstract.titleFont1);
+    title.setForeground(Abstract.titleColor);
 
-    JPanel buttons = new JPanel();
-    buttons.setBackground(new Color(68, 60, 104));
+    buttons = new JPanel();
+    buttons.setBackground(Abstract.appColor);
     buttons.setLayout(new GridBagLayout());
-    c.gridy++;
-    this.add(buttons, c);
 
-    c = new GridBagConstraints();
-    // c.fill = GridBagConstraints.VERTICAL;
-    c.insets = new Insets(0, 100, 20, 100);
-    // buttons.add(new JLabel());
-
-    play = new JButton("Jouer");
-    play.setFont(buttonFont);
-    play.setBackground(new Color(238, 238, 238));
-    play.setHorizontalAlignment(JButton.CENTER);
-    play.setPreferredSize(new Dimension(300, 60));
+    play = Abstract.createbutton("JOUER");
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.goToGame();
       }
 
     });
-    c.gridy++;
-    buttons.add(play, c);
 
-    settings = new JButton("Parametres");
-    settings.setBackground(new Color(238, 238, 238));
-    settings.setFont(buttonFont);
-    settings.setHorizontalAlignment(JButton.CENTER);
-    settings.setPreferredSize(new Dimension(300, 60));
+    settings = Abstract.createbutton("Parametres");
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.gotoParametrePane(data);
+        view.gotoParametrePane();
       }
 
     });
-    c.gridy++;
-    buttons.add(settings, c);
 
-    editGraphe = new JButton("Editer un graphe");
-    editGraphe.setBackground(new Color(238, 238, 238));
-    editGraphe.setFont(buttonFont);
-    editGraphe.setHorizontalAlignment(JButton.CENTER);
-    editGraphe.setPreferredSize(new Dimension(300, 60));
+    editGraphe = Abstract.createbutton("EDITER GRAPHE");
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.goToEditGraphe();
       }
 
     });
-    c.gridy++;
-    buttons.add(editGraphe, c);
 
-    exit = new JButton("Quitter");
-    exit.setBackground(new Color(238, 238, 238));
-    exit.setFont(buttonFont);
-    exit.setHorizontalAlignment(JButton.CENTER);
-    exit.setPreferredSize(new Dimension(300, 60));
+    exit = Abstract.createbutton("Quitter");
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.dispose();
+        view.goToConnection();
       }
 
     });
+    this.sonBtn = new JButton();
+    addButtons();
+    addElements();
+
+  }
+
+  private void addElements() {
+    this.sonBtn.setBackground(Abstract.appColor);
+    this.sonBtn.setIcon(Abstract.iconSoundOff);
+    this.sonBtn.setBounds(Abstract.WIDTH - 60, 10, Abstract.iconSoundOn.getIconWidth() + 10,
+        Abstract.iconSoundOn.getIconHeight() + 10);
+    this.sonBtn.setFocusable(false);
+    sonBtn.addMouseListener(new MouseAdapter() {
+      public void mouseClicked(MouseEvent evt) {
+        View.soundBool = !View.soundBool;
+        if (!View.soundBool) {
+          sonBtn.setIcon(Abstract.iconSoundOff);
+        } else {
+          sonBtn.setIcon(Abstract.iconSoundOn);
+        }
+
+      }
+    });
+    this.sonBtn.setBorderPainted(false);
+    this.add(sonBtn);
+
+    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
+    this.add(title);
+
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+    this.add(ligne);
+
+    this.buttons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 40, 400, 400);
+    this.add(buttons);
+  }
+
+  private void addButtons() {
+    GridBagConstraints c = new GridBagConstraints();
+    c.insets = new Insets(0, 100, 20, 100);
+    c.fill = GridBagConstraints.HORIZONTAL;
+    c.gridx = 0;
+    c.gridy = 0;
+    buttons.add(play, c);
+    c.gridy++;
+    buttons.add(settings, c);
+    c.gridy++;
+    buttons.add(editGraphe, c);
     c.gridy++;
     buttons.add(exit, c);
-
-    // add(buttons);
   }
 }

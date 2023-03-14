@@ -1,4 +1,5 @@
 package gui.panes;
+
 import gui.*;
 import model.*;
 import javax.swing.*;
@@ -12,60 +13,76 @@ import java.util.HashMap;
 import javax.swing.border.TitledBorder;
 import javax.swing.border.EtchedBorder;
 
-public class InfoPane  extends JPanel {
-    JButton retourner = new JButton("retourner");
+public class InfoPane extends JPanel {
+    JButton retourner;
     JLabel Title = new JLabel("Info du Joueur");
     JPanel panel = new JPanel();
     JLabel img = new JLabel("Photo");
     JLabel idlabel = new JLabel("ID :");
-    JLabel pseudolabel = new JLabel("Peudo : ");
+    JLabel pseudolabel = new JLabel("Pseudo : ");
     JLabel niveaulabel = new JLabel("Niveau :");
     JLabel bonuslabel = new JLabel("Bonus :");
     JLabel niveau_actuelle = new JLabel("New label");
     JLabel nbr_indice = new JLabel("New label");
     JLabel ID = new JLabel("New label");
     JLabel pseudo = new JLabel("New label");
+    int TextHeight = 60;
+    int TextWight = 300;
+    int vgap = 50;
+    int hgap = 50;
 
-    public InfoPane(View view , Database data){
-        HashMap<String,String> userinfo=data.getUserInfo();
+    public InfoPane(View view, Database data) {
+        HashMap<String, String> userinfo = data.getUserInfo();
         ID.setText(userinfo.get("id"));
         pseudo.setText(userinfo.get("pseudo"));
         nbr_indice.setText(userinfo.get("nbr_indice"));
         niveau_actuelle.setText(userinfo.get("niveau_actuelle"));
         System.out.println(userinfo.get("img"));
         img.setText("");
-        String path="./app/src/main/Ressources/"+userinfo.get("img");
-        img.setIcon(new ImageIcon(path));
-        
+        File f = new File("src/main/resources/" + userinfo.get("img"));
+        img.setIcon(new ImageIcon(f.getAbsolutePath()));
         this.setLayout(null);
         this.setLocationAndSize();
         this.addComponentsToContainer();
-        this.setTextFont();
-        retourner.addActionListener(new ActionListener(){
-            public void actionPerformed(ActionEvent e){
-               view.gotoParametrePane(data);
+
+        retourner = new JButton();
+        retourner.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                view.gotoParametrePane();
             }
         });
-        
-    }
-    public void setLocationAndSize() {
-        retourner.setBounds(10, 11, 78, 34);
-        Title.setBounds(239, 29, 277, 89);
-        panel.setBorder(new TitledBorder(new EtchedBorder(EtchedBorder.LOWERED, new Color(255, 255, 255), new Color(160, 160, 160)), "Icon", TitledBorder.LEADING, TitledBorder.TOP, null, new Color(0, 0, 0)));
-		panel.setBounds(46, 111, 217, 180);
-        panel.add(img);
-        img.setBounds(6, 16, 205, 158);
-        idlabel.setBounds(320, 143, 104, 41);
-        pseudolabel.setBounds(320, 227, 141, 41);
-        niveaulabel.setBounds(97, 333, 70, 34);
-        bonuslabel.setBounds(97, 404, 70, 34);
-        niveau_actuelle.setBounds(320, 333, 78, 41);
-        nbr_indice.setBounds(320, 401, 78, 40);
-        ID.setBounds(467, 143, 104, 41);
-        pseudo.setBounds(467, 227, 124, 47);
+        this.setBackground(Abstract.appColor);
+        this.setStyle();
 
     }
-    public void addComponentsToContainer(){
+
+    public void setLocationAndSize() {
+        retourner.setIcon(Abstract.iconRetour);
+        retourner.setBackground(Abstract.appColor);
+        retourner.setBorderPainted(false);
+        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
+        this.retourner.setFocusable(false);
+        Title.setBounds(200, 50 + vgap, TextWight + 400, TextHeight);
+        vgap += 50;
+
+        panel.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.RAISED, Color.BLACK, Abstract.appColor), "Icon",
+                TitledBorder.LEADING, TitledBorder.TOP, Abstract.titleFont1, Abstract.titleColor));
+        panel.setBounds(46, 150 + vgap, 300, 300);
+        panel.add(img);
+
+        idlabel.setBounds(320 + hgap, 143 + vgap, TextWight, TextHeight);
+        pseudolabel.setBounds(320 + hgap, 227 + vgap, TextWight, TextHeight);
+        niveaulabel.setBounds(320 + hgap, 310 + vgap, TextWight, TextHeight);
+        bonuslabel.setBounds(320 + hgap, 394 + vgap, TextWight, TextHeight);
+        niveau_actuelle.setBounds(467 + hgap, 310 + vgap, TextWight, TextHeight);
+        nbr_indice.setBounds(467 + hgap, 394 + vgap, TextWight, TextHeight);
+        ID.setBounds(467 + hgap, 143 + vgap, TextWight, TextHeight);
+        pseudo.setBounds(467 + hgap, 227 + vgap, TextWight, TextHeight);
+
+    }
+
+    public void addComponentsToContainer() {
         add(retourner);
         add(Title);
         add(panel);
@@ -78,22 +95,18 @@ public class InfoPane  extends JPanel {
         add(ID);
         add(pseudo);
     }
-    public void setTextFont(){
+
+    public void setStyle() {
+
+        for (int i = 1; i < this.getComponentCount(); i++) {
+            this.getComponent(i).setFont(Abstract.textFont1);
+            this.getComponent(i).setForeground(Abstract.textColor);
+            this.getComponent(i).setBackground(Abstract.appColor);
+            // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
+        }
         Title.setHorizontalAlignment(SwingConstants.CENTER);
-		Title.setFont(new Font("STHupo", Font.ITALIC, 38));
+        Title.setFont(Abstract.titleFont1);
 
     }
 
-
-
-
-
-
-
-
-
-
-
-
-    
 }

@@ -66,8 +66,8 @@ public class EditGraphe extends JFrame {
         sommets = new LinkedList<>();
         matrix = new int[nbSommets][nbSommets];
         this.nbSommets = nbSommets;
-        // this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        // this.setTitle("GAME");
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setTitle("GAME");
         this.setMinimumSize(new Dimension(width, height));
 
         this.grapheTmp = new JPanel() {
