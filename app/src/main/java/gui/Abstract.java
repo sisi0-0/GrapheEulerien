@@ -189,9 +189,9 @@ public class Abstract {
     }
 
     public static JLabel getDecoDragon() {
-        JLabel text = new JLabel("II  II  II  II ");
+        JLabel text = new JLabel("ML  ML  ML  ML ");
         text.setFont(textFontFantasy);
-        text.setForeground(new Color(253, 240, 213));
+        text.setForeground(Color.WHITE);
         return text;
     }
 
