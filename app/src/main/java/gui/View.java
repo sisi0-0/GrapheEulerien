@@ -20,8 +20,8 @@ public class View extends JFrame {
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
-    // currentPane = new Connexion(this, database);
-    currentPane = new MenuPane(this, database);
+    currentPane = new Connexion(this, database);
+    // currentPane = new MenuPane(this, database);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
 
