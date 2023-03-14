@@ -24,6 +24,17 @@ public class CourtHamilton {
         this.plays = new LinkedList<>();
     }
 
+    public CourtHamilton(int lvl) {
+      this.player = new Player();
+      this.player.setScore(100);
+      currentLevel = lvl;
+      this.graphe = new GrapheHamiltonien(currentLevel);
+      this.matriceAretes = new boolean[graphe.getNbSommets()][graphe.getNbSommets()];
+      this.depart = -1;
+      this.sauv = new LinkedList<>();
+      this.plays = new LinkedList<>();
+  }
+
     public boolean endGame() {
         return wordsGuessed == graphe.getNumberOfWordsToGuess();
     }
@@ -131,6 +142,10 @@ public class CourtHamilton {
 
     public LinkedList<SommetHamiltonien> getPlays() {
       return plays;
+    }
+
+    public void incrementLevel() {
+      this.currentLevel++;
     }
 
 

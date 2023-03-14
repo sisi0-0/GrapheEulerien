@@ -146,4 +146,20 @@ public class GrapheHamiltonienGUI extends JPanel implements MouseInputListener {
     public void mouseMoved(MouseEvent arg0) {
     }
 
+    public void setCourt(CourtHamilton court) {
+      this.court = court;
+      removeAll();
+      this.sommets = new LinkedList<>();
+        int[][] coords = court.getGraphe().getSommetsCoordinates();
+        for (int i = 0; i < court.getGraphe().getNbSommets(); i++) {
+            SommetHamiltonGUI s = new SommetHamiltonGUI(court.getGraphe().getSommetAt(i).getLettre(), coords[i][0], coords[i][1], i);
+            sommets.add(s);
+            this.add(s);
+            repaint();
+        }
+
+        revalidate();
+        repaint();
+    }
+
 }

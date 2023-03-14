@@ -18,9 +18,9 @@ public class JeuHamiltonien extends JFrame {
     private CourtHamilton court;
     private JLabel nomP, pointP;
     private JButton abandon, valider, recommencer;
+    private int level = 1;
 
     public JeuHamiltonien(View view, int width, int height) throws IOException {
-
         this.court = new CourtHamilton(); // init court
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setTitle("GAME");
@@ -56,6 +56,8 @@ public class JeuHamiltonien extends JFrame {
         c.gridx++;
         this.navBar.add(pointP, c);
 
+
+        GrapheHamiltonienGUI grapheTmp = new GrapheHamiltonienGUI(width, height - 20 - (navBar.getPreferredSize().height * 2), court);
         // ------------------------bottomPart -------------------------
         c.insets = new Insets(0, 40, 0, 40);
         bottomBar = new JPanel();
@@ -93,10 +95,14 @@ public class JeuHamiltonien extends JFrame {
             court.newStart();
             repaint();
             if (court.endGame()) {
-              repaint();
               JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-              JeuHamiltonien.this.dispose();
-              view.setVisible(true);
+              // JeuHamiltonien.this.dispose();
+              // view.setVisible(true);
+              level++;
+              CourtHamilton nextLevel = new CourtHamilton(level);
+              this.court = nextLevel;
+              grapheTmp.setCourt(nextLevel);
+              repaint();
             }
         });
         c.gridx++;
@@ -111,12 +117,12 @@ public class JeuHamiltonien extends JFrame {
             System.out.println("recommencer");
             court.recommencer();
             repaint();
+            revalidate();
         });
         c.gridx++;
         this.bottomBar.add(recommencer, c);
 
         // ------------ un panel tomporaire ------------
-        GrapheHamiltonienGUI grapheTmp = new GrapheHamiltonienGUI(width, height - 20 - (navBar.getPreferredSize().height * 2), court);
         this.addMouseListener(grapheTmp);
         this.addMouseMotionListener(grapheTmp);
 

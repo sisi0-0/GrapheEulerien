@@ -26,10 +26,11 @@ public class GrapheHamiltonien {
         try (BufferedReader bufReader = new BufferedReader(new FileReader(path))) {
           String line = bufReader.readLine(); // la premiere ligne est le nb de sommets
           nbSommets = Integer.parseInt(line);
+          System.out.println(nbSommets);
           // le nombre de sommets est initialisé
           // on peut initialiser la matrice :
           line = bufReader.readLine();
-          this.matrice = new int[nbSommets][nbSommets];
+          this.matrice = new int[nbSommets+1][nbSommets+1];
           int ligne = 0, colonne = 0;
           for (int i = 0; i < line.length(); i++) {
             if (line.charAt(i) == '/') {
