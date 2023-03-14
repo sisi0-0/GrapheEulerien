@@ -20,7 +20,6 @@ public class SommetG extends Abstract.CircleButton {
         super("", Integer.toString(id));
         this.setFont(Abstract.loadFontBtn());
         this.setForeground(Abstract.textColor);
-        // this.setBackground(Abstract.appColor);
         this.creationEnCours = c;
 
         this.setId(id);

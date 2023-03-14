@@ -36,7 +36,7 @@ public class MenuPane extends JPanel {
     play = Abstract.createbutton("JOUER");
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.goToGame();
+        view.goToGMode();
       }
 
     });

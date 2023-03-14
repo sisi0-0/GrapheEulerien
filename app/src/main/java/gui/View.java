@@ -48,13 +48,6 @@ public class View extends JFrame {
     revalidate();
   }
 
-  public void goToSettings() {
-    remove(currentPane);
-    currentPane = new SettingsPane(this);
-    add(currentPane);
-    revalidate();
-  }
-
   public void goToConnection() {
     remove(currentPane);
     currentPane = new Connexion(this, database);
@@ -101,6 +94,23 @@ public class View extends JFrame {
     // }
     remove(currentPane);
     currentPane = new JeuPane(this, 1, 5, false, database);
+    add(currentPane);
+    revalidate();
+  }
+
+  public void gotoTrouveChemin() {
+    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
+        JOptionPane.ERROR_MESSAGE);
+  }
+
+  public void goToHamilton() {
+    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
+        JOptionPane.ERROR_MESSAGE);
+  }
+
+  public void goToGMode() {
+    remove(currentPane);
+    currentPane = new ModeJeu(this, database);
     add(currentPane);
     revalidate();
   }
