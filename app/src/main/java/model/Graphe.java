@@ -266,6 +266,7 @@ public class Graphe {
     }
 
     //fonction qui compte le degreeIn et degreeOut de chaque sommet
+    // complexité teta n^2
 
     public void countInOutDegrees(){
         for (int i=0;i<matrice.length;i++){
@@ -300,7 +301,8 @@ public class Graphe {
     // 
     //Retourne true si il existe au plus un sommet i avec out[i]-in[i]==1 et  au plus un sommet j qui a in[j]-out[j]==1
     // (On a un circuit eulerien si tous les sommets ont leur out[i]=in[i]). 
-    // Retounne false sinon
+    // Retourne false sinon
+    //complexité:n
     public boolean isEulerianDG(){ 
         int vertexOut=0; 
         int vertexIn=0; 
@@ -335,6 +337,7 @@ public class Graphe {
     // fonction pour trouver le sommet de depart dans un graphe orienté 
     // si il y a un sommet i où le degreeout - degreein =1 retourne i 
       // sinon retourne un sommet quelconque.
+      // teta n
     public int findStartNode(){ 
         int start=0;
         for(int i=0;i<nbSommets;i++){
@@ -347,19 +350,13 @@ public class Graphe {
 
     }
 
-    public LinkedList<Integer> findEulerianPathDG(){
-        countInOutDegrees();
-        if(!isEulerianDG()) {
-            System.out.println("ne contient pas de chemin eulerien");
-            return null ;
-        }
-        LinkedList<Integer>path=new LinkedList<>();
-
-        dfsDG(findStartNode(), getMatrice(),path);
-        if(path.size()==edges+1 ) return path;
-        return null;
-
-    }
+  
+    //fonction dfs , recherche en parcours profondeur 
+    // a partir un sommet de depart trace un visité d'un arcs sortante s'il existe un 
+    //( pour indiquer qu'on l'a tracé on decremente 1 à la matrice[i][j] et le tableu out[i] avec i est l'indice de sommet de depart et j l'indice de sommet d'arrivé)
+    // puis le sommet arrivé j deviendra mon sommet de depart 
+    // on fait cette processus tant qu'il reste encore des arcsSortant non tracée
+    // nombre d'arc * n , donc c'est teta n^2
     public void dfsDG(int node,int [][]matrice,LinkedList<Integer> path){
         while (out[node]!=0){
             int succ=successeurs(node,matrice);
@@ -368,6 +365,7 @@ public class Graphe {
         }
         path.addFirst(node);
     }
+    //complexité teta n
     public int successeurs(int pred,int [][]matrice){
         for(int j=0;j<nbSommets;j++){
             if(matrice[pred][j]>0){
@@ -380,6 +378,23 @@ public class Graphe {
         return -1; //s'il y a plus de successeur
 
     }
+    //fonction qui trouve un chemin eulerien s'il existe on retourne un liste d'entiers où l'ordre des éléments indiques le chemin eulerien à tracer 
+    //complexité ->n^2
+    // complexité d'espace : 2 tableau de taille n (pour tab in et out ) et 1 tableau de tableaux de taille n*n
+    public LinkedList<Integer> findEulerianPathDG(){
+        countInOutDegrees(); //n^2
+        if(!isEulerianDG()) { // n
+            System.out.println("ne contient pas de chemin eulerien");
+            return null ;
+        }
+        LinkedList<Integer>path=new LinkedList<>(); 
+
+        dfsDG(findStartNode(), getMatrice(),path); // teta n pour finStartNode, dfsDG -> n^2
+        if(path.size()==edges+1 ) return path;
+        return null;
+
+    }
+    
   
     
 
