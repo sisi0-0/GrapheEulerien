@@ -6,6 +6,7 @@ import javax.swing.*;
 import gui.panes.*;
 import model.Database;
 import java.awt.EventQueue;
+import java.io.IOException;
 
 public class View extends JFrame {
 
@@ -28,17 +29,21 @@ public class View extends JFrame {
   }
 
   public void goToEditGraphe() {
-    try {
-      dispose();
-      EditGraphe edit = new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
-      edit.pack();
-      EventQueue.invokeLater(() -> {
-        edit.setVisible(true);
-      });
-    } catch (Exception e) {
-      e.printStackTrace();
-      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
-    }
+	    remove(currentPane);
+	    currentPane =  new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
+	    add(currentPane);
+	    revalidate();
+//    try {
+//      dispose();
+//      EditGraphe edit = new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
+//      edit.pack();
+//      EventQueue.invokeLater(() -> {
+//       edit.setVisible(true);
+//      });
+//    } catch (Exception e) {
+//      e.printStackTrace();
+//      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+//    }
   }
 
   public void goToMenu() {

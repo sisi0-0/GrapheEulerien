@@ -37,7 +37,7 @@ import model.Database;
 import model.Court;
 //import EditGraphe.SommetG;
 
-public class EditGraphe extends JFrame {
+public class EditGraphe extends JPanel {
     private int nbSommets;
     private int[][] matrix;
     private static int id = 0;
@@ -55,7 +55,7 @@ public class EditGraphe extends JFrame {
 
     private JCheckBox addArrete = new JCheckBox("Add une arrete");
 
-    public EditGraphe(View view, int width, int height, int nbSommets) throws IOException {
+    public EditGraphe(View view, int width, int height, int nbSommets) {
         this.nbSommets = nbSommets;
         if (nbSommets < 5)
             niveau = "Facile";
@@ -66,8 +66,8 @@ public class EditGraphe extends JFrame {
         sommets = new LinkedList<>();
         matrix = new int[nbSommets][nbSommets];
         this.nbSommets = nbSommets;
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setTitle("GAME");
+//        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+//        this.setTitle("GAME");
         this.setMinimumSize(new Dimension(width, height));
 
         this.grapheTmp = new JPanel() {
@@ -88,14 +88,13 @@ public class EditGraphe extends JFrame {
                     for (SommetG sommet2 : sommets) {
                         if (sommet1.getId() != sommet2.getId() && matrix[sommet1.getId()][sommet2.getId()] == 1) {
                             addArrete(sommet1, sommet2);
-                            System.out.println(
-                                    "le premierSommet est " + sommet1.getId() + "le deuxieme est " + sommet2.getId());
+                            System.out.println("le premierSommet est " + sommet1.getId() + "le deuxieme est " + sommet2.getId());
                         }
                     }
                 }
             }
         };
-
+        this.grapheTmp.setVisible(true);
         this.grapheTmp.addMouseListener(new MouseAdapter() {
 
             @Override
@@ -136,7 +135,7 @@ public class EditGraphe extends JFrame {
         this.panel.setLayout(new GridBagLayout());
         c = new GridBagConstraints();
 
-        this.setContentPane(panel);
+        this.add(panel);
 
         // ------------------------bottomPart -------------------------
         c.insets = new Insets(0, 40, 0, 40);
@@ -150,8 +149,8 @@ public class EditGraphe extends JFrame {
         retour.addActionListener(e -> {
             System.out.println("retour");
             System.out.println("abandon");
-            EditGraphe.this.dispose();
-            // view.setVisible(true);
+//            EditGraphe.this.dispose();
+             view.setVisible(true);
         });
         c.gridx = 0;
         c.gridy = 0;
@@ -239,9 +238,9 @@ public class EditGraphe extends JFrame {
 
         grapheTmp.setPreferredSize(new Dimension(width, height - 20 - (bottomBar.getPreferredSize().height * 2)));
         grapheTmp.setBackground(Color.WHITE);
-        this.getContentPane().add(grapheTmp, c);
+        this.add(grapheTmp, c);
         c.gridy++;
-        this.getContentPane().add(bottomBar, c);
+        this.add(bottomBar, c);
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
         this.setLocation(dim.width / 2 - this.getSize().width / 2,
@@ -305,18 +304,6 @@ public class EditGraphe extends JFrame {
         panel.repaint();
     }
 
-    // private SommetG getSommetClique(MouseEvent e) {
-    // for (SommetG sommet : sommets) {
-    // System.out.println("le sommet n'est pas null"+sommet.contains(e.getPoint()));
-    // if (sommet.contains(e.getPoint())) {
-    // System.out.println("le sommet n'est pas null");
-    // return sommet;
-    // }
-    // }
-    // System.out.println("le sommet eeeest pas null");
-    // return null;
-    // }
-
     private void addArrete(SommetG sommet1, SommetG sommet2) {
         Graphics2D g2d = (Graphics2D) grapheTmp.getGraphics();
         if (matrix[sommet2.getId()][sommet1.getId()] == 0 || matrix[sommet1.getId()][sommet2.getId()] != 1) {
@@ -327,14 +314,15 @@ public class EditGraphe extends JFrame {
 
         g2d.setColor(Color.GREEN);
         double theta = Math.atan2(sommet1.getY() - sommet2.getY(), sommet1.getX() - sommet2.getX());
+        int middleX = (sommet1.getX() + sommet2.getX()) / 2;
+        int middleY = (sommet1.getY() + sommet2.getY()) / 2;
+        
+        int x = (sommet1.getX() + sommet2.getX()) / 2;
+        int y = (sommet1.getY() + sommet2.getY()) / 2;
+        
+        
+        AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
 
-        // int xx = 0,yy = 0;
-        // if(sommet1.getY()>sommet2.getY()) {
-        // xx = sommet1.getX()+22;
-        // yy = sommet1.getY()+10;
-        // }
-
-        AffineTransform transform = AffineTransform.getTranslateInstance(sommet1.getX() + 22, sommet1.getY() + 10);
         transform.rotate(theta);
         Shape arrowhead = transform
                 .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
@@ -346,22 +334,17 @@ public class EditGraphe extends JFrame {
         }
     }
 
-    // public static void main(String[] args) {
-    // try {
-    //
-    // // EditGraphe j = new EditGraphe(1000, 800,5);
-    // EditGraphe j = new EditGraphe(1000, 800, 5);
-    // j.pack();
-    // j.setVisible(true);
-    //
-    // EventQueue.invokeLater(() -> {
-    // j.setVisible(true);
-    // });
-    // } catch (Exception e) {
-    // e.printStackTrace();
-    // JOptionPane.showMessageDialog(null, "This Window is not available right
-    // now.");
-    // }
-    // }
+//     public static void main(String[] args) {
+//     try {
+//     JFrame frame = new JFrame("Test JPanel");
+//     EditGraphe j = new EditGraphe(1000, 800, 5);
+//     frame.add(j); // ajout du panel au JFrame
+//     frame.setSize(500, 500); // définition des dimensions du JFrame
+//     frame.setVisible(true); // affichage du JFrame
+//     } catch (Exception e) {
+//     e.printStackTrace();
+//     JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+//     }
+//     }
 
 }
