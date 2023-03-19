@@ -1,224 +1,231 @@
 package gui;
 
-import java.awt.Color;
+import java.awt.BasicStroke;
 
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
-import java.io.IOException;
+import java.awt.geom.AffineTransform;
+
 import java.util.LinkedList;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
-import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
-public class EditGraphe extends JFrame {
-  private final int nbSommets;
+import model.Database;
+//import EditGraphe.SommetG;
+
+public class EditGraphe extends JPanel {
+  private int nbSommets;
   private int[][] matrix;
   private static int id = 0;
-  private JPanel panel;
+  private JButton retour, sauvegarder, recommencer;
   private JPanel bottomBar;
   private JPanel grapheTmp;
   private GridBagConstraints c;
   private LinkedList<SommetG> sommets;
   int compteurClics = 0;
-  SommetG premierSommet = null;
-  SommetG secondSommet = null;
+  private SommetG premierSommet;
+  private SommetG secondSommet;
+  private SommetG sommetSelectionne;
+  private String niveau;
+  private JCheckBox addSommet = new JCheckBox("Sommet");
 
-  public EditGraphe(View view, int width, int height, int nbSommets) throws IOException {
-    sommets = new LinkedList<>();
-    int matrix[][] = new int[nbSommets][nbSommets];
+  private JCheckBox addArrete = new JCheckBox("Arrete");
+
+  public EditGraphe(View view, int width, int height, int nbSommets) {
     this.nbSommets = nbSommets;
-    this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    // this.setTitle("GAME");
+    if (nbSommets < 5)
+      niveau = "Facile";
+    else if (nbSommets < 10 && nbSommets >= 5)
+      niveau = "Moyenne";
+    else
+      niveau = "Difficile";
+    sommets = new LinkedList<>();
+    matrix = new int[nbSommets][nbSommets];
+    this.nbSommets = nbSommets;
     this.setMinimumSize(new Dimension(width, height));
-    this.grapheTmp = new JPanel();
+
+    this.grapheTmp = new JPanel() {
+      @Override
+      protected void paintComponent(Graphics g) {
+        Graphics2D gr = (Graphics2D) g;
+
+        super.paintComponent(g);
+
+        for (SommetG sommet : sommets) {
+          sommet.dessiner(g);
+
+        }
+
+        // il ne dessine pas les
+        // arretess§!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+        for (SommetG sommet1 : sommets) {
+          for (SommetG sommet2 : sommets) {
+            if (sommet1.getId() != sommet2.getId() && matrix[sommet1.getId()][sommet2.getId()] == 1) {
+              addArrete(sommet1, sommet2);
+              System.out.println("le premierSommet est " + sommet1.getId() + "le deuxieme est " + sommet2.getId());
+            }
+          }
+        }
+      }
+    };
+    this.grapheTmp.setVisible(true);
+    this.grapheTmp.addMouseListener(new MouseAdapter() {
+
+      @Override
+      public void mouseClicked(MouseEvent e) {
+
+        if (addArrete.isSelected()) {
+          addSommet.setSelected(false);
+          for (SommetG sommet : sommets) {
+            int x = e.getX();
+            int y = e.getY();
+            System.out.println(sommet.getId());
+            System.out.println("je suis à la ligne 117");
+            if (sommet.contient(x, y)) {
+              if (premierSommet == null)
+                premierSommet = sommet;
+              if (sommet != premierSommet)
+                secondSommet = sommet;
+              if (premierSommet != null && secondSommet != null) {
+                addArrete(premierSommet, secondSommet);
+              }
+              System.out.println("Clic détecté sur le sommet " + sommet.getId());
+              System.out.println("le sommet " + premierSommet.getId());
+              secondSommet = premierSommet;
+              premierSommet = null;
+              break;
+            }
+          }
+        }
+        System.out.println("mouse pressd");
+        int x = e.getX();
+        int y = e.getY();
+      }
+    });
 
     // ----------------------Container pane------------------
-    this.panel = new JPanel();
-    this.panel.setBackground(Color.WHITE);
-    this.panel.setLayout(new GridBagLayout());
-    c = new GridBagConstraints();
-
-    this.setContentPane(panel);
+    this.setBackground(Color.WHITE);
 
     // ------------------------bottomPart -------------------------
-    c.insets = new Insets(0, 40, 0, 40);
     bottomBar = new JPanel();
-    bottomBar.setPreferredSize(new Dimension(width, 80));
-    bottomBar.setBackground(new Color(88, 40, 127));
-    this.bottomBar.setLayout(new GridBagLayout());
+    // bottomBar.setPreferredSize(new Dimension(width, 80));
+    // bottomBar.setBackground(new Color(88, 40, 127));
+    // this.bottomBar.setLayout(new GridBagLayout());
 
-    JButton retour = new JButton("Retour");
-    retour.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+    retour = Abstract.createbuttonJeu2("src/main/resources/exit.png");
     retour.addActionListener(e -> {
-      System.out.println("retour");
+      System.out.println("abandon");
+      view.goToMenu();
+      // grapheTmp.stopTimer();
     });
-    c.gridx = 0;
-    c.gridy = 0;
-    this.bottomBar.add(retour, c);
 
-    JButton sauvegarder = new JButton("Sauv");
-    sauvegarder.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+    sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");
     sauvegarder.addActionListener(e -> {
+      Database databaseEditGraphe = new Database();
+      databaseEditGraphe.addGraph(this.nbSommets, sauvMatrix(), sauvPosition(), niveau);
       // avant d'enregistrer , il faut vérifier que c'est eulérien!!!!
       sauvMatrix();
       sauvPosition();
       System.out.println("Sauv");
-      // dispose();
+      JOptionPane.showMessageDialog(null, "Vous avez sauvegrader le graphe dans la base de données.");
     });
-    c.gridx++;
-    this.bottomBar.add(sauvegarder, c);
 
-    JButton recommencer = new JButton("Recommencer");
-    recommencer.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
+    recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
     recommencer.addActionListener(e -> {
-      grapheTmp.removeAll();
-      grapheTmp.revalidate();
+      for (SommetG s : sommets) {
+        grapheTmp.remove(s);
+      }
+      sommets.clear();
       grapheTmp.repaint();
+      id = 0;
+      this.matrix = new int[this.nbSommets][this.nbSommets];
       System.out.println("recommencer");
     });
-    c.gridx++;
-    this.bottomBar.add(recommencer, c);
 
-    JCheckBox addSommet = new JCheckBox("Add un sommet ");
+    addArrete.setFont(Abstract.textFont1);
+    addArrete.setBackground(Abstract.appColor);
+    addArrete.setForeground(Abstract.textColor);
 
-    JCheckBox addArrete = new JCheckBox("Add une arrete");
-    addArrete.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-    addArrete.addActionListener(e -> {
-      if (addArrete.isSelected()) {
-        if (addSommet.isSelected())
-          addSommet.setSelected(false);
-        // si il séléctionne deux sommets drawLine()
-        // je remets les sommet à false
+    addSommet.setFont(Abstract.textFont1);
+    addSommet.setBackground(Abstract.appColor);
+    addSommet.setForeground(Abstract.textColor);
+    // AJOUTER UN SOMMET
+    addSommet.addActionListener(e -> ajouterSommet());
+    // addArrete.addActionListener(e -> addArrete(premierSommet,secondSommet));
+    grapheTmp.addMouseListener(new MouseAdapter() {
+      @Override
+      public void mousePressed(MouseEvent e) {
+        System.out.println("mouse pressend graphe tmp");
+        selectionnerSommet(e.getX(), e.getY());
+      }
 
-        for (SommetG sommet : sommets) {
-          sommet.addMouseListener(new MouseListener() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-              // compteurClics++;
-              // if (compteurClics == 1 ) {
-              // premierSommet = sommet;
-              // premierSommet.setCreationEnCours(true);
-              // } else {
-              // if(sommet !=premierSommet) {
-              // secondSommet = sommet;
-              // secondSommet.setCreationEnCours(true);
-              // new Arrete(premierSommet.getX(), premierSommet.getY(),
-              // secondSommet.getX(),
-              // secondSommet.getY(),premierSommet.getId(),secondSommet.getId());
-              // matrix[premierSommet.getId()][secondSommet.getId()]=1;
-              // matrix[secondSommet.getId()][premierSommet.getId()]=1;
-              // repaint();
-              // premierSommet.setCreationEnCours(false);
-              // secondSommet.setCreationEnCours(false);
-              // compteurClics = 0;
-              // premierSommet = null;
-              // Vérifier si le clic est dans un des sommets
-              for (SommetG sommet : sommets) {
-                int x = e.getX();
-                int y = e.getY();
-                System.out.println(sommet.getId());
-                if (x >= (sommet.getX() + 10) && x <= (sommet.getX() + 10) + 25 && y >= (sommet.getY() + 106)
-                    && y <= (sommet.getY() + 106) + 25) {
-                  premierSommet = sommet;
-                  if (sommet != premierSommet)
-                    secondSommet = sommet;
-
-                  System.out.println("Clic détecté sur le sommet " + sommet.getId());
-                  System.out.println("le sommet " + premierSommet.getId());
-                  break;
-                }
-              }
-            }
-
-            @Override
-            public void mousePressed(MouseEvent e) {
-              // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void mouseReleased(MouseEvent e) {
-              // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void mouseEntered(MouseEvent e) {
-              // TODO Auto-generated method stub
-
-            }
-
-            @Override
-            public void mouseExited(MouseEvent e) {
-              // TODO Auto-generated method stub
-
-            }
-          });
-        }
-
-        System.out.println("Option 1 selected");
-      } else {
-        System.out.println("Option 1 unselected");
+      @Override
+      public void mouseReleased(MouseEvent e) {
+        deselectionnerSommet();
       }
     });
-    c.gridx++;
-    this.bottomBar.add(addArrete);
-    c.gridx = 0;
-    c.gridy = 0;
 
-    addSommet.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 20));
-    addSommet.addActionListener(e -> {
-      if (addSommet.isSelected()) {
-        if (addArrete.isSelected())
-          addArrete.setSelected(false);
-        SommetG s = new SommetG(id, (width - 125) / 2, (height - 125) / 2, true);
-        id++;
-        sommets.add(s);
-        this.grapheTmp.add(s);
-        addSommet(s);
+    grapheTmp.addMouseMotionListener(new MouseAdapter() {
+      @Override
+      public void mouseDragged(MouseEvent e) {
+        deplacerSommet(e.getX(), e.getY());
         repaint();
-        System.out.println("Option 2 selected");
-      } else {
-        System.out.println("Option 2 unselected");
+        for (int i = 0; i < sommets.size(); i++) {
+          for (int j = i + 1; j < sommets.size(); j++) {
+            if (matrix[i][j] == 1) {
+              addArrete(sommets.get(i), sommets.get(j));
+              // repaint();
+              System.out.println(
+                  "le premierSommet est " + sommets.get(i) + "le deuxieme est " + sommets.get(j));
+            }
+
+          }
+        }
       }
     });
 
     nbSommets -= nbSommets;
-    c.gridx++;
-    this.bottomBar.add(addSommet);
 
-    c.insets = new Insets(0, 0, 0, 0);
-    c.gridy++;
-    // ------------ un panel tomporaire ------------
+    // ------------ un panel ------------
 
     grapheTmp.setPreferredSize(new Dimension(width, height - 20 - (bottomBar.getPreferredSize().height * 2)));
     grapheTmp.setBackground(Color.WHITE);
-    this.getContentPane().add(grapheTmp, c);
-    c.gridy++;
-    this.getContentPane().add(bottomBar, c);
 
-    Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
-    this.setLocation(dim.width / 2 - this.getSize().width / 2,
-        dim.height / 2 - this.getSize().height / 2 - 50);
+    addElements();
 
+    // Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre
+    // au centre de l'ecrant
+    // this.setLocation(dim.width / 2 - this.getSize().width / 2,
+    // dim.height / 2 - this.getSize().height / 2 - 50);
   }
 
-  // protected void paintComponent(Graphics g){
-  // super.paintComponent(g);
-  // Graphics2D gr = (Graphics2D) g;
-  // gr.setColor(Color.RED);
-  // if (premierSommet != null && secondSommet != null) {
-  // gr.drawLine(premierSommet.getX(), premierSommet.getY(),
-  // secondSommet.getX(), secondSommet.getY());
-  // System.out.println("L'arrete est ajoute") ;
-  // }
-  // }
+  private void selectionnerSommet(int x, int y) {
+    sommetSelectionne = null;
+    for (SommetG sommet : sommets) {
+      if (sommet.contient(x, y)) {
+        sommetSelectionne = sommet;
+        break;
+      }
+    }
+  }
 
-  public void sauvPosition() {
+  private void deselectionnerSommet() {
+    sommetSelectionne = null;
+  }
+
+  private void deplacerSommet(int x, int y) {
+    if (sommetSelectionne != null) {
+      sommetSelectionne.deplacer(x, y);
+
+      this.repaint();
+    }
+  }
+
+  public String sauvPosition() {
     String position = "";
     String positionS = "";
     for (SommetG sommet : sommets) {
@@ -226,57 +233,89 @@ public class EditGraphe extends JFrame {
       position += positionS;
     }
 
-    System.out.println(position);
+    return position;
   }
 
-  public void sauvMatrix() {
+  public String sauvMatrix() {
     String matrice = "";
     String matrixs = "";
-    if (matrix != null) {
-      for (int i = 0; i < matrix.length; i++) {
-        for (int j = 0; j < matrix.length; j++) {
-          if (j != matrix.length - 1)
-            matrixs += String.valueOf(matrix[i][j]) + ",";
-          else
-            matrixs += String.valueOf(matrix[i][j]);
-        }
-        matrice += matrixs + ";";
-
+    for (int i = 0; i < matrix.length; i++) {
+      for (int j = 0; j < matrix.length; j++) {
+        if (j != matrix.length - 1)
+          matrixs += String.valueOf(matrix[i][j]) + ",";
+        else
+          matrixs += String.valueOf(matrix[i][j]) + ";";
       }
-
+      matrice += matrixs;
     }
-    System.out.println(matrice);
+    return matrixs;
   }
 
-  public void addSommet(SommetG sommet) {
-    sommet.addMouseMotionListener(new MouseAdapter() {
-      @Override
-      public void mouseDragged(MouseEvent e) {
-        sommet.setX(e.getX());
-        sommet.setY(e.getY());
-        repaint();
-      }
-    });
+  private void ajouterSommet() {
+    if (addSommet.isSelected())
+      addArrete.setSelected(false);
+    SommetG sommet = new SommetG(id, 144, 144, true);
+    id++;
+    sommets.add(sommet);
+    this.repaint();
   }
 
-  // public static void main(String[] args) {
-  // try {
-  //
-  // EditGraphe j = new EditGraphe(1000, 800,5);
-  // j.pack();
-  // j.setVisible(true);
-  //
-  // EventQueue.invokeLater(() -> {
-  // j.setVisible(true);
-  // });
-  // } catch (Exception e) {
-  // e.printStackTrace();
-  // JOptionPane.showMessageDialog(null, "This Window is not available right
-  // now.");
-  // }
-  // }
+  private void addArrete(SommetG sommet1, SommetG sommet2) {
+    Graphics2D g2d = (Graphics2D) grapheTmp.getGraphics();
+    if (matrix[sommet2.getId()][sommet1.getId()] == 0 || matrix[sommet1.getId()][sommet2.getId()] != 1) {
+      g2d.setColor(Color.BLUE);
+      g2d.setStroke(new BasicStroke(4));
+      g2d.drawLine(sommet1.getX() + 12, sommet1.getY() + 12, sommet2.getX() + 8, sommet2.getY() + 12);
+    }
 
-  public JPanel getPanel() {
-    return this.panel;
+    g2d.setColor(Color.GREEN);
+    double theta = Math.atan2(sommet1.getY() - sommet2.getY(), sommet1.getX() - sommet2.getX());
+    int middleX = (sommet1.getX() + sommet2.getX()) / 2;
+    int middleY = (sommet1.getY() + sommet2.getY()) / 2;
+
+    int x = (sommet1.getX() + sommet2.getX()) / 2;
+    int y = (sommet1.getY() + sommet2.getY()) / 2;
+
+    AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
+
+    transform.rotate(theta);
+    Shape arrowhead = transform
+        .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
+    g2d.fill(arrowhead);
+
+    matrix[sommet1.getId()][sommet2.getId()] = 1;
+    for (SommetG sommet : sommets) {
+      sommet.dessiner(g2d);
+    }
   }
+
+  private void addElementsbottom() {
+    bottomBar.setBackground(Abstract.appColor);
+    this.bottomBar.setBounds(0, Abstract.HEIGHT - 120, Abstract.WIDTH, 120);
+    this.bottomBar.setLayout(new GridBagLayout());
+    GridBagConstraints c = new GridBagConstraints();
+    c.fill = GridBagConstraints.HORIZONTAL;
+    c.insets = new Insets(-40, 40, 0, 40);
+    c.gridx = 0;
+    c.gridy = 0;
+    this.bottomBar.add(retour, c);
+    c.gridx++;
+    this.bottomBar.add(sauvegarder, c);
+    c.gridx++;
+    this.bottomBar.add(recommencer, c);
+    c.gridx++;
+    this.bottomBar.add(addArrete);
+    c.gridx++;
+    this.bottomBar.add(addSommet);
+  }
+
+  private void addElements() {
+    this.setLayout(null);
+    addElementsbottom();
+    this.add(grapheTmp);
+    // this.addComponentListener(grapheTmp);
+    // this.addMouseListener(grapheTmp);
+    this.add(bottomBar);
+  }
+
 }

@@ -85,7 +85,7 @@ public class Abstract {
             // create the font to use. Specify the size!
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/TheWildBreathOfZelda-15Lv.ttf"))
-                    .deriveFont(30f);
+                    .deriveFont(25f);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;

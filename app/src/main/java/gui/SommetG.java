@@ -3,7 +3,7 @@ package gui;
 import java.awt.Color;
 
 import java.awt.*;
-
+import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
@@ -24,15 +24,6 @@ public class SommetG extends Abstract.CircleButton {
 
         this.setId(id);
 
-        if (c) {
-            addMouseListener(new MouseAdapter() {
-                @Override
-                public void mousePressed(MouseEvent e) {
-                    SommetG.this.x = e.getX();
-                    SommetG.this.y = e.getY();
-                }
-            });
-        }
         this.setBounds(x, y, this.getPreferredSize().width, this.getPreferredSize().height);
         this.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent evt) {
@@ -54,6 +45,23 @@ public class SommetG extends Abstract.CircleButton {
         });
     }
 
+    public void dessiner(Graphics g) {
+        g.setColor(Color.BLACK);
+        g.fillOval(x, y, size, size);
+        g.setColor(Color.WHITE);
+        g.drawString(Integer.toString(id), x + size / 2 - 4, y + size / 2 + 5);
+    }
+
+    public boolean contient(int x, int y) {
+        return (x >= this.x - size / 2 && x <= this.x + size / 2 &&
+                y >= this.y - size / 2 && y <= this.y + size / 2);
+    }
+
+    public void deplacer(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+
     public boolean isTaken() {
         return taken;
     }
@@ -63,6 +71,7 @@ public class SommetG extends Abstract.CircleButton {
     }
 
     public void setCreationEnCours(boolean setC) {
+        this.creationEnCours = setC;
         this.creationEnCours = setC;
     }
 
