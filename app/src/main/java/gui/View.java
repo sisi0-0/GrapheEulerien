@@ -20,8 +20,8 @@ public class View extends JFrame {
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
-    currentPane = new Connexion(this, database);
-    // currentPane = new MenuPane(this, database);
+    // currentPane = new Connexion(this, database);
+    currentPane = new MenuPane(this, database);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
 
@@ -44,13 +44,6 @@ public class View extends JFrame {
   public void goToMenu() {
     remove(currentPane);
     currentPane = new MenuPane(this, database);
-    add(currentPane);
-    revalidate();
-  }
-
-  public void goToSettings() {
-    remove(currentPane);
-    currentPane = new SettingsPane(this);
     add(currentPane);
     revalidate();
   }
@@ -85,20 +78,6 @@ public class View extends JFrame {
   }
 
   public void goToGame() {
-    // try {
-    // dispose();
-    // Jeu jeu = new Jeu(this, 1, 5, false, database);
-    // jeu.pack();
-    // jeu.setVisible(true);
-    // EventQueue.invokeLater(() -> {
-    // jeu.setVisible(true);
-    // });
-    // } catch (Exception e) {
-    // e.printStackTrace();
-    // JOptionPane.showMessageDialog(this, "This Window is not available right
-    // now.", "ERREUR",
-    // JOptionPane.ERROR_MESSAGE);
-    // }
     remove(currentPane);
     currentPane = new JeuPane(this, 1, 5, false, database);
     add(currentPane);

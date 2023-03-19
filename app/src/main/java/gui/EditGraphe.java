@@ -127,8 +127,9 @@ public class EditGraphe extends JFrame {
                   if (sommet != premierSommet)
                     secondSommet = sommet;
                   if (premierSommet != null && secondSommet != null) {
-                    new Arrete(premierSommet.getX(), premierSommet.getY(),
-                        secondSommet.getX(), secondSommet.getY(), premierSommet.getId(), secondSommet.getId());
+                    // new Arrete(premierSommet.getX(), premierSommet.getY(),
+                    // secondSommet.getX(), secondSommet.getY(), premierSommet.getId(),
+                    // secondSommet.getId());
                   }
                   System.out.println("Clic détecté sur le sommet " + sommet.getId());
                   System.out.println("le sommet " + premierSommet.getId());
