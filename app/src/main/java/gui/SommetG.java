@@ -3,9 +3,6 @@ package gui;
 import java.awt.Color;
 
 import java.awt.Graphics;
-import java.awt.Point;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 import javax.swing.JPanel;
 
@@ -14,7 +11,6 @@ public class SommetG extends JPanel {
     private int x;
     private int y;
     private final int size = 35;
-    // private Point position;
     private boolean creationEnCours;
 
     public SommetG(int id, int x, int y, boolean c) {
@@ -23,16 +19,6 @@ public class SommetG extends JPanel {
         this.setX(x);
         this.setY(y);
         this.setId(id);
-
-        // if (c) {
-        // addMouseListener(new MouseAdapter() {
-        // @Override
-        // public void mousePressed(MouseEvent e) {
-        // SommetG.this.x = e.getX();
-        // SommetG.this.y = e.getY();
-        // }
-        // });
-        // }
         this.setBounds(x, y, size, size);
         this.setBackground(Color.BLACK);
     }
@@ -44,8 +30,6 @@ public class SommetG extends JPanel {
     // g.fillOval(x , y , size,size);
     // }
     public void dessiner(Graphics g) {
-        // g.drawRect(x - size/2, y - size/2, size, size);
-        // this.setBackground(Color.GRAY);
         g.setColor(Color.BLACK);
         g.fillOval(x, y, size, size);
         g.setColor(Color.WHITE);

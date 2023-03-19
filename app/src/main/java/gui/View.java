@@ -2,11 +2,8 @@ package gui;
 
 import java.awt.Dimension;
 import javax.swing.*;
-
 import gui.panes.*;
 import model.Database;
-import java.awt.EventQueue;
-import java.io.IOException;
 
 public class View extends JFrame {
 
@@ -21,41 +18,23 @@ public class View extends JFrame {
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
-    currentPane = new Connexion(this, database);
-    // currentPane = new MenuPane(this, database);
+    // currentPane = new Connexion(this, database);
+    currentPane = new MenuPane(this, database);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
 
   }
 
   public void goToEditGraphe() {
-	    remove(currentPane);
-	    currentPane =  new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
-	    add(currentPane);
-	    revalidate();
-//    try {
-//      dispose();
-//      EditGraphe edit = new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
-//      edit.pack();
-//      EventQueue.invokeLater(() -> {
-//       edit.setVisible(true);
-//      });
-//    } catch (Exception e) {
-//      e.printStackTrace();
-//      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
-//    }
+    remove(currentPane);
+    currentPane = new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
+    add(currentPane);
+    revalidate();
   }
 
   public void goToMenu() {
     remove(currentPane);
     currentPane = new MenuPane(this, database);
-    add(currentPane);
-    revalidate();
-  }
-
-  public void goToSettings() {
-    remove(currentPane);
-    currentPane = new SettingsPane(this);
     add(currentPane);
     revalidate();
   }
@@ -86,24 +65,9 @@ public class View extends JFrame {
     currentPane = new InfoPane(this, database);
     add(currentPane);
     revalidate();
-
   }
 
   public void goToGame() {
-    // try {
-    // dispose();
-    // Jeu jeu = new Jeu(this, 1, 5, false, database);
-    // jeu.pack();
-    // jeu.setVisible(true);
-    // EventQueue.invokeLater(() -> {
-    // jeu.setVisible(true);
-    // });
-    // } catch (Exception e) {
-    // e.printStackTrace();
-    // JOptionPane.showMessageDialog(this, "This Window is not available right
-    // now.", "ERREUR",
-    // JOptionPane.ERROR_MESSAGE);
-    // }
     remove(currentPane);
     currentPane = new JeuPane(this, 1, 5, false, database);
     add(currentPane);
