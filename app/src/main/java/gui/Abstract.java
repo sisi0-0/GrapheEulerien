@@ -183,7 +183,7 @@ public class Abstract {
     public static JLabel getDecoDragon() {
         JLabel text = new JLabel("II  II  II  II ");
         text.setFont(textFontFantasy);
-        text.setForeground(new Color(253, 240, 213));
+        text.setForeground(Color.white);
         return text;
     }
 
