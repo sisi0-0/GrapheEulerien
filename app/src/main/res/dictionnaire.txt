@@ -1,14 +1,14 @@
-arbres,Grand vegetal dont la tige ligneuse se ramifie a partir d'une certaine hauteur au-dessus du sol.
+arbres,Pluriel de arbre.
 sabres,test
 barres,test
 sabre,test
-arbre,test
+arbre,Grand vegetal dont la tige se ramifie a partir d'une certaine hauteur au-dessus du sol.
 barre,test
 raser,test
 rare,test
 base,test
 se,test
-sa,test
+sa,Determinant possessif de la 3eme personne.
 carte,test
 ecart,test
 acter,test
