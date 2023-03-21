@@ -2,11 +2,14 @@ package model;
 
 import java.util.LinkedList;
 
+import gui.GrapheG;
+
 public class Court {
     private int nbPlayers;
     // private LinkedList<Player> players;
     private Player p;
     private Graphe graphe;
+    private GrapheG grapheG;
     private int depart;
     private boolean[][] matriceAretes;
     private LinkedList<Integer> sauv;
@@ -23,6 +26,7 @@ public class Court {
         // this.players.get(0).setScore(100);
 
         this.graphe = new Graphe(nbSommet, bidirection);
+        // this.grapheG = new GrapheG(nbPlayers, nbSommet, null);
         // this.graphe = new Graphe(nbSommet, bidirection, "011/101/110");
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;

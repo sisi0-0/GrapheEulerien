@@ -25,6 +25,7 @@ public class ParametrePane extends JPanel {
         this.retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.goToMenu();
             }
         });
@@ -43,6 +44,7 @@ public class ParametrePane extends JPanel {
         indefini = Abstract.createbutton("A voir");
         indefini.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 System.out.println("indefini");
             }
         });
@@ -50,6 +52,7 @@ public class ParametrePane extends JPanel {
         infoButton = Abstract.createbutton("Information");
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.gotoInfoPane();
             }
         });

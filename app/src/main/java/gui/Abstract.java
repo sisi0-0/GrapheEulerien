@@ -189,7 +189,7 @@ public class Abstract {
     }
 
     public static JLabel getDecoDragon() {
-        JLabel text = new JLabel("ML  ML  ML  ML ");
+        JLabel text = new JLabel("MM  MM  MM  MM ");
         text.setFont(textFontFantasy);
         text.setForeground(Color.WHITE);
         return text;

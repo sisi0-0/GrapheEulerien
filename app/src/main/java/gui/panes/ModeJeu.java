@@ -4,6 +4,7 @@ import javax.swing.*;
 
 import gui.*;
 import model.Database;
+import model.Sound;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -31,6 +32,7 @@ public class ModeJeu extends JPanel {
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.goToMenu();
             }
         });
@@ -42,6 +44,7 @@ public class ModeJeu extends JPanel {
         normal = Abstract.createbutton("Normal");
         normal.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
+                Sound.btn();
                 view.goToGame();
             }
 
@@ -50,6 +53,7 @@ public class ModeJeu extends JPanel {
         trouveChemin = Abstract.createbutton("trouve chemin");
         trouveChemin.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
+                // Sound.btn();
                 view.gotoTrouveChemin();
             }
 
@@ -58,6 +62,7 @@ public class ModeJeu extends JPanel {
         hamilton = Abstract.createbutton("hamiltonien");
         hamilton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
+                // Sound.btn();
                 view.goToHamilton();
             }
 

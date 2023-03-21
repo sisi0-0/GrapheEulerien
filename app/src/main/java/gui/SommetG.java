@@ -2,19 +2,21 @@ package gui;
 
 import java.awt.Color;
 
-import java.awt.*;
 import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import javax.swing.JOptionPane;
+
+import model.Court;
 
 public class SommetG extends Abstract.CircleButton {
     private int id;
     private int x;
     private int y;
     private final int size = 40;
-    // private Point position;
     private boolean creationEnCours;
-    private boolean taken;
+    private boolean taken = false;
 
     public SommetG(int id, int x, int y, boolean c) {
         super("", Integer.toString(id));
@@ -22,25 +24,37 @@ public class SommetG extends Abstract.CircleButton {
         this.setForeground(Abstract.textColor);
         this.creationEnCours = c;
 
-        this.setId(id);
+        this.id = id;
 
         this.setBounds(x, y, this.getPreferredSize().width, this.getPreferredSize().height);
         this.addMouseListener(new MouseAdapter() {
-            public void mouseEntered(MouseEvent evt) {
-                if (!taken)
-                    setBackground(Abstract.appColor);
-            }
+            // public void mouseEntered(MouseEvent evt) {
+            // System.out.println("mouse entered " + taken);
+            // if (!taken)
+            // setBackground(Abstract.appColor);
+            // }
+            //
+            // public void mouseExited(MouseEvent evt) {
+            // System.out.println("mouse exited " + taken);
+            // if (!taken)
+            // setBackground(Abstract.btnColor);
+            // }
 
-            public void mouseExited(MouseEvent evt) {
-                if (!taken)
-                    setBackground(Abstract.btnColor);
-            }
-
-            @Override
-            public void mouseClicked(MouseEvent e) {
+            public void mousePressed(MouseEvent evt) {
+                System.out.println("mouse pressed" + taken);
                 taken = !taken;
-                if (taken)
-                    setBackground(Color.RED);
+                // if (taken)
+                setBackground(Color.RED);
+                // if (court.updateSommet(getId())) {
+                // repaint();
+                // System.out.println("5ra");
+                // if (court.fini()) {
+                // court.getPlayerI(0).incScore(50);
+                // repaint();
+                // JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+                // return;
+                // }
+                // }
             }
         });
     }

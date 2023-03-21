@@ -18,21 +18,16 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
     private Timer timer;
     private Image finger;
-    private int x = 0;
-    private int y = 0;
-    private int x2 = 0;
-    private int y2 = 0;
+    private int x = 0, y = 0, x2 = 0, y2 = 0;
     private int xVelocity = 1;
     private int yVelocity = 1;
     private boolean indice = false;
     private int compt = -1;
     Court court;
-    // private LinkedList<Graphics2D> arretes;
 
     public GrapheG(int width, int height, Court court) {
         // ------------ graphe modele ----------------
         this.court = court;
-        // this.graphe = graphe; // init graphe avec court.getGraphe()
 
         System.out.println(court.getGraphe().toString());
         System.out.println("est eulerian " + court.getGraphe().isEulirian());
@@ -108,16 +103,12 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
                     gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
                             sommets.get(j).getX() + 10,
                             sommets.get(j).getY());
-
                 }
             }
         }
         if (indice) {
             g.drawImage(finger, x, y, null);
         }
-
-        // updateCheminIndice();
-
     }
 
     @Override

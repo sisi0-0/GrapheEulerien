@@ -309,6 +309,7 @@ public class EditGraphe extends JPanel {
     addElementsbottom();
     this.add(grapheTmp);
     // this.addComponentListener(grapheTmp);
+    // this.addComponentListener(grapheTmp);
     // this.addMouseListener(grapheTmp);
     this.add(bottomBar);
   }

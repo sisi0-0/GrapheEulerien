@@ -4,6 +4,7 @@ import java.awt.Dimension;
 import javax.swing.*;
 import gui.panes.*;
 import model.Database;
+import model.Sound;
 
 public class View extends JFrame {
 
@@ -75,11 +76,13 @@ public class View extends JFrame {
   }
 
   public void gotoTrouveChemin() {
+    Sound.warning();
     JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
         JOptionPane.ERROR_MESSAGE);
   }
 
   public void goToHamilton() {
+    Sound.warning();
     JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
         JOptionPane.ERROR_MESSAGE);
   }
