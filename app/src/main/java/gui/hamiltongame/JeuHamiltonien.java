@@ -122,6 +122,17 @@ public class JeuHamiltonien extends JFrame {
         c.gridx++;
         this.bottomBar.add(recommencer, c);
 
+        JButton test = new JButton("check");
+        test.addActionListener(e -> {
+            if (court.getJustGuessed() != null) 
+                court.getJustGuessed().show();
+            else 
+                System.out.println("noob");
+            
+        });
+        c.gridx++;
+        this.bottomBar.add(test, c);
+
         // ------------ un panel tomporaire ------------
         this.addMouseListener(grapheTmp);
         this.addMouseMotionListener(grapheTmp);

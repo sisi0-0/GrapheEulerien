@@ -84,7 +84,21 @@ public class GrapheHamiltonienGUI extends JPanel implements MouseInputListener {
               gr.drawString(underscores,x,y);
           }
           y += 50;
-      }
+        }
+
+        // drawing info box :
+        gr.setColor(Color.BLACK);
+        gr.drawLine(0, 500, width / 2, 500);
+
+        gr.setFont(new Font("Courier", Font.BOLD, 20));
+        gr.drawString("Info :", 5, 498);
+        if (court.getJustGuessed() != null) {
+            gr.drawString(court.getInfoBoxWord() + " :", 5, 530);
+            gr.setFont(new Font("Courier", Font.BOLD, 10));
+            gr.drawString(court.getInfoBoxDescription(), 5, 550);
+        }
+        
+
     }
 
     @Override

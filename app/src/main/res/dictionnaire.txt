@@ -1,0 +1,18 @@
+arbres,Grand vegetal dont la tige ligneuse se ramifie a partir d'une certaine hauteur au-dessus du sol.
+sabres,test
+barres,test
+sabre,test
+arbre,test
+barre,test
+raser,test
+rare,test
+base,test
+se,test
+sa,test
+carte,test
+ecart,test
+acter,test
+caret,test
+cerat,test
+trace,test
+recta,test

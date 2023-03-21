@@ -6,6 +6,8 @@ import model.Player;
 public class CourtHamilton {
     private Player player;
     private GrapheHamiltonien graphe;
+    private Dictionnaire dico;
+    private Word justGuessed;
     private int depart;
     private int wordsGuessed;
     private int currentLevel;
@@ -18,6 +20,7 @@ public class CourtHamilton {
         this.player.setScore(100);
         currentLevel = 1;
         this.graphe = new GrapheHamiltonien(currentLevel);
+        this.dico = new Dictionnaire();
         this.matriceAretes = new boolean[graphe.getNbSommets()][graphe.getNbSommets()];
         this.depart = -1;
         this.sauv = new LinkedList<>();
@@ -96,6 +99,7 @@ public class CourtHamilton {
         this.matriceAretes = new boolean[graphe.getNbSommets()][graphe.getNbSommets()];
         this.sauv.clear();
         this.plays.clear();
+        justGuessed = null;
         wordsGuessed = 0;
         for (Word s : graphe.getWords()) {
           s.setGuessed(false);
@@ -116,7 +120,7 @@ public class CourtHamilton {
         plays.add(graphe.getSommetAt(id));
     }
 
-    public void computePlay() {
+    public boolean computePlay() {
         StringBuilder builder = new StringBuilder();
         for (SommetHamiltonien s : plays) {
             builder.append(s.getLettre());
@@ -132,12 +136,16 @@ public class CourtHamilton {
                 s.setGuessed(true);
                 wordsGuessed++;
                 System.out.println("bravo!");
-                break;
+                justGuessed = s;
+                s.setDescription(dico.get(dico.indexOf(guess)).getDescription());
+                justGuessed.show();
+                return true;
             }
             else {
               System.out.println("noob");
             }
         }
+        return false;
     }
 
     public LinkedList<SommetHamiltonien> getPlays() {
@@ -146,6 +154,18 @@ public class CourtHamilton {
 
     public void incrementLevel() {
       this.currentLevel++;
+    }
+
+    public String getInfoBoxWord() {
+      return justGuessed.getContent();
+    }
+
+    public String getInfoBoxDescription() {
+      return justGuessed.getDescription();
+    }
+
+    public Word getJustGuessed() {
+      return justGuessed;
     }
 
 
