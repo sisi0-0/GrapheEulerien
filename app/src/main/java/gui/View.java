@@ -32,6 +32,7 @@ public class View extends JFrame {
    pack();
 
 
+
   }
 
   public void goToEditGraphe() {
@@ -51,13 +52,6 @@ public class View extends JFrame {
   public void goToMenu() {
     remove(currentPane);
     currentPane = new MenuPane(this, database);
-    add(currentPane);
-    revalidate();
-  }
-
-  public void goToSettings() {
-    remove(currentPane);
-    currentPane = new SettingsPane(this);
     add(currentPane);
     revalidate();
   }
@@ -92,20 +86,6 @@ public class View extends JFrame {
   }
 
   public void goToGame() {
-    // try {
-    // dispose();
-    // Jeu jeu = new Jeu(this, 1, 5, false, database);
-    // jeu.pack();
-    // jeu.setVisible(true);
-    // EventQueue.invokeLater(() -> {
-    // jeu.setVisible(true);
-    // });
-    // } catch (Exception e) {
-    // e.printStackTrace();
-    // JOptionPane.showMessageDialog(this, "This Window is not available right
-    // now.", "ERREUR",
-    // JOptionPane.ERROR_MESSAGE);
-    // }
     remove(currentPane);
     currentPane = new JeuPane(this, 1, 5, false, database);
     add(currentPane);

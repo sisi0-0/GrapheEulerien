@@ -300,7 +300,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBold.ttf"))
-                    .deriveFont(textSize);
+                    .deriveFont((float)textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
@@ -314,7 +314,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBoldItalic.ttf"))
-                    .deriveFont(textSize);
+                    .deriveFont((float)textSize);
             return customFont;
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, textSize);
