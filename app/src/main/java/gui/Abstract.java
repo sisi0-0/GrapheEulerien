@@ -143,7 +143,9 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/CelestialBold-01Kv.ttf"))
-                    .deriveFont(10f);
+                    .deriveFont(30f);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(customFont);
             return customFont;
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, 30);
@@ -167,7 +169,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/HeraldicCrests-YE5a.ttf"))
-                    .deriveFont(20f);
+                    .deriveFont(30f);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
@@ -177,7 +179,7 @@ public class Abstract {
     }
 
     public static JLabel getDecoDragon() {
-        JLabel text = new JLabel("MM  MM  MM  MM ");
+        JLabel text = new JLabel("II  II  II  II ");
         text.setFont(textFontFantasy);
         text.setForeground(Color.WHITE);
         return text;
@@ -264,6 +266,7 @@ public class Abstract {
                 File file = new File(url);
                 setIcon(new ImageIcon(file.getAbsolutePath()));
             }
+
             setFocusable(false);
             btnC = appColor;
             Dimension size = getPreferredSize();
