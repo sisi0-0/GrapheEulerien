@@ -6,57 +6,59 @@ import java.awt.Graphics;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-import javax.swing.JOptionPane;
+import javax.swing.JPanel;
 
-import model.Court;
-
-public class SommetG extends Abstract.CircleButton {
+public class SommetG extends JPanel {
     private int id;
     private int x;
     private int y;
-    private final int size = 40;
+    private final int size = 20;
     private boolean creationEnCours;
     private boolean taken = false;
 
     public SommetG(int id, int x, int y, boolean c) {
-        super("", Integer.toString(id));
+        // super("", Integer.toString(id));
         this.setFont(Abstract.loadFontBtn());
         this.setForeground(Abstract.textColor);
+        this.setBackground(Abstract.appColor);
         this.creationEnCours = c;
 
         this.id = id;
 
-        this.setBounds(x, y, this.getPreferredSize().width, this.getPreferredSize().height);
-        this.addMouseListener(new MouseAdapter() {
-            // public void mouseEntered(MouseEvent evt) {
-            // System.out.println("mouse entered " + taken);
-            // if (!taken)
-            // setBackground(Abstract.appColor);
-            // }
-            //
-            // public void mouseExited(MouseEvent evt) {
-            // System.out.println("mouse exited " + taken);
-            // if (!taken)
-            // setBackground(Abstract.btnColor);
-            // }
-
-            public void mousePressed(MouseEvent evt) {
-                System.out.println("mouse pressed" + taken);
-                taken = !taken;
-                // if (taken)
-                setBackground(Color.RED);
-                // if (court.updateSommet(getId())) {
-                // repaint();
-                // System.out.println("5ra");
-                // if (court.fini()) {
-                // court.getPlayerI(0).incScore(50);
-                // repaint();
-                // JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-                // return;
-                // }
-                // }
-            }
-        });
+        // this.setBounds(x, y, this.getPreferredSize().width,
+        // this.getPreferredSize().height);
+        this.setBounds(x, y, size, size);
+        // this.addMouseListener(new MouseAdapter() {
+        // // public void mouseEntered(MouseEvent evt) {
+        // // System.out.println("mouse entered " + taken);
+        // // if (!taken)
+        // // setBackground(Abstract.appColor);
+        // // }
+        // //
+        // // public void mouseExited(MouseEvent evt) {
+        // // System.out.println("mouse exited " + taken);
+        // // if (!taken)
+        // // setBackground(Abstract.btnColor);
+        // // }
+        //
+        // public void mousePressed(MouseEvent evt) {
+        // System.out.println("mouse pressed" + taken);
+        // taken = !taken;
+        // // if (taken)
+        // SommetG.super.btnC = Color.RED;
+        // // SommetG.this.setBackground(Color.RED);
+        // // if (court.updateSommet(getId())) {
+        // // repaint();
+        // // System.out.println("5ra");
+        // // if (court.fini()) {
+        // // court.getPlayerI(0).incScore(50);
+        // // repaint();
+        // // JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+        // // return;
+        // // }
+        // // }
+        // }
+        // });
     }
 
     public void dessiner(Graphics g) {
@@ -78,6 +80,10 @@ public class SommetG extends Abstract.CircleButton {
 
     public boolean isTaken() {
         return taken;
+    }
+
+    public void setTaken(boolean v) {
+        taken = v;
     }
 
     public boolean getCreationEnCours() {
