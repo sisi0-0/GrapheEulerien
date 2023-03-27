@@ -114,6 +114,7 @@ public class Abstract {
         }
     }
 
+
     private static Font loadFontNum() {
         try {
             Font customFont = Font
@@ -290,5 +291,32 @@ public class Abstract {
             g.setColor(textColor);
             g.drawOval(0, 0, getSize().width - 1, getSize().height - 1);
         }
+        
+    }
+    public static Font changeSizeFontG(int width) {
+        int textSize=(int)Math.round(width*0.03);
+        try {
+            Font customFont = Font
+                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBold.ttf"))
+                    .deriveFont(textSize);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(customFont);
+            return customFont;
+
+        } catch (Exception e) {
+            return new Font("Montserrat", Font.BOLD, textSize);
+        }
+    }
+    public static Font changeSizeTitleFont(int width){
+        int textSize=(int)Math.round(width*0.08);
+        try {
+            Font customFont = Font
+                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBoldItalic.ttf"))
+                    .deriveFont(textSize);
+            return customFont;
+        } catch (Exception e) {
+            return new Font("Montserrat", Font.BOLD, textSize);
+        }
+    
     }
 }

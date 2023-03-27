@@ -1,6 +1,6 @@
 package gui;
 
-import java.awt.Dimension;
+import java.awt.*;
 import javax.swing.*;
 import gui.panes.*;
 import model.Database;
@@ -14,8 +14,9 @@ public class View extends JFrame {
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    setResizable(false);
+    //setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+    setMinimumSize(new Dimension(1000, 800));
+    setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
