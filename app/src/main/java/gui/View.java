@@ -20,7 +20,7 @@ public class View extends JFrame {
 
     database = new Database();
     // currentPane = new Connexion(this, database);
-    currentPane = new MenuPane(this, database);
+    currentPane = new MenuPane(this, database); // si on veut directement passer a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
 

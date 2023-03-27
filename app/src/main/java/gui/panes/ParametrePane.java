@@ -37,7 +37,7 @@ public class ParametrePane extends JPanel {
         this.son = Abstract.createbutton("SON");
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                View.soundBool = !View.soundBool;
+                // View.soundBool = !View.soundBool;
             }
         });
 

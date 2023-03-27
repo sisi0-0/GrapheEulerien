@@ -2,12 +2,10 @@ package gui;
 
 import java.awt.*;
 import java.io.File;
-
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
-
 import java.awt.event.*;
 import javax.swing.border.Border;
 
@@ -22,25 +20,19 @@ public class Abstract {
     public static Font textFontFantasy = loadFontFantasy();
     public static Font textFontCelestial = loadFontCelestial();
     public static Font textFontheral = loadFontHeral();
-
     public static Color appColor = new Color(0, 8, 20); // (68, 60, 104) //(37, 23, 73)
     public static Color textColor = new Color(255, 195, 0); // (255, 251, 235) //(238, 238, 238)
     public static Color titleColor = new Color(255, 214, 10); // (255, 251, 235)
     public static Color btnColor = new Color(0, 29, 61); // (38, 49, 89)
     public static Color btnHColorHover;
-
     public static int WIDTH = 1000;
     public static int HEIGHT = 800;
-
     public static int titleSize = 90;
     public static int textSize = 30;
-
     public static File fileSoundOn = new File("src/main/resources/sonOn.png");
     public static Icon iconSoundOn = new ImageIcon(fileSoundOn.getAbsolutePath());
-
     public static File fileSoundOff = new File("src/main/resources/sonOff.png");
     public static Icon iconSoundOff = new ImageIcon(fileSoundOff.getAbsolutePath());
-
     public static Icon iconRetour = new ImageIcon(new File("src/main/resources/retour.png").getAbsolutePath());
 
     // AncientModernTales-a7Po
@@ -89,7 +81,6 @@ public class Abstract {
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
-
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, 30);
         }
@@ -105,7 +96,6 @@ public class Abstract {
             // register the font
             ge.registerFont(customFont);
             return customFont;
-
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, 30);
         }
@@ -119,7 +109,6 @@ public class Abstract {
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
-
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, 30);
         }
@@ -131,7 +120,6 @@ public class Abstract {
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Gamingdicestandard-8532.ttf"))
                     .deriveFont(20f);
             return customFont;
-
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, 30);
         }
@@ -154,9 +142,10 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/CelestialBold-01Kv.ttf"))
-                    .deriveFont(10f);
+                    .deriveFont(30f);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(customFont);
             return customFont;
-
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, 30);
         }
@@ -179,7 +168,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/HeraldicCrests-YE5a.ttf"))
-                    .deriveFont(20f);
+                    .deriveFont(30f);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
@@ -189,7 +178,7 @@ public class Abstract {
     }
 
     public static JLabel getDecoDragon() {
-        JLabel text = new JLabel("MM  MM  MM  MM ");
+        JLabel text = new JLabel("II  II  II  II ");
         text.setFont(textFontFantasy);
         text.setForeground(Color.WHITE);
         return text;
@@ -279,11 +268,9 @@ public class Abstract {
 
             setFocusable(false);
             btnC = appColor;
-
             Dimension size = getPreferredSize();
             size.width = size.height = Math.max(size.width, size.height);
             setPreferredSize(size);
-
             setContentAreaFilled(false);
             this.addMouseListener(new MouseAdapter() {
                 public void mouseEntered(MouseEvent evt) {
