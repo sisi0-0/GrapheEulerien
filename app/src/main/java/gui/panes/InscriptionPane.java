@@ -59,6 +59,7 @@ public class InscriptionPane extends JPanel {
 
         reset.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 reset();
             }
         });
@@ -76,6 +77,7 @@ public class InscriptionPane extends JPanel {
                     msglabel.setForeground(Color.red);
                     reset();
                 }
+                Sound.btn();
             }
         });
         icon.addActionListener(new ActionListener() {
@@ -87,6 +89,7 @@ public class InscriptionPane extends JPanel {
         });
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.goToConnection();
             }
         });

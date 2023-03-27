@@ -4,6 +4,7 @@ import javax.swing.*;
 
 import gui.*;
 import model.Database;
+import model.Sound;
 
 import java.awt.*;
 import java.awt.event.*;
@@ -36,7 +37,8 @@ public class MenuPane extends JPanel {
     play = Abstract.createbutton("JOUER");
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.goToGame();
+        Sound.btn();
+        view.goToGMode();
       }
 
     });
@@ -44,6 +46,7 @@ public class MenuPane extends JPanel {
     settings = Abstract.createbutton("Parametres");
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
+        Sound.btn();
         view.gotoParametrePane();
       }
 
@@ -52,6 +55,7 @@ public class MenuPane extends JPanel {
     editGraphe = Abstract.createbutton("EDITER GRAPHE");
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
+        Sound.btn();
         view.goToEditGraphe();
       }
 
@@ -60,6 +64,7 @@ public class MenuPane extends JPanel {
     exit = Abstract.createbutton("Quitter");
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
+        Sound.btn();
         view.goToConnection();
       }
 

@@ -3,32 +3,62 @@ package gui;
 import java.awt.Color;
 
 import java.awt.Graphics;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
-import javax.swing.JPanel;
+import javax.swing.JOptionPane;
 
-public class SommetG extends JPanel {
+import model.Court;
+
+public class SommetG extends Abstract.CircleButton {
     private int id;
     private int x;
     private int y;
-    private final int size = 35;
+    private final int size = 40;
     private boolean creationEnCours;
+    private boolean taken = false;
 
     public SommetG(int id, int x, int y, boolean c) {
+        super("", Integer.toString(id));
+        this.setFont(Abstract.loadFontBtn());
+        this.setForeground(Abstract.textColor);
         this.creationEnCours = c;
-        // position = new Point(x, y);
-        this.setX(x);
-        this.setY(y);
-        this.setId(id);
-        this.setBounds(x, y, size, size);
-        this.setBackground(Color.BLACK);
+
+        this.id = id;
+
+        this.setBounds(x, y, this.getPreferredSize().width, this.getPreferredSize().height);
+        this.addMouseListener(new MouseAdapter() {
+            // public void mouseEntered(MouseEvent evt) {
+            // System.out.println("mouse entered " + taken);
+            // if (!taken)
+            // setBackground(Abstract.appColor);
+            // }
+            //
+            // public void mouseExited(MouseEvent evt) {
+            // System.out.println("mouse exited " + taken);
+            // if (!taken)
+            // setBackground(Abstract.btnColor);
+            // }
+
+            public void mousePressed(MouseEvent evt) {
+                System.out.println("mouse pressed" + taken);
+                taken = !taken;
+                // if (taken)
+                setBackground(Color.RED);
+                // if (court.updateSommet(getId())) {
+                // repaint();
+                // System.out.println("5ra");
+                // if (court.fini()) {
+                // court.getPlayerI(0).incScore(50);
+                // repaint();
+                // JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+                // return;
+                // }
+                // }
+            }
+        });
     }
 
-    // public void dessiner(Graphics g) {
-    //// g.drawRect(x - size/2, y - size/2, size, size);
-    // this.setBackground(Color.BLACK);
-    // g.setColor(Color.BLACK);
-    // g.fillOval(x , y , size,size);
-    // }
     public void dessiner(Graphics g) {
         g.setColor(Color.BLACK);
         g.fillOval(x, y, size, size);
@@ -46,12 +76,9 @@ public class SommetG extends JPanel {
         this.y = y;
     }
 
-    // @Override
-    // protected void paintComponent(Graphics g) {
-    // super.paintComponent(g);
-    // g.setColor(Color.BLACK);
-    // g.fillOval(0, 0, size, size);
-    // }
+    public boolean isTaken() {
+        return taken;
+    }
 
     public boolean getCreationEnCours() {
         return this.creationEnCours;
@@ -62,16 +89,8 @@ public class SommetG extends JPanel {
         this.creationEnCours = setC;
     }
 
-    public int getY() {
-        return y;
-    }
-
     public void setY(int y) {
         this.y = y;
-    }
-
-    public int getX() {
-        return x;
     }
 
     public void setX(int x) {

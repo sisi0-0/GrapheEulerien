@@ -18,21 +18,16 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
     private Timer timer;
     private Image finger;
-    private int x = 0;
-    private int y = 0;
-    private int x2 = 0;
-    private int y2 = 0;
+    private int x = 0, y = 0, x2 = 0, y2 = 0;
     private int xVelocity = 1;
     private int yVelocity = 1;
     private boolean indice = false;
     private int compt = -1;
     Court court;
-    // private LinkedList<Graphics2D> arretes;
 
     public GrapheG(int width, int height, Court court) {
         // ------------ graphe modele ----------------
         this.court = court;
-        // this.graphe = graphe; // init graphe avec court.getGraphe()
 
         System.out.println(court.getGraphe().toString());
         System.out.println("est eulerian " + court.getGraphe().isEulirian());
@@ -108,16 +103,12 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
                     gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
                             sommets.get(j).getX() + 10,
                             sommets.get(j).getY());
-
                 }
             }
         }
         if (indice) {
             g.drawImage(finger, x, y, null);
         }
-
-        // updateCheminIndice();
-
     }
 
     @Override
@@ -135,26 +126,27 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     @Override
     public void mousePressed(MouseEvent e) {
         // System.out.println("mouse pressd");
-        int x = e.getX();
-        int y = e.getY();
-        System.out.println("x:" + x + " y : " + y);
-        for (SommetG s : sommets) {
-            System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " + s.getY());
-            if (x >= (s.getX()) && x <= (s.getX()) + 25 && y >= (s.getY() + 80)
-                    && y <= (s.getY() + 80) + 25) {
-                System.out.println("sommet " + s.getId());
-                if (court.updateSommet(s.getId())) {
-                    repaint();
-                    // System.out.println("5ra");
-                    if (court.fini()) {
-                        court.getPlayerI(0).incScore(50);
-                        repaint();
-                        JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-                        return;
-                    }
-                }
-            }
-        }
+        // int x = e.getX();
+        // int y = e.getY();
+        // System.out.println("x:" + x + " y : " + y);
+        // for (SommetG s : sommets) {
+        // System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " +
+        // s.getY());
+        // if (x >= (s.getX()) && x <= (s.getX()) + 25 && y >= (s.getY() + 80)
+        // && y <= (s.getY() + 80) + 25) {
+        // System.out.println("sommet " + s.getId());
+        // if (court.updateSommet(s.getId())) {
+        // repaint();
+        // // System.out.println("5ra");
+        // if (court.fini()) {
+        // court.getPlayerI(0).incScore(50);
+        // repaint();
+        // JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+        // return;
+        // }
+        // }
+        // }
+        // }
     }
 
     @Override
