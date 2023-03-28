@@ -49,11 +49,13 @@ public class Connexion extends JPanel {
                 } catch (FontFormatException e1) {
                     e1.printStackTrace();
                 }
+                Sound.btn();
             }
         });
 
         inscriButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.goToInscription();
             }
         });

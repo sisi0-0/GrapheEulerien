@@ -28,9 +28,10 @@ public class ParametrePane extends JPanel {
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-        this.retourner = new JButton("retourner");
+        this.retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.goToMenu();
             }
         });
@@ -42,13 +43,14 @@ public class ParametrePane extends JPanel {
         this.son = Abstract.createbutton("SON");
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                View.soundBool = !View.soundBool;
+                // View.soundBool = !View.soundBool;
             }
         });
 
         indefini = Abstract.createbutton("A voir");
         indefini.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 System.out.println("indefini");
             }
         });
@@ -56,6 +58,7 @@ public class ParametrePane extends JPanel {
         infoButton = Abstract.createbutton("Information");
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.gotoInfoPane();
             }
         });
