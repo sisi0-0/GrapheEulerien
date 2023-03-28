@@ -2,12 +2,16 @@ package gui.panes;
 
 import javax.swing.*;
 
+
 import gui.*;
+import gui.panes.ResizeListener;
 import model.Database;
 import model.Sound;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class MenuPane extends JPanel {
 
@@ -17,6 +21,13 @@ public class MenuPane extends JPanel {
   JLabel ligne = Abstract.getDecoDragon();
   Database database;
   private JButton sonBtn;
+  
+  HashMap<Component,ArrayList<Double>>scales=new HashMap<Component,ArrayList<Double>>();
+
+  private int currentFrameWidth,currentFrameHeight;
+  private ResizeListener resize;
+  
+
 
   public MenuPane(View view, Database data) {
 
@@ -72,12 +83,37 @@ public class MenuPane extends JPanel {
     this.sonBtn = new JButton();
     addButtons();
     addElements();
+    currentFrameHeight=800;
+    currentFrameWidth=1000;
+    
+    resize=new ResizeListener(this);
+    //this.updateScalesForAllComponent();
+    //change the size of currentScreenSize Value to resize all java components
+
+    addComponentListener(new ComponentAdapter(){
+      public void componentResized(ComponentEvent e){
+          currentFrameWidth=e.getComponent().getWidth();
+          currentFrameHeight=e.getComponent().getHeight();
+       // System.out.println(e.getComponent());
+    	  resize.setCurrentH(currentFrameHeight);
+    	  resize.setCurrentW(currentFrameWidth);
+          resize.ResizeAllComponent();  
+          
+         // ResizeComponent(sonBtn, true, Abstract.changeSizeFontG(currentFrameWidth));
+    	  resetAllComponentFont();
+
+      }
+    });
+    //System.out.println("est ce que la liste des scales sont egales?"+resize.egal(scales));
+
+    
 
   }
 
   private void addElements() {
     this.sonBtn.setBackground(Abstract.appColor);
     this.sonBtn.setIcon(Abstract.iconSoundOff);
+    
     this.sonBtn.setBounds(Abstract.WIDTH - 60, 10, Abstract.iconSoundOn.getIconWidth() + 10,
         Abstract.iconSoundOn.getIconHeight() + 10);
     this.sonBtn.setFocusable(false);
@@ -119,4 +155,126 @@ public class MenuPane extends JPanel {
     c.gridy++;
     buttons.add(exit, c);
   }
+ /* public void ResizeAllComponent(){
+    ResizeComponent(title, true, Abstract.changeSizeTitleFont(currentFrameWidth));
+    ResizeComponent(buttons, true, Abstract.changeSizeFontG(currentFrameWidth));
+    ResizeComponent(sonBtn, true, Abstract.changeSizeFontG(currentFrameWidth));
+    ResizeComponent(ligne, true, Abstract.changeSizeFontG(currentFrameWidth));
+
+
+    ResizeComponent(play, false, Abstract.changeSizeFontG(currentFrameWidth));
+    ResizeComponent(exit, false, Abstract.changeSizeFontG(currentFrameWidth));
+    ResizeComponent(settings, false, Abstract.changeSizeFontG(currentFrameWidth));
+    ResizeComponent(editGraphe, false, Abstract.changeSizeFontG(currentFrameWidth));
+    repaint();
+
+  }
+
+ 
+  
+   public void  ResizeComponent(Component tmp,boolean absoluteLayout,Font newFont){
+    tmp.setFont(newFont);
+    ArrayList<Double>l=scales.get(tmp);
+    int width=sizeWidth(l.get(0));
+    int height=sizeHeight(l.get(1));
+    if(absoluteLayout){
+      int x=sizeWidth(l.get(2));
+      int y=sizeHeight(l.get(3));
+      tmp.setBounds(x,y,width,height);
+
+    }else{
+      tmp.setPreferredSize(new Dimension(width,height));
+    }
+    
+   
+    
+ 
+    repaint();
+  }
+   
+  private void updateScalesForAllComponent(){
+    updatescales(title, true);
+    updatescales(sonBtn, true);
+    updatescales(ligne, true);
+    updatescales(buttons, true);
+
+    updatescales(play, false);
+    updatescales(settings, false);
+    updatescales(exit, false);
+    updatescales(editGraphe, false);
+  }
+  
+  private  void updatescales(Component tmp,boolean absoluteLayout){
+    ArrayList<Double>l=new ArrayList<>();
+    System.out.println(tmp);
+    
+    if(absoluteLayout){
+      l.add(scaleX((int)tmp.getBounds().getWidth()));
+      l.add(scaleY((int)tmp.getBounds().getHeight()));
+      l.add(scaleX((int)tmp.getBounds().getX()));
+      l.add(scaleY((int)tmp.getBounds().getY()));
+    }else{
+      l.add(scaleX((int)tmp.getPreferredSize().getWidth()));
+      l.add(scaleY((int)tmp.getPreferredSize().getHeight()));
+
+    }
+    scales.put(tmp, l);
+
+  }
+  public double scaleX(int x){
+    System.out.println(x);
+    double scal=((double)x) / ((double)currentFrameWidth);
+    System.out.println("scaleX:"+scal);
+    return scal;
+
+  }
+  public double scaleY(int y){
+    System.out.println(y);
+    double scal=((double)y) / ((double)currentFrameHeight);
+    System.out.println("scaleY:"+scal);
+    return scal;
+  }
+  
+  public int sizeWidth(double scaleX){
+    System.out.println("currenW:"+currentFrameWidth+" scaleX"+scaleX);
+    int tmp=(int)Math.round(currentFrameWidth*scaleX);
+    return tmp;
+
+  }
+  public int sizeHeight(double scaleY){
+    int tmp=(int)Math.round(currentFrameHeight*scaleY);
+    return tmp;
+
+  }
+  
+  
+  public void afficheScales() {
+	
+		for(Component tmp: scales.keySet()) {
+			System.out.print(tmp);
+			for(Double arrytmp : scales.get(tmp)) {
+				System.out.print(" "+arrytmp);
+			}
+			System.out.println();
+		}
+		
+	}
+	
+	
+*/
+  public void resetAllComponentFont(){
+    title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+    buttons.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+    sonBtn.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+    ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+    play.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+    exit.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+    settings.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+    editGraphe.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+    repaint();
+  }
+
+
 }
+
+

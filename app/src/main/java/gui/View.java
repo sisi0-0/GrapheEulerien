@@ -1,5 +1,6 @@
 package gui;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import javax.swing.*;
 import gui.panes.*;
@@ -19,10 +20,23 @@ public class View extends JFrame {
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
+
+    currentPane = new Connexion(this, database);
+    setLayout(new BorderLayout());
+
+    // currentPane = new MenuPane(this, database);
+   currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+   
+
+   add(currentPane,BorderLayout.CENTER);
+   pack();
+
+/*
     // currentPane = new Connexion(this, database);
     currentPane = new MenuPane(this, database); // si on veut directement passer a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
+*/
 
   }
 
