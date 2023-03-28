@@ -163,7 +163,7 @@ public class Abstract {
             ge.registerFont(customFont);
             return customFont;
         } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 30);
+            return new Font("Montserrat", Font.BOLD, 45);
         }
     }
 
@@ -321,4 +321,50 @@ public class Abstract {
         }
     
     }
+    public static Font changeSizeFontFantasy(int width) {
+    	int textSize=(int)Math.round(width*0.045);
+    	try {
+            Font customFont = Font
+                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/FantasyClipart-ZEGZ.ttf"))
+                    .deriveFont((float)textSize);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(customFont);
+            return customFont;
+        } catch (Exception e) {
+            return new Font("Montserrat", Font.BOLD, textSize);
+        }
+    }
+    public static Font changeSizeFontPix(int width) {
+    	int textSize=(int)Math.round(width*0.04);
+
+    	try {
+            Font customFont = Font
+                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Pixelbroidery-0n0G.ttf"))
+                    .deriveFont((float)textSize);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(customFont);
+            return customFont;
+        } catch (Exception e) {
+            return new Font("Montserrat", Font.BOLD, textSize);
+        }
+    	
+    }
+    public static Font changeSizeTextFont2(int width) {
+    	int textSize=(int)Math.round(width*0.03);
+    	try {
+            // create the font to use. Specify the size!
+            Font customFont = Font
+                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AncientModernTales-a7Po.ttf"))
+                    .deriveFont((float)textSize);
+            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            // register the font
+            ge.registerFont(customFont);
+            return customFont;
+
+        } catch (Exception e) {
+            return new Font("Montserrat", Font.BOLD, textSize);
+        }
+    	
+    }
+    
 }
