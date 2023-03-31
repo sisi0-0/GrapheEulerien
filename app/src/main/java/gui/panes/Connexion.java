@@ -11,22 +11,23 @@ import java.awt.event.*;
 
 public class Connexion extends JPanel {
 
-    JLabel userLabel = new JLabel("UserID :");
-    JLabel passwordLabel = new JLabel("Password:");
-    JTextField userTextField = new JTextField();
-    JPasswordField passwordField = new JPasswordField();
-    JButton loginButton = Abstract.createbutton("Enter");
-    JButton resetButton = Abstract.createbutton("RESET");
-    JButton inscriButton = Abstract.createbutton("Nouveau?");
-    JCheckBox showPassword = new JCheckBox("afficher");
+    private JLabel userLabel = new JLabel("UserID :");
+    private JLabel passwordLabel = new JLabel("Password:");
+    private JTextField userTextField = new JTextField();
+    private JPasswordField passwordField = new JPasswordField();
+    private JButton loginButton = Abstract.createbutton("Enter");
+    private JButton resetButton = Abstract.createbutton("RESET");
+    private JButton inscriButton = Abstract.createbutton("Nouveau?");
+    private JCheckBox showPassword = new JCheckBox("afficher");
 
-    JLabel ligne = Abstract.getDecoDragon();
-    Database database;
-    View view;
+    private JLabel ligne = Abstract.getDecoDragon();
+    private Database database;
+    private View view;
 
-    JPanel panel = new JPanel();
+    private JPanel panel = new JPanel();
   
-    int currentFrameWidth,currentFrameHeight;
+    private int currentFrameWidth,currentFrameHeight;
+    private ResizeListener resize;
 
     public Connexion(View view, Database data) {
 
@@ -48,17 +49,19 @@ public class Connexion extends JPanel {
                 } catch (FontFormatException e1) {
                     e1.printStackTrace();
                 }
+                Sound.btn();
             }
         });
 
         inscriButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.goToInscription();
             }
         });
-        int v=(int)Math.round(currentFrameHeight*0.075);
-        this.setLayout(new FlowLayout(FlowLayout.CENTER,0,v));
+        this.setLayout(null);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+        panel.setBounds(100, 60, 800, 700);
         this.add(panel);
 
         this.setBackground(Abstract.appColor);
@@ -70,16 +73,23 @@ public class Connexion extends JPanel {
 
         addComponentsToContainer();
         this.setStyle();
+        
+        resize=new ResizeListener(this);
 
 
         // resize automatic java component after frame is resized
 
-        addComponentListener(new ComponentAdapter() {
+        addComponentListener(new ComponentAdapter(){
             public void componentResized(ComponentEvent e){
-                currentFrameHeight=e.getComponent().getHeight();
-                currentFrameWidth=e.getComponent().getWidth();
-                System.out.println("heigth : "+e.getComponent().getHeight()+" width : "+e.getComponent().getWidth());
-                ResizeComponent();              
+              currentFrameWidth=e.getComponent().getWidth();
+              currentFrameHeight=e.getComponent().getHeight();
+             // System.out.println(e.getComponent());
+              resize.setCurrentH(currentFrameHeight);
+              resize.setCurrentW(currentFrameWidth);
+              resize.ResizeAllComponent();
+              resetAllComponentFont();
+              
+
             }
           });
 
@@ -160,22 +170,34 @@ public class Connexion extends JPanel {
         userTextField.setText("");
         passwordField.setText("");
     }
-    public void  ResizeComponent(){
+    
+  /*  public void  ResizeComponent(){
         int sizeWidth=(int)Math.round(currentFrameWidth*0.35);
-        int sizeHeight=(int)Math.round(currentFrameWidth*0.055);
+        int sizeHeight=(int)Math.round(currentFrameHeight*0.055);
         for (int i = 1; i < panel.getComponentCount(); i++) {
             Component tmp=panel.getComponent(i);
             tmp.setFont(Abstract.changeSizeFontG(currentFrameWidth));
             tmp.setPreferredSize(new Dimension(sizeWidth,sizeHeight));
         }
         this.setPreferredSize(new Dimension(currentFrameWidth,currentFrameHeight));
-        
-        panel.setBorder(new TitledBorder(
-            new EtchedBorder(EtchedBorder.RAISED, Color.black, Color.white), "Connexion",
-            TitledBorder.LEADING, TitledBorder.TOP, Abstract.changeSizeTitleFont(currentFrameWidth), Abstract.titleColor));
-
+        if(panel.getBorder()!=null) {
+        	panel.setBorder(new TitledBorder(
+                    new EtchedBorder(EtchedBorder.RAISED, Color.black, Color.white), "Connexion",
+                    TitledBorder.LEADING, TitledBorder.TOP, Abstract.changeSizeTitleFont(currentFrameWidth), Abstract.titleColor));
+        }
         
         repaint();
+    }*/
+    public void resetAllComponentFont(){
+    	panel.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.RAISED, Color.black, Color.white), "Connexion",
+                TitledBorder.LEADING, TitledBorder.TOP, Abstract.changeSizeTitleFont(currentFrameWidth), Abstract.titleColor));
+    	for (int i = 0; i < panel.getComponentCount(); i++) {
+            Component tmp=panel.getComponent(i);
+            tmp.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+        }
+    	ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+    	
     }
 
 }

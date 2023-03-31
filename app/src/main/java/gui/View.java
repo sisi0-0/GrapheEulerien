@@ -1,11 +1,11 @@
 package gui;
 
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.Dimension;
 import javax.swing.*;
-
 import gui.panes.*;
 import model.Database;
-import java.awt.event.*;
+import model.Sound;
 
 public class View extends JFrame {
 
@@ -15,9 +15,8 @@ public class View extends JFrame {
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    //setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    setMinimumSize(new Dimension(1000, 800));
-    setResizable(true);
+    setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+    setResizable(false);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
@@ -34,7 +33,7 @@ public class View extends JFrame {
 
 /*
     // currentPane = new Connexion(this, database);
-    currentPane = new MenuPane(this, database);
+    currentPane = new MenuPane(this, database); // si on veut directement passer a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
 */
@@ -42,17 +41,10 @@ public class View extends JFrame {
   }
 
   public void goToEditGraphe() {
-    try {
-      dispose();
-      EditGraphe edit = new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 1);
-      edit.pack();
-      EventQueue.invokeLater(() -> {
-        edit.setVisible(true);
-      });
-    } catch (Exception e) {
-      e.printStackTrace();
-      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
-    }
+    remove(currentPane);
+    currentPane = new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
+    add(currentPane);
+    revalidate();
   }
 
   public void goToMenu() {
@@ -88,7 +80,6 @@ public class View extends JFrame {
     currentPane = new InfoPane(this, database);
     add(currentPane);
     revalidate();
-
   }
 
   public void goToGame() {
@@ -97,6 +88,24 @@ public class View extends JFrame {
     add(currentPane);
     revalidate();
   }
-  
+
+  public void gotoTrouveChemin() {
+    Sound.warning();
+    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
+        JOptionPane.ERROR_MESSAGE);
+  }
+
+  public void goToHamilton() {
+    Sound.warning();
+    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
+        JOptionPane.ERROR_MESSAGE);
+  }
+
+  public void goToGMode() {
+    remove(currentPane);
+    currentPane = new ModeJeu(this, database);
+    add(currentPane);
+    revalidate();
+  }
 
 }

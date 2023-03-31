@@ -8,6 +8,8 @@ import model.Court;
 import model.Database;
 
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
 public class JeuPane extends JPanel {
     GrapheG grapheTmp;
@@ -16,6 +18,12 @@ public class JeuPane extends JPanel {
     private Court court;
     private JLabel nomP, pointP;
     private JButton abandon, annuler, indice, recommencer;
+    
+ // attribut for the resizing java components 
+    private ResizeListener resize;
+    private int currentFrameWidth,currentFrameHeight;
+    
+    
 
     public JeuPane(View view, int nbplayer, int nbSommets, boolean oriente, Database data) {
 
@@ -82,6 +90,28 @@ public class JeuPane extends JPanel {
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
         this.setLocation(dim.width / 2 - this.getSize().width / 2,
                 dim.height / 2 - this.getSize().height / 2 - 50);
+        
+        
+        
+        
+     // To resize all component after JFrame resized
+        this.currentFrameHeight=Abstract.HEIGHT;
+        this.currentFrameWidth=Abstract.WIDTH;
+        resize=new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter(){
+            public void componentResized(ComponentEvent e){
+              currentFrameWidth=e.getComponent().getWidth();
+              currentFrameHeight=e.getComponent().getHeight();
+             // System.out.println(e.getComponent());
+              resize.setCurrentH(currentFrameHeight);
+              resize.setCurrentW(currentFrameWidth);
+              resize.ResizeAllComponent();
+              resetAllComponentFont();
+              
+
+            }
+          });
 
     }
 
@@ -139,6 +169,11 @@ public class JeuPane extends JPanel {
         c.gridx++;
         this.bottomBar.add(indice, c);
 
+    }
+
+    private void resetAllComponentFont() {
+    	nomP.setFont(Abstract.changeSizeFontPix(currentFrameWidth));
+    	pointP.setFont(Abstract.changeSizeTextFont2(currentFrameWidth));
     }
 
 }

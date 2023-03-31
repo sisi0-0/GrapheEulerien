@@ -377,6 +377,18 @@ public class Database {
         return nbre;
 
     }
+    public void updateUserBonus(int bonus){
+        String sql="UPDATE User "+
+                   "SET nbr_indice = '"+bonus+"' "+
+                   "Where id = '"+UserInfo.get("id")+"'";
+        try{
+            stmt.execute(sql);
+            
+        }catch(Exception e){
+            e.printStackTrace();
+        }
+
+    }
 
 
 }
