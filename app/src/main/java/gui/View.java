@@ -21,7 +21,7 @@ public class View extends JFrame {
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
-<<<<<<< HEAD
+
     currentPane = new Connexion(this, database);
     setLayout(new BorderLayout());
 
@@ -32,12 +32,12 @@ public class View extends JFrame {
    add(currentPane,BorderLayout.CENTER);
    pack();
 
-=======
+/*
     // currentPane = new Connexion(this, database);
     currentPane = new MenuPane(this, database);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
->>>>>>> d8489f902e1bf4a4a1e939397cf180c3d5daa6ab
+*/
 
   }
 
