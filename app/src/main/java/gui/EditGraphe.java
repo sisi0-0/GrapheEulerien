@@ -1,5 +1,7 @@
 package gui;
 
+import gui.panes.ResizeListener;
+
 import java.awt.BasicStroke;
 
 import java.awt.*;
@@ -13,6 +15,8 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import java.awt.*;
+import java.awt.event.*;
 
 import model.Database;
 //import EditGraphe.SommetG;
@@ -34,6 +38,9 @@ public class EditGraphe extends JPanel {
   private JCheckBox addSommet = new JCheckBox("Sommet");
 
   private JCheckBox addArrete = new JCheckBox("Arrete");
+
+  private int currentFrameWidth,currentFrameHeight;
+  private ResizeListener resize;
 
   public EditGraphe(View view, int width, int height, int nbSommets) {
     this.nbSommets = nbSommets;
@@ -196,6 +203,29 @@ public class EditGraphe extends JPanel {
     grapheTmp.setBackground(Color.WHITE);
 
     addElements();
+
+
+    // To resize all component after JFrame resized
+    this.currentFrameHeight=Abstract.HEIGHT;
+    this.currentFrameWidth=Abstract.WIDTH;
+    resize=new ResizeListener(this);
+
+    addComponentListener(new ComponentAdapter(){
+        public void componentResized(ComponentEvent e){
+          currentFrameWidth=e.getComponent().getWidth();
+          currentFrameHeight=e.getComponent().getHeight();
+         // System.out.println(e.getComponent());
+          resize.setCurrentH(currentFrameHeight);
+          resize.setCurrentW(currentFrameWidth);
+          resize.ResizeAllComponent();
+          //resetAllComponentFont();
+          
+
+        }
+      });
+
+
+
   }
 
   private void selectionnerSommet(int x, int y) {
