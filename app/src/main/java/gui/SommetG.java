@@ -14,9 +14,8 @@ public class SommetG extends JPanel {
     private int id;
     private int x;
     private int y;
-    private final int size = 30;
+    private final int size = 25;
     private boolean creationEnCours;
-    private boolean taken = false;
     private JLabel idLabel;
 
     public SommetG(int id, int x, int y, boolean creationEnCours) {
@@ -48,7 +47,8 @@ public class SommetG extends JPanel {
                     int newX = SommetG.this.getX() + e.getX() - SommetG.this.x;
                     int newY = SommetG.this.getY() + e.getY() - SommetG.this.y;
                     SommetG.this.setLocation(newX, newY);
-                    System.out.println("sommetG dragged");
+                    // SommetG.this.x = newX;
+                    // SommetG.this.y = newY;
                 }
 
             }
@@ -60,6 +60,11 @@ public class SommetG extends JPanel {
                     SommetG.this.x = e.getX();
                     SommetG.this.y = e.getY();
                     System.out.println("sommet id de editgraphe " + id);
+                    if (EditGraphe.getSommet1() == null)
+                        EditGraphe.setSommet1(SommetG.this);
+                    else if (SommetG.this != EditGraphe.getSommet1())
+                        EditGraphe.setSommet2(SommetG.this);
+
                 }
             }
         });
@@ -98,14 +103,14 @@ public class SommetG extends JPanel {
 
     public void dessiner(Graphics g) {
         g.setColor(Color.BLACK);
-        g.fillOval(x, y, size, size);
+        g.fillOval(this.getX(), this.getY(), size, size);
         g.drawString(Integer.toString(id), x + size / 2 - 4, y + size / 2 + 5);
     }
 
     @Override
     protected void paintComponent(Graphics g) {
         g.setColor(Color.BLACK);
-        g.fillOval(x, y, size, size);
+        g.fillOval(this.getX(), this.getY(), size, size);
         g.drawString(Integer.toString(id), 0, 05);
         super.paintComponent(g);
     }
@@ -119,14 +124,6 @@ public class SommetG extends JPanel {
     // this.x = x;
     // this.y = y;
     // }
-
-    public boolean isTaken() {
-        return taken;
-    }
-
-    public void setTaken(boolean v) {
-        taken = v;
-    }
 
     public boolean getCreationEnCours() {
         return this.creationEnCours;

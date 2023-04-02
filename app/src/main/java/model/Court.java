@@ -3,16 +3,9 @@ package model;
 import java.util.Arrays;
 import java.util.LinkedList;
 
-import com.google.common.util.concurrent.Service.State;
-
-// import gui.GrapheG;
-
 public class Court {
-    // private int nbPlayers;
-    // private LinkedList<Player> players;
     private Player p;
     private Graphe graphe;
-    // private GrapheG grapheG;
     private int depart;
     private boolean[][] matriceAretes;
     private LinkedList<Integer> sauv; // pour sauvegarder chaque mouvement du joueur
@@ -28,12 +21,15 @@ public class Court {
         String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
+        String gData = data.getGraphByGraphID(0);
         p = new Player(Integer.parseInt(id), pseudo);
         p.setScore(Integer.parseInt(scr));
         // this.players.add(new Player());
         // this.players.get(0).setScore(100);
-
-        this.graphe = new Graphe(nbSommet, bidirection);
+        if (gData == "")
+            this.graphe = new Graphe(nbSommet, bidirection);
+        else
+            this.graphe = new Graphe(nbSommet, bidirection, gData);
         this.mode = mode;
         // this.grapheG = new GrapheG(nbPlayers, nbSommet, null);
         // this.graphe = new Graphe(nbSommet, bidirection, "011/101/110");

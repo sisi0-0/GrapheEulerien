@@ -22,13 +22,11 @@ public class EditGraphe extends JPanel {
   private int[][] matrix;
   private static int id = 0;
   private JButton retour, sauvegarder, recommencer;
-  private JPanel bottomBar;
-  private JPanel grapheTmp;
+  private JPanel bottomBar, grapheTmp;
   private GridBagConstraints c;
   private LinkedList<SommetG> sommets;
-  int compteurClics = 0;
-  private SommetG premierSommet;
-  private SommetG secondSommet;
+  // int compteurClics = 0;
+  private static SommetG premierSommet, secondSommet;
   private SommetG sommetSelectionne;
   private String niveau;
   private JCheckBox addSommet;
@@ -80,6 +78,7 @@ public class EditGraphe extends JPanel {
       public void actionPerformed(ActionEvent e) {
         if (addArrete.isSelected()) {
           addSommet.setSelected(false);
+          drawArrete(premierSommet, secondSommet);
           System.out.println("check arrete selected");
         } else {
           System.out.println("check arrete Deselected");
@@ -100,10 +99,7 @@ public class EditGraphe extends JPanel {
       //
       // }
       //
-      // // il ne dessine pas les
-      // //
-      // //
-      // arretess§!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+      // // il ne dessine pas les arretess§
       // for (SommetG sommet1 : sommets) {
       // for (SommetG sommet2 : sommets) {
       // if (sommet1.getId() != sommet2.getId() &&
@@ -116,7 +112,7 @@ public class EditGraphe extends JPanel {
       // }
       // }
     };
-    // this.grapheTmp.setVisible(true);
+    this.grapheTmp.setVisible(true);
     // this.grapheTmp.addMouseListener(new MouseAdapter() {
     //
     // @Override
@@ -175,13 +171,12 @@ public class EditGraphe extends JPanel {
 
     recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
     recommencer.addActionListener(e -> {
-      for (SommetG s : sommets) {
-        grapheTmp.remove(s);
-      }
+      grapheTmp.removeAll();
       sommets.clear();
       grapheTmp.repaint();
       id = 0;
       this.matrix = new int[this.nbSommets][this.nbSommets];
+      deselectionnerSommet();
       System.out.println("recommencer");
     });
 
@@ -231,6 +226,22 @@ public class EditGraphe extends JPanel {
     addElements();
   }
 
+  public static void setSommet1(SommetG s) {
+    premierSommet = s;
+  }
+
+  public static void setSommet2(SommetG s) {
+    secondSommet = s;
+  }
+
+  public static SommetG getSommet1() {
+    return premierSommet;
+  }
+
+  public static SommetG getSommet2() {
+    return secondSommet;
+  }
+
   private void selectionnerSommet(int x, int y) {
     sommetSelectionne = null;
     for (SommetG sommet : sommets) {
@@ -242,7 +253,8 @@ public class EditGraphe extends JPanel {
   }
 
   private void deselectionnerSommet() {
-    sommetSelectionne = null;
+    premierSommet = null;
+    secondSommet = null;
   }
 
   private void deplacerSommet(int x, int y) {
@@ -260,23 +272,18 @@ public class EditGraphe extends JPanel {
       positionS = "(" + sommet.getId() + ";" + sommet.getX() + ";" + sommet.getY() + ")";
       position += positionS;
     }
-
     return position;
   }
 
   public String sauvMatrix() {
-    String matrice = "";
-    String matrixs = "";
-    for (int i = 0; i < matrix.length; i++) {
-      for (int j = 0; j < matrix.length; j++) {
-        if (j != matrix.length - 1)
-          matrixs += String.valueOf(matrix[i][j]) + ",";
-        else
-          matrixs += String.valueOf(matrix[i][j]) + ";";
+    StringBuilder builder = new StringBuilder();
+    for (int i = 0; i < nbSommets; i++) {
+      for (int j = 0; j < nbSommets; j++) {
+        builder.append(matrix[i][j] + ",");
       }
-      matrice += matrixs;
+      builder.append(";");
     }
-    return matrixs;
+    return (builder.toString());
   }
 
   // private void ajouterSommet() {
@@ -288,33 +295,38 @@ public class EditGraphe extends JPanel {
   // this.repaint();
   // }
 
-  public void addArrete(SommetG sommet1, SommetG sommet2) {
+  public boolean drawArrete(SommetG sommet1, SommetG sommet2) {
     Graphics2D g2d = (Graphics2D) grapheTmp.getGraphics();
-    if (matrix[sommet2.getId()][sommet1.getId()] == 0 || matrix[sommet1.getId()][sommet2.getId()] != 1) {
-      g2d.setColor(Color.BLUE);
-      g2d.setStroke(new BasicStroke(4));
-      g2d.drawLine(sommet1.getX() + 12, sommet1.getY() + 12, sommet2.getX() + 8, sommet2.getY() + 12);
+    if (sommet1 != null && sommet2 != null) {
+      if (matrix[sommet2.getId()][sommet1.getId()] == 0 || matrix[sommet1.getId()][sommet2.getId()] != 1) {
+        g2d.setColor(Color.BLUE);
+        g2d.setStroke(new BasicStroke(4));
+        g2d.drawLine(sommet1.getX() + 12, sommet1.getY() + 12, sommet2.getX() + 8, sommet2.getY() + 12);
+      }
+
+      g2d.setColor(Color.GREEN);
+      double theta = Math.atan2(sommet1.getY() - sommet2.getY(), sommet1.getX() - sommet2.getX());
+      int middleX = (sommet1.getX() + sommet2.getX()) / 2;
+      int middleY = (sommet1.getY() + sommet2.getY()) / 2;
+
+      int x = (sommet1.getX() + sommet2.getX()) / 2;
+      int y = (sommet1.getY() + sommet2.getY()) / 2;
+
+      AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
+
+      transform.rotate(theta);
+      Shape arrowhead = transform
+          .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
+      g2d.fill(arrowhead);
+
+      matrix[sommet1.getId()][sommet2.getId()] = 1;
+      for (SommetG sommet : sommets) {
+        sommet.paintComponent(g2d);
+      }
+      deselectionnerSommet();
+      return true;
     }
-
-    g2d.setColor(Color.GREEN);
-    double theta = Math.atan2(sommet1.getY() - sommet2.getY(), sommet1.getX() - sommet2.getX());
-    int middleX = (sommet1.getX() + sommet2.getX()) / 2;
-    int middleY = (sommet1.getY() + sommet2.getY()) / 2;
-
-    int x = (sommet1.getX() + sommet2.getX()) / 2;
-    int y = (sommet1.getY() + sommet2.getY()) / 2;
-
-    AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
-
-    transform.rotate(theta);
-    Shape arrowhead = transform
-        .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
-    g2d.fill(arrowhead);
-
-    matrix[sommet1.getId()][sommet2.getId()] = 1;
-    for (SommetG sommet : sommets) {
-      sommet.dessiner(g2d);
-    }
+    return false;
   }
 
   private void addElementsbottom() {

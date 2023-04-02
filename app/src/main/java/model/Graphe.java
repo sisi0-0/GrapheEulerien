@@ -43,11 +43,12 @@ public class Graphe {
         this.oriente = oriente;
         int ligne = 0, colonne = 0;
         for (int i = 0; i < m.length(); i++) {
-            if (m.charAt(i) == '/') {
+            if (m.charAt(i) == ';') {
                 colonne = 0;
                 ligne++;
             } else {
-                this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
+                if (m.charAt(i) != ';')
+                    this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
                 colonne++;
             }
         }
