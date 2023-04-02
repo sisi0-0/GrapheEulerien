@@ -169,14 +169,14 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
         if (x != x2) {
             x = x + xVelocity;
-            System.out.println("xvelocity:" + xVelocity);
-
-            System.out.println("x:" + x + "x2:" + x2);
+            // System.out.println("xvelocity:" + xVelocity);
+            //
+            // System.out.println("x:" + x + "x2:" + x2);
         }
         if (y != y2) {
             y = y + yVelocity;
-            System.out.println("yvelocity:" + yVelocity);
-            System.out.println("y:" + y + "y2:" + y2);
+            // System.out.println("yvelocity:" + yVelocity);
+            // System.out.println("y:" + y + "y2:" + y2);
 
         }
 
@@ -188,10 +188,10 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         xVelocity = (x2 < x1) ? -1 : 1;
 
         if (x2 != x1) {
-            System.out.println("x:" + x1 + "x2:" + x2);
-            System.out.println("y:" + y1 + "y2:" + y2);
+            // System.out.println("x:" + x1 + "x2:" + x2);
+            // System.out.println("y:" + y1 + "y2:" + y2);
             double coeff = (double) (y2 - y1) / (double) (x2 - x1);
-            System.out.println("coeff:" + coeff);
+            // System.out.println("coeff:" + coeff);
             if (coeff < 0 && coeff > -1.0)
                 yVelocity = -1;
             else if (coeff > 0 && coeff < 1.0)
@@ -203,7 +203,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
             yVelocity = (y2 < y) ? -1 : 1;
         }
 
-        System.out.println("yvelocity:" + yVelocity);
+        // System.out.println("yvelocity:" + yVelocity);
 
     }
 
@@ -216,7 +216,12 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
     public void updateCheminIndice() {
         cheminEulerien.clear();
-        LinkedList<Integer> path = court.getCheminEuclerien();
+        LinkedList<Integer> path;
+        if (court.getMode() == 1) {
+            path = court.getCheminEuclerien();
+        } else {
+            path = court.dijkstra();
+        }
         for (int i : path) {
             for (SommetG s : sommets) {
                 if (s.getId() == i) {
@@ -230,9 +235,9 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     }
 
     public void updateposition(int compt) {
-        System.out.println("comt:" + compt);
+        // System.out.println("comt:" + compt);
         if (compt + 1 < cheminEulerien.size()) {
-            System.out.println("comt:" + compt);
+            // System.out.println("comt:" + compt);
             x = cheminEulerien.get(compt).getX() + 10;
             y = cheminEulerien.get(compt).getY() + 25;
             x2 = cheminEulerien.get(compt + 1).getX() + 10;

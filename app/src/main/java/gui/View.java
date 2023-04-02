@@ -28,7 +28,7 @@ public class View extends JFrame {
 
   public void goToEditGraphe() {
     remove(currentPane);
-    currentPane = new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
+    currentPane = new EditGraphe(this, 3, database);
     add(currentPane);
     revalidate();
   }
@@ -70,15 +70,20 @@ public class View extends JFrame {
 
   public void goToGame() {
     remove(currentPane);
-    currentPane = new JeuPane(this, 1, 5, false, database);
+    currentPane = new JeuPane(this, 1, 5, false, database, 1);
     add(currentPane);
     revalidate();
   }
 
   public void gotoTrouveChemin() {
-    Sound.warning();
-    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
-        JOptionPane.ERROR_MESSAGE);
+    // Sound.warning();
+    // JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.",
+    // "ERREUR",
+    // JOptionPane.ERROR_MESSAGE);
+    remove(currentPane);
+    currentPane = new JeuPane(this, 1, 5, false, database, 2);
+    add(currentPane);
+    revalidate();
   }
 
   public void goToHamilton() {
