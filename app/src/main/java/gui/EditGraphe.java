@@ -29,7 +29,6 @@ public class EditGraphe extends JPanel {
   private JPanel bottomBar, grapheTmp;
   private LinkedList<SommetG> sommets;
   // int compteurClics = 0;
-  private static SommetG premierSommet, secondSommet;
   private String niveau;
   private JCheckBox addSommet;
 
@@ -165,7 +164,6 @@ public class EditGraphe extends JPanel {
       grapheTmp.repaint();
       id = 0;
       this.matrix = new int[this.nbSommets][this.nbSommets];
-      deselectionnerSommet();
       System.out.println("recommencer");
     });
 
@@ -183,16 +181,10 @@ public class EditGraphe extends JPanel {
       if (!oriente) {
         matrix[d][s] = 1;
       }
-      // this.grapheTmp.pa;
       System.out.println(sauvMatrix());
       return true;
     }
     return false;
-  }
-
-  private void deselectionnerSommet() {
-    premierSommet = null;
-    secondSommet = null;
   }
 
   public String sauvPosition() {
@@ -241,11 +233,7 @@ public class EditGraphe extends JPanel {
       g2d.fill(arrowhead);
 
       matrix[sommet1.getId()][sommet2.getId()] = 1;
-      // for (SommetG sommet : sommets) {
-      // sommet.paintComponents(g2d);
-      // }
       repaint();
-      deselectionnerSommet();
       return true;
     }
     return false;
@@ -256,7 +244,7 @@ public class EditGraphe extends JPanel {
     this.bottomBar.setBounds(0, Abstract.HEIGHT - 120, Abstract.WIDTH, 120);
     this.bottomBar.setLayout(new GridBagLayout());
     GridBagConstraints c = new GridBagConstraints();
-    // c.fill = GridBagConstraints.HORIZONTAL;
+    c.fill = GridBagConstraints.HORIZONTAL;
     c.insets = new Insets(-30, 30, 10, 30);
     c.gridx = 0;
     c.gridy = 0;
@@ -302,8 +290,6 @@ public class EditGraphe extends JPanel {
 
       enter = Abstract.createbuttonJeu("Enter", "");
       enter.addActionListener(e -> {
-        premierSommet = sommets.get(comboSource.getSelectedIndex());
-        secondSommet = sommets.get(comboDes.getSelectedIndex());
         System.out.println("sommet s " + comboSource.getSelectedIndex() + " or " + comboOriente.getSelectedItem());
         if (addArreteMatrice(comboSource.getSelectedIndex(), comboDes.getSelectedIndex(),
             (Boolean) comboOriente.getSelectedItem())) {

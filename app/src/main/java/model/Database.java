@@ -120,7 +120,7 @@ public class Database {
 
     public void createUserTable() {
         try {
-            dropTable("user");
+            // dropTable("user");
 
             String sql1 = "CREATE TABLE IF NOT EXISTS User " +
                     "(id INTEGER NOT NUll AUTO_INCREMENT," +
@@ -131,11 +131,11 @@ public class Database {
                     " img VARCHAR(255), " +
                     " PRIMARY KEY( id ))";
             stmt.execute(sql1);
+            System.out.println("Un tab User est creer");
 
         } catch (Exception e) {
-            System.out.println(e);
+            System.out.println("tab User existe deja ");
         }
-        System.out.println("Un tab User est creer");
 
     }
 
@@ -178,7 +178,7 @@ public class Database {
 
     public void createProjetDatabase() {
         try {
-            String sql = "CREATE DATABASE IF NOT EXISTS projet";
+            String sql = "CREATE DATABASE projet";
             stmt.execute(sql);
             System.out.println("Le database est creer");
 
@@ -187,10 +187,8 @@ public class Database {
             stmt.execute(sql);
             System.out.println("Entrer dans la base de donnee projet");
         } catch (Exception e) {
-            System.out.println(e);
-
+            System.out.println("la base existe deja ");
         }
-
     }
 
     public HashMap<String, String> getUserInfo() {
@@ -280,15 +278,13 @@ public class Database {
             appendLineInFile(GRAPHCODEFILEPATH, Matrice);
 
         }
-        if (!estGraphexistInData(Matrice)) {
-            String sql = "INSERT INTO graph "
-                    + "VALUES(0," + nbsommet + ",'" + Matrice + "','" + sommet + "','" + niveau + "')";
-            System.out.println("sql  " + sql);
-            try {
-                stmt.execute(sql);
-            } catch (Exception e) {
-                System.out.println(e);
-            }
+        String sql = "INSERT INTO graph "
+                + "VALUES(0," + nbsommet + ",'" + Matrice + "','" + sommet + "','" + niveau + "')";
+        System.out.println("sql  " + sql);
+        try {
+            stmt.execute(sql);
+        } catch (Exception e) {
+            System.out.println("ajout du graphe pas possible ");
         }
 
     }

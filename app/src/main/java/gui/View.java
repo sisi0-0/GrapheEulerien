@@ -19,8 +19,8 @@ public class View extends JFrame {
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
-    // currentPane = new Connexion(this, database);
-    currentPane = new MenuPane(this, database); // si on veut directement passer
+    currentPane = new Connexion(this, database);
+    // currentPane = new MenuPane(this, database); // si on veut directement passer
     // a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
@@ -77,10 +77,6 @@ public class View extends JFrame {
   }
 
   public void gotoTrouveChemin() {
-    // Sound.warning();
-    // JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.",
-    // "ERREUR",
-    // JOptionPane.ERROR_MESSAGE);
     remove(currentPane);
     currentPane = new JeuPane(this, 1, 5, false, database, 2);
     add(currentPane);
