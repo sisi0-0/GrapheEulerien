@@ -25,7 +25,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     private int compt = -1;
     Court court;
 
-    public GrapheG(int width, int height, Court court) {
+    public GrapheG(int width, int height, Court court, String positions) {
         // ------------ graphe modele ----------------
         this.court = court;
 
@@ -35,6 +35,8 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         this.setBounds(0, 80, width, height);
         this.setLayout(null);
         this.setBackground(Color.white);
+
+        drawSommet(positions);
 
         sommets = new LinkedList<>();
         Random rand = new Random();
@@ -253,6 +255,39 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
     public void stopTimer() {
         timer.stop();
+    }
+
+    private boolean drawSommet(String position) {
+        if (position == null)
+            return false;
+        int i = 0;
+        String id = "", x = "", y = "";
+        while (i < position.length()) {
+            if (position.charAt(i) == '(') {
+                i++;
+                while (position.charAt(i) != ';') {
+                    id += position.charAt(i);
+                    i++;
+                }
+                i++;
+                while (position.charAt(i) != ';') {
+                    x += position.charAt(i);
+                    i++;
+                }
+                i++;
+                while (position.charAt(i) != ')') {
+                    y += position.charAt(i);
+                    i++;
+                }
+
+                SommetG s = new SommetG(Integer.parseInt(String.valueOf(id)), Integer.parseInt(String.valueOf(x)),
+                        Integer.parseInt(String.valueOf(y)), false);
+                // sommets.add(s);
+                System.out.println("x= " + s.getX() + " y = " + s.getY());
+            }
+            i++;
+        }
+        return true;
     }
 
 }

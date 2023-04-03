@@ -283,7 +283,7 @@ public class Database {
         if (!estGraphexistInData(Matrice)) {
             String sql = "INSERT INTO graph "
                     + "VALUES(0," + nbsommet + ",'" + Matrice + "','" + sommet + "','" + niveau + "')";
-            System.out.println(sql);
+            System.out.println("sql  " + sql);
             try {
                 stmt.execute(sql);
             } catch (Exception e) {
@@ -329,7 +329,24 @@ public class Database {
             System.out.println(e);
         }
         return null;
+    }
 
+    public String getGraphPosID(int graphID) {
+        String sql = "SELECT * FROM Graph " +
+                " Where id = '" + graphID + "'";
+
+        try {
+            ResultSet resul = stmt.executeQuery(sql);
+            System.out.println(resul);
+            while (resul.next()) {
+                String s = resul.getString("Sommet");
+                System.out.println(s);
+                return s;
+            }
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+        return null;
     }
 
     public HashMap<Integer, String> getAllGraph() {

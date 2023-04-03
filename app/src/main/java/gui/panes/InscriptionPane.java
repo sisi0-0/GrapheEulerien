@@ -69,7 +69,7 @@ public class InscriptionPane extends JPanel {
                 String nameimg = (imageFile == null) ? "." : imageFile.getName();
                 String msg = database.signUp(pseudo.getText(), getPassword(password), getPassword(confirm_password),
                         nameimg);
-                if (msg.length() == 0) {
+                if (imageFile != null) {
                     copieFile(imageFile);
                     view.goToConnection();
                 } else {

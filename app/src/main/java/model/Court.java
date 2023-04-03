@@ -26,7 +26,7 @@ public class Court {
         p.setScore(Integer.parseInt(scr));
         // this.players.add(new Player());
         // this.players.get(0).setScore(100);
-        if (gData == "")
+        if (gData == null)
             this.graphe = new Graphe(nbSommet, bidirection);
         else
             this.graphe = new Graphe(nbSommet, bidirection, gData);
@@ -38,17 +38,17 @@ public class Court {
         this.sauv = new LinkedList<>();
 
         start = 0;
-        if (graphe.checkArrete(0, 1)) {
-            end = 1;
-        } else {
-            if (graphe.checkArrete(0, 2)) {
-                end = 2;
-            } else {
-                if (graphe.checkArrete(0, 3)) {
-                    end = 3;
-                }
-            }
-        }
+        // if (graphe.checkArrete(0, 1)) {
+        // end = 1;
+        // } else {
+        // if (graphe.checkArrete(0, 2)) {
+        // end = 2;
+        // } else {
+        // if (graphe.checkArrete(0, 3)) {
+        // end = 3;
+        // }
+        // }
+        // }
         graphWeight = graphe.getMatrice();
     }
 
@@ -64,7 +64,6 @@ public class Court {
                         return false;
                 }
             }
-
         } else {
 
         }

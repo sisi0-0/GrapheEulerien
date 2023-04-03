@@ -19,8 +19,8 @@ public class View extends JFrame {
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
     database = new Database();
-    currentPane = new Connexion(this, database);
-    // currentPane = new MenuPane(this, database); // si on veut directement passer
+    // currentPane = new Connexion(this, database);
+    currentPane = new MenuPane(this, database); // si on veut directement passer
     // a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
@@ -29,7 +29,7 @@ public class View extends JFrame {
 
   public void goToEditGraphe() {
     remove(currentPane);
-    currentPane = new EditGraphe(this, 5, database);
+    currentPane = new EditGraphe(this, 3, database);
     add(currentPane);
     revalidate();
   }
