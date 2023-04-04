@@ -83,23 +83,7 @@ public class EditGraphe extends JPanel {
     this.addArreteB.addActionListener(e -> {
       System.out.println("abandon");
       new AjouterArrete(sommets.size());
-      // drawArrete(premierSommet, secondSommet);
     });
-
-    // addArrete = new JCheckBox("Arrete");
-    // addArrete.setFont(Abstract.textFont1);
-    // addArrete.setBackground(Abstract.appColor);
-    // addArrete.setForeground(Abstract.textColor);
-    // addArrete.addActionListener(new ActionListener() {
-    // public void actionPerformed(ActionEvent e) {
-    // addSommet.setSelected(false);
-    // new AjouterArrete(sommets.size());
-    // drawArrete(premierSommet, secondSommet);
-    // System.out.println("check arrete selected");
-    // System.out.println("check arrete Deselected");
-    // }
-    // });
-
     this.grapheTmp = new JPanel() {
 
       @Override
