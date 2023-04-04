@@ -2,8 +2,6 @@ package gui;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
-import java.util.Random;
-
 import javax.swing.*;
 import javax.swing.event.*;
 
@@ -100,6 +98,9 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
                     // System.out.println("5ra");
                     if (court.fini()) {
                         court.getPlayerI(0).incScore(50);
+
+                        court.updateBonus(court.getPlayerScore());
+
                         repaint();
                         JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
                         return;

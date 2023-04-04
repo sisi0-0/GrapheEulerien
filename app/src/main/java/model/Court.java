@@ -16,9 +16,11 @@ public class Court {
     private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
     private boolean[] visited;//
     private int start, end;
+    Database database;
 
     public Court(int nbSommet, boolean bidirection, Database data, int mode) {
         // this.players = new LinkedList<>();
+        database = data;
         String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
@@ -67,7 +69,7 @@ public class Court {
         return 0;
     }
 
-    public int getPlayerScore(int id) {
+    public int getPlayerScore() {
         return p.getScore();
     }
 
@@ -207,6 +209,10 @@ public class Court {
 
     public int getMode() {
         return this.mode;
+    }
+
+    public void updateBonus(int nbr_indice) {
+        database.updateUserBonus(nbr_indice);
     }
 
 }

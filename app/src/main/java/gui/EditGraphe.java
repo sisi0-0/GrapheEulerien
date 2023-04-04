@@ -1,5 +1,7 @@
 package gui;
 
+import gui.panes.ResizeListener;
+
 import java.awt.BasicStroke;
 
 import java.awt.*;
@@ -15,6 +17,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import java.awt.*;
+import java.awt.event.*;
 
 import model.Database;
 //import EditGraphe.SommetG;
@@ -30,6 +34,8 @@ public class EditGraphe extends JPanel {
   // int compteurClics = 0;
   private String niveau;
   private JCheckBox addSommet;
+  private int currentFrameWidth, currentFrameHeight;
+  private ResizeListener resize;
 
   // private JCheckBox addArrete;
   LinkedList<node> matrice;
@@ -160,6 +166,25 @@ public class EditGraphe extends JPanel {
     grapheTmp.setBackground(Color.white);
 
     addElements();
+
+    // To resize all component after JFrame resized
+    this.currentFrameHeight = Abstract.HEIGHT;
+    this.currentFrameWidth = Abstract.WIDTH;
+    resize = new ResizeListener(this);
+
+    addComponentListener(new ComponentAdapter() {
+      public void componentResized(ComponentEvent e) {
+        currentFrameWidth = e.getComponent().getWidth();
+        currentFrameHeight = e.getComponent().getHeight();
+        // System.out.println(e.getComponent());
+        resize.setCurrentH(currentFrameHeight);
+        resize.setCurrentW(currentFrameWidth);
+        resize.ResizeAllComponent();
+        // resetAllComponentFont();
+
+      }
+    });
+
   }
 
   private boolean addArreteMatrice(int s, int d, boolean oriente) {

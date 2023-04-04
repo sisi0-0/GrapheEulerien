@@ -1,6 +1,10 @@
 package gui;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+
 import javax.swing.*;
 import gui.panes.*;
 import model.Database;
@@ -14,9 +18,18 @@ public class View extends JFrame {
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    setResizable(false);
+    setPreferredSize(new Dimension(Abstract.WIDTH + 100, Abstract.HEIGHT));
+    setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+    addComponentListener(new ComponentAdapter() {
+      public void componentResized(ComponentEvent e) {
+        if (e.getComponent().getHeight() < Abstract.HEIGHT || e.getComponent().getWidth() < Abstract.WIDTH + 100) {
+          e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
+        }
+
+      }
+    });
 
     database = new Database();
     currentPane = new Connexion(this, database);
@@ -24,6 +37,14 @@ public class View extends JFrame {
     // a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
+    // setLayout(new BorderLayout());
+
+    // currentPane = new MenuPane(this, database);
+    // currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+    //
+    //
+    // add(currentPane,BorderLayout.CENTER);
+    // pack();
 
   }
 

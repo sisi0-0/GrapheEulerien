@@ -10,6 +10,8 @@ import model.Database;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
 public class JeuPane extends JPanel {
     GrapheG grapheTmp;
@@ -21,6 +23,8 @@ public class JeuPane extends JPanel {
     private int mode;
     Timer timer;
     int count = 20;
+    private ResizeListener resize;
+    private int currentFrameWidth, currentFrameHeight;
 
     public JeuPane(View view, int nbplayer, int nbSommets, boolean oriente, Database data, int mode) {
 
@@ -112,6 +116,24 @@ public class JeuPane extends JPanel {
         this.setLocation(dim.width / 2 - this.getSize().width / 2,
                 dim.height / 2 - this.getSize().height / 2 - 50);
 
+        // To resize all component after JFrame resized
+        this.currentFrameHeight = Abstract.HEIGHT;
+        this.currentFrameWidth = Abstract.WIDTH;
+        resize = new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
+
+            }
+        });
+
     }
 
     @Override
@@ -186,4 +208,10 @@ public class JeuPane extends JPanel {
     public void setTimer(int c) {
         this.count = c;
     }
+
+    private void resetAllComponentFont() {
+        nomP.setFont(Abstract.changeSizeFontPix(currentFrameWidth));
+        pointP.setFont(Abstract.changeSizeTextFont2(currentFrameWidth));
+    }
+
 }

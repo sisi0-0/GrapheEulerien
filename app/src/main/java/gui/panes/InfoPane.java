@@ -7,6 +7,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.io.File;
 import java.util.HashMap;
 
@@ -14,22 +16,24 @@ import javax.swing.border.TitledBorder;
 import javax.swing.border.EtchedBorder;
 
 public class InfoPane extends JPanel {
-    JButton retourner;
-    JLabel Title = new JLabel("Info du Joueur");
-    JPanel panel = new JPanel();
-    JLabel img = new JLabel("Photo");
-    JLabel idlabel = new JLabel("ID :");
-    JLabel pseudolabel = new JLabel("Pseudo : ");
-    JLabel niveaulabel = new JLabel("Niveau :");
-    JLabel bonuslabel = new JLabel("Bonus :");
-    JLabel niveau_actuelle = new JLabel("New label");
-    JLabel nbr_indice = new JLabel("New label");
-    JLabel ID = new JLabel("New label");
-    JLabel pseudo = new JLabel("New label");
-    int TextHeight = 60;
-    int TextWight = 300;
-    int vgap = 50;
-    int hgap = 50;
+    private JButton retourner;
+    private JLabel Title = new JLabel("Info du Joueur");
+    private JPanel panel = new JPanel();
+    private JLabel img = new JLabel("Photo");
+    private JLabel idlabel = new JLabel("ID :");
+    private JLabel pseudolabel = new JLabel("Pseudo : ");
+    private JLabel niveaulabel = new JLabel("Niveau :");
+    private JLabel bonuslabel = new JLabel("Bonus :");
+    private JLabel niveau_actuelle = new JLabel("New label");
+    private JLabel nbr_indice = new JLabel("New label");
+    private JLabel ID = new JLabel("New label");
+    private JLabel pseudo = new JLabel("New label");
+    private int TextHeight = 60;
+    private int TextWight = 300;
+    private int vgap = 50;
+    private int hgap = 50;
+    private ResizeListener resize;
+    private int currentFrameWidth,currentFrameHeight;
 
     public InfoPane(View view, Database data) {
         HashMap<String, String> userinfo = data.getUserInfo();
@@ -41,10 +45,9 @@ public class InfoPane extends JPanel {
         img.setText("");
         File f = new File("src/main/resources/" + userinfo.get("img"));
         img.setIcon(new ImageIcon(f.getAbsolutePath()));
-        this.setLayout(null);
-        this.setLocationAndSize();
-        this.addComponentsToContainer();
-
+        img.setPreferredSize(new Dimension(200,200));
+        
+        
         retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -52,8 +55,35 @@ public class InfoPane extends JPanel {
                 view.gotoParametrePane();
             }
         });
+        
+        
+        this.setLayout(null);
+        this.setLocationAndSize();
+        this.addComponentsToContainer();
+
+       
         this.setBackground(Abstract.appColor);
         this.setStyle();
+        
+        
+     // To resize all component after JFrame resized
+        this.currentFrameHeight=Abstract.HEIGHT;
+        this.currentFrameWidth=Abstract.WIDTH;
+        resize=new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter(){
+            public void componentResized(ComponentEvent e){
+              currentFrameWidth=e.getComponent().getWidth();
+              currentFrameHeight=e.getComponent().getHeight();
+             // System.out.println(e.getComponent());
+              resize.setCurrentH(currentFrameHeight);
+              resize.setCurrentW(currentFrameWidth);
+              resize.ResizeAllComponent();
+              resetAllComponentFont();
+              
+
+            }
+          });
 
     }
 
@@ -63,7 +93,7 @@ public class InfoPane extends JPanel {
         retourner.setBorderPainted(false);
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
-        Title.setBounds(200, 50 + vgap, TextWight + 400, TextHeight);
+        Title.setBounds(200, 50 + vgap, TextWight + 400, TextHeight+100);
         vgap += 50;
 
         panel.setBorder(new TitledBorder(
@@ -108,6 +138,18 @@ public class InfoPane extends JPanel {
         Title.setHorizontalAlignment(SwingConstants.CENTER);
         Title.setFont(Abstract.titleFont1);
 
+    }
+    private void resetAllComponentFont() {
+    	for (int i = 0; i < this.getComponentCount(); i++) {
+            this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+            // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
+        }
+    	Title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+    	panel.setBorder(new TitledBorder(
+                 new EtchedBorder(EtchedBorder.RAISED, Color.WHITE, Abstract.appColor), "Icon",
+                 TitledBorder.LEADING, TitledBorder.TOP, Abstract.changeSizeFontG(currentFrameWidth), Abstract.titleColor));
+    	 
+         
     }
 
 }
