@@ -45,14 +45,22 @@ public class Connexion extends JPanel {
             }
         });
 
+        passwordField.setEchoChar('*');
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER)
                     login();
-                    System.out.println("paaaass");
-                }
+            }
+        });
 
+        showPassword.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                if (showPassword.isSelected()) {
+                    passwordField.setEchoChar((char) 0);
+                } else {
+                    passwordField.setEchoChar('*');
+                }
             }
         });
 
@@ -69,8 +77,8 @@ public class Connexion extends JPanel {
             }
         });
 
-        // int v=(int)Math.round(currentFrameHeight*0.075);
-        // this.setLayout(new FlowLayout(FlowLayout.CENTER,0,v));
+        // int v = (int) Math.round(currentFrameHeight * 0.075);
+        this.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
         this.add(panel);
 
@@ -112,19 +120,16 @@ public class Connexion extends JPanel {
         panel.add(userLabel, c);
 
         c.gridx = 1;
-        // c.fill = GridBagConstraints.BOTH;
         panel.add(userTextField, c);
 
         c.gridx = 0;
         c.gridy++;
         panel.add(passwordLabel, c);
-        // c.fill = GridBagConstraints.BOTH;
         c.gridx = 1;
         panel.add(passwordField, c);
 
         c.gridx = 1;
         c.gridy++;
-        // c.fill = GridBagConstraints.BOTH;
         panel.add(showPassword, c);
 
         c.gridx = 0;
@@ -149,8 +154,8 @@ public class Connexion extends JPanel {
             tmp.setForeground(Abstract.textColor);
             tmp.setBackground(Abstract.appColor);
             tmp.setPreferredSize(new Dimension(350, 60));
-
         }
+
         repaint();
 
     }
