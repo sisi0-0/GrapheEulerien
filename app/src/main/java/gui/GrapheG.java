@@ -44,8 +44,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         int incm = 60;
         boolean gauche = true;
         for (int k = 1; k < court.getGraphe().getNbSommets(); k++) {
-            int[] t = position(sommets.get(k - 1).getX(), sommets.get(k - 1).getY(), incm * rand.nextInt(1, 5),
-                    gauche);
+            int[] t = position(sommets.get(k - 1).getX(), sommets.get(k - 1).getY(), incm * rand.nextInt(1, 5),gauche);
             s = new SommetG(k, t[0], t[1], false);
             sommets.add(s);
             this.add(s);
@@ -140,6 +139,9 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
                     // System.out.println("5ra");
                     if (court.fini()) {
                         court.getPlayerI(0).incScore(50);
+                        
+                        court.updateBonus(court.getPlayerScore());
+
                         repaint();
                         JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
                         return;

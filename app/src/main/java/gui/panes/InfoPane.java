@@ -45,6 +45,7 @@ public class InfoPane extends JPanel {
         img.setText("");
         File f = new File("src/main/resources/" + userinfo.get("img"));
         img.setIcon(new ImageIcon(f.getAbsolutePath()));
+        img.setPreferredSize(new Dimension(200,200));
         
         
         retourner = new JButton();

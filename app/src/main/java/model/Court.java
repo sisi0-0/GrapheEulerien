@@ -3,6 +3,7 @@ package model;
 import java.util.LinkedList;
 
 import gui.GrapheG;
+import model.Database;
 
 public class Court {
     private int nbPlayers;
@@ -13,10 +14,12 @@ public class Court {
     private int depart;
     private boolean[][] matriceAretes;
     private LinkedList<Integer> sauv;
+    Database database;
 
     public Court(int nbPlayers, int nbSommet, boolean bidirection, Database data) {
         this.nbPlayers = nbPlayers;
         // this.players = new LinkedList<>();
+        database=data;
         String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
@@ -101,6 +104,9 @@ public class Court {
         // }
         if (p.getScore() >= 50) {
             p.incScore(-50);
+            //Ajouter score
+            updateBonus(p.getScore());
+
             graphe.trouveCheminEulerian();
             return true;
         }
@@ -138,6 +144,10 @@ public class Court {
 
     public LinkedList<Integer> getCheminEuclerien() {
         return graphe.trouveCheminEulerian();
+    }
+
+    public void updateBonus(int nbr_indice){
+        database.updateUserBonus(nbr_indice);
     }
 
 }

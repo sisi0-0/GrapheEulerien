@@ -5,10 +5,14 @@ import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import gui.*;
 import model.*;
+import java.awt.Image;
 
 
 
@@ -21,8 +25,8 @@ public class ResizeListener {
 	public ResizeListener(JPanel p) {
 		panel=p;
 		updateAllComponentScales(panel);
-		System.out.println("scales dans Resize");
-		afficheScales();
+		//System.out.println("scales dans Resize");
+		//afficheScales();
 		
 		
 	}
@@ -61,9 +65,34 @@ public class ResizeListener {
 	      int y=sizeHeight(l.get(3));
 	      tmp.setBounds(x,y,width,height);
 
+		  
+	      
+		  
+
 	    }else{
 	      tmp.setPreferredSize(new Dimension(width,height));
 	    }
+	    
+	  //resize img size :
+	      
+	      if(tmp.getClass() == JLabel.class ) {
+	    	  JLabel imgtmp=(JLabel)tmp;
+	    	  if(imgtmp.getIcon()!= null) {
+	    		  System.out.println("resize a component "+imgtmp);
+	    		  ImageIcon newimg=resizeImg(((ImageIcon)imgtmp.getIcon()).getImage(),width,height);
+	    		  imgtmp.setIcon(newimg);
+	    	  }
+	    	  
+	      }
+	      
+	      if(tmp.getClass() == JButton.class ) {
+	    	  JButton imgtmp=(JButton)tmp;
+	    	  if(imgtmp.getIcon()!= null) {
+	    		  System.out.println("resize a component "+imgtmp);
+	    		  ImageIcon newimg=resizeImg(((ImageIcon)imgtmp.getIcon()).getImage(),width,height);
+	    		  imgtmp.setIcon(newimg);	  
+	    	  }
+	      }
 	    
 	}
 	private void updateAllComponentScales(JPanel panel){
@@ -103,9 +132,9 @@ public class ResizeListener {
 	    
 		ArrayList<Double>l=new ArrayList<>();
 		
-		System.out.println("Dans le resize updatescales");
+		//System.out.println("Dans le resize updatescales");
 	    
-		System.out.println(tmp);
+		//System.out.println(tmp);
 	    
 	    
 		if(absoluteLayout){
@@ -123,23 +152,23 @@ public class ResizeListener {
 	  
 	 
 	public double scaleX(int x){
-	    System.out.println(x);
+	    //System.out.println(x);
 	    double scal=((double)x) / ((double)currentFrameWidth);
-	    System.out.println("scaleX:"+scal);
+	   // System.out.println("scaleX:"+scal);
 	    return scal;
 
 	  }
 	  
 	public double scaleY(int y){
-	    System.out.println(y);
+	    //System.out.println(y);
 	    double scal=((double)y) / ((double)currentFrameHeight);
-	    System.out.println("scaleY:"+scal);
+	  //  System.out.println("scaleY:"+scal);
 	    return scal;
 	  
 	}
 	  
 	public int sizeWidth(double scaleX){
-		System.out.println("currenW:"+currentFrameWidth+" scaleX"+scaleX);
+		//System.out.println("currenW:"+currentFrameWidth+" scaleX"+scaleX);
 	    int tmp=(int)Math.round(currentFrameWidth*scaleX);
 	    return tmp;
 
@@ -187,6 +216,11 @@ public class ResizeListener {
 	}
 	public void setCurrentH(int height) {
 		this.currentFrameHeight=height;
+	}
+
+	public ImageIcon resizeImg(Image src,int width,int height){
+		Image newImg=src.getScaledInstance(width,height,Image.SCALE_SMOOTH);
+		return new ImageIcon(newImg);
 	}
 	
 

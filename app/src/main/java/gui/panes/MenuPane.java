@@ -124,8 +124,9 @@ public class MenuPane extends JPanel {
           sonBtn.setIcon(Abstract.iconSoundOff);
         } else {
           sonBtn.setIcon(Abstract.iconSoundOn);
+          
         }
-
+        resize.ResizeComponent(sonBtn, true);
       }
     });
     this.sonBtn.setBorderPainted(false);
