@@ -110,10 +110,10 @@ public class Labyrinthe extends JFrame implements Runnable{
       g.setColor(Color.GRAY);
       Graphics2D g2 = (Graphics2D) g;
       g2.setStroke(new BasicStroke(18, BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER));
-      g2.drawLine(x, y, (1000 / 2), (600 / 2)-10);
+      //g2.drawLine(x, y, (1000 / 2), (600 / 2)-10);
 
       g.setColor(new Color(0,204,204));
-      drawCenteredCircle(g,x,y,20);
+      drawCenteredCircle(g,x,y,15);
     }
 
     public void drawCenteredCircle(Graphics g, int x, int y, int r) {
@@ -155,7 +155,7 @@ public class Labyrinthe extends JFrame implements Runnable{
 
         g.setColor(Color.BLACK);
 
-        g.drawString(Integer.toString(key), x-5, y);
+        //g.drawString(Integer.toString(key), x-5, y);
 
       }
 
@@ -259,7 +259,9 @@ public class Labyrinthe extends JFrame implements Runnable{
     public void paintComponent(Graphics g) {
       super.paintComponent(g);
       g.setColor(Color.WHITE);
+      g.setFont(new Font("Courier", Font.PLAIN, 20));
       g.drawString("R pour recommencer.",20,20);
+      g.drawString("↑↓←→ pour se déplacer",20,50);
       Graphics2D g2 = (Graphics2D) g;
       g2.setStroke(new BasicStroke(18, BasicStroke.CAP_ROUND,BasicStroke.JOIN_MITER));
       // drawing path
