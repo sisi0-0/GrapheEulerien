@@ -16,10 +16,10 @@ public class ModeJeu extends JPanel {
     private JPanel boutons;
     private JLabel ligne = Abstract.getDecoDragon();
     private Database database;
-    
- // attribut for the resizing java components 
+
+    // attribut for the resizing java components
     private ResizeListener resize;
-    private int currentFrameWidth,currentFrameHeight;
+    private int currentFrameWidth, currentFrameHeight;
 
     public ModeJeu(View view, Database data) {
 
@@ -74,26 +74,25 @@ public class ModeJeu extends JPanel {
 
         setStyle();
         addElements();
-        
-        
-     // To resize all component after JFrame resized
-        this.currentFrameHeight=Abstract.HEIGHT;
-        this.currentFrameWidth=Abstract.WIDTH;
-        resize=new ResizeListener(this);
 
-        addComponentListener(new ComponentAdapter(){
-            public void componentResized(ComponentEvent e){
-              currentFrameWidth=e.getComponent().getWidth();
-              currentFrameHeight=e.getComponent().getHeight();
-             // System.out.println(e.getComponent());
-              resize.setCurrentH(currentFrameHeight);
-              resize.setCurrentW(currentFrameWidth);
-              resize.ResizeAllComponent();
-              resetAllComponentFont();
-              
+        // To resize all component after JFrame resized
+        this.currentFrameHeight = Abstract.HEIGHT;
+        this.currentFrameWidth = Abstract.WIDTH;
+        // resize=new ResizeListener(this);
 
-            }
-          });
+        // addComponentListener(new ComponentAdapter(){
+        // public void componentResized(ComponentEvent e){
+        // currentFrameWidth=e.getComponent().getWidth();
+        // currentFrameHeight=e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        //
+        // }
+        // });
 
     }
 
@@ -133,15 +132,15 @@ public class ModeJeu extends JPanel {
         this.add(title);
         this.add(boutons);
     }
- 
+
     private void resetAllComponentFont() {
-    	
-    	for (int i = 0; i < this.getComponentCount(); i++) {
+
+        for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
-    	ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
-    	title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+        ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+        title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
     }
 
 }
