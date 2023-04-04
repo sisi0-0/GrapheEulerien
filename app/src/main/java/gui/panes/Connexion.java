@@ -11,11 +11,11 @@ import java.awt.event.*;
 
 public class Connexion extends JPanel {
 
-    JLabel userLabel = new JLabel("UserID :");
-    JLabel passwordLabel = new JLabel("Password:");
+    JLabel userLabel = new JLabel("Pseudo :");
+    JLabel passwordLabel = new JLabel("Mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();
-    JButton loginButton = Abstract.createbutton("Enter");
+    JButton loginButton = Abstract.createbutton("Entrer");
     JButton resetButton = Abstract.createbutton("RESET");
     JButton inscriButton = Abstract.createbutton("Nouveau?");
     JCheckBox showPassword = new JCheckBox("afficher");
@@ -37,20 +37,28 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
+        userTextField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                    login();
+            }
+        });
+
+        passwordField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    login();
+                    System.out.println("paaaass");
+                }
+
+            }
+        });
+
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                System.out.println(userTextField.getText());
-                String password = "";
-                for (char i : passwordField.getPassword()) {
-                    password += i;
-                }
-                System.out.println(password);
-                try {
-                    login(userTextField.getText(), password);
-                } catch (FontFormatException e1) {
-                    e1.printStackTrace();
-                }
-                Sound.btn();
+                login();
             }
         });
 
@@ -93,6 +101,7 @@ public class Connexion extends JPanel {
 
     public void addComponentsToContainer() {
         GridBagConstraints c = new GridBagConstraints();
+        c.fill = GridBagConstraints.VERTICAL;
         c.gridx = 0;
         c.gridy = 0;
         c.gridwidth = 2;
@@ -100,7 +109,6 @@ public class Connexion extends JPanel {
         c.insets = new Insets(10, 10, 15, 10);
         c.gridwidth = 1;
         c.gridy++;
-        // c.fill = GridBagConstraints.BOTH;
         panel.add(userLabel, c);
 
         c.gridx = 1;
@@ -147,21 +155,36 @@ public class Connexion extends JPanel {
 
     }
 
-    public void setMessageErreur(String msg) {
+    private void setMessageErreur(String msg) {
         JOptionPane.showMessageDialog(view, msg, "ERREUR", JOptionPane.ERROR_MESSAGE);
     }
 
-    public void login(String userID, String password) throws FontFormatException {
+    private void login() {
+        String password = "";
+        for (char i : passwordField.getPassword()) {
+            password += i;
+        }
+        try {
+            loginPartiel(userTextField.getText(), password);
+        } catch (FontFormatException e1) {
+            // e1.printStackTrace();
+            System.out.println("userFild ou mot de passe vide ");
+        }
+    }
+
+    private void loginPartiel(String userID, String password) throws FontFormatException {
         String msg = database.Login(userID, password);
         if (msg.length() == 0) {
+            Sound.btn();
             view.goToMenu();
         } else {
+            Sound.warning();
             reset();
             setMessageErreur(msg);
         }
     }
 
-    public void reset() {
+    private void reset() {
         userTextField.setText("");
         passwordField.setText("");
     }

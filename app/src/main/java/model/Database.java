@@ -282,9 +282,14 @@ public class Database {
                 + "VALUES(0," + nbsommet + ",'" + Matrice + "','" + sommet + "','" + niveau + "')";
         System.out.println("sql  " + sql);
         try {
-            stmt.execute(sql);
+            PreparedStatement preparedStmt = con.prepareStatement(sql);
+
+            // execute the preparedstatement
+            preparedStmt.execute();
+            // stmt.executeQuery(sql);
+
         } catch (Exception e) {
-            System.out.println("ajout du graphe pas possible ");
+            System.out.println(e);
         }
 
     }

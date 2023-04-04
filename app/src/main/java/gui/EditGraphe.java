@@ -8,8 +8,6 @@ import java.awt.event.ActionListener;
 import java.awt.geom.AffineTransform;
 
 import java.util.LinkedList;
-
-import javax.swing.AbstractAction;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -24,7 +22,7 @@ import model.Database;
 public class EditGraphe extends JPanel {
   private int nbSommets;
   private int[][] matrix;
-  private static int id = 0;
+  private static int id;
   private JButton retour, sauvegarder, recommencer, addArreteB;
   private JPanel bottomBar, grapheTmp;
   private LinkedList<SommetG> sommets;
@@ -153,6 +151,7 @@ public class EditGraphe extends JPanel {
       m = sauvPosition();
       System.out.println(m);
       data.addGraph(this.nbSommets, sauvMatrix(), sauvPosition(), niveau);
+      id++;
       System.out.println(data.getGraphByGraphID(0));
       System.out.println("Sauv");
     });
