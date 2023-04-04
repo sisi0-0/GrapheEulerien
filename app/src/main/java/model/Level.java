@@ -12,4 +12,8 @@ public class Level {
   public int getId() {
     return id;
   }
+
+  public int getDifficulty() {
+    return difficulty;
+  }
 }
