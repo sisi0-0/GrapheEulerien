@@ -3,6 +3,7 @@ package model;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileWriter;
+import java.io.IOException;
 import java.io.FileReader;
 import java.sql.*;
 import java.util.ArrayList;
@@ -50,7 +51,6 @@ public class Database {
         String sql = "SELECT * FROM User" +
                 " Where id = '" + userID + "'";
         try {
-
             ResultSet res = stmt.executeQuery(sql);
             if (!res.next()) {
                 return "USERID n'existe pas";
@@ -244,8 +244,36 @@ public class Database {
         }
     }
 
-    public void appendLineInFile(String filePath, String lineToAppend) {
+    private static void createFile(String filePath) { // creation de n'importe quel fichier
         try {
+            File myObj = new File(filePath);
+            if (myObj.createNewFile())
+                System.out.println("File created: " + myObj.getName());
+            else {
+                System.out.println("File already exists.");
+            }
+        } catch (IOException e) {
+            System.out.println("Erreur lors de la creation du fichier Graphe.txt.");
+            e.printStackTrace();
+        }
+    }
+
+    public void writeInUserTxt(String texte) {
+        try {
+            createFile("./User.txt");
+            FileWriter myWriter = new FileWriter("./User.txt");
+            myWriter.write("Files in Java might be tricky, but it is fun enough!");
+            myWriter.close();
+            System.out.println("Successfully wrote to the file.");
+        } catch (IOException e) {
+            System.out.println("An error occurred.");
+            e.printStackTrace();
+        }
+    }
+
+    public static void appendLineInFile(String filePath, String lineToAppend) {
+        try {
+            createFile(filePath);
             FileWriter fw = new FileWriter(filePath, true);
             lineToAppend = "\r\n" + lineToAppend;
             fw.write(lineToAppend);
@@ -257,7 +285,7 @@ public class Database {
     }
 
     // On ajoute chaque ligne du fichier texte dans un arraylist
-    public ArrayList<String> readFile(String filePath) {
+    public static ArrayList<String> readFile(String filePath) {
         ArrayList<String> graphCodes = new ArrayList<>();
         try (FileReader fr = new FileReader(filePath)) {
             BufferedReader buffer = new BufferedReader(fr);

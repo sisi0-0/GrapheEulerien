@@ -22,7 +22,8 @@ import model.Database;
 public class EditGraphe extends JPanel {
   private int nbSommets;
   private int[][] matrix;
-  private static int id;
+  public static int idG;
+  private int idS;
   private JButton retour, sauvegarder, recommencer, addArreteB;
   private JPanel bottomBar, grapheTmp;
   private LinkedList<SommetG> sommets;
@@ -65,7 +66,8 @@ public class EditGraphe extends JPanel {
         if (addSommet.isSelected()) {
           System.out.println("check sommet selected");
           if (sommets.size() < nbSommets) {
-            SommetG sommet = new SommetG(id, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true);
+            SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true);
+            idS++;
             // on ajoute tjs au mileu
             sommets.add(sommet);
             grapheTmp.add(sommet);
@@ -150,8 +152,10 @@ public class EditGraphe extends JPanel {
       System.out.println(m);
       m = sauvPosition();
       System.out.println(m);
-      data.addGraph(this.nbSommets, sauvMatrix(), sauvPosition(), niveau);
-      id++;
+      Database.appendLineInFile("graph.txt", sauvMatrix());
+      Database.appendLineInFile("Positions.txt", sauvPosition());
+      // data.addGraph(this.nbSommets, sauvMatrix(), sauvPosition(), niveau);
+      idG++;
       System.out.println(data.getGraphByGraphID(0));
       System.out.println("Sauv");
     });
@@ -161,7 +165,7 @@ public class EditGraphe extends JPanel {
       grapheTmp.removeAll();
       sommets.clear();
       grapheTmp.repaint();
-      id = 0;
+      idS = 0;
       this.matrix = new int[this.nbSommets][this.nbSommets];
       System.out.println("recommencer");
     });

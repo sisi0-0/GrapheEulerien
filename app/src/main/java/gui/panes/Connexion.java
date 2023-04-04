@@ -169,6 +169,7 @@ public class Connexion extends JPanel {
         for (char i : passwordField.getPassword()) {
             password += i;
         }
+        System.out.println(password);
         try {
             loginPartiel(userTextField.getText(), password);
         } catch (FontFormatException e1) {

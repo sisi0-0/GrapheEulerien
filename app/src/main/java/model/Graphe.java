@@ -42,14 +42,18 @@ public class Graphe {
         this.matrice = new int[nbSommets][nbSommets];
         this.oriente = oriente;
         int ligne = 0, colonne = 0;
-        for (int i = 0; i < m.length(); i++) {
+        int i = 0;
+        while (i < m.length() - 1) {
             if (m.charAt(i) == ';') {
+                i++;
                 colonne = 0;
                 ligne++;
             } else {
-                if (m.charAt(i) != ';')
+                if (m.charAt(i) != ',') {
                     this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
-                colonne++;
+                    colonne++;
+                }
+                i++;
             }
         }
 

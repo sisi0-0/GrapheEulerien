@@ -105,8 +105,7 @@ public class JeuPane extends JPanel {
         bottomBar = new JPanel();
         addElementsbottom();
 
-        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - navBar.getHeight() - bottomBar.getHeight(), court,
-                data.getGraphPosID(0));
+        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - navBar.getHeight() - bottomBar.getHeight(), court);
 
         addElements();
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant

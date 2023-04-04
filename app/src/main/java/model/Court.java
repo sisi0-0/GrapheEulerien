@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedList;
 
@@ -26,6 +27,9 @@ public class Court {
         p.setScore(Integer.parseInt(scr));
         // this.players.add(new Player());
         // this.players.get(0).setScore(100);
+        ArrayList<String> position = Database.readFile("graph.txt");
+        gData = position.get(1);
+
         if (gData == null)
             this.graphe = new Graphe(nbSommet, bidirection);
         else
@@ -38,17 +42,6 @@ public class Court {
         this.sauv = new LinkedList<>();
 
         start = 0;
-        // if (graphe.checkArrete(0, 1)) {
-        // end = 1;
-        // } else {
-        // if (graphe.checkArrete(0, 2)) {
-        // end = 2;
-        // } else {
-        // if (graphe.checkArrete(0, 3)) {
-        // end = 3;
-        // }
-        // }
-        // }
         graphWeight = graphe.getMatrice();
     }
 
@@ -75,7 +68,6 @@ public class Court {
     }
 
     public int getPlayerScore(int id) {
-        // return players.get(id).getScore();
         return p.getScore();
     }
 

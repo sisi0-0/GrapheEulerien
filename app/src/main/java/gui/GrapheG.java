@@ -1,5 +1,6 @@
 package gui;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Random;
 
@@ -11,6 +12,7 @@ import java.awt.event.*;
 import java.io.File;
 
 import model.Court;
+import model.Database;
 
 public class GrapheG extends JPanel implements MouseInputListener, ActionListener {
     private LinkedList<SommetG> sommets;
@@ -25,7 +27,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     private int compt = -1;
     Court court;
 
-    public GrapheG(int width, int height, Court court, String positions) {
+    public GrapheG(int width, int height, Court court) {
         // ------------ graphe modele ----------------
         this.court = court;
 
@@ -36,57 +38,13 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         this.setLayout(null);
         this.setBackground(Color.white);
 
-        drawSommet(positions);
-
         sommets = new LinkedList<>();
-        Random rand = new Random();
-        SommetG s = new SommetG(0, (width - 25) / 2, (height - 25) / 2, false);
-        sommets.add(s);
-        this.add(s);
-        int incm = 60;
-        boolean gauche = true;
-        for (int k = 1; k < court.getGraphe().getNbSommets(); k++) {
-            int[] t = position(sommets.get(k - 1).getX(), sommets.get(k - 1).getY(), incm * rand.nextInt(1, 5),
-                    gauche);
-            s = new SommetG(k, t[0], t[1], false);
-            sommets.add(s);
-            this.add(s);
-            repaint();
-            gauche = !gauche;
-            // fin de création
-        }
-
+        drawSommet();
         /// charger l'image du pointeur
         File f = new File("src/main/resources/finger.jpg");
         finger = new ImageIcon(f.getAbsolutePath()).getImage();
         timer = new Timer(20, this); // Timer(int delay,ActionListener actionlistener);
 
-    }
-
-    private int[] position(int debutx, int debuty, int incr, boolean gauche) {
-        int[] tab = new int[2];
-        tab[0] = debutx;
-        tab[1] = debuty;
-        Random rand = new Random();
-        int rd = rand.nextInt(3);
-        if (gauche) {
-            incr = -incr;
-        }
-
-        switch (rd) {
-            case 0:
-                tab[0] += incr;
-                break;
-            case 1:
-                tab[1] += incr;
-                break;
-
-            case 2:
-                tab[0] += incr;
-                tab[1] += incr;
-                break;
-        }
-        return tab;
     }
 
     public void paintComponent(Graphics g) {
@@ -257,32 +215,37 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         timer.stop();
     }
 
-    private boolean drawSommet(String position) {
+    private boolean drawSommet() {
+        ArrayList<String> position = Database.readFile("Positions.txt");
+        for (String i : position)
+            System.out.println(i);
         if (position == null)
             return false;
         int i = 0;
-        String id = "", x = "", y = "";
-        while (i < position.length()) {
-            if (position.charAt(i) == '(') {
+        while (i < position.get(1).length()) {
+            String id = "", x = "", y = "";
+            if (position.get(1).charAt(i) == '(') {
                 i++;
-                while (position.charAt(i) != ';') {
-                    id += position.charAt(i);
+                while (position.get(1).charAt(i) != ';') {
+                    id += position.get(1).charAt(i);
                     i++;
                 }
                 i++;
-                while (position.charAt(i) != ';') {
-                    x += position.charAt(i);
+                while (position.get(1).charAt(i) != ';') {
+                    x += position.get(1).charAt(i);
                     i++;
                 }
                 i++;
-                while (position.charAt(i) != ')') {
-                    y += position.charAt(i);
+                while (position.get(1).charAt(i) != ')') {
+                    y += position.get(1).charAt(i);
                     i++;
                 }
 
-                SommetG s = new SommetG(Integer.parseInt(String.valueOf(id)), Integer.parseInt(String.valueOf(x)),
+                SommetG s = new SommetG(Integer.parseInt(String.valueOf(id)),
+                        Integer.parseInt(String.valueOf(x)),
                         Integer.parseInt(String.valueOf(y)), false);
-                // sommets.add(s);
+                sommets.add(s);
+                this.add(s);
                 System.out.println("x= " + s.getX() + " y = " + s.getY());
             }
             i++;

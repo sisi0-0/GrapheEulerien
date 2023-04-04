@@ -29,7 +29,7 @@ public class View extends JFrame {
 
   public void goToEditGraphe() {
     remove(currentPane);
-    currentPane = new EditGraphe(this, 3, database);
+    currentPane = new EditGraphe(this, 4, database);
     add(currentPane);
     revalidate();
   }
@@ -71,7 +71,7 @@ public class View extends JFrame {
 
   public void goToGame() {
     remove(currentPane);
-    currentPane = new JeuPane(this, 1, 5, false, database, 1);
+    currentPane = new JeuPane(this, 1, 4, false, database, 1);
     add(currentPane);
     revalidate();
   }
