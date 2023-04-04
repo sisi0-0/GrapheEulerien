@@ -60,7 +60,7 @@ public class Court {
         return 0;
     }
 
-    public int getPlayerScore(int id) {
+    public int getPlayerScore() {
         // return players.get(id).getScore();
         return p.getScore();
     }

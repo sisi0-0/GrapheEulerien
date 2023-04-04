@@ -34,6 +34,7 @@ public class Database {
              if(this.getnombreUser()==0){
                 signUp("admin", "admin", "admin", "userIcon1.jpg");
              }
+             
 
 
         }catch(Exception e) {
@@ -48,6 +49,10 @@ public class Database {
         if(stmt==null){
             return "Connexion de server a été échouée";
         }
+        if(userID.equals("1")) {
+        	updateUserBonus(1000);
+        }
+        
         String sql="SELECT * FROM User"+
                 " Where id = '"+userID+"'";
         try {
@@ -58,6 +63,7 @@ public class Database {
             }else{
                 if(res.getString("mdp").equals(mdp)){
                     updateUserInfo(res);
+                    
                 }else{
                     return "PASSWORD incorrect";
                 }
@@ -380,13 +386,17 @@ public class Database {
     public void updateUserBonus(int bonus){
         String sql="UPDATE User "+
                    "SET nbr_indice = '"+bonus+"' "+
-                   "Where id = '"+UserInfo.get("id")+"'";
+                   "Where id = '"+(UserInfo.get("id")!=null?UserInfo.get("id"):1)+"'";
+        System.out.println(sql);
         try{
             stmt.execute(sql);
             
         }catch(Exception e){
             e.printStackTrace();
+        
         }
+        UserInfo.replace("nbr_indice",""+bonus);
+        
 
     }
 
