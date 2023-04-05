@@ -60,6 +60,15 @@ public class Court {
                 }
             }
         } else {
+            if (mode == 2) {
+                LinkedList<Integer> d = dijkstra();
+                int i = 0;
+                while (i < d.size() - 1) {
+                    if (!isRoadToken(d.get(i), d.get(i + 1)))
+                        return false;
+                }
+
+            }
 
         }
         return true;
