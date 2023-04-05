@@ -3,6 +3,7 @@ package gui.panes;
 //pas de mouse clicker interface
 import gui.*;
 import model.*;
+
 import javax.swing.*;
 import javax.swing.border.*;
 
@@ -38,22 +39,37 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
-        userTextField.addKeyListener(new KeyAdapter() {
-            @Override
+        this.panel.setFocusable(true);
+        this.panel.requestFocusInWindow();
+
+        this.panel.addKeyListener(new KeyListener() {
+
             public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                System.out.println("lolod");
+                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+                    panel.setFocusable(false);
+                    panel.setRequestFocusEnabled(false);
                     login();
+                }
+
+            }
+
+            public void keyReleased(KeyEvent e) {
+            }
+
+            @Override
+            public void keyTyped(KeyEvent e) {
             }
         });
 
         passwordField.setEchoChar('*');
-        passwordField.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                    login();
-            }
-        });
+        // passwordField.addKeyListener(new KeyAdapter() {
+        // @Override
+        // public void keyPressed(KeyEvent e) {
+        // if (e.getKeyCode() == KeyEvent.VK_ENTER)
+        // login();
+        // }
+        // });
 
         showPassword.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -187,6 +203,7 @@ public class Connexion extends JPanel {
         String msg = database.Login(userID, password);
         if (msg.length() == 0) {
             Sound.btn();
+            this.panel.setFocusable(false);
             view.goToMenu();
         } else {
             Sound.warning();

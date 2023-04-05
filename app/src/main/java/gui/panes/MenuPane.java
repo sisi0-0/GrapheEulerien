@@ -1,6 +1,7 @@
 package gui.panes;
 
 import javax.swing.*;
+import javax.swing.table.AbstractTableModel;
 
 import gui.*;
 import gui.panes.ResizeListener;
@@ -20,6 +21,7 @@ public class MenuPane extends JPanel {
   JLabel ligne = Abstract.getDecoDragon();
   Database database;
   private JButton sonBtn;
+  JPanel panel = new JPanel();
 
   HashMap<Component, ArrayList<Double>> scales = new HashMap<Component, ArrayList<Double>>();
 
@@ -32,6 +34,30 @@ public class MenuPane extends JPanel {
     this.setLayout(null);
     this.setBackground(Abstract.appColor);
     this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+    this.panel.setFocusable(true);
+    this.panel.requestFocusInWindow();
+
+    this.panel.addKeyListener(new KeyListener() {
+
+      public void keyPressed(KeyEvent e) {
+        System.out.println("mpppppod");
+        System.out.println(e.getKeyChar());
+        if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+          panel.setFocusable(false);
+          panel.setRequestFocusEnabled(false);
+          view.goToConnection();
+        }
+
+      }
+
+      public void keyReleased(KeyEvent e) {
+      }
+
+      @Override
+      public void keyTyped(KeyEvent e) {
+      }
+    });
 
     title = new JLabel("MENU ");
     title.setHorizontalAlignment(JLabel.CENTER);
@@ -106,6 +132,9 @@ public class MenuPane extends JPanel {
   }
 
   private void addElements() {
+    this.panel.setBounds(0, 0, Abstract.WIDTH, Abstract.HEIGHT);
+    this.panel.setLayout(null);
+    this.panel.setBackground(Abstract.appColor);
     this.sonBtn.setBackground(Abstract.appColor);
     this.sonBtn.setIcon(Abstract.iconSoundOff);
 
@@ -125,16 +154,18 @@ public class MenuPane extends JPanel {
       }
     });
     this.sonBtn.setBorderPainted(false);
-    this.add(sonBtn);
+    this.panel.add(sonBtn);
 
     title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
-    this.add(title);
+    this.panel.add(title);
 
     this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
-    this.add(ligne);
+    this.panel.add(ligne);
 
     this.buttons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 40, 400, 400);
-    this.add(buttons);
+    this.panel.add(buttons);
+
+    this.add(panel);
   }
 
   private void addButtons() {
