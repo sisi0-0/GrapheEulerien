@@ -16,10 +16,12 @@ public class ParametrePane extends JPanel {
     private View view;
     private Database database;
     private JPanel boutons;
-    
-    // attribut for the resizing java components 
+
+    // attribut for the resizing java components
     private ResizeListener resize;
-    private int currentFrameWidth,currentFrameHeight;
+    private int currentFrameWidth, currentFrameHeight;
+
+    Action echape;
 
     public ParametrePane(View view, Database data) {
         this.view = view;
@@ -27,6 +29,10 @@ public class ParametrePane extends JPanel {
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        this.echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
 
         this.retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
@@ -67,26 +73,24 @@ public class ParametrePane extends JPanel {
 
         setStyle();
         addElements();
-        
-        
-     // To resize all component after JFrame resized
-        this.currentFrameHeight=Abstract.HEIGHT;
-        this.currentFrameWidth=Abstract.WIDTH;
-        resize=new ResizeListener(this);
 
-        addComponentListener(new ComponentAdapter(){
-            public void componentResized(ComponentEvent e){
-              currentFrameWidth=e.getComponent().getWidth();
-              currentFrameHeight=e.getComponent().getHeight();
-             // System.out.println(e.getComponent());
-              resize.setCurrentH(currentFrameHeight);
-              resize.setCurrentW(currentFrameWidth);
-              resize.ResizeAllComponent();
-              resetAllComponentFont();
-              
+        // To resize all component after JFrame resized
+        this.currentFrameHeight = Abstract.HEIGHT;
+        this.currentFrameWidth = Abstract.WIDTH;
+        resize = new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
 
             }
-          });
+        });
 
     }
 
@@ -126,14 +130,15 @@ public class ParametrePane extends JPanel {
         this.add(title);
         this.add(boutons);
     }
+
     private void resetAllComponentFont() {
-    	
-    	for (int i = 0; i < this.getComponentCount(); i++) {
+
+        for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
-    	ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
-    	title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+        ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+        title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
     }
 
 }

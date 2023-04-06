@@ -21,12 +21,18 @@ public class ModeJeu extends JPanel {
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
+    Action echape;
+
     public ModeJeu(View view, Database data) {
 
         this.database = data;
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        this.echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
 
         title = new JLabel("Mode");
         title.setHorizontalAlignment(JLabel.CENTER);

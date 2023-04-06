@@ -1,8 +1,8 @@
 package gui;
 
-import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
 import javax.swing.*;
 import gui.panes.*;
@@ -21,6 +21,9 @@ public class View extends JFrame {
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
+    // this.addKeyListener(this);
+    // setFocusable(true);
+    // setFocusTraversalKeysEnabled(false);
     // addComponentListener(new ComponentAdapter() {
     // public void componentResized(ComponentEvent e) {
     // if (e.getComponent().getHeight() < Abstract.HEIGHT ||
@@ -37,6 +40,7 @@ public class View extends JFrame {
     // a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
+
     // setLayout(new BorderLayout());
 
     // currentPane = new MenuPane(this, database);
@@ -116,5 +120,21 @@ public class View extends JFrame {
     add(currentPane);
     revalidate();
   }
+
+  // @Override
+  // public void keyTyped(KeyEvent e) {
+  // if (currentPane.getClass() == Connexion.class) {
+  // System.out.println("llll");
+  // } else if (currentPane.getClass() == MenuPane.class)
+  // System.out.println("menuuuuu");
+  // }
+  //
+  // @Override
+  // public void keyPressed(KeyEvent e) {
+  // }
+  //
+  // @Override
+  // public void keyReleased(KeyEvent e) {
+  // }
 
 }

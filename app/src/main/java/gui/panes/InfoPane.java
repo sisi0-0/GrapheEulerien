@@ -35,6 +35,8 @@ public class InfoPane extends JPanel {
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
+    Echape echape;
+
     public InfoPane(View view, Database data) {
         HashMap<String, String> userinfo = data.getUserInfo();
         ID.setText(userinfo.get("id"));
@@ -46,6 +48,10 @@ public class InfoPane extends JPanel {
         File f = new File("src/main/resources/" + userinfo.get("img"));
         img.setIcon(new ImageIcon(f.getAbsolutePath()));
         img.setPreferredSize(new Dimension(200, 200));
+
+        this.echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
 
         retourner = new JButton();
         retourner.addActionListener(new ActionListener() {

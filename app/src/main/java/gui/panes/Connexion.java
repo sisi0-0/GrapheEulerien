@@ -32,6 +32,8 @@ public class Connexion extends JPanel {
     int currentFrameWidth, currentFrameHeight;
     private ResizeListener resize;
 
+    Action entrer;
+
     public Connexion(View view, Database data) {
 
         this.view = view;
@@ -39,38 +41,40 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
-        this.panel.setFocusable(true);
-        this.panel.requestFocusInWindow();
+        this.entrer = new Enter();
+        this.panel.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
+        this.panel.getActionMap().put("enterAction", entrer);
 
-        this.panel.addKeyListener(new KeyListener() {
-
-            public void keyPressed(KeyEvent e) {
-                System.out.println("lolod");
-                if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-                    panel.setFocusable(false);
-                    panel.setRequestFocusEnabled(false);
-                    login();
-                }
-
-            }
-
-            public void keyReleased(KeyEvent e) {
-            }
-
-            @Override
-            public void keyTyped(KeyEvent e) {
-            }
-        });
-
-        passwordField.setEchoChar('*');
-        // passwordField.addKeyListener(new KeyAdapter() {
-        // @Override
+        // this.panel.setFocusable(true);
+        // this.panel.requestFocusInWindow();
+        // this.panel.addKeyListener(new KeyListener() {
+        //
         // public void keyPressed(KeyEvent e) {
-        // if (e.getKeyCode() == KeyEvent.VK_ENTER)
+        // System.out.println("lolod");
+        // if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+        // System.out.println(e.getKeyText(KeyEvent.VK_ENTER));
         // login();
+        // }
+        //
+        // }
+        //
+        // public void keyReleased(KeyEvent e) {
+        // }
+        //
+        // @Override
+        // public void keyTyped(KeyEvent e) {
         // }
         // });
 
+        passwordField.setEchoChar('*');
+        // // passwordField.addKeyListener(new KeyAdapter() {
+        // // @Override
+        // // public void keyPressed(KeyEvent e) {
+        // // if (e.getKeyCode() == KeyEvent.VK_ENTER)
+        // // login();
+        // // }
+        // // });
+        //
         showPassword.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (showPassword.isSelected()) {
@@ -245,6 +249,16 @@ public class Connexion extends JPanel {
             tmp.setFont(Abstract.changeSizeFontG(currentFrameWidth));
         }
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+
+    }
+
+    private class Enter extends AbstractAction {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("yolo");
+            login();
+        }
 
     }
 

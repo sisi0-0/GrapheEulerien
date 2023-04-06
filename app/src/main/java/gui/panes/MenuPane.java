@@ -1,10 +1,8 @@
 package gui.panes;
 
 import javax.swing.*;
-import javax.swing.table.AbstractTableModel;
 
 import gui.*;
-import gui.panes.ResizeListener;
 import model.Database;
 import model.Sound;
 
@@ -28,6 +26,8 @@ public class MenuPane extends JPanel {
   private int currentFrameWidth, currentFrameHeight;
   private ResizeListener resize;
 
+  Action echape;
+
   public MenuPane(View view, Database data) {
 
     this.database = data;
@@ -35,29 +35,9 @@ public class MenuPane extends JPanel {
     this.setBackground(Abstract.appColor);
     this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-    this.panel.setFocusable(true);
-    this.panel.requestFocusInWindow();
-
-    this.panel.addKeyListener(new KeyListener() {
-
-      public void keyPressed(KeyEvent e) {
-        System.out.println("mpppppod");
-        System.out.println(e.getKeyChar());
-        if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-          panel.setFocusable(false);
-          panel.setRequestFocusEnabled(false);
-          view.goToConnection();
-        }
-
-      }
-
-      public void keyReleased(KeyEvent e) {
-      }
-
-      @Override
-      public void keyTyped(KeyEvent e) {
-      }
-    });
+    this.echape = new Echape(view);
+    this.panel.getInputMap().put(KeyStroke.getKeyStroke("UP"), "echapeAction");
+    this.panel.getActionMap().put("echapeAction", echape);
 
     title = new JLabel("MENU ");
     title.setHorizontalAlignment(JLabel.CENTER);
