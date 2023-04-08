@@ -1,12 +1,14 @@
 package gui;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
-import javax.swing.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
+import javax.swing.*;
 import gui.panes.*;
 import model.Database;
-import java.awt.EventQueue;
-import java.io.IOException;
+import model.Sound;
 
 public class View extends JFrame {
 
@@ -16,46 +18,46 @@ public class View extends JFrame {
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    setResizable(false);
+    setPreferredSize(new Dimension(Abstract.WIDTH + 100, Abstract.HEIGHT));
+    setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+    addComponentListener(new ComponentAdapter() {
+      public void componentResized(ComponentEvent e) {
+        if (e.getComponent().getHeight() < Abstract.HEIGHT || e.getComponent().getWidth() < Abstract.WIDTH + 100) {
+          e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
+        }
+
+      }
+    });
 
     database = new Database();
     currentPane = new Connexion(this, database);
-    // currentPane = new MenuPane(this, database);
+    // currentPane = new MenuPane(this, database); // si on veut directement passer
+    // a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
+    // setLayout(new BorderLayout());
+
+    // currentPane = new MenuPane(this, database);
+    // currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+    //
+    //
+    // add(currentPane,BorderLayout.CENTER);
+    // pack();
 
   }
 
   public void goToEditGraphe() {
-	    remove(currentPane);
-	    currentPane =  new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
-	    add(currentPane);
-	    revalidate();
-//    try {
-//      dispose();
-//      EditGraphe edit = new EditGraphe(this, Abstract.WIDTH, Abstract.HEIGHT, 3);
-//      edit.pack();
-//      EventQueue.invokeLater(() -> {
-//       edit.setVisible(true);
-//      });
-//    } catch (Exception e) {
-//      e.printStackTrace();
-//      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
-//    }
+    remove(currentPane);
+    currentPane = new EditGraphe(this, 4, database);
+    add(currentPane);
+    revalidate();
   }
 
   public void goToMenu() {
     remove(currentPane);
     currentPane = new MenuPane(this, database);
-    add(currentPane);
-    revalidate();
-  }
-
-  public void goToSettings() {
-    remove(currentPane);
-    currentPane = new SettingsPane(this);
     add(currentPane);
     revalidate();
   }
@@ -86,26 +88,31 @@ public class View extends JFrame {
     currentPane = new InfoPane(this, database);
     add(currentPane);
     revalidate();
-
   }
 
   public void goToGame() {
-    // try {
-    // dispose();
-    // Jeu jeu = new Jeu(this, 1, 5, false, database);
-    // jeu.pack();
-    // jeu.setVisible(true);
-    // EventQueue.invokeLater(() -> {
-    // jeu.setVisible(true);
-    // });
-    // } catch (Exception e) {
-    // e.printStackTrace();
-    // JOptionPane.showMessageDialog(this, "This Window is not available right
-    // now.", "ERREUR",
-    // JOptionPane.ERROR_MESSAGE);
-    // }
     remove(currentPane);
-    currentPane = new JeuPane(this, 1, 5, false, database);
+    currentPane = new JeuPane(this, 1, 4, false, database, 1);
+    add(currentPane);
+    revalidate();
+  }
+
+  public void gotoTrouveChemin() {
+    remove(currentPane);
+    currentPane = new JeuPane(this, 1, 5, false, database, 2);
+    add(currentPane);
+    revalidate();
+  }
+
+  public void goToHamilton() {
+    Sound.warning();
+    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
+        JOptionPane.ERROR_MESSAGE);
+  }
+
+  public void goToGMode() {
+    remove(currentPane);
+    currentPane = new ModeJeu(this, database);
     add(currentPane);
     revalidate();
   }

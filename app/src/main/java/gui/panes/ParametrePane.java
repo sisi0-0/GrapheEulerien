@@ -5,15 +5,21 @@ import model.*;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.*;
 
 public class ParametrePane extends JPanel {
-    JLabel title = new JLabel("Parametre ");
-    JLabel ligne = Abstract.getDecoDragon();
-    JButton retourner, son, indefini, infoButton;
-    View view;
-    Database database;
+    private JLabel title = new JLabel("Parametre ");
+    private JLabel ligne = Abstract.getDecoDragon();
+    private JButton retourner, son, indefini, infoButton;
+    private View view;
+    private Database database;
     private JPanel boutons;
+    
+    // attribut for the resizing java components 
+    private ResizeListener resize;
+    private int currentFrameWidth,currentFrameHeight;
 
     public ParametrePane(View view, Database data) {
         this.view = view;
@@ -22,9 +28,10 @@ public class ParametrePane extends JPanel {
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-        this.retourner = new JButton("retourner");
+        this.retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.goToMenu();
             }
         });
@@ -36,13 +43,14 @@ public class ParametrePane extends JPanel {
         this.son = Abstract.createbutton("SON");
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                View.soundBool = !View.soundBool;
+                // View.soundBool = !View.soundBool;
             }
         });
 
         indefini = Abstract.createbutton("A voir");
         indefini.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 System.out.println("indefini");
             }
         });
@@ -50,6 +58,7 @@ public class ParametrePane extends JPanel {
         infoButton = Abstract.createbutton("Information");
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.gotoInfoPane();
             }
         });
@@ -58,6 +67,26 @@ public class ParametrePane extends JPanel {
 
         setStyle();
         addElements();
+        
+        
+     // To resize all component after JFrame resized
+        this.currentFrameHeight=Abstract.HEIGHT;
+        this.currentFrameWidth=Abstract.WIDTH;
+        resize=new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter(){
+            public void componentResized(ComponentEvent e){
+              currentFrameWidth=e.getComponent().getWidth();
+              currentFrameHeight=e.getComponent().getHeight();
+             // System.out.println(e.getComponent());
+              resize.setCurrentH(currentFrameHeight);
+              resize.setCurrentW(currentFrameWidth);
+              resize.ResizeAllComponent();
+              resetAllComponentFont();
+              
+
+            }
+          });
 
     }
 
@@ -96,6 +125,15 @@ public class ParametrePane extends JPanel {
         this.add(retourner);
         this.add(title);
         this.add(boutons);
+    }
+    private void resetAllComponentFont() {
+    	
+    	for (int i = 0; i < this.getComponentCount(); i++) {
+            this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+            // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
+        }
+    	ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+    	title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
     }
 
 }

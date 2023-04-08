@@ -9,6 +9,8 @@ import java.io.*;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.awt.event.ActionListener;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
@@ -28,26 +30,30 @@ public class InscriptionPane extends JPanel {
     private JPasswordField confirm_password = new JPasswordField();
 
     private JTextField pseudo = new JTextField();
-    int newUserId;
-    JButton retourner = new JButton("retourner");
-    JLabel IconLabel = new JLabel(" Icon :");
-    JLabel IDLabel = new JLabel(" ID :");
-    JLabel userid = new JLabel();
-    JButton icon = new JButton("Photo");
-    JLabel PseudoLabel = new JLabel(" Pseudo : ");
-    JLabel passwordlabel = new JLabel("mot de passe : ");
-    JLabel confirm_pass = new JLabel("confirmer : ");
-    JButton reset = Abstract.createbutton("RESET");
-    JButton submit = Abstract.createbutton("enter");
+    private int newUserId;
+    private JButton retourner = new JButton("retourner");
+    private JLabel IconLabel = new JLabel(" Icon :");
+    private JLabel IDLabel = new JLabel(" ID :");
+    private JLabel userid = new JLabel();
+    private JButton icon = new JButton("Photo");
+    private JLabel PseudoLabel = new JLabel(" Pseudo : ");
+    private JLabel passwordlabel = new JLabel("mot de passe : ");
+    private JLabel confirm_pass = new JLabel("confirmer : ");
+    private JButton reset = Abstract.createbutton("RESET");
+    private JButton submit = Abstract.createbutton("enter");
 
-    JLabel msglabel = new JLabel();
-    int TextHeight = 60;
-    int TextWight = 250;
-    int vgap = 100;
-    int hgap = 120;
+    private JLabel msglabel = new JLabel();
+    private int TextHeight = 60;
+    private int TextWight = 250;
+    private int vgap = 100;
+    private int hgap = 120;
 
-    View view;
-    Database database;
+    private View view;
+    private Database database;
+    
+ // attribut for the resizing java components 
+    private ResizeListener resize;
+    private int currentFrameWidth,currentFrameHeight;
 
     public InscriptionPane(View view, Database data) {
         this.setLayout(null);
@@ -59,6 +65,7 @@ public class InscriptionPane extends JPanel {
 
         reset.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 reset();
             }
         });
@@ -68,7 +75,7 @@ public class InscriptionPane extends JPanel {
                 String nameimg = (imageFile == null) ? "." : imageFile.getName();
                 String msg = database.signUp(pseudo.getText(), getPassword(password), getPassword(confirm_password),
                         nameimg);
-                if (msg.length() == 0) {
+                if (imageFile != null) {
                     copieFile(imageFile);
                     view.goToConnection();
                 } else {
@@ -76,6 +83,7 @@ public class InscriptionPane extends JPanel {
                     msglabel.setForeground(Color.red);
                     reset();
                 }
+                Sound.btn();
             }
         });
         icon.addActionListener(new ActionListener() {
@@ -87,6 +95,7 @@ public class InscriptionPane extends JPanel {
         });
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 view.goToConnection();
             }
         });
@@ -95,6 +104,26 @@ public class InscriptionPane extends JPanel {
         setSizeAndLocation();
         this.setBackground(Abstract.appColor);
         this.setStyle();
+        
+        
+     // To resize all component after JFrame resized
+        this.currentFrameHeight=Abstract.HEIGHT;
+        this.currentFrameWidth=Abstract.WIDTH;
+        resize=new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter(){
+            public void componentResized(ComponentEvent e){
+              currentFrameWidth=e.getComponent().getWidth();
+              currentFrameHeight=e.getComponent().getHeight();
+             // System.out.println(e.getComponent());
+              resize.setCurrentH(currentFrameHeight);
+              resize.setCurrentW(currentFrameWidth);
+              resize.ResizeAllComponent();
+              resetAllComponentFont();
+              
+
+            }
+          });
 
     }
 
@@ -218,5 +247,15 @@ public class InscriptionPane extends JPanel {
         }
 
     }
+
+    private void resetAllComponentFont() {
+    	
+    	for (int i = 0; i < this.getComponentCount(); i++) {
+            this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+            // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
+        }
+    }
+    
+    
 
 }

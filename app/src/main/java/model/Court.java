@@ -1,50 +1,66 @@
 package model;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedList;
 
 public class Court {
-    private int nbPlayers;
-    // private LinkedList<Player> players;
     private Player p;
     private Graphe graphe;
     private int depart;
     private boolean[][] matriceAretes;
-    private LinkedList<Integer> sauv;
+    private LinkedList<Integer> sauv; // pour sauvegarder chaque mouvement du joueur
+    private int mode;
 
-    public Court(int nbPlayers, int nbSommet, boolean bidirection, Database data) {
-        this.nbPlayers = nbPlayers;
+    private int[][] graphWeight;
+    private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
+    private boolean[] visited;//
+    private int start, end;
+    Database database;
+
+    public Court(int nbSommet, boolean bidirection, Database data, int mode) {
         // this.players = new LinkedList<>();
+        database = data;
         String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
+        String gData = data.getGraphByGraphID(0);
         p = new Player(Integer.parseInt(id), pseudo);
         p.setScore(Integer.parseInt(scr));
         // this.players.add(new Player());
         // this.players.get(0).setScore(100);
+        ArrayList<String> position = Database.readFile("graph.txt");
+        gData = position.get(1);
 
-        this.graphe = new Graphe(nbSommet, bidirection);
+        if (gData == null)
+            this.graphe = new Graphe(nbSommet, bidirection);
+        else
+            this.graphe = new Graphe(nbSommet, bidirection, gData);
+        this.mode = mode;
+        // this.grapheG = new GrapheG(nbPlayers, nbSommet, null);
         // this.graphe = new Graphe(nbSommet, bidirection, "011/101/110");
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
         this.sauv = new LinkedList<>();
+
+        start = 0;
+        graphWeight = graphe.getMatrice();
     }
 
     public Player getPlayerI(int id) { // recherche d'un joueur d'apres son id et de le renvoyer
-        // for (Player p : players) {
-        // if (p.getId() == id) {
-        // return p;
-        // }
-        // }
-        // return null;
         return this.p;
     }
 
     public boolean fini() {
-        for (int i = 0; i < graphe.getNbSommets(); i++) {
-            for (int j = 0; j < graphe.getNbSommets(); j++) {
-                if (graphe.checkArrete(i, j) && !isRoadToken(i, j))
-                    return false;
+        if (mode == 1) {
+            for (int i = 0; i < graphe.getNbSommets(); i++) {
+                for (int j = 0; j < graphe.getNbSommets(); j++) {
+                    if (graphe.checkArrete(i, j) && !isRoadToken(i, j))
+                        return false;
+                }
             }
+        } else {
+
         }
         return true;
     }
@@ -53,8 +69,7 @@ public class Court {
         return 0;
     }
 
-    public int getPlayerScore(int id) {
-        // return players.get(id).getScore();
+    public int getPlayerScore() {
         return p.getScore();
     }
 
@@ -90,14 +105,12 @@ public class Court {
     }
 
     public boolean indice() {
-        // if (players.get(0).getScore() >= 50) {
-        // players.get(0).incScore(-50);
-        // graphe.trouveCheminEulerian();
-        // return true;
-        // }
         if (p.getScore() >= 50) {
             p.incScore(-50);
-            graphe.trouveCheminEulerian();
+            if (mode == 1)
+                graphe.trouveCheminEulerian();
+            else
+                dijkstra();
             return true;
         }
         return false;
@@ -122,7 +135,6 @@ public class Court {
             }
         }
         return false;
-
     }
 
     public void recommencer() {
@@ -134,6 +146,73 @@ public class Court {
 
     public LinkedList<Integer> getCheminEuclerien() {
         return graphe.trouveCheminEulerian();
+    }
+
+    public void setGrapheWeight(int[][] w) {
+        this.graphWeight = w;
+    }
+
+    public void initStartEnd(int s, int e) {
+        this.start = s;
+        this.end = e;
+    }
+
+    public void reinitialierStartEnd() {
+        this.start = -1;
+        this.end = -1;
+    }
+
+    public LinkedList<Integer> dijkstra() {
+        LinkedList<Integer> path = new LinkedList<>();
+        dist = new int[graphe.getNbSommets()];
+        boolean ajouter;
+        visited = new boolean[graphe.getNbSommets()];
+        Arrays.fill(dist, Integer.MAX_VALUE);// l'infini
+        dist[start] = 0;
+        for (int i = 0; i < graphWeight.length; i++) {
+            int curr = getMinVertex();
+            ajouter = false;
+            visited[curr] = true;
+            for (int j = 0; j < graphWeight.length; j++) {
+                int weight = graphWeight[curr][j];
+                if (weight > 0 && !visited[j]) {
+                    int newDist = dist[curr] + weight;
+                    if (newDist < dist[j]) {
+                        dist[j] = newDist;
+                        if (!ajouter) {
+                            path.add(curr);
+                            ajouter = true;
+                        }
+                    }
+                }
+            }
+        }
+        path.add(end);
+        for (int ele : path)
+            System.out.print(ele + " -mm> ");
+        return path;
+    }
+
+    private int getMinVertex() {
+        int minVertex = -1;
+        for (int i = 0; i < dist.length; i++) {
+            if (!visited[i] && (minVertex == -1 || dist[i] < dist[minVertex])) {
+                minVertex = i;
+            }
+        }
+        return minVertex;
+    }
+
+    public int getShortestDistance() {
+        return dist[end];
+    }
+
+    public int getMode() {
+        return this.mode;
+    }
+
+    public void updateBonus(int nbr_indice) {
+        database.updateUserBonus(nbr_indice);
     }
 
 }

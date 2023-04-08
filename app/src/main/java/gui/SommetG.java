@@ -1,73 +1,48 @@
 package gui;
 
-import java.awt.Color;
+import java.awt.Font;
+import java.awt.event.*;
 
-import java.awt.Graphics;
-import java.awt.Point;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-
-import javax.swing.JPanel;
-
-public class SommetG extends JPanel {
+public class SommetG extends Abstract.CircleButton {
     private int id;
     private int x;
     private int y;
-    private final int size = 35;
-    // private Point position;
+    private final int size = 40;
     private boolean creationEnCours;
+    // private JLabel idLabel;
 
-    public SommetG(int id, int x, int y, boolean c) {
-        this.creationEnCours = c;
-        // position = new Point(x, y);
-        this.setX(x);
-        this.setY(y);
-        this.setId(id);
+    public SommetG(int id, int x, int y, boolean creationEnCours) {
+        super("", Integer.toString(id));
+        this.setFont(new Font("Montserrat", Font.BOLD, 10));
+        this.setForeground(Abstract.textColor);
+        this.creationEnCours = creationEnCours;
 
-        // if (c) {
-        // addMouseListener(new MouseAdapter() {
-        // @Override
-        // public void mousePressed(MouseEvent e) {
-        // SommetG.this.x = e.getX();
-        // SommetG.this.y = e.getY();
-        // }
-        // });
-        // }
-        this.setBounds(x, y, size, size);
-        this.setBackground(Color.BLACK);
-    }
-
-    // public void dessiner(Graphics g) {
-    //// g.drawRect(x - size/2, y - size/2, size, size);
-    // this.setBackground(Color.BLACK);
-    // g.setColor(Color.BLACK);
-    // g.fillOval(x , y , size,size);
-    // }
-    public void dessiner(Graphics g) {
-        // g.drawRect(x - size/2, y - size/2, size, size);
-        // this.setBackground(Color.GRAY);
-        g.setColor(Color.BLACK);
-        g.fillOval(x, y, size, size);
-        g.setColor(Color.WHITE);
-        g.drawString(Integer.toString(id), x + size / 2 - 4, y + size / 2 + 5);
-    }
-
-    public boolean contient(int x, int y) {
-        return (x >= this.x - size / 2 && x <= this.x + size / 2 &&
-                y >= this.y - size / 2 && y <= this.y + size / 2);
-    }
-
-    public void deplacer(int x, int y) {
+        this.id = id;
         this.x = x;
         this.y = y;
-    }
+        this.setBounds(x, y, size, size);
+        this.addMouseMotionListener(new MouseAdapter() {
+            public void mouseDragged(MouseEvent e) {
+                if (creationEnCours) {
+                    int newX = SommetG.this.getX() + e.getX() - SommetG.this.x;
+                    int newY = SommetG.this.getY() + e.getY() - SommetG.this.y;
+                    SommetG.this.setLocation(newX, newY);
+                }
 
-    // @Override
-    // protected void paintComponent(Graphics g) {
-    // super.paintComponent(g);
-    // g.setColor(Color.BLACK);
-    // g.fillOval(0, 0, size, size);
-    // }
+            }
+        });
+
+        this.addMouseListener(new MouseAdapter() {
+            public void mousePressed(MouseEvent e) {
+                if (creationEnCours) {
+                    SommetG.this.x = e.getX();
+                    SommetG.this.y = e.getY();
+                }
+            }
+        });
+
+        repaint();
+    }
 
     public boolean getCreationEnCours() {
         return this.creationEnCours;
@@ -75,23 +50,6 @@ public class SommetG extends JPanel {
 
     public void setCreationEnCours(boolean setC) {
         this.creationEnCours = setC;
-        this.creationEnCours = setC;
-    }
-
-    public int getY() {
-        return y;
-    }
-
-    public void setY(int y) {
-        this.y = y;
-    }
-
-    public int getX() {
-        return x;
-    }
-
-    public void setX(int x) {
-        this.x = x;
     }
 
     public int getId() {
