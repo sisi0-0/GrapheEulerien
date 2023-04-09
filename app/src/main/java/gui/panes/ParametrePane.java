@@ -30,10 +30,6 @@ public class ParametrePane extends JPanel {
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-        this.echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "echapeAction");
-        this.getActionMap().put("echapeAction", echape);
-
         this.retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {

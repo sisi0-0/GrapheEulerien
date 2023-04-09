@@ -105,7 +105,7 @@ public class Connexion extends JPanel {
                 view.goToInscription();
             }
         });
-        // int v = (int) Math.round(currentFrameHeight * 0.075);
+
         this.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
         panel.setBounds(100, 60, 800, 700);
@@ -121,22 +121,22 @@ public class Connexion extends JPanel {
         addComponentsToContainer();
         this.setStyle();
 
-        // resize = new ResizeListener(this);
+        resize = new ResizeListener(this);
 
         // resize automatic java component after frame is resized
 
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        // }
-        // });
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
+
+            }
+        });
 
     }
 

@@ -92,26 +92,25 @@ public class MenuPane extends JPanel {
     currentFrameHeight = 800;
     currentFrameWidth = 1000;
 
-    // resize=new ResizeListener(this);
+    resize = new ResizeListener(this);
     // this.updateScalesForAllComponent();
     // change the size of currentScreenSize Value to resize all java components
 
-    // addComponentListener(new ComponentAdapter(){
-    // public void componentResized(ComponentEvent e){
-    // currentFrameWidth=e.getComponent().getWidth();
-    // currentFrameHeight=e.getComponent().getHeight();
-    // // System.out.println(e.getComponent());
-    // resize.setCurrentH(currentFrameHeight);
-    // resize.setCurrentW(currentFrameWidth);
-    // resize.ResizeAllComponent();
-    //
-    // // ResizeComponent(sonBtn, true,
-    // Abstract.changeSizeFontG(currentFrameWidth));
-    // resetAllComponentFont();
-    //
-    // }
-    // });
+    addComponentListener(new ComponentAdapter() {
+      public void componentResized(ComponentEvent e) {
+        currentFrameWidth = e.getComponent().getWidth();
+        currentFrameHeight = e.getComponent().getHeight();
+        // System.out.println(e.getComponent());
+        resize.setCurrentH(currentFrameHeight);
+        resize.setCurrentW(currentFrameWidth);
+        resize.ResizeAllComponent();
 
+        // ResizeComponent(sonBtn, true,Abstract.changeSizeFontG(currentFrameWidth));
+        // resetAllComponentFont();
+        //
+        // }
+      }
+    });
   }
 
   private void addElements() {

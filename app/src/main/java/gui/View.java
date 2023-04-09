@@ -27,20 +27,6 @@ public class View extends JFrame implements KeyListener {
     this.setFocusable(true);
     requestFocusInWindow();
 
-    // this.echape = new Echape(this);
-    // getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
-    // getActionMap().put("enterAction", echape);
-    // setFocusTraversalKeysEnabled(false);
-    // addComponentListener(new ComponentAdapter() {
-    // public void componentResized(ComponentEvent e) {
-    // if (e.getComponent().getHeight() < Abstract.HEIGHT ||
-    // e.getComponent().getWidth() < Abstract.WIDTH + 100) {
-    // e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
-    // }
-    //
-    // }
-    // });
-
     database = new Database();
     currentPane = new Connexion(this, database);
     // currentPane = new MenuPane(this, database); // si on veut directement passer
@@ -51,11 +37,6 @@ public class View extends JFrame implements KeyListener {
     // currentPane.requestFocusInWindow();
 
     // setLayout(new BorderLayout());
-
-    // currentPane = new MenuPane(this, database);
-    // currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    //
-    //
     // add(currentPane,BorderLayout.CENTER);
     // pack();
 
@@ -88,9 +69,6 @@ public class View extends JFrame implements KeyListener {
     currentPane = new Connexion(this, database);
     add(currentPane);
     revalidate();
-    // this.setFocusable(true);
-    // currentPane.getComponent(0).setFocusable(false);
-    // currentPane.setFocusable(false);
     this.requestFocusInWindow();
   }
 
