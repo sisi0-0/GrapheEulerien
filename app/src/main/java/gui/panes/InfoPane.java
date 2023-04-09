@@ -50,7 +50,7 @@ public class InfoPane extends JPanel {
         img.setPreferredSize(new Dimension(200, 200));
 
         this.echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke("ESCAPE"), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourner = new JButton();

@@ -41,9 +41,9 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
-        this.entrer = new Enter();
-        this.panel.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
-        this.panel.getActionMap().put("enterAction", entrer);
+        // this.entrer = new Enter();
+        // this.panel.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
+        // this.panel.getActionMap().put("enterAction", entrer);
 
         // this.panel.setFocusable(true);
         // this.panel.requestFocusInWindow();
@@ -67,14 +67,22 @@ public class Connexion extends JPanel {
         // });
 
         passwordField.setEchoChar('*');
-        // // passwordField.addKeyListener(new KeyAdapter() {
-        // // @Override
-        // // public void keyPressed(KeyEvent e) {
-        // // if (e.getKeyCode() == KeyEvent.VK_ENTER)
-        // // login();
-        // // }
-        // // });
-        //
+        passwordField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                    login();
+            }
+        });
+
+        userTextField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                    login();
+            }
+        });
+
         showPassword.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (showPassword.isSelected()) {
@@ -220,24 +228,6 @@ public class Connexion extends JPanel {
         userTextField.setText("");
         passwordField.setText("");
     }
-    // public void ResizeComponent(){
-    // int sizeWidth=(int)Math.round(currentFrameWidth*0.35);
-    // int sizeHeight=(int)Math.round(currentFrameWidth*0.055);
-    // for (int i = 1; i < panel.getComponentCount(); i++) {
-    // Component tmp = panel.getComponent(i);
-    // tmp.setFont(Abstract.changeSizeFontG(currentFrameWidth));
-    // tmp.setPreferredSize(new Dimension(sizeWidth, sizeHeight));
-    // }
-    // this.setPreferredSize(new Dimension(currentFrameWidth,currentFrameHeight));
-    // if(panel.getBorder()!=null) {
-    // panel.setBorder(new TitledBorder(
-    // new EtchedBorder(EtchedBorder.RAISED, Color.black, Color.white), "Connexion",
-    // TitledBorder.LEADING, TitledBorder.TOP,
-    // Abstract.changeSizeTitleFont(currentFrameWidth), Abstract.titleColor));
-    // }
-    //
-    // repaint();
-    // }
 
     public void resetAllComponentFont() {
         panel.setBorder(new TitledBorder(

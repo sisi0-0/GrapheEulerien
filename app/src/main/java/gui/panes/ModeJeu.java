@@ -30,9 +30,9 @@ public class ModeJeu extends JPanel {
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-        this.echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "echapeAction");
-        this.getActionMap().put("echapeAction", echape);
+        // this.echape = new Echape(view);
+        // this.getInputMap().put(KeyStroke.getKeyStroke("ESCAPE"), "echapeAction");
+        // this.getActionMap().put("echapeAction", echape);
 
         title = new JLabel("Mode");
         title.setHorizontalAlignment(JLabel.CENTER);

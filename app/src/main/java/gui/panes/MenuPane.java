@@ -35,9 +35,12 @@ public class MenuPane extends JPanel {
     this.setBackground(Abstract.appColor);
     this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-    this.echape = new Echape(view);
-    this.panel.getInputMap().put(KeyStroke.getKeyStroke("UP"), "echapeAction");
-    this.panel.getActionMap().put("echapeAction", echape);
+    // this.echape = new Echape(view);
+    // this.panel.getInputMap().put(KeyStroke.getKeyStroke("UP"),
+    // "echapeAction");
+    // this.panel.getActionMap().put("echapeAction", echape);
+
+    // this.panel.requestFocusInWindow();
 
     title = new JLabel("MENU ");
     title.setHorizontalAlignment(JLabel.CENTER);
