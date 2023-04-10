@@ -105,7 +105,7 @@ public class Connexion extends JPanel {
                 view.goToInscription();
             }
         });
-
+        int v = (int) Math.round(currentFrameHeight * 0.075);
         this.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
         panel.setBounds(100, 60, 800, 700);
