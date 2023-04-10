@@ -100,9 +100,23 @@ public class EditGraphe extends JPanel {
         for (int i = 0; i < sommets.size(); i++) {
           for (int j = i + 1; j < sommets.size(); j++) {
             if (matrix[i][j] == 1 || matrix[j][i] == 1) {
-              g2d.setColor(Color.BLUE);
-              g2d.setStroke(new BasicStroke(4));
+              // g2d.setColor(Color.BLUE);
+              // g2d.setStroke(new BasicStroke(4));
               new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawArrete(g,3);
+              if(matrix[j][i] == 1 && matrix [i][j] == 1) {
+                new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY()).drawFleche(g);
+                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawFleche(g);
+              }else {
+                if(matrix[i][j] == 1){
+                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawFleche(g);
+                }else{
+                  new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY()).drawFleche(g);
+                }
+              }
+            }  
+            // else {
+            //   new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY()).drawArrete(g,3);
+            // }
               // g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12, sommets.get(j).getX() + 8,
               //     sommets.get(j).getY() + 12);
               // if (matrix[j][i] == 0) {
@@ -120,7 +134,7 @@ public class EditGraphe extends JPanel {
               //       .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
               //   g2d.fill(arrowhead);
               // }
-            }
+            // }
           }
         }
       }
