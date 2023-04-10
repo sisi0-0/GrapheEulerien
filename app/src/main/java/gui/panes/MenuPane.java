@@ -66,7 +66,7 @@ public class MenuPane extends JPanel {
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Sound.btn();
-        view.goToModeGraphe();
+        view.goToModeEdit();
       }
 
     });
@@ -158,118 +158,6 @@ public class MenuPane extends JPanel {
     buttons.add(exit, c);
   }
 
-  /*
-   * public void ResizeAllComponent(){
-   * ResizeComponent(title, true,
-   * Abstract.changeSizeTitleFont(currentFrameWidth));
-   * ResizeComponent(buttons, true, Abstract.changeSizeFontG(currentFrameWidth));
-   * ResizeComponent(sonBtn, true, Abstract.changeSizeFontG(currentFrameWidth));
-   * ResizeComponent(ligne, true, Abstract.changeSizeFontG(currentFrameWidth));
-   * 
-   * 
-   * ResizeComponent(play, false, Abstract.changeSizeFontG(currentFrameWidth));
-   * ResizeComponent(exit, false, Abstract.changeSizeFontG(currentFrameWidth));
-   * ResizeComponent(settings, false,
-   * Abstract.changeSizeFontG(currentFrameWidth));
-   * ResizeComponent(editGraphe, false,
-   * Abstract.changeSizeFontG(currentFrameWidth));
-   * repaint();
-   * 
-   * }
-   * 
-   * 
-   * 
-   * public void ResizeComponent(Component tmp,boolean absoluteLayout,Font
-   * newFont){
-   * tmp.setFont(newFont);
-   * ArrayList<Double>l=scales.get(tmp);
-   * int width=sizeWidth(l.get(0));
-   * int height=sizeHeight(l.get(1));
-   * if(absoluteLayout){
-   * int x=sizeWidth(l.get(2));
-   * int y=sizeHeight(l.get(3));
-   * tmp.setBounds(x,y,width,height);
-   * 
-   * }else{
-   * tmp.setPreferredSize(new Dimension(width,height));
-   * }
-   * 
-   * 
-   * 
-   * 
-   * repaint();
-   * }
-   * 
-   * private void updateScalesForAllComponent(){
-   * updatescales(title, true);
-   * updatescales(sonBtn, true);
-   * updatescales(ligne, true);
-   * updatescales(buttons, true);
-   * 
-   * updatescales(play, false);
-   * updatescales(settings, false);
-   * updatescales(exit, false);
-   * updatescales(editGraphe, false);
-   * }
-   * 
-   * private void updatescales(Component tmp,boolean absoluteLayout){
-   * ArrayList<Double>l=new ArrayList<>();
-   * System.out.println(tmp);
-   * 
-   * if(absoluteLayout){
-   * l.add(scaleX((int)tmp.getBounds().getWidth()));
-   * l.add(scaleY((int)tmp.getBounds().getHeight()));
-   * l.add(scaleX((int)tmp.getBounds().getX()));
-   * l.add(scaleY((int)tmp.getBounds().getY()));
-   * }else{
-   * l.add(scaleX((int)tmp.getPreferredSize().getWidth()));
-   * l.add(scaleY((int)tmp.getPreferredSize().getHeight()));
-   * 
-   * }
-   * scales.put(tmp, l);
-   * 
-   * }
-   * public double scaleX(int x){
-   * System.out.println(x);
-   * double scal=((double)x) / ((double)currentFrameWidth);
-   * System.out.println("scaleX:"+scal);
-   * return scal;
-   * 
-   * }
-   * public double scaleY(int y){
-   * System.out.println(y);
-   * double scal=((double)y) / ((double)currentFrameHeight);
-   * System.out.println("scaleY:"+scal);
-   * return scal;
-   * }
-   * 
-   * public int sizeWidth(double scaleX){
-   * System.out.println("currenW:"+currentFrameWidth+" scaleX"+scaleX);
-   * int tmp=(int)Math.round(currentFrameWidth*scaleX);
-   * return tmp;
-   * 
-   * }
-   * public int sizeHeight(double scaleY){
-   * int tmp=(int)Math.round(currentFrameHeight*scaleY);
-   * return tmp;
-   * 
-   * }
-   * 
-   * 
-   * public void afficheScales() {
-   * 
-   * for(Component tmp: scales.keySet()) {
-   * System.out.print(tmp);
-   * for(Double arrytmp : scales.get(tmp)) {
-   * System.out.print(" "+arrytmp);
-   * }
-   * System.out.println();
-   * }
-   * 
-   * }
-   * 
-   * 
-   */
   public void resetAllComponentFont() {
     title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
     buttons.setFont(Abstract.changeSizeFontG(currentFrameWidth));

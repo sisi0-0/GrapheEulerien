@@ -17,45 +17,25 @@ import gui.View;
 import java.awt.event.*;
 
 import model.Database;
-//import EditGraphe.SommetG;
 
 public class CreationGraphe extends JPanel {
-    private int nbSommets;
-    private int[][] matrix;
-    public static int idG;
     private int idS;
     private JButton retour, sauvegarder, recommencer, addArreteB;
     private JPanel bottomBar, grapheTmp;
     private LinkedList<SommetG> sommets;
-    // int compteurClics = 0;
     private JCheckBox addSommet;
     private int currentFrameWidth, currentFrameHeight;
     private ResizeListener resize;
-
-    // private JCheckBox addArrete;
     LinkedList<LinkedList<Integer>> matrice;
+    public static SommetG premier, second;
 
-    class node {
-        int val;
-        LinkedList<node> freres;
-    }
-
-    public CreationGraphe(View view, int nbSommets, Database data) {
+    public CreationGraphe(View view, boolean oriente) {
 
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         sommets = new LinkedList<>();
         matrice = new LinkedList<>();
-
-        matrix = new int[nbSommets][nbSommets];
-        this.nbSommets = nbSommets;
-        // if (nbSommets < 5)
-        // niveau = "Facile";
-        // else if (nbSommets < 10 && nbSommets >= 5)
-        // niveau = "Moyenne";
-        // else
-        // niveau = "Difficile";
 
         // ------------add Sommet check box----------------------
         addSommet = new JCheckBox("Sommet");
@@ -66,7 +46,6 @@ public class CreationGraphe extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 if (addSommet.isSelected()) {
                     System.out.println("check sommet selected");
-                    // if (sommets.size() < nbSommets)
                     SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true);
                     idS++;
                     sommets.add(sommet);
@@ -75,17 +54,20 @@ public class CreationGraphe extends JPanel {
                 }
             }
         });
+
         this.addArreteB = Abstract.createbuttonJeu2("src/main/resources/fleche.png");
         this.addArreteB.addActionListener(e -> {
-            System.out.println("abandon");
-            new AjouterArrete(sommets.size());
+            if (premier != null && second != null) {
+                addArreteMatrice(premier.getId(), second.getId(), oriente);
+                CreationGraphe.this.repaint();
+            }
+            premier = null;
+            second = null;
         });
         this.grapheTmp = new JPanel() {
-
             @Override
             public void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                // Graphics2D gr = (Graphics2D) g;
                 Graphics2D g2d = (Graphics2D) g;
                 for (int i = 0; i < matrice.size(); i++) {
                     for (int j : matrice.get(i)) {
@@ -95,7 +77,7 @@ public class CreationGraphe extends JPanel {
                         g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
                                 sommets.get(j).getX() + 8,
                                 sommets.get(j).getY() + 12);
-                        if (rechMatrice(j, i) == -1) {
+                        if (oriente) {
                             g2d.setColor(Color.GREEN);
                             double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
                                     sommets.get(i).getX() - sommets.get(j).getX());
@@ -103,7 +85,7 @@ public class CreationGraphe extends JPanel {
                             int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
                             int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
 
-                            AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
+                            AffineTransform transform = AffineTransform.getTranslateInstance(y, x);
 
                             transform.rotate(theta);
                             Shape arrowhead = transform
@@ -130,16 +112,7 @@ public class CreationGraphe extends JPanel {
 
         sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");
         sauvegarder.addActionListener(e -> {
-            String m = sauvMatrix();
-            System.out.println(m);
-            m = sauvPosition();
-            System.out.println(m);
-            Database.appendLineInFile("graph.txt", sauvMatrix());
-            Database.appendLineInFile("Positions.txt", sauvPosition());
-            // data.addGraph(this.nbSommets, sauvMatrix(), sauvPosition(), niveau);
-            idG++;
-            System.out.println(data.getGraphByGraphID(0));
-            System.out.println("Sauv");
+            new Sauv();
         });
 
         recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
@@ -148,7 +121,8 @@ public class CreationGraphe extends JPanel {
             sommets.clear();
             grapheTmp.repaint();
             idS = 0;
-            this.matrix = new int[this.nbSommets][this.nbSommets];
+            premier = null;
+            second = null;
             System.out.println("removes " + matrice.removeAll(matrice));
             System.out.println("recommencer");
         });
@@ -169,11 +143,9 @@ public class CreationGraphe extends JPanel {
             public void componentResized(ComponentEvent e) {
                 currentFrameWidth = e.getComponent().getWidth();
                 currentFrameHeight = e.getComponent().getHeight();
-                // System.out.println(e.getComponent());
                 resize.setCurrentH(currentFrameHeight);
                 resize.setCurrentW(currentFrameWidth);
                 resize.ResizeAllComponent();
-                // resetAllComponentFont();
             }
         });
 
@@ -212,6 +184,37 @@ public class CreationGraphe extends JPanel {
         return false;
     }
 
+    private void draw() {
+        Graphics2D g2d = (Graphics2D) grapheTmp.getGraphics();
+        for (int i = 0; i < matrice.size(); i++) {
+            for (int j : matrice.get(i)) {
+                // if (matrix[i][j] == 1) {
+                g2d.setColor(Color.BLUE);
+                g2d.setStroke(new BasicStroke(2));
+                g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
+                        sommets.get(j).getX() + 8,
+                        sommets.get(j).getY() + 12);
+                if (rechMatrice(j, i) == -1) {
+                    g2d.setColor(Color.GREEN);
+                    double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
+                            sommets.get(i).getX() - sommets.get(j).getX());
+
+                    int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
+                    int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
+
+                    AffineTransform transform = AffineTransform.getTranslateInstance(y, x);
+
+                    transform.rotate(theta);
+                    Shape arrowhead = transform
+                            .createTransformedShape(
+                                    new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
+                    g2d.fill(arrowhead);
+                }
+            }
+        }
+        this.repaint();
+    }
+
     private int rechMatrice(int s, int d) {
         for (int i = 0; i < matrice.get(s).size(); i++) {
             if (matrice.get(s).get(i) == d) {
@@ -237,48 +240,33 @@ public class CreationGraphe extends JPanel {
                     builder.append(1 + ",");
                 else
                     builder.append(0 + ",");
-
             }
             if (rechMatrice(i, matrice.size() - 1) != -1)
                 builder.append(1 + ";");
             else
                 builder.append(0 + ";");
-            // builder.append(matrix[i][nbSommets - 1] + ";");
         }
         return (builder.toString());
     }
 
-    public boolean drawArrete(SommetG sommet1, SommetG sommet2) {
-        Graphics2D g2d = (Graphics2D) grapheTmp.getGraphics();
-        if (sommet1 != null && sommet2 != null) {
-            if (matrix[sommet2.getId()][sommet1.getId()] == 0 ||
-                    matrix[sommet1.getId()][sommet2.getId()] != 1) {
-                g2d.setColor(Color.BLUE);
-                g2d.setStroke(new BasicStroke(4));
-                g2d.drawLine(sommet1.getX() + 12, sommet1.getY() + 12, sommet2.getX() + 8,
-                        sommet2.getY() + 12);
-            }
-
-            g2d.setColor(Color.GREEN);
-            double theta = Math.atan2(sommet1.getY() - sommet2.getY(), sommet1.getX() -
-                    sommet2.getX());
-
-            int x = (sommet1.getX() + sommet2.getX()) / 2;
-            int y = (sommet1.getY() + sommet2.getY()) / 2;
-
-            AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
-
-            transform.rotate(theta);
-            Shape arrowhead = transform
-                    .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0,
-                            10, -10 }, 3));
-            g2d.fill(arrowhead);
-
-            matrix[sommet1.getId()][sommet2.getId()] = 1;
-            repaint();
-            return true;
+    private void sauvegarde(int i) {
+        String f, p;
+        if (i == 0) {
+            f = "grapheF.txt";
+            p = "PositionsF.txt";
+        } else if (i == 1) {
+            f = "grapheM.txt";
+            p = "PositionsM.txt";
+        } else {
+            f = "grapheD.txt";
+            p = "PositionsD.txt";
         }
-        return false;
+        String m = sauvMatrix();
+        System.out.println(m);
+        m = sauvPosition();
+        System.out.println(m);
+        Database.appendLineInFile(f, sauvMatrix());
+        Database.appendLineInFile(p, sauvPosition());
     }
 
     private void addElementsbottom() {
@@ -308,49 +296,29 @@ public class CreationGraphe extends JPanel {
         this.add(bottomBar);
     }
 
-    private class AjouterArrete extends JFrame {
-        JPanel panel;
-        JLabel msg, source, des, oriente;
+    private class Sauv extends JFrame {
+        JLabel msg;
         JButton enter;
-        JComboBox<Integer> comboDes, comboSource;
-        JComboBox<Boolean> comboOriente;
+        JComboBox<String> choix;
 
-        public AjouterArrete(int nb) {
-            this.panel = new JPanel();
+        public Sauv() {
 
             msg = new JLabel("veuillez chosir pour sauvegarder");
 
-            source = new JLabel("Source");
-            comboSource = new JComboBox<>();
-
-            des = new JLabel("Destination");
-            comboDes = new JComboBox<>();
-
-            Boolean[] choixb = { true, false };
-            oriente = new JLabel("Oriente");
-            comboOriente = new JComboBox<>(choixb);
+            String[] choixb = { "Facile", "Moyen", "Difficile" };
+            choix = new JComboBox<>(choixb);
 
             enter = Abstract.createbuttonJeu("Enter", "");
             enter.addActionListener(e -> {
-                System.out.println(
-                        "sommet s " + comboSource.getSelectedIndex() + " or " + comboOriente.getSelectedItem());
-                if (addArreteMatrice(comboSource.getSelectedIndex(), comboDes.getSelectedIndex(),
-                        (Boolean) comboOriente.getSelectedItem())) {
-                    grapheTmp.repaint();
-                    CreationGraphe.this.repaint();
-                    // drawArrete(secondSommet, premierSommet);
-                    dispose();
-                } else
-                    JOptionPane.showMessageDialog(this, "L'Ajout de l'arrete n'est pas possible", "ERREUR",
-                            JOptionPane.ERROR_MESSAGE);
+                sauvegarde(choix.getSelectedIndex());
+                dispose();
+                JOptionPane.showMessageDialog(Sauv.this, "Sauvegarde terminee ", "INFORMATION",
+                        JOptionPane.INFORMATION_MESSAGE);
             });
 
-            fillComboBox(nb);
             setStyle();
             addComonents();
 
-            this.setTitle("Arrete");
-            this.setMinimumSize(new Dimension(400, 300));
             setDefaultCloseOperation(DISPOSE_ON_CLOSE);
             this.setVisible(true);
             this.pack();
@@ -360,62 +328,36 @@ public class CreationGraphe extends JPanel {
         }
 
         private void addComonents() {
-            this.panel.setLayout(new GridBagLayout());
-            this.panel.setBackground(Abstract.appColor);
+            this.setLayout(new GridBagLayout());
             GridBagConstraints c = new GridBagConstraints();
             c.fill = GridBagConstraints.HORIZONTAL;
             c.insets = new Insets(10, 0, 10, 0);
             c.gridx = 0;
             c.gridwidth = 2;
             c.gridy = 0;
-            this.panel.add(msg, c);
-
-            c.gridwidth = 1;
-            c.gridy++;
-            this.panel.add(source, c);
-            c.gridx++;
-            this.panel.add(comboSource, c);
+            this.add(msg, c);
 
             c.gridy++;
-            this.panel.add(comboDes, c);
-            c.gridx--;
-            this.panel.add(des, c);
-
+            this.add(choix, c);
             c.gridy++;
-            this.panel.add(oriente, c);
-            c.gridx++;
-            this.panel.add(comboOriente, c);
-
-            c.gridx--;
-            c.gridy++;
-            c.gridwidth = 2;
-            this.panel.add(enter, c);
-
-            this.setContentPane(this.panel);
+            this.add(enter, c);
 
         }
 
         private void setStyle() {
-            this.msg.setFont(Abstract.loadFontP());
+            this.setTitle("Sauvegarde");
+            this.setMinimumSize(new Dimension(400, 300));
+            this.setBackground(Abstract.appColor);
+
+            this.msg.setFont(new Font("Montserrat", Font.BOLD, 25));
             this.msg.setForeground(Abstract.textColor);
 
-            this.source.setFont(Abstract.loadFontP());
-            this.source.setForeground(Abstract.textColor);
-
-            this.des.setFont(Abstract.loadFontP());
-            this.des.setForeground(Abstract.textColor);
-
-            this.oriente.setFont(Abstract.loadFontP());
-            this.oriente.setForeground(Abstract.textColor);
+            this.choix.setFont(new Font("Montserrat", Font.BOLD, 25));
+            this.choix.setForeground(Abstract.textColor);
+            this.choix.setBackground(Color.WHITE);
 
         }
 
-        private void fillComboBox(int n) {
-            for (int i = 0; i < n; i++) {
-                comboSource.addItem(i);
-                comboDes.addItem(i);
-            }
-        }
     }
 
 }

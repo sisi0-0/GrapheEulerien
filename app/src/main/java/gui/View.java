@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.Dimension;
-import java.awt.KeyEventDispatcher;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 
@@ -49,20 +48,25 @@ public class View extends JFrame implements KeyListener {
         JOptionPane.ERROR_MESSAGE);
   }
 
-  public void goToCreationGraphe() {
+  public void goToCreationGraphe(boolean oriente) {
     remove(currentPane);
-    currentPane = new CreationGraphe(this, 4, database);
+    currentPane = new CreationGraphe(this, oriente);
     add(currentPane);
     revalidate();
-    this.setFocusable(true);
   }
 
-  public void goToModeGraphe() {
+  public void goToModeEdit() {
     remove(currentPane);
     currentPane = new ModeEdit(this);
     add(currentPane);
     revalidate();
-    this.setFocusable(true);
+  }
+
+  public void goToModeOriente() {
+    remove(currentPane);
+    currentPane = new ModeOriente(this);
+    add(currentPane);
+    revalidate();
   }
 
   public void goToMenu() {
@@ -73,7 +77,6 @@ public class View extends JFrame implements KeyListener {
     revalidate();
     // currentPane.getComponent(0).setFocusable(false);
     // currentPane.setFocusable(false);
-    this.requestFocusInWindow();
   }
 
   public void goToConnection() {

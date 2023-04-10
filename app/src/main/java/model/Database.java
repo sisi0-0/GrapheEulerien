@@ -13,7 +13,7 @@ public class Database {
     private Connection con;
     private Statement stmt;
     private HashMap<String, String> UserInfo = new HashMap<>();
-    private final String GRAPHCODEFILEPATH = "./graph.txt";
+    private final String GRAPHCODEFILEPATH = "./grapheF.txt";
 
     public Database() {
         try {
@@ -238,9 +238,9 @@ public class Database {
         try {
             File file = new File(GRAPHCODEFILEPATH);
             if (file.createNewFile()) {
-                System.out.println("graph.txt created");
+                System.out.println("grapheF.txt created");
             } else {
-                System.out.println("graph.txt already existed");
+                System.out.println("grapheF.txt already existed");
             }
 
         } catch (Exception e) {
@@ -327,7 +327,7 @@ public class Database {
     }
 
     private boolean estGraphexistInFile(String Matrice) {
-        ArrayList<String> contenuText = readFile("./graph.txt");
+        ArrayList<String> contenuText = readFile("./grapheF.txt");
         for (String tmp : contenuText) {
             if (tmp.equals(Matrice)) {
                 return true;

@@ -138,8 +138,8 @@ public class EditGraphe extends JPanel {
       System.out.println(m);
       m = sauvPosition();
       System.out.println(m);
-      Database.appendLineInFile("graph.txt", sauvMatrix());
-      Database.appendLineInFile("Positions.txt", sauvPosition());
+      Database.appendLineInFile("grapheF.txt", sauvMatrix());
+      Database.appendLineInFile("PositionsF.txt", sauvPosition());
       // data.addGraph(this.nbSommets, sauvMatrix(), sauvPosition(), niveau);
       idG++;
       System.out.println(data.getGraphByGraphID(0));

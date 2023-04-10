@@ -28,6 +28,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     public GrapheG(int width, int height, Court court) {
         // ------------ graphe modele ----------------
         this.court = court;
+        // this.requestFocusInWindow();
 
         System.out.println(court.getGraphe().toString());
         System.out.println("est eulerian " + court.getGraphe().isEulirian());
@@ -90,8 +91,8 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         for (SommetG s : sommets) {
             System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " +
                     s.getY());
-            if (x >= (s.getX()) && x <= (s.getX()) + 25 && y >= (s.getY() + 80)
-                    && y <= (s.getY() + 80) + 25) {
+            if (x >= (s.getX()) - 40 && x <= (s.getX()) + 40 && y >= (s.getY() - 80)
+                    && y <= (s.getY() + 80) + 40) {
                 System.out.println("sommet " + s.getId());
                 if (court.updateSommet(s.getId())) {
                     repaint();
@@ -217,7 +218,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     }
 
     private boolean drawSommet() {
-        ArrayList<String> position = Database.readFile("Positions.txt");
+        ArrayList<String> position = Database.readFile("PositionsF.txt");
         for (String i : position)
             System.out.println(i);
         if (position == null)

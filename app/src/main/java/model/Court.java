@@ -29,7 +29,7 @@ public class Court {
         p.setScore(Integer.parseInt(scr));
         // this.players.add(new Player());
         // this.players.get(0).setScore(100);
-        ArrayList<String> position = Database.readFile("graph.txt");
+        ArrayList<String> position = Database.readFile("grapheF.txt");
         gData = position.get(1);
 
         if (gData == null)

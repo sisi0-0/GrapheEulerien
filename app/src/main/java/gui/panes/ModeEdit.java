@@ -42,7 +42,7 @@ public class ModeEdit extends JPanel {
         creation.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
-                view.goToCreationGraphe();
+                view.goToModeGraphe();
             }
 
         });
@@ -90,7 +90,7 @@ public class ModeEdit extends JPanel {
         this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
         this.add(ligne);
 
-        boutons.setBackground(Color.white);
+        boutons.setBackground(Abstract.appColor);
         boutons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 100, 400, 300);
 
     }
