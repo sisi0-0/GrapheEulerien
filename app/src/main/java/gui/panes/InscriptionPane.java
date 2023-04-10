@@ -50,10 +50,10 @@ public class InscriptionPane extends JPanel {
 
     private View view;
     private Database database;
-    
- // attribut for the resizing java components 
+
+    // attribut for the resizing java components
     private ResizeListener resize;
-    private int currentFrameWidth,currentFrameHeight;
+    private int currentFrameWidth, currentFrameHeight;
 
     public InscriptionPane(View view, Database data) {
         this.setLayout(null);
@@ -75,7 +75,7 @@ public class InscriptionPane extends JPanel {
                 String nameimg = (imageFile == null) ? "." : imageFile.getName();
                 String msg = database.signUp(pseudo.getText(), getPassword(password), getPassword(confirm_password),
                         nameimg);
-                if (msg.length() == 0) {
+                if (imageFile != null) {
                     copieFile(imageFile);
                     view.goToConnection();
                 } else {
@@ -104,26 +104,24 @@ public class InscriptionPane extends JPanel {
         setSizeAndLocation();
         this.setBackground(Abstract.appColor);
         this.setStyle();
-        
-        
-     // To resize all component after JFrame resized
-        this.currentFrameHeight=Abstract.HEIGHT;
-        this.currentFrameWidth=Abstract.WIDTH;
-        resize=new ResizeListener(this);
 
-        addComponentListener(new ComponentAdapter(){
-            public void componentResized(ComponentEvent e){
-              currentFrameWidth=e.getComponent().getWidth();
-              currentFrameHeight=e.getComponent().getHeight();
-             // System.out.println(e.getComponent());
-              resize.setCurrentH(currentFrameHeight);
-              resize.setCurrentW(currentFrameWidth);
-              resize.ResizeAllComponent();
-              resetAllComponentFont();
-              
+        // To resize all component after JFrame resized
+        this.currentFrameHeight = Abstract.HEIGHT;
+        this.currentFrameWidth = Abstract.WIDTH;
+        resize = new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
 
             }
-          });
+        });
 
     }
 
@@ -249,13 +247,11 @@ public class InscriptionPane extends JPanel {
     }
 
     private void resetAllComponentFont() {
-    	
-    	for (int i = 0; i < this.getComponentCount(); i++) {
+
+        for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
     }
-    
-    
 
 }

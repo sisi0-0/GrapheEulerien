@@ -9,16 +9,16 @@ public class Graphe {
     private int nbSommets; // le nombre de sommets
     private int[][] matrice;
     private boolean oriente; // savoir si le graphe est orienté ou pas
-    public  int in[];
-     public int out[];
-    public int edges=0;
+    public int in[];
+    public int out[];
+    public int edges = 0;
 
     public Graphe(int nbSommets, boolean oriente) {
         this.nbSommets = nbSommets;
         iden++;
         this.matrice = new int[nbSommets][nbSommets];
-        in=new int[nbSommets];
-        out=new int[nbSommets];
+        in = new int[nbSommets];
+        out = new int[nbSommets];
         this.oriente = oriente;
         if (oriente)
             in = new int[nbSommets];
@@ -27,12 +27,13 @@ public class Graphe {
             genererMatriceRd();
         }
     }
-    public Graphe(int [][]matrice){
+
+    public Graphe(int[][] matrice) {
         this.nbSommets = matrice.length;
         iden++;
         this.matrice = matrice;
-        in=new int[nbSommets];
-        out=new int[nbSommets];
+        in = new int[nbSommets];
+        out = new int[nbSommets];
 
     }
 
@@ -41,13 +42,18 @@ public class Graphe {
         this.matrice = new int[nbSommets][nbSommets];
         this.oriente = oriente;
         int ligne = 0, colonne = 0;
-        for (int i = 0; i < m.length(); i++) {
-            if (m.charAt(i) == '/') {
+        int i = 0;
+        while (i < m.length() - 1) {
+            if (m.charAt(i) == ';') {
+                i++;
                 colonne = 0;
                 ligne++;
             } else {
-                this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
-                colonne++;
+                if (m.charAt(i) != ',') {
+                    this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
+                    colonne++;
+                }
+                i++;
             }
         }
 
@@ -88,22 +94,6 @@ public class Graphe {
     public boolean checkArrete(int source, int destination) { // pour voir si il existe un chemin entre la source et la
                                                               // destinantion
         return matrice[source][destination] == 1;
-    }
-
-    public void genererMatrice() { // pour la generation de la matrice
-        for (int i = 0; i < nbSommets; i++) {
-            matrice[i][i] = 0;
-            for (int j = i + 1; j < nbSommets; j++) {
-                matrice[i][j] = 1;
-                matrice[j][i] = 1;
-            }
-        }
-        if (this.nbSommets == 4) {
-            matrice[0][2] = 0;
-            matrice[2][0] = 0;
-            matrice[1][3] = 0;
-            matrice[3][1] = 0;
-        }
     }
 
     public void genererMatriceRd() { // pour la generation de la matrice
@@ -227,9 +217,9 @@ public class Graphe {
         }
         for (int ele : path)
             System.out.print(ele + " -> ");
-       //On ajoute aussi le sommet courant ; 
+        // On ajoute aussi le sommet courant ;
         path.add(courant);
-       System.out.println(courant);
+        System.out.println(courant);
         matrice = mat;
         System.out.println(this.toString());
         return path;
@@ -265,130 +255,132 @@ public class Graphe {
         return oriente;
     }
 
-    //fonction qui compte le degreeIn et degreeOut de chaque sommet
+    // fonction qui compte le degreeIn et degreeOut de chaque sommet
 
-    public void countInOutDegrees(){
-        for (int i=0;i<matrice.length;i++){
-           
-            for(int j=0;j<matrice.length;j++){
-                if(matrice[i][j]>0){
-                    //System.out.println(matrice[i][j]);
-                    out[i]+=matrice[i][j];
-                    edges+=matrice[i][j];
-                    
+    public void countInOutDegrees() {
+        for (int i = 0; i < matrice.length; i++) {
+
+            for (int j = 0; j < matrice.length; j++) {
+                if (matrice[i][j] > 0) {
+                    // System.out.println(matrice[i][j]);
+                    out[i] += matrice[i][j];
+                    edges += matrice[i][j];
+
                 }
-                if(matrice[j][i]>0){
-                    in[i]+=matrice[j][i];
+                if (matrice[j][i] > 0) {
+                    in[i] += matrice[j][i];
                 }
             }
         }
         System.out.println("tab de arc sortant");
-     
-	    afficheTab(out);
-	    System.out.println("tab de arc entrant");
-	    afficheTab(in);
-	    System.out.println(edges);
-        
+
+        afficheTab(out);
+        System.out.println("tab de arc entrant");
+        afficheTab(in);
+        System.out.println(edges);
 
     }
 
+    // fonction qui affiche le contenu d'un tableau .
 
-    //fonction qui affiche le contenu d'un tableau .
-
-    public void afficheTab(int []tab){
-        for (int i=0;i<nbSommets;i++){
-            System.out.println(tab[i]+" ");
+    public void afficheTab(int[] tab) {
+        for (int i = 0; i < nbSommets; i++) {
+            System.out.println(tab[i] + " ");
         }
     }
-    //fonction qui verifie s'il existe un chemin eulerien dans un graph orienté
-    // 
-    //Retourne true si il existe au plus un sommet i avec out[i]-in[i]==1 et  au plus un sommet j qui a in[j]-out[j]==1
-    // (On a un circuit eulerien si tous les sommets ont leur out[i]=in[i]). 
+
+    // fonction qui verifie s'il existe un chemin eulerien dans un graph orienté
+    //
+    // Retourne true si il existe au plus un sommet i avec out[i]-in[i]==1 et au
+    // plus un sommet j qui a in[j]-out[j]==1
+    // (On a un circuit eulerien si tous les sommets ont leur out[i]=in[i]).
     // Retounne false sinon
-    public boolean isEulerianDG(){ 
-        int vertexOut=0; 
-        int vertexIn=0; 
-        
-        for (int i=0;i<matrice.length;i++){
-            if(in[i]-out[i]>1 || out[i]-in[i]>1){
-            	System.out.println("numero de sommet : "+i+" nombre de sommet in et out"+in[i]+" "+out[i]);
+    public boolean isEulerianDG() {
+        int vertexOut = 0;
+        int vertexIn = 0;
+
+        for (int i = 0; i < matrice.length; i++) {
+            if (in[i] - out[i] > 1 || out[i] - in[i] > 1) {
+                System.out.println("numero de sommet : " + i + " nombre de sommet in et out" + in[i] + " " + out[i]);
                 System.out.println(1);
                 return false;
             }
-           
-            if(in[i]-out[i]==1){
+
+            if (in[i] - out[i] == 1) {
                 vertexIn++;
             }
-            if(out[i]-in[i]==1){
+            if (out[i] - in[i] == 1) {
                 vertexOut++;
             }
-            if(vertexIn>1 || vertexOut>1){
-                System.out.println("erreur:"+2);
+            if (vertexIn > 1 || vertexOut > 1) {
+                System.out.println("erreur:" + 2);
                 return false;
             }
-           
+
         }
-        if( (vertexIn==1 && vertexOut==0) || (vertexOut==1 && vertexIn==0) ){
-            System.out.println("erreur:"+3+"vertexin et vertxou"+vertexIn+" "+vertexOut);
+        if ((vertexIn == 1 && vertexOut == 0) || (vertexOut == 1 && vertexIn == 0)) {
+            System.out.println("erreur:" + 3 + "vertexin et vertxou" + vertexIn + " " + vertexOut);
 
             return false;
 
         }
-        
+
         return true;
 
     }
 
-    // fonction pour trouver le sommet de depart dans un graphe orienté 
-    // si il y a un sommet i où le degreeout - degreein =1 retourne i 
-      // sinon retourne un sommet quelconque.
-    public int findStartNode(){ 
-        int start=0;
-        for(int i=0;i<nbSommets;i++){
-            if(out[i]-in[i]==1){
+    // fonction pour trouver le sommet de depart dans un graphe orienté
+    // si il y a un sommet i où le degreeout - degreein =1 retourne i
+    // sinon retourne un sommet quelconque.
+    public int findStartNode() {
+        int start = 0;
+        for (int i = 0; i < nbSommets; i++) {
+            if (out[i] - in[i] == 1) {
                 return i;
-             }
-             if( out[i]>0 ) start=i; 
+            }
+            if (out[i] > 0)
+                start = i;
         }
-        return start; // si c'est un circuit eulerien ,on retourne un sommet qui a au moins un arc sortant
+        return start; // si c'est un circuit eulerien ,on retourne un sommet qui a au moins un arc
+                      // sortant
 
     }
 
-    public LinkedList<Integer> findEulerianPathDG(){
+    public LinkedList<Integer> findEulerianPathDG() {
         countInOutDegrees();
-        if(!isEulerianDG()) {
+        if (!isEulerianDG()) {
             System.out.println("ne contient pas de chemin eulerien");
-            return null ;
+            return null;
         }
-        LinkedList<Integer>path=new LinkedList<>();
+        LinkedList<Integer> path = new LinkedList<>();
 
-        dfsDG(findStartNode(), getMatrice(),path);
-        if(path.size()==edges+1 ) return path;
+        dfsDG(findStartNode(), getMatrice(), path);
+        if (path.size() == edges + 1)
+            return path;
         return null;
 
     }
-    public void dfsDG(int node,int [][]matrice,LinkedList<Integer> path){
-        while (out[node]!=0){
-            int succ=successeurs(node,matrice);
-            dfsDG(succ, matrice,path);   
+
+    public void dfsDG(int node, int[][] matrice, LinkedList<Integer> path) {
+        while (out[node] != 0) {
+            int succ = successeurs(node, matrice);
+            dfsDG(succ, matrice, path);
 
         }
         path.addFirst(node);
     }
-    public int successeurs(int pred,int [][]matrice){
-        for(int j=0;j<nbSommets;j++){
-            if(matrice[pred][j]>0){
+
+    public int successeurs(int pred, int[][] matrice) {
+        for (int j = 0; j < nbSommets; j++) {
+            if (matrice[pred][j] > 0) {
                 matrice[pred][j]--;
                 out[pred]--;
                 return j;
             }
-            
+
         }
-        return -1; //s'il y a plus de successeur
+        return -1; // s'il y a plus de successeur
 
     }
-  
-    
-
 
 }

@@ -33,7 +33,7 @@ public class InfoPane extends JPanel {
     private int vgap = 50;
     private int hgap = 50;
     private ResizeListener resize;
-    private int currentFrameWidth,currentFrameHeight;
+    private int currentFrameWidth, currentFrameHeight;
 
     public InfoPane(View view, Database data) {
         HashMap<String, String> userinfo = data.getUserInfo();
@@ -45,9 +45,8 @@ public class InfoPane extends JPanel {
         img.setText("");
         File f = new File("src/main/resources/" + userinfo.get("img"));
         img.setIcon(new ImageIcon(f.getAbsolutePath()));
-        img.setPreferredSize(new Dimension(200,200));
-        
-        
+        img.setPreferredSize(new Dimension(200, 200));
+
         retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -55,35 +54,31 @@ public class InfoPane extends JPanel {
                 view.gotoParametrePane();
             }
         });
-        
-        
+
         this.setLayout(null);
         this.setLocationAndSize();
         this.addComponentsToContainer();
 
-       
         this.setBackground(Abstract.appColor);
         this.setStyle();
-        
-        
-     // To resize all component after JFrame resized
-        this.currentFrameHeight=Abstract.HEIGHT;
-        this.currentFrameWidth=Abstract.WIDTH;
-        resize=new ResizeListener(this);
 
-        addComponentListener(new ComponentAdapter(){
-            public void componentResized(ComponentEvent e){
-              currentFrameWidth=e.getComponent().getWidth();
-              currentFrameHeight=e.getComponent().getHeight();
-             // System.out.println(e.getComponent());
-              resize.setCurrentH(currentFrameHeight);
-              resize.setCurrentW(currentFrameWidth);
-              resize.ResizeAllComponent();
-              resetAllComponentFont();
-              
+        // To resize all component after JFrame resized
+        this.currentFrameHeight = Abstract.HEIGHT;
+        this.currentFrameWidth = Abstract.WIDTH;
+        resize = new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
 
             }
-          });
+        });
 
     }
 
@@ -93,7 +88,7 @@ public class InfoPane extends JPanel {
         retourner.setBorderPainted(false);
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
-        Title.setBounds(200, 50 + vgap, TextWight + 400, TextHeight+100);
+        Title.setBounds(200, 50 + vgap, TextWight + 400, TextHeight + 100);
         vgap += 50;
 
         panel.setBorder(new TitledBorder(
@@ -139,17 +134,18 @@ public class InfoPane extends JPanel {
         Title.setFont(Abstract.titleFont1);
 
     }
+
     private void resetAllComponentFont() {
-    	for (int i = 0; i < this.getComponentCount(); i++) {
+        for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
-    	Title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
-    	panel.setBorder(new TitledBorder(
-                 new EtchedBorder(EtchedBorder.RAISED, Color.WHITE, Abstract.appColor), "Icon",
-                 TitledBorder.LEADING, TitledBorder.TOP, Abstract.changeSizeFontG(currentFrameWidth), Abstract.titleColor));
-    	 
-         
+        Title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+        panel.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.RAISED, Color.WHITE, Abstract.appColor), "Icon",
+                TitledBorder.LEADING, TitledBorder.TOP, Abstract.changeSizeFontG(currentFrameWidth),
+                Abstract.titleColor));
+
     }
 
 }
