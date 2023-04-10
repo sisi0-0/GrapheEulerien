@@ -30,6 +30,7 @@ public class View extends JFrame implements KeyListener {
     database = new Database();
     currentPane = new Connexion(this, database);
     // currentPane = new MenuPane(this, database); // si on veut directement passer
+    // currentPane = new ModeEdit(this);
     // a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
@@ -43,10 +44,22 @@ public class View extends JFrame implements KeyListener {
   }
 
   public void goToEditGraphe() {
-    currentPane.getComponent(0).setFocusable(false);
-    currentPane.setFocusable(false);
+    Sound.warning();
+    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
+        JOptionPane.ERROR_MESSAGE);
+  }
+
+  public void goToCreationGraphe() {
     remove(currentPane);
-    currentPane = new EditGraphe(this, 4, database);
+    currentPane = new CreationGraphe(this, 4, database);
+    add(currentPane);
+    revalidate();
+    this.setFocusable(true);
+  }
+
+  public void goToModeGraphe() {
+    remove(currentPane);
+    currentPane = new ModeEdit(this);
     add(currentPane);
     revalidate();
     this.setFocusable(true);
@@ -124,7 +137,7 @@ public class View extends JFrame implements KeyListener {
 
   public void goToGMode() {
     remove(currentPane);
-    currentPane = new ModeJeu(this, database);
+    currentPane = new ModeJeu(this);
     add(currentPane);
     revalidate();
   }

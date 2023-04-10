@@ -35,13 +35,6 @@ public class MenuPane extends JPanel {
     this.setBackground(Abstract.appColor);
     this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-    // this.echape = new Echape(view);
-    // this.panel.getInputMap().put(KeyStroke.getKeyStroke("UP"),
-    // "echapeAction");
-    // this.panel.getActionMap().put("echapeAction", echape);
-
-    // this.panel.requestFocusInWindow();
-
     title = new JLabel("MENU ");
     title.setHorizontalAlignment(JLabel.CENTER);
     title.setFont(Abstract.titleFont1);
@@ -69,11 +62,11 @@ public class MenuPane extends JPanel {
 
     });
 
-    editGraphe = Abstract.createbutton("EDITER GRAPHE");
+    editGraphe = Abstract.createbutton("GRAPHE");
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Sound.btn();
-        view.goToEditGraphe();
+        view.goToModeGraphe();
       }
 
     });

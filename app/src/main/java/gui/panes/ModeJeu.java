@@ -15,7 +15,6 @@ public class ModeJeu extends JPanel {
     private JButton normal, trouveChemin, retourner, hamilton;
     private JPanel boutons;
     private JLabel ligne = Abstract.getDecoDragon();
-    private Database database;
 
     // attribut for the resizing java components
     private ResizeListener resize;
@@ -23,9 +22,8 @@ public class ModeJeu extends JPanel {
 
     Action echape;
 
-    public ModeJeu(View view, Database data) {
+    public ModeJeu(View view) {
 
-        this.database = data;
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
