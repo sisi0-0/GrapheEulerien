@@ -9,6 +9,12 @@ import javax.swing.*;
 import gui.panes.*;
 import model.Database;
 import model.Sound;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.BorderLayout;
+
+
+
 
 public class View extends JFrame implements KeyListener {
 
@@ -19,26 +25,42 @@ public class View extends JFrame implements KeyListener {
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-    this.addKeyListener(this);
+    
+
+    setPreferredSize(new Dimension(Abstract.WIDTH+100, Abstract.HEIGHT));
+    setResizable(true);
+    setDefaultCloseOperation(EXIT_ON_CLOSE);
+    
+    addComponentListener(new ComponentAdapter(){
+        public void componentResized(ComponentEvent e){
+         if(e.getComponent().getHeight()<Abstract.HEIGHT || e.getComponent().getWidth()<Abstract.WIDTH+100) {
+        	 e.getComponent().setSize(Abstract.WIDTH+100, Abstract.HEIGHT);
+         }
+          
+
+        }
+      });
+    
+      database = new Database();
+
+      currentPane = new Connexion(this, database);
+      setLayout(new BorderLayout());
+  
+      // currentPane = new MenuPane(this, database);
+     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+     
+  
+     add(currentPane,BorderLayout.CENTER);
+     pack();
+  
+
+   this.addKeyListener(this);
     this.setFocusable(true);
     requestFocusInWindow();
 
-    database = new Database();
-    currentPane = new Connexion(this, database);
-    // currentPane = new MenuPane(this, database); // si on veut directement passer
-    // a menu sans la base
-    currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    add(currentPane);
-    // currentPane.setFocusable(true);
-    // currentPane.requestFocusInWindow();
-
-    // setLayout(new BorderLayout());
-    // add(currentPane,BorderLayout.CENTER);
-    // pack();
 
   }
 

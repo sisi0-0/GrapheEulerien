@@ -36,10 +36,33 @@ public class Connexion extends JPanel {
 
     public Connexion(View view, Database data) {
 
+
+
         this.view = view;
         this.database = data;
-        this.currentFrameHeight = Abstract.HEIGHT;
-        this.currentFrameWidth = Abstract.WIDTH;
+        this.currentFrameHeight=Abstract.HEIGHT;
+        this.currentFrameWidth=Abstract.WIDTH;
+
+        
+
+      
+        this.setLayout(null);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+        panel.setBounds(100, 60, 800, 700);
+        this.add(panel);
+
+        this.setBackground(Abstract.appColor);
+        panel.setLayout(new GridBagLayout());
+        panel.setBackground(Abstract.appColor);
+        panel.setBorder(new TitledBorder(
+                new EtchedBorder(EtchedBorder.RAISED, Color.black, Color.white), "Connexion",
+                TitledBorder.LEADING, TitledBorder.TOP, Abstract.titleFont1, Abstract.titleColor));
+
+        addComponentsToContainer();
+        this.setStyle();
+
+
+
 
         // this.entrer = new Enter();
         // this.panel.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
@@ -67,6 +90,7 @@ public class Connexion extends JPanel {
         // });
 
         passwordField.setEchoChar('*');
+        passwordField.setCaretColor(Color.YELLOW);
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
@@ -74,8 +98,9 @@ public class Connexion extends JPanel {
                     login();
             }
         });
-
-        userTextField.addKeyListener(new KeyAdapter() {
+        
+        userTextField.setCaretColor(Color.YELLOW);
+         userTextField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
@@ -96,6 +121,7 @@ public class Connexion extends JPanel {
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 login();
+                Sound.btn();
             }
         });
 
@@ -105,21 +131,12 @@ public class Connexion extends JPanel {
                 view.goToInscription();
             }
         });
+        
 
-        this.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
-        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-        panel.setBounds(100, 60, 800, 700);
-        this.add(panel);
+       
 
-        this.setBackground(Abstract.appColor);
-        panel.setLayout(new GridBagLayout());
-        panel.setBackground(Abstract.appColor);
-        panel.setBorder(new TitledBorder(
-                new EtchedBorder(EtchedBorder.RAISED, Color.black, Color.white), "Connexion",
-                TitledBorder.LEADING, TitledBorder.TOP, Abstract.titleFont1, Abstract.titleColor));
 
-        addComponentsToContainer();
-        this.setStyle();
+
 
         resize = new ResizeListener(this);
 
@@ -202,10 +219,10 @@ public class Connexion extends JPanel {
         for (char i : passwordField.getPassword()) {
             password += i;
         }
-        System.out.println(password);
+        System.out.println("depuis connexion :"+password);
         try {
             loginPartiel(userTextField.getText(), password);
-        } catch (FontFormatException e1) {
+        } catch (Exception e1) {
             // e1.printStackTrace();
             System.out.println("userFild ou mot de passe vide ");
         }
@@ -224,6 +241,7 @@ public class Connexion extends JPanel {
         }
     }
 
+    
     private void reset() {
         userTextField.setText("");
         passwordField.setText("");
@@ -242,12 +260,12 @@ public class Connexion extends JPanel {
 
     }
 
-    private class Enter extends AbstractAction {
+   private class Enter extends AbstractAction {
 
         @Override
         public void actionPerformed(ActionEvent e) {
             System.out.println("yolo");
-            login();
+            loginButton.doClick();
         }
 
     }

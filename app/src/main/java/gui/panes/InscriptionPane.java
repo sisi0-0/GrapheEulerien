@@ -18,12 +18,15 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.filechooser.FileSystemView;
+
+import com.mysql.cj.protocol.x.SyncFlushDeflaterOutputStream;
+
 import java.nio.file.Files;
 import java.nio.file.Path;
 
 public class InscriptionPane extends JPanel {
 
-    static final String IconPath = "./app/src/main/Ressources/";
+    static final String IconPath = "src\\main\\resources\\";
     File imageFile = null;
 
     private JPasswordField password = new JPasswordField();
@@ -71,12 +74,20 @@ public class InscriptionPane extends JPanel {
         });
 
         submit.addActionListener(new ActionListener() {
+        	
             public void actionPerformed(ActionEvent e) {
+            	
+            	
                 String nameimg = (imageFile == null) ? "." : imageFile.getName();
+                if(!nameimg.equals(".")) {
+                	copieFile(imageFile);
+                	imageFile = new File(IconPath + "userIcon" + newUserId + "." + getFileExtension(imageFile));
+                	nameimg=imageFile.getName();
+                }
                 String msg = database.signUp(pseudo.getText(), getPassword(password), getPassword(confirm_password),
                         nameimg);
-                if (imageFile != null) {
-                    copieFile(imageFile);
+                
+                if (msg.length()==0) {   
                     view.goToConnection();
                 } else {
                     msglabel.setText(msg);
@@ -90,7 +101,7 @@ public class InscriptionPane extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 openJFileChoose();
                 icon.setIcon(new ImageIcon(imageFile.getAbsolutePath()));
-                imageFile = new File(IconPath + "userIcon" + newUserId + "." + getFileExtension(imageFile));
+                
             }
         });
         retourner.addActionListener(new ActionListener() {
@@ -161,10 +172,12 @@ public class InscriptionPane extends JPanel {
         passwordlabel.setBounds(120, 310 + vgap, TextWight, TextHeight);
 
         password.setBounds(370 + hgap, 325 + vgap, TextWight, TextHeight);
+        password.setCaretColor(Color.YELLOW);
 
         confirm_pass.setBounds(120, 396 + vgap, TextWight, TextHeight);
 
         confirm_password.setBounds(370 + hgap, 396 + vgap, TextWight, TextHeight);
+        confirm_password.setCaretColor(Color.YELLOW);
 
         reset.setBounds(120, 501 + vgap, TextWight, TextHeight);
 
@@ -176,6 +189,7 @@ public class InscriptionPane extends JPanel {
 
         pseudo.setBounds(370 + hgap, 224 + vgap, TextWight, TextHeight);
         pseudo.setColumns(10);
+        pseudo.setCaretColor(Color.YELLOW);
 
     }
 
@@ -214,6 +228,8 @@ public class InscriptionPane extends JPanel {
     public void copieFile(File f) {
         Path source = Paths.get(f.getAbsolutePath());
         Path dest = Paths.get(IconPath + "userIcon" + newUserId + "." + getFileExtension(f));
+        System.out.println("source:"+source);
+        System.out.println(dest);
         try {
             Files.copy(source, dest, StandardCopyOption.REPLACE_EXISTING);
         } catch (Exception e) {

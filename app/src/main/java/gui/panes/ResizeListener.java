@@ -65,10 +65,6 @@ public class ResizeListener {
 	      int y=sizeHeight(l.get(3));
 	      tmp.setBounds(x,y,width,height);
 
-		  
-	      
-		  
-
 	    }else{
 	      tmp.setPreferredSize(new Dimension(width,height));
 	    }
@@ -78,7 +74,7 @@ public class ResizeListener {
 	      if(tmp.getClass() == JLabel.class ) {
 	    	  JLabel imgtmp=(JLabel)tmp;
 	    	  if(imgtmp.getIcon()!= null) {
-	    		  System.out.println("resize a component "+imgtmp);
+	    		 // System.out.println("resize a component "+imgtmp);
 	    		  ImageIcon newimg=resizeImg(((ImageIcon)imgtmp.getIcon()).getImage(),width,height);
 	    		  imgtmp.setIcon(newimg);
 	    	  }
@@ -88,7 +84,7 @@ public class ResizeListener {
 	      if(tmp.getClass() == JButton.class ) {
 	    	  JButton imgtmp=(JButton)tmp;
 	    	  if(imgtmp.getIcon()!= null) {
-	    		  System.out.println("resize a component "+imgtmp);
+	    		 // System.out.println("resize a component "+imgtmp);
 	    		  ImageIcon newimg=resizeImg(((ImageIcon)imgtmp.getIcon()).getImage(),width,height);
 	    		  imgtmp.setIcon(newimg);	  
 	    	  }
