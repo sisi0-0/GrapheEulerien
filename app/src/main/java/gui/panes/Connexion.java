@@ -125,18 +125,18 @@ public class Connexion extends JPanel {
 
         // resize automatic java component after frame is resized
 
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                // System.out.println(e.getComponent());
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-                resetAllComponentFont();
-
-            }
-        });
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        // }
+        // });
 
     }
 

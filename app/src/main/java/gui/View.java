@@ -115,19 +115,23 @@ public class View extends JFrame implements KeyListener {
     this.requestFocusInWindow();
   }
 
-  public void goToGame() {
-    this.setFocusable(true);
+  public void goToNiveau() {
     remove(currentPane);
-    currentPane = new JeuPane(this, 1, 4, false, database, 1);
+    currentPane = new Niveau(this);
     add(currentPane);
     revalidate();
-    this.requestFocusInWindow();
+  }
+
+  public void goToGame() {
+    remove(currentPane);
+    currentPane = new JeuPane(this, 1, 4, false, database, 1, 2);
+    add(currentPane);
+    revalidate();
   }
 
   public void gotoTrouveChemin() {
-    this.setFocusable(true);
     remove(currentPane);
-    currentPane = new JeuPane(this, 1, 5, false, database, 2);
+    currentPane = new JeuPane(this, 1, 5, false, database, 2, 2);
     add(currentPane);
     revalidate();
   }

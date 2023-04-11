@@ -224,22 +224,22 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         if (position == null)
             return false;
         int i = 0;
-        while (i < position.get(1).length()) {
+        while (i < position.get(2).length()) {
             String id = "", x = "", y = "";
-            if (position.get(1).charAt(i) == '(') {
+            if (position.get(2).charAt(i) == '(') {
                 i++;
-                while (position.get(1).charAt(i) != ';') {
-                    id += position.get(1).charAt(i);
+                while (position.get(2).charAt(i) != ';') {
+                    id += position.get(2).charAt(i);
                     i++;
                 }
                 i++;
-                while (position.get(1).charAt(i) != ';') {
-                    x += position.get(1).charAt(i);
+                while (position.get(2).charAt(i) != ';') {
+                    x += position.get(2).charAt(i);
                     i++;
                 }
                 i++;
-                while (position.get(1).charAt(i) != ')') {
-                    y += position.get(1).charAt(i);
+                while (position.get(2).charAt(i) != ')') {
+                    y += position.get(2).charAt(i);
                     i++;
                 }
 

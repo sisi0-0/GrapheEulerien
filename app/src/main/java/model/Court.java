@@ -18,19 +18,19 @@ public class Court {
     private int start, end;
     Database database;
 
-    public Court(int nbSommet, boolean bidirection, Database data, int mode) {
+    public Court(int nbSommet, boolean bidirection, Database data, int mode, int gra) {
         // this.players = new LinkedList<>();
         database = data;
         String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
-        String gData = data.getGraphByGraphID(0);
+        String gData = data.getGraphByGraphID(gra);
         p = new Player(Integer.parseInt(id), pseudo);
         p.setScore(Integer.parseInt(scr));
         // this.players.add(new Player());
         // this.players.get(0).setScore(100);
         ArrayList<String> position = Database.readFile("grapheF.txt");
-        gData = position.get(1);
+        gData = position.get(gra);
 
         if (gData == null)
             this.graphe = new Graphe(nbSommet, bidirection);

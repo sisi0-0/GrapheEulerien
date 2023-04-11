@@ -53,7 +53,7 @@ public class ModeJeu extends JPanel {
         normal.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
-                view.goToGame();
+                view.goToNiveau();
             }
 
         });

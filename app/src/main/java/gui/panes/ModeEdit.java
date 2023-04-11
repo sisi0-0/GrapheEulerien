@@ -42,7 +42,7 @@ public class ModeEdit extends JPanel {
         creation.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
-                view.goToModeGraphe();
+                view.goToModeOriente();
             }
 
         });

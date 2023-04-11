@@ -26,9 +26,9 @@ public class JeuPane extends JPanel {
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
-    public JeuPane(View view, int nbplayer, int nbSommets, boolean oriente, Database data, int mode) {
+    public JeuPane(View view, int nbplayer, int nbSommets, boolean oriente, Database data, int mode, int gra) {
 
-        this.court = new Court(nbSommets, oriente, data, mode); // init court
+        this.court = new Court(nbSommets, oriente, data, mode, gra); // init court
         this.mode = mode;
         // ----------------------Container pane------------------
         this.setLayout(null);

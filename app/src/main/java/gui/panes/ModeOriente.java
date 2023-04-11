@@ -90,15 +90,15 @@ public class ModeOriente extends JPanel {
         this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
         this.add(ligne);
 
-        boutons.setBackground(Abstract.appColor);
-        boutons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 100, 400, 300);
+        boutons.setBackground(Color.white);
+        boutons.setBounds((Abstract.WIDTH / 2) - 300, ligne.getY() + ligne.getHeight() + 100, 600, 300);
 
     }
 
     private void addButtons() {
         boutons.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(0, 5, 20, 5);
+        c.insets = new Insets(0, 5, 20, 0);
         c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0;
         c.gridy = 0;
