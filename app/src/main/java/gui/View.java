@@ -7,8 +7,6 @@ import gui.panes.LevelSelectionPane;
 import gui.panes.MenuPane;
 import gui.panes.SandBoxPane;
 import gui.panes.SettingsPane;
-import model.Level;
-
 import java.awt.event.*;
 import java.util.ArrayList;
 
@@ -96,7 +94,7 @@ public class View extends JFrame {
 
   public void goToLevelSelection() {
     remove(currentPane);
-    currentPane = new LevelSelectionPane(levels, this);
+    currentPane = new LevelSelectionPane(this,levels);
     add(currentPane);
     revalidate();
     repaint();

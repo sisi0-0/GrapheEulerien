@@ -6,7 +6,6 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -16,14 +15,12 @@ import gui.View;
 import model.Level;
 
 public class LevelSelectionPane extends JPanel{
-
   private ArrayList<Level> levels = new ArrayList<>();
-
   private JLabel title;
   private JButton menu,facile,moyen,difficile, retour;
   private Font titleFont, buttonFont, levelFont;
 
-  public LevelSelectionPane(ArrayList<Level> levels, View view) {
+  public LevelSelectionPane(View view, ArrayList<Level> levels) {
     this.levels = levels;
     Border blackline = BorderFactory.createLineBorder(Color.black);
     setLayout(null);

@@ -6,8 +6,6 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import model.Level;
-
 public class GuiHandler {
   private View window;
 
@@ -33,6 +31,7 @@ public class GuiHandler {
     } catch (IOException e) {
       e.printStackTrace();
     }
+
     EventQueue.invokeLater(
       new Runnable() {
         public void run() {
