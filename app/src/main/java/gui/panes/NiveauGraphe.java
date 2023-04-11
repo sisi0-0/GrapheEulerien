@@ -1,0 +1,149 @@
+package gui.panes;
+
+import javax.swing.*;
+
+import gui.*;
+import model.Sound;
+
+import java.awt.*;
+import java.awt.event.*;
+
+public class NiveauGraphe extends JPanel {
+
+    private JLabel title;
+    private JButton normal, trouveChemin, retourner, hamilton;
+    private JPanel boutons;
+    private JLabel ligne = Abstract.getDecoDragon();
+    private int nbgraphe;
+    private View view;
+
+    // attribut for the resizing java components
+    private ResizeListener resize;
+    private int currentFrameWidth, currentFrameHeight;
+
+    Action echape;
+
+    public NiveauGraphe(View view, int nbgraphe) {
+
+        this.setLayout(null);
+        this.setBackground(Abstract.appColor);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+        this.nbgraphe = nbgraphe;
+        this.view = view;
+
+        title = new JLabel("Niveau");
+        title.setHorizontalAlignment(JLabel.CENTER);
+        title.setFont(Abstract.titleFont1);
+        title.setForeground(Abstract.titleColor);
+
+        this.retourner = new JButton("");
+        retourner.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                Sound.btn();
+                view.goToMenu();
+            }
+        });
+
+        boutons = new JPanel();
+        boutons.setBackground(Abstract.appColor);
+        boutons.setLayout(new GridBagLayout());
+
+        setStyle();
+        addElements();
+
+        // To resize all component after JFrame resized
+        this.currentFrameHeight = Abstract.HEIGHT;
+        this.currentFrameWidth = Abstract.WIDTH;
+        // resize=new ResizeListener(this);
+
+        // addComponentListener(new ComponentAdapter(){
+        // public void componentResized(ComponentEvent e){
+        // currentFrameWidth=e.getComponent().getWidth();
+        // currentFrameHeight=e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        //
+        // }
+        // });
+
+    }
+
+    private void setStyle() {
+        retourner.setIcon(Abstract.iconRetour);
+        retourner.setBackground(Abstract.appColor);
+        retourner.setBorderPainted(false);
+        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
+        this.retourner.setFocusable(false);
+
+        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+        this.add(ligne);
+
+        boutons.setBackground(Abstract.appColor);
+        boutons.setBounds((Abstract.WIDTH / 2) - 300, ligne.getY() + ligne.getHeight() + 80, 600,
+                (nbgraphe / 2 + 1) * 90);
+
+    }
+
+    private void addButtons() {
+        boutons.setLayout(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+        c.insets = new Insets(10, 10, 5, 10);
+        c.fill = GridBagConstraints.BOTH;
+        int n = nbgraphe;
+        // if (nbgraphe % 2 == 1)
+        // n--;
+        c.gridx = 0;
+        c.gridy = 0;
+        for (int i = 0; i < n - 1; i++) {
+            JButton b = Abstract.createbutton("Graphe " + (i + 1));
+            boutons.add(b, c);
+            if ((i + 1) % 2 == 1)
+                c.gridx++;
+            else {
+                c.gridy++;
+                c.gridx--;
+            }
+
+        }
+        if (nbgraphe % 2 == 1) {
+            c.gridwidth = 2;
+        }
+        JButton b = Abstract.createbutton("Graphe " + nbgraphe);
+        boutons.add(b, c);
+    }
+
+    private void addElements() {
+        addButtons();
+        this.add(retourner);
+        this.add(title);
+        this.add(boutons);
+    }
+
+    private void resetAllComponentFont() {
+
+        for (int i = 0; i < this.getComponentCount(); i++) {
+            this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+            // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
+        }
+        ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+        title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+    }
+
+    private void addListBtn() {
+        final int j = 0;
+        for (int i = 0; i < nbgraphe; i++) {
+            boutons.getComponent(i).addMouseListener((MouseListener) new ActionListener() {
+                public void actionPerformed(ActionEvent e) {
+                    Sound.btn();
+                    view.goToNiveauGraphe(j);
+                }
+            });
+        }
+    }
+
+}

@@ -187,37 +187,6 @@ public class CreationGraphe extends JPanel {
         return false;
     }
 
-    private void draw() {
-        Graphics2D g2d = (Graphics2D) grapheTmp.getGraphics();
-        for (int i = 0; i < matrice.size(); i++) {
-            for (int j : matrice.get(i)) {
-                // if (matrix[i][j] == 1) {
-                g2d.setColor(Color.BLUE);
-                g2d.setStroke(new BasicStroke(2));
-                g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
-                        sommets.get(j).getX() + 8,
-                        sommets.get(j).getY() + 12);
-                if (rechMatrice(j, i) == -1) {
-                    g2d.setColor(Color.GREEN);
-                    double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
-                            sommets.get(i).getX() - sommets.get(j).getX());
-
-                    int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
-                    int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
-
-                    AffineTransform transform = AffineTransform.getTranslateInstance(y, x);
-
-                    transform.rotate(theta);
-                    Shape arrowhead = transform
-                            .createTransformedShape(
-                                    new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
-                    g2d.fill(arrowhead);
-                }
-            }
-        }
-        this.repaint();
-    }
-
     private int rechMatrice(int s, int d) {
         for (int i = 0; i < matrice.get(s).size(); i++) {
             if (matrice.get(s).get(i) == d) {
@@ -339,7 +308,7 @@ public class CreationGraphe extends JPanel {
             this.setLayout(new GridBagLayout());
             GridBagConstraints c = new GridBagConstraints();
             c.fill = GridBagConstraints.HORIZONTAL;
-            c.insets = new Insets(10, 0, 10, 0);
+            c.insets = new Insets(10, 10, 10, 10);
             c.gridx = 0;
             c.gridwidth = 2;
             c.gridy = 0;
@@ -354,15 +323,15 @@ public class CreationGraphe extends JPanel {
 
         private void setStyle() {
             this.setTitle("Sauvegarde");
-            this.setMinimumSize(new Dimension(400, 300));
-            this.setBackground(Abstract.appColor);
+            this.getContentPane().setBackground(Abstract.appColor);
+            this.setMinimumSize(new Dimension(300, 200));
 
-            this.msg.setFont(new Font("Montserrat", Font.BOLD, 25));
+            this.msg.setFont(Abstract.textFont1);
             this.msg.setForeground(Abstract.textColor);
 
-            this.choix.setFont(new Font("Montserrat", Font.BOLD, 25));
+            this.choix.setFont(Abstract.textFont1);
             this.choix.setForeground(Abstract.textColor);
-            this.choix.setBackground(Color.WHITE);
+            this.choix.setBackground(Abstract.appColor);
 
         }
 

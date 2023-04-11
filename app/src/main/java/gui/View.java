@@ -28,6 +28,7 @@ public class View extends JFrame implements KeyListener {
 
     database = new Database();
     currentPane = new Connexion(this, database);
+    // currentPane = new NiveauGraphe(this, 5);
     // currentPane = new MenuPane(this, database); // si on veut directement passer
     // currentPane = new ModeEdit(this);
     // a menu sans la base
@@ -122,6 +123,13 @@ public class View extends JFrame implements KeyListener {
   public void goToNiveau() {
     remove(currentPane);
     currentPane = new Niveau(this);
+    add(currentPane);
+    revalidate();
+  }
+
+  public void goToNiveauGraphe(int n) {
+    remove(currentPane);
+    currentPane = new NiveauGraphe(this, n);
     add(currentPane);
     revalidate();
   }
