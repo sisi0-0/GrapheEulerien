@@ -59,10 +59,13 @@ public class CreationGraphe extends JPanel {
         this.addArreteB.addActionListener(e -> {
             if (premier != null && second != null) {
                 addArreteMatrice(premier.getId(), second.getId(), oriente);
+                System.out.println(sauvMatrix());
+                reInitSommet();
+                grapheTmp.repaint();
                 CreationGraphe.this.repaint();
+
             }
-            premier = null;
-            second = null;
+
         });
         this.grapheTmp = new JPanel() {
             @Override
@@ -73,7 +76,7 @@ public class CreationGraphe extends JPanel {
                     for (int j : matrice.get(i)) {
                         // if (matrix[i][j] == 1) {
                         g2d.setColor(Color.BLUE);
-                        g2d.setStroke(new BasicStroke(4));
+                        g2d.setStroke(new BasicStroke(1));
                         g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
                                 sommets.get(j).getX() + 8,
                                 sommets.get(j).getY() + 12);
@@ -85,7 +88,7 @@ public class CreationGraphe extends JPanel {
                             int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
                             int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
 
-                            AffineTransform transform = AffineTransform.getTranslateInstance(y, x);
+                            AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
 
                             transform.rotate(theta);
                             Shape arrowhead = transform
@@ -294,6 +297,11 @@ public class CreationGraphe extends JPanel {
         addElementsbottom();
         this.add(grapheTmp);
         this.add(bottomBar);
+    }
+
+    public static void reInitSommet() {
+        premier = null;
+        second = null;
     }
 
     private class Sauv extends JFrame {

@@ -3,7 +3,6 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
-import model.Database;
 import model.Sound;
 
 import java.awt.*;

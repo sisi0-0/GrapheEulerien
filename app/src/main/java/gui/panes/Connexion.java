@@ -242,14 +242,14 @@ public class Connexion extends JPanel {
 
     }
 
-    private class Enter extends AbstractAction {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            System.out.println("yolo");
-            login();
-        }
-
-    }
+    // private class Enter extends AbstractAction {
+    //
+    // @Override
+    // public void actionPerformed(ActionEvent e) {
+    // System.out.println("yolo");
+    // login();
+    // }
+    //
+    // }
 
 }

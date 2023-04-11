@@ -38,7 +38,8 @@ public class ModeOriente extends JPanel {
         });
 
         boutons = new JPanel();
-        nOriente = Abstract.createbutton("Graphe non oriente");
+        nOriente = Abstract.createbutton("Non oriente");
+        nOriente.setHorizontalAlignment(JLabel.CENTER);
         nOriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
@@ -47,7 +48,7 @@ public class ModeOriente extends JPanel {
 
         });
 
-        oriente = Abstract.createbutton("Graphe oriente");
+        oriente = Abstract.createbutton("Oriente");
         oriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
@@ -90,7 +91,7 @@ public class ModeOriente extends JPanel {
         this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
         this.add(ligne);
 
-        boutons.setBackground(Color.white);
+        boutons.setBackground(Abstract.appColor);
         boutons.setBounds((Abstract.WIDTH / 2) - 300, ligne.getY() + ligne.getHeight() + 100, 600, 300);
 
     }
