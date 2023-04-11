@@ -52,9 +52,9 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
             for (int j = i + 1; j < sommets.size(); j++) {
                 if (court.getGraphe().checkArrete(i, j)) {
                     if (court.isRoadToken(i, j)) {
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawArrete(gr,2);
+                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,2);
                     } else {
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawArrete(gr,1);
+                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,1);
                     }
                     // gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
                     //         sommets.get(j).getX() + 10,

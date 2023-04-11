@@ -11,19 +11,23 @@ import java.awt.geom.Line2D;
 
 public class Arrete {
     int x1,y1,x2,y2;
-    int arrowX,arrowY;
+    // int arrowX,arrowY;
 
-    public Arrete(int x1 , int y1 , int x2 , int y2 ) {
-        this.x1 = x1 ;
-        this.x2 = x2 ;
-        this.y1 = y1 ;
-        this.y2 = y2 ;
+    public Arrete(int x1 , int y1 , int x2 , int y2 , int size) {
+        this.x1 = x1 + size/2;
+        this.x2 = x2 + size/2;
+        this.y1 = y1 + size/2;
+        this.y2 = y2 + size/2; 
         // this.drawArrete(null);
     }
 
     public void drawArrete(Graphics g , int indice) {
         Graphics2D g2d = (Graphics2D) g ;
-        g2d.setStroke(new BasicStroke(3));
+        // bol=true ;
+        // if(bol){
+        //     g2d.setStroke(new BasicStroke(1));
+        // }
+
         //Dessiner la ligne
         switch(indice){
             case 1 : g2d.setColor(Color.LIGHT_GRAY);break ;
@@ -31,11 +35,11 @@ public class Arrete {
             case 3 : g2d.setColor(Color.BLACK);break;
         }
 
-        g2d.drawLine(x1+5, y1+12, x2+12, y2+12);
+        g2d.drawLine(x1, y1, x2, y2);
 
         //Update arrow coordinates
-        this.arrowX = (int)(x1 + (x2 - x1) / 2 + 10 * Math.cos(Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2));
-        this.arrowY = (int)(y1 + (y2 - y1) / 2 + 10 * Math.sin(Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2));
+        // this.arrowX = (int)(x1 + (x2 - x1) / 2 + 10 * Math.cos(Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2));
+        // this.arrowY = (int)(y1 + (y2 - y1) / 2 + 10 * Math.sin(Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2));
 
         // g2d.setStroke(new BasicStroke(3));
         // g2d.setColor(Color.BLACK);

@@ -1,5 +1,6 @@
 package gui;
 
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.*;
 
@@ -7,7 +8,7 @@ public class SommetG extends Abstract.CircleButton {
     private int id;
     private int x;
     private int y;
-    private final int size = 40;
+    private int size = 40;
     private boolean creationEnCours;
     // private JLabel idLabel;
 
@@ -62,5 +63,9 @@ public class SommetG extends Abstract.CircleButton {
 
     public String toString() {
         return "id: " + id + ",x : " + x + ", y: " + y;
+    }
+
+    public int returnSize () {
+        return size ;
     }
 }
