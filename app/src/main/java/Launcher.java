@@ -1,4 +1,5 @@
-import gui.GuiHandler;
+import javax.swing.JFrame;
+import gui.*;
 
 public class Launcher {
 	public static void main(String[] args) {

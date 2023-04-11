@@ -4,8 +4,12 @@ import java.awt.Dimension;
 import java.awt.KeyEventDispatcher;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.EventQueue;
+
 
 import javax.swing.*;
+
+import gui.hamiltongame.JeuHamiltonien;
 import gui.panes.*;
 import model.Database;
 import model.Sound;
@@ -60,6 +64,7 @@ public class View extends JFrame implements KeyListener {
    this.addKeyListener(this);
     this.setFocusable(true);
     requestFocusInWindow();
+
 
 
   }
@@ -138,15 +143,34 @@ public class View extends JFrame implements KeyListener {
     revalidate();
   }
 
-  public void goToHamilton() {
-    Sound.warning();
-    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
-        JOptionPane.ERROR_MESSAGE);
-  }
-
   public void goToGMode() {
     remove(currentPane);
     currentPane = new ModeJeu(this, database);
+    add(currentPane);
+    revalidate();
+  }
+
+  public void goToHamilton() {
+    try {
+      dispose();
+      JeuHamiltonien jeu = new JeuHamiltonien(this, WIDTH, HEIGHT);
+      jeu.pack();
+      jeu.setVisible(true);
+      EventQueue.invokeLater(() -> {
+        jeu.setVisible(true);
+      });
+      // currentPane = new Jeu(this,WIDTH, HEIGHT, 1, 4, false).getPanel();
+      // add(currentPane);
+      // revalidate();
+    } catch (Exception e) {
+      e.printStackTrace();
+      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+    }
+  }
+
+  public void goToSelection() {
+    remove(currentPane);
+    currentPane = new GameSelectionPane(this);
     add(currentPane);
     revalidate();
   }
