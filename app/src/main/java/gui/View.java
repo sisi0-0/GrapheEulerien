@@ -7,6 +7,8 @@ import gui.panes.LevelSelectionPane;
 import gui.panes.MenuPane;
 import gui.panes.SandBoxPane;
 import gui.panes.SettingsPane;
+import model.Level;
+
 import java.awt.event.*;
 import java.util.ArrayList;
 
@@ -22,13 +24,12 @@ public class View extends JFrame {
   private ArrayList<Level> levels;
 
   public View(GuiHandler guiHandler, ArrayList<Level> levels) {
+    this.levels = levels;
     setLayout(null);
     setTitle("2022-AL1-GB");
     setPreferredSize(new Dimension(WIDTH, HEIGHT));
     setResizable(false);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
-
-    this.levels = levels;
 
     menuBar = new JMenuBar();
     menu = new JMenu("Utilitaire");
