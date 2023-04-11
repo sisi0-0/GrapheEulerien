@@ -42,6 +42,10 @@ public class View extends JFrame implements KeyListener {
 
   }
 
+  public void retourArriere() {
+
+  }
+
   public void goToEditGraphe() {
     Sound.warning();
     JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
@@ -158,6 +162,14 @@ public class View extends JFrame implements KeyListener {
     if (e.getID() == 400) {
       System.out.println("esccaape");
       goToConnection();
+    } else if (e.getKeyCode() == KeyEvent.VK_Q) {
+      if (currentPane.getClass() == CreationGraphe.class)
+        goToModeOriente();
+      else {
+        if (currentPane.getClass() == CreationGraphe.class) {
+
+        }
+      }
     }
 
   }
