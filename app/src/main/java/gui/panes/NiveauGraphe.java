@@ -11,7 +11,7 @@ import java.awt.event.*;
 public class NiveauGraphe extends JPanel {
 
     private JLabel title;
-    private JButton normal, trouveChemin, retourner, hamilton;
+    private JButton retourner;
     private JPanel boutons;
     private JLabel ligne = Abstract.getDecoDragon();
     private int nbgraphe;
@@ -23,12 +23,12 @@ public class NiveauGraphe extends JPanel {
 
     Action echape;
 
-    public NiveauGraphe(View view, int nbgraphe) {
+    public NiveauGraphe(View view, int niveau) {
 
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-        this.nbgraphe = nbgraphe;
+        this.nbgraphe = 5;
         this.view = view;
 
         title = new JLabel("Niveau");
@@ -101,6 +101,7 @@ public class NiveauGraphe extends JPanel {
         c.gridy = 0;
         for (int i = 0; i < n - 1; i++) {
             JButton b = Abstract.createbutton("Graphe " + (i + 1));
+            b.getText();
             boutons.add(b, c);
             if ((i + 1) % 2 == 1)
                 c.gridx++;
@@ -135,12 +136,25 @@ public class NiveauGraphe extends JPanel {
     }
 
     private void addListBtn() {
-        final int j = 0;
+        int j;
         for (int i = 0; i < nbgraphe; i++) {
+            j = i;
+            // boutons.getComponent(i).addMouseListener(new MouseAdapter() {
+            // public void mouseEntered(MouseEvent evt) {
+            // Sound.btn();
+            // view.goto
+            // }
+            //
+            // public void mouseExited(MouseEvent evt) {
+            // }
+            // });
+            JButton s = (JButton) boutons.getComponent(i);
             boutons.getComponent(i).addMouseListener((MouseListener) new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     Sound.btn();
-                    view.goToNiveauGraphe(j);
+                    // view.goToNiveauGraphe(Integer.parseInt(s.getText().charAt(s.getText().length()
+                    // - 1) + ""));
+                    System.out.println(Integer.parseInt(s.getText().charAt(s.getText().length() - 1) + ""));
                 }
             });
         }

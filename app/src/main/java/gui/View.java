@@ -127,9 +127,9 @@ public class View extends JFrame implements KeyListener {
     revalidate();
   }
 
-  public void goToNiveauGraphe(int n) {
+  public void goToNiveauGraphe(int niveau) {
     remove(currentPane);
-    currentPane = new NiveauGraphe(this, n);
+    currentPane = new NiveauGraphe(this, niveau);
     add(currentPane);
     revalidate();
   }
