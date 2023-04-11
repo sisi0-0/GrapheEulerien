@@ -23,12 +23,6 @@ public class Arrete {
 
     public void drawArrete(Graphics g , int indice) {
         Graphics2D g2d = (Graphics2D) g ;
-        // bol=true ;
-        // if(bol){
-        //     g2d.setStroke(new BasicStroke(1));
-        // }
-
-        //Dessiner la ligne
         switch(indice){
             case 1 : g2d.setColor(Color.LIGHT_GRAY);break ;
             case 2 : g2d.setColor(Color.RED);break;
@@ -36,13 +30,6 @@ public class Arrete {
         }
 
         g2d.drawLine(x1, y1, x2, y2);
-
-        //Update arrow coordinates
-        // this.arrowX = (int)(x1 + (x2 - x1) / 2 + 10 * Math.cos(Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2));
-        // this.arrowY = (int)(y1 + (y2 - y1) / 2 + 10 * Math.sin(Math.atan2(y2 - y1, x2 - x1) + Math.PI / 2));
-
-        // g2d.setStroke(new BasicStroke(3));
-        // g2d.setColor(Color.BLACK);
 
     }
     public void drawFleche(Graphics g) {

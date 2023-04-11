@@ -191,10 +191,12 @@ public class Court {
                 }
             }
         }
-        path.add(end);
-        for (int ele : path)
-            System.out.print(ele + " -mm> ");
-        return path;
+        // path.add(end);
+        // for (int ele : path)
+        //     System.out.print(ele + " -mm> ");
+        // return path;
+
+        return this.getPath();
     }
 
     private int getMinVertex() {

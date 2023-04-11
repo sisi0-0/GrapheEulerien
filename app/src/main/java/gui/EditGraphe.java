@@ -114,27 +114,6 @@ public class EditGraphe extends JPanel {
                 }
               }
             }  
-            // else {
-            //   new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY()).drawArrete(g,3);
-            // }
-              // g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12, sommets.get(j).getX() + 8,
-              //     sommets.get(j).getY() + 12);
-              // if (matrix[j][i] == 0) {
-              //   g2d.setColor(Color.GREEN);
-              //   double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
-              //       sommets.get(i).getX() - sommets.get(j).getX());
-
-              //   int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
-              //   int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
-
-              //   AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
-
-              //   transform.rotate(theta);
-              //   Shape arrowhead = transform
-              //       .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
-              //   g2d.fill(arrowhead);
-              // }
-            // }
           }
         }
       }
