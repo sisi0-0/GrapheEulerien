@@ -131,12 +131,8 @@ public class Connexion extends JPanel {
                 view.goToInscription();
             }
         });
+    
         
-
-       
-
-
-
 
         resize = new ResizeListener(this);
 
@@ -228,7 +224,7 @@ public class Connexion extends JPanel {
         }
     }
 
-    private void loginPartiel(String userID, String password) throws FontFormatException {
+    private void loginPartiel(String userID, String password) throws Exception {
         String msg = database.Login(userID, password);
         if (msg.length() == 0) {
             Sound.btn();

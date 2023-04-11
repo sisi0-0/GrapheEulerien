@@ -618,6 +618,27 @@ public class Database {
     	return true;
     }
     
+    public int getNbrGraph(String filename) {
+    	 int comt=0;
+    	 
+     	try {
+     		FileInputStream file = new FileInputStream(filename);   
+     	    Scanner scanner = new Scanner(file);  
+     	   
+     	    while(scanner.hasNextLine() ){
+     	        comt++;
+     	        scanner.nextLine();
+     	    }
+     	    scanner.close();
+     		
+     	}catch(Exception e) {
+     		System.out.println("erreur de fonction getNbrGraph");
+     	}
+     	
+ 	    
+     	return comt;
+    	
+    }
     
     
     

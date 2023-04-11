@@ -95,14 +95,17 @@ public class ResizeListener {
 		//compter le nombre de component dans le panel
 		int taille=panel.getComponentCount();
 		
-		//tester si c'est absolute layout ou GridBagLayout			  
+		//tester si c'est absolute layout ou GridBagLayout		
+		
 		boolean isabsolute=(panel.getLayout()==null)?true:false;
 					  
-		// on calcul les scales de tous les components sauf le premier qui est le Jpanel lui meme
+		// on calcul les scales de tous les components 
+		
 		for(int i=0;i<taille;i++) {
 		
 			Component tmp=panel.getComponent(i);
 			
+			//appel recursif si le Component est de type JPanel
 			
 			if(tmp.getClass() == JPanel.class) {
 			
@@ -110,7 +113,7 @@ public class ResizeListener {
 				
 				
 				
-				//appel recursif si le Component est de type JPanel
+				
 				
 				updateAllComponentScales(tpanel);
 				
@@ -134,13 +137,13 @@ public class ResizeListener {
 	    
 	    
 		if(absoluteLayout){
-	      l.add(scaleX((int)tmp.getBounds().getWidth()));
-	      l.add(scaleY((int)tmp.getBounds().getHeight()));
-	      l.add(scaleX((int)tmp.getBounds().getX()));
-	      l.add(scaleY((int)tmp.getBounds().getY()));
+	      l.add(0,scaleX((int)tmp.getBounds().getWidth()));
+	      l.add(1,scaleY((int)tmp.getBounds().getHeight()));
+	      l.add(2,scaleX((int)tmp.getBounds().getX()));
+	      l.add(3,scaleY((int)tmp.getBounds().getY()));
 	    }else{
-	      l.add(scaleX((int)tmp.getPreferredSize().getWidth()));
-	      l.add(scaleY((int)tmp.getPreferredSize().getHeight()));
+	      l.add(0,scaleX((int)tmp.getPreferredSize().getWidth()));
+	      l.add(1,scaleY((int)tmp.getPreferredSize().getHeight()));
 
 	    }
 	    scales.put(tmp, l);
