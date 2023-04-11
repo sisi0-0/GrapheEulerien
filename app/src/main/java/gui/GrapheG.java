@@ -18,9 +18,9 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
     private Timer timer;
     private Image finger;
-    private int x = 0, y = 0, x2 = 0, y2 = 0;
-    private int xVelocity = 1;
-    private int yVelocity = 1;
+    private double x = 0, y = 0, x2 = 0, y2 = 0;
+    private double xVelocity = 1;
+    private double yVelocity = 1;
     private boolean indice = false;
     private int compt = -1;
     Court court;
@@ -63,7 +63,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
             }
         }
         if (indice) {
-            g.drawImage(finger, x, y, null);
+            g.drawImage(finger, (int)Math.round(x), (int)Math.round(y), null);
         }
     }
 
@@ -122,20 +122,20 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (x == x2 && y == y2) {
+        if (x == x2) {
             updateposition(++compt);
         }
 
         if (x != x2) {
             x = x + xVelocity;
-            // System.out.println("xvelocity:" + xVelocity);
-            //
-            // System.out.println("x:" + x + "x2:" + x2);
+             //System.out.println("xvelocity:" + xVelocity);
+            
+             //System.out.println("x:" + x + "x2:" + x2);
         }
         if (y != y2) {
-            y = y + yVelocity;
-            // System.out.println("yvelocity:" + yVelocity);
-            // System.out.println("y:" + y + "y2:" + y2);
+             y =y + yVelocity;
+             //System.out.println("yvelocity:" + yVelocity);
+             //System.out.println("y:" + y + "y2:" + y2);
 
         }
 
@@ -143,26 +143,19 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
     }
 
-    public void updateCoeff(int x1, int y1, int x2, int y2) {
+    public void updateCoeff(double x1, double y1, double x2, double y2) {
         xVelocity = (x2 < x1) ? -1 : 1;
-
+        double tmp=0;
         if (x2 != x1) {
             // System.out.println("x:" + x1 + "x2:" + x2);
             // System.out.println("y:" + y1 + "y2:" + y2);
-            double coeff = (double) (y2 - y1) / (double) (x2 - x1);
-            // System.out.println("coeff:" + coeff);
-            if (coeff < 0 && coeff > -1.0)
-                yVelocity = -1;
-            else if (coeff > 0 && coeff < 1.0)
-                yVelocity = 1;
-            else
-                yVelocity = (int) coeff;
-            yVelocity *= xVelocity;
-        } else {
-            yVelocity = (y2 < y) ? -1 : 1;
-        }
+            tmp = (double) (y2 - y1) / (double) (x2 - x1);
+        }   
+        yVelocity=tmp*xVelocity;
+            
+            
 
-        // System.out.println("yvelocity:" + yVelocity);
+         System.out.println("yvelocity:" + yVelocity);
 
     }
 
@@ -181,6 +174,8 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         } else {
             path = court.dijkstra();
         }
+        
+        
         for (int i : path) {
             for (SommetG s : sommets) {
                 if (s.getId() == i) {
@@ -188,19 +183,21 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
                 }
             }
         }
+        
+        
         System.out.println("chemin retourne par Court :" + path);
         System.out.println("chemin mis à jour avec les positions sur le graph:" + cheminEulerien);
         System.out.println(sommets);
     }
 
     public void updateposition(int compt) {
-        // System.out.println("comt:" + compt);
+         System.out.println("comt:" + compt);
         if (compt + 1 < cheminEulerien.size()) {
-            // System.out.println("comt:" + compt);
-            x = cheminEulerien.get(compt).getX() + 10;
-            y = cheminEulerien.get(compt).getY() + 25;
-            x2 = cheminEulerien.get(compt + 1).getX() + 10;
-            y2 = cheminEulerien.get(compt + 1).getY() + 25;
+            System.out.println("comt:" + compt);
+            x = cheminEulerien.get(compt).getX();
+            y = cheminEulerien.get(compt).getY();
+            x2 = cheminEulerien.get(compt + 1).getX();
+            y2 = cheminEulerien.get(compt + 1).getY();
             updateCoeff(x, y, x2, y2);
         } else {
             indice = false;

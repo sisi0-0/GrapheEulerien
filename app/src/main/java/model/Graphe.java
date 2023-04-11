@@ -19,6 +19,7 @@ public class Graphe {
         this.matrice = new int[nbSommets][nbSommets];
         in = new int[nbSommets];
         out = new int[nbSommets];
+        
         this.oriente = oriente;
         if (oriente)
             in = new int[nbSommets];
@@ -41,6 +42,10 @@ public class Graphe {
         this.nbSommets = nbSommets;
         this.matrice = new int[nbSommets][nbSommets];
         this.oriente = oriente;
+        
+        in = new int[nbSommets];
+        out = new int[nbSommets];
+        
         int ligne = 0, colonne = 0;
         int i = 0;
         while (i < m.length() - 1) {
@@ -292,9 +297,11 @@ public class Graphe {
     // fonction qui verifie s'il existe un chemin eulerien dans un graph orienté
     //
     // Retourne true si il existe au plus un sommet i avec out[i]-in[i]==1 et au
-    // plus un sommet j qui a in[j]-out[j]==1
-    // (On a un circuit eulerien si tous les sommets ont leur out[i]=in[i]).
-    // Retounne false sinon
+    // plus un sommet j qui a in[j]-out[j]==1 et tous les restes ont out[i]=in[i].
+    
+    // On a un circuit eulerien si tous les sommets ont leur out[i]=in[i].
+    
+    // Retourne false sinon
     public boolean isEulerianDG() {
         int vertexOut = 0;
         int vertexIn = 0;

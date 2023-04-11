@@ -2,6 +2,14 @@
 
 ##Before running game
 
+    ##Jave version 
+
+It is required that you have Java version 17 installed on your system. 
+
+If you do not already have this version of Java, please proceed to install it.
+
+    ##WampServer
+
 You have to install a server :
 
 WampServer : https://www.wampserver.com/

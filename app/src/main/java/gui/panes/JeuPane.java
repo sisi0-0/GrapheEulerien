@@ -116,7 +116,7 @@ public class JeuPane extends JPanel {
         this.setLocation(dim.width / 2 - this.getSize().width / 2,
                 dim.height / 2 - this.getSize().height / 2 - 50);
 
-        // To resize all component after JFrame resized
+       // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
         resize = new ResizeListener(this);
@@ -135,7 +135,6 @@ public class JeuPane extends JPanel {
         });
 
     }
-
     @Override
     public void paint(Graphics arg0) {
         // this.nomP.setText(court.getPlayerI(0).getNom());
@@ -182,11 +181,11 @@ public class JeuPane extends JPanel {
 
     private void addElementsbottom() {
         bottomBar.setBackground(Abstract.appColor);
-        this.bottomBar.setBounds(0, Abstract.HEIGHT - 120, Abstract.WIDTH, 120);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
         this.bottomBar.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;
-        c.insets = new Insets(-40, 40, 0, 40);
+        c.insets = new Insets(0, 40, 0, 40);
         c.gridx = 0;
         c.gridy = 0;
         this.bottomBar.add(abandon, c);

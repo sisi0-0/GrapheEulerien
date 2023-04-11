@@ -26,7 +26,7 @@ public class Court {
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
         String gData = data.getGraphByGraphID(0);
-        p = new Player(Integer.parseInt(id), pseudo);
+        p = new Player(Integer.parseInt(id), pseudo,this);
         p.setScore(Integer.parseInt(scr));
         // this.players.add(new Player());
         // this.players.get(0).setScore(100);
@@ -61,6 +61,15 @@ public class Court {
                 }
             }
         } else {
+            if (mode == 2) {
+                LinkedList<Integer> d = dijkstra();
+                int i = 0;
+                while (i < d.size() - 1) {
+                    if (!isRoadToken(d.get(i), d.get(i + 1)))
+                        return false;
+                }
+
+            }
 
         }
         return true;
@@ -108,6 +117,7 @@ public class Court {
     public boolean indice() {
         if (p.getScore() >= 50) {
             p.incScore(-50);
+            
             if (mode == 1)
                 graphe.trouveCheminEulerian();
             else
@@ -146,7 +156,7 @@ public class Court {
     }
 
     public LinkedList<Integer> getCheminEuclerien() {
-        return graphe.trouveCheminEulerian();
+        return graphe.findEulerianPathDG();
     }
 
     public void setGrapheWeight(int[][] w) {
