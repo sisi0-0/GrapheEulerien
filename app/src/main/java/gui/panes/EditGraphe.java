@@ -11,6 +11,7 @@ import java.util.LinkedList;
 import javax.swing.*;
 
 import gui.Abstract;
+import gui.Arrete;
 import gui.SommetG;
 import gui.View;
 
@@ -95,25 +96,24 @@ public class EditGraphe extends JPanel {
         Graphics2D g2d = (Graphics2D) g;
         for (int i = 0; i < sommets.size(); i++) {
           for (int j = i + 1; j < sommets.size(); j++) {
-            if (matrix[i][j] == 1) {
-              g2d.setColor(Color.BLUE);
-              g2d.setStroke(new BasicStroke(4));
-              g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12, sommets.get(j).getX() + 8,
-                  sommets.get(j).getY() + 12);
-              if (matrix[j][i] == 0) {
-                g2d.setColor(Color.GREEN);
-                double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
-                    sommets.get(i).getX() - sommets.get(j).getX());
-
-                int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
-                int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
-
-                AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
-
-                transform.rotate(theta);
-                Shape arrowhead = transform
-                    .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
-                g2d.fill(arrowhead);
+            if (matrix[i][j] == 1 || matrix[j][i] == 1) {
+              // g2d.setColor(Color.BLUE);
+              // g2d.setStroke(new BasicStroke(4));
+              new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY())
+                  .drawArrete(g, 3);
+              if (matrix[j][i] == 1 && matrix[i][j] == 1) {
+                new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY())
+                    .drawFleche(g);
+                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY())
+                    .drawFleche(g);
+              } else {
+                if (matrix[i][j] == 1) {
+                  new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY())
+                      .drawFleche(g);
+                } else {
+                  new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY())
+                      .drawFleche(g);
+                }
               }
             }
           }
@@ -168,18 +168,18 @@ public class EditGraphe extends JPanel {
     this.currentFrameWidth = Abstract.WIDTH;
     resize = new ResizeListener(this);
 
-    // addComponentListener(new ComponentAdapter() {
-    // public void componentResized(ComponentEvent e) {
-    // currentFrameWidth = e.getComponent().getWidth();
-    // currentFrameHeight = e.getComponent().getHeight();
-    // // System.out.println(e.getComponent());
-    // resize.setCurrentH(currentFrameHeight);
-    // resize.setCurrentW(currentFrameWidth);
-    // resize.ResizeAllComponent();
-    // // resetAllComponentFont();
-    //
-    // }
-    // });
+    addComponentListener(new ComponentAdapter() {
+      public void componentResized(ComponentEvent e) {
+        currentFrameWidth = e.getComponent().getWidth();
+        currentFrameHeight = e.getComponent().getHeight();
+        // System.out.println(e.getComponent());
+        resize.setCurrentH(currentFrameHeight);
+        resize.setCurrentW(currentFrameWidth);
+        resize.ResizeAllComponent();
+        // resetAllComponentFont();
+
+      }
+    });
 
   }
 

@@ -92,10 +92,8 @@ public class MenuPane extends JPanel {
         resize.setCurrentW(currentFrameWidth);
         resize.ResizeAllComponent();
 
-        // ResizeComponent(sonBtn, true,Abstract.changeSizeFontG(currentFrameWidth));
-        // resetAllComponentFont();
-        //
-        // }
+        resetAllComponentFont();
+
       }
     });
   }
@@ -144,10 +142,10 @@ public class MenuPane extends JPanel {
     title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
     this.panel.add(title);
 
-    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 50, Abstract.WIDTH, 50);
     this.panel.add(ligne);
 
-    this.buttons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 40, 400, 400);
+    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() + 40, 500, 500);
     this.panel.add(buttons);
 
     this.add(panel);

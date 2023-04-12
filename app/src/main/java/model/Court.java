@@ -14,6 +14,7 @@ public class Court {
 
     private int[][] graphWeight;
     private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
+    private int sommets[];
     private boolean[] visited;//
     private int start, end;
     Database database;
@@ -29,7 +30,7 @@ public class Court {
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
         // String gData; = data.getGraphByGraphID(difficulte, gra)
-        p = new Player(Integer.parseInt(id), pseudo);
+        p = new Player(Integer.parseInt(id), pseudo, this);
         p.setScore(Integer.parseInt(scr));
 
         // -------Recupe les matrices et les positions des bons fichiers -------
@@ -170,6 +171,7 @@ public class Court {
     public boolean indice() {
         if (p.getScore() >= 50) {
             p.incScore(-50);
+
             if (mode == 1)
                 graphe.trouveCheminEulerian();
             else
@@ -208,7 +210,7 @@ public class Court {
     }
 
     public LinkedList<Integer> getCheminEuclerien() {
-        return graphe.trouveCheminEulerian();
+        return graphe.findEulerianPathDG();
     }
 
     public void setGrapheWeight(int[][] w) {
@@ -228,13 +230,15 @@ public class Court {
     public LinkedList<Integer> dijkstra() {
         LinkedList<Integer> path = new LinkedList<>();
         dist = new int[graphe.getNbSommets()];
-        boolean ajouter;
+        sommets = new int[graphe.getNbSommets()];
+        Arrays.fill(sommets, -1);
+        // boolean ajouter;
         visited = new boolean[graphe.getNbSommets()];
         Arrays.fill(dist, Integer.MAX_VALUE);// l'infini
         dist[start] = 0;
         for (int i = 0; i < graphWeight.length; i++) {
             int curr = getMinVertex();
-            ajouter = false;
+            // ajouter = false;
             visited[curr] = true;
             for (int j = 0; j < graphWeight.length; j++) {
                 int weight = graphWeight[curr][j];
@@ -242,10 +246,11 @@ public class Court {
                     int newDist = dist[curr] + weight;
                     if (newDist < dist[j]) {
                         dist[j] = newDist;
-                        if (!ajouter) {
-                            path.add(curr);
-                            ajouter = true;
-                        }
+                        sommets[j] = curr;
+                        // if (!ajouter) {
+                        // path.add(curr);
+                        // ajouter = true;
+                        // }
                     }
                 }
             }
@@ -264,6 +269,17 @@ public class Court {
             }
         }
         return minVertex;
+    }
+
+    private LinkedList<Integer> getPath() {
+        LinkedList<Integer> path = new LinkedList<Integer>();
+        int curr = end;
+        while (curr != start) {
+            path.addFirst(curr);
+            curr = sommets[curr];
+        }
+        path.addFirst(start);
+        return path;
     }
 
     public int getShortestDistance() {

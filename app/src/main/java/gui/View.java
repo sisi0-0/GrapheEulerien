@@ -3,11 +3,17 @@ package gui;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
+import java.awt.EventQueue;
 
 import javax.swing.*;
+
+import gui.hamiltongame.JeuHamiltonien;
 import gui.panes.*;
 import model.Database;
 import model.Sound;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.awt.BorderLayout;
 
 public class View extends JFrame implements KeyListener {
 
@@ -18,24 +24,41 @@ public class View extends JFrame implements KeyListener {
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+    setPreferredSize(new Dimension(Abstract.WIDTH + 100, Abstract.HEIGHT));
+    // setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+
+    addComponentListener(new ComponentAdapter() {
+      public void componentResized(ComponentEvent e) {
+        if (e.getComponent().getHeight() < Abstract.HEIGHT || e.getComponent().getWidth() < Abstract.WIDTH + 100) {
+          e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
+        }
+      }
+    });
+
+    database = new Database();
+
+    currentPane = new Connexion(this, database);
+    setLayout(new BorderLayout());
+
+    // currentPane = new MenuPane(this, database);
+    currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+    add(currentPane, BorderLayout.CENTER);
+    pack();
 
     this.addKeyListener(this);
     this.setFocusable(true);
     requestFocusInWindow();
 
-    database = new Database();
-    currentPane = new Connexion(this, database);
-    // currentPane = new NiveauGraphe(this, 5);
-    // currentPane = new MenuPane(this, database); // si on veut directement passer
-    // currentPane = new ModeEdit(this);
-    currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    add(currentPane);
-
-    // setLayout(new BorderLayout());
-    // add(currentPane,BorderLayout.CENTER);
+    // database = new Database();
+    // currentPane = new Connexion(this, database);
+    // // currentPane = new MenuPane(this, database); // si on veut directement
+    // passer
+    // // a menu sans la base
+    // currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+    // add(currentPane);
 
   }
 
@@ -124,22 +147,28 @@ public class View extends JFrame implements KeyListener {
     revalidate();
   }
 
-  // -------------Fenetre pour le Jeu chemin plus court- -------------------
-  // c'est la meme que goToGame mais avec un mode == 2
-
-  // public void gotoTrouveChemin(int niveau, int nGraphe) {
-  // remove(currentPane);
-  // currentPane = new JeuPane(this, 5, false, database, 2, niveau, nGraphe);
-  // add(currentPane);
-  // revalidate();
+  // public void goToHamilton() {
+  // Sound.warning();
+  // JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.",
+  // "ERREUR",
+  // JOptionPane.ERROR_MESSAGE);
   // }
-
-  // -------------Fenetre pour le Jeu hamiltonien --------------------
-
   public void goToHamilton() {
-    Sound.warning();
-    JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
-        JOptionPane.ERROR_MESSAGE);
+    try {
+      dispose();
+      JeuHamiltonien jeu = new JeuHamiltonien(this, WIDTH, HEIGHT);
+      jeu.pack();
+      jeu.setVisible(true);
+      EventQueue.invokeLater(() -> {
+        jeu.setVisible(true);
+      });
+      // currentPane = new Jeu(this,WIDTH, HEIGHT, 1, 4, false).getPanel();
+      // add(currentPane);
+      // revalidate();
+    } catch (Exception e) {
+      e.printStackTrace();
+      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
+    }
   }
 
   // -------------Fenetre pour les Graphes --------------------
@@ -172,6 +201,15 @@ public class View extends JFrame implements KeyListener {
     Sound.warning();
     JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
         JOptionPane.ERROR_MESSAGE);
+  }
+
+  // -------------------------------
+
+  public void goToSelection() {
+    remove(currentPane);
+    currentPane = new GameSelectionPane(this);
+    add(currentPane);
+    revalidate();
   }
 
   @Override

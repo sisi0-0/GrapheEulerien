@@ -5,10 +5,12 @@ public class Player {
     private int id;
     private int score;
     private int bonus;
+    private Court c;
 
-    public Player(int id, String nom) {
+    public Player(int id, String nom, Court c) {
         this.id = id;
         this.nom = nom;
+        this.c = c;
     }
 
     public Player() {
@@ -21,14 +23,17 @@ public class Player {
 
     public void setScore(int score) {
         this.score = score;
+
     }
 
     public void incBonus(int bonus) {
         this.bonus += bonus;
+        c.updateBonus(bonus);
     }
 
     public void incScore(int incm) {
         this.score += incm;
+        c.updateBonus(this.score);
     }
 
     public void resetScore() {
