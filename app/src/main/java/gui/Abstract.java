@@ -186,10 +186,12 @@ public class Abstract {
         btn.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent evt) {
                 btn.setBackground(appColor);
+                btn.getGraphics().setColor(appColor);
             }
 
             public void mouseExited(MouseEvent evt) {
                 btn.setBackground(Abstract.btnColor);
+                btn.getGraphics().setColor(btnColor);
             }
         });
         return btn;
@@ -243,6 +245,7 @@ public class Abstract {
         public void paintBorder(Component c, Graphics g, int x, int y,
                 int width, int height) {
             g.drawRoundRect(x, y, width - 1, height - 1, r, r);
+            g.setColor(btnColor);
         }
     }
 
@@ -292,7 +295,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBold.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
@@ -307,19 +310,20 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBoldItalic.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             return customFont;
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, textSize);
         }
 
     }
+
     public static Font changeSizeFontFantasy(int width) {
-    	int textSize=(int)Math.round(width*0.045);
-    	try {
+        int textSize = (int) Math.round(width * 0.045);
+        try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/FantasyClipart-ZEGZ.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
@@ -327,28 +331,30 @@ public class Abstract {
             return new Font("Montserrat", Font.BOLD, textSize);
         }
     }
-    public static Font changeSizeFontPix(int width) {
-    	int textSize=(int)Math.round(width*0.04);
 
-    	try {
+    public static Font changeSizeFontPix(int width) {
+        int textSize = (int) Math.round(width * 0.04);
+
+        try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Pixelbroidery-0n0G.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, textSize);
         }
-    	
+
     }
+
     public static Font changeSizeTextFont2(int width) {
-    	int textSize=(int)Math.round(width*0.03);
-    	try {
+        int textSize = (int) Math.round(width * 0.03);
+        try {
             // create the font to use. Specify the size!
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AncientModernTales-a7Po.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             // register the font
             ge.registerFont(customFont);
@@ -357,8 +363,7 @@ public class Abstract {
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, textSize);
         }
-    	
-    }
-    
-}
 
+    }
+
+}

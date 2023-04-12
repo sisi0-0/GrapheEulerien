@@ -10,42 +10,94 @@ public class Court {
     private int depart;
     private boolean[][] matriceAretes;
     private LinkedList<Integer> sauv; // pour sauvegarder chaque mouvement du joueur
-    private int mode;
+    private int mode, nbSommet, gra;
 
     private int[][] graphWeight;
     private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
-    private int sommets[];
     private boolean[] visited;//
     private int start, end;
     Database database;
+    String difficulteFile;
+    String positionFile;
 
-    public Court(int nbSommet, boolean bidirection, Database data, int mode) {
+    public Court(boolean bidirection, Database data, int mode, char niveau, int gra) {
         // this.players = new LinkedList<>();
+        setDifficultePosi(niveau);
+        this.gra = gra;
         database = data;
         String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
-        String gData = data.getGraphByGraphID(0);
-        p = new Player(Integer.parseInt(id), pseudo);
+        // String gData; = data.getGraphByGraphID(difficulte, gra)
+        p = new Player(Integer.parseInt(id), pseudo, this);
         p.setScore(Integer.parseInt(scr));
-        // this.players.add(new Player());
-        // this.players.get(0).setScore(100);
-        ArrayList<String> position = Database.readFile("graph.txt");
-        gData = position.get(1);
 
-        if (gData == null)
-            this.graphe = new Graphe(nbSommet, bidirection);
-        else
-            this.graphe = new Graphe(nbSommet, bidirection, gData);
+        // -------Recupe les matrices et les positions des bons fichiers -------
+        ArrayList<String> gMatrices = Database.readFile(difficulteFile);
+
+        // il faut une condition si gra > nbde graphe dans le fichier ...
+
+        // -------- avec stringToMatrice on a la matrice et nbSommet------
+
+        this.graphe = new Graphe(bidirection, stringToMatrice(gMatrices.get(gra)));
+
         this.mode = mode;
-        // this.grapheG = new GrapheG(nbPlayers, nbSommet, null);
-        // this.graphe = new Graphe(nbSommet, bidirection, "011/101/110");
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
         this.sauv = new LinkedList<>();
 
         start = 0;
         graphWeight = graphe.getMatrice();
+    }
+
+    private void setDifficultePosi(char niv) {
+        if (niv == 'd') {
+            difficulteFile = "grapheD.txt";
+            positionFile = "PositionsD.txt";
+        } else {
+            if (niv == 'm') {
+                difficulteFile = "grapheM.txt";
+                positionFile = "PositionsM.txt";
+            } else {
+                difficulteFile = "grapheF.txt";
+                positionFile = "PositionsF.txt";
+            }
+        }
+    }
+
+    private int[][] stringToMatrice(String matriceS) {
+        if (matriceS != "") {
+            String nbSommeS = "";
+            int k = matriceS.length() - 1;
+            while (matriceS.charAt(k) != ';') {
+                nbSommeS = matriceS.charAt(k) + nbSommeS;
+                k--;
+            }
+
+            // --------le k maintenant est a la position du dernier ";"
+            this.nbSommet = Integer.parseInt(nbSommeS);
+            System.out.println("on a recupe " + nbSommeS);
+
+            int[][] matrice = new int[nbSommet][nbSommet];
+            int ligne = 0, colonne = 0;
+            int i = 0;
+            while (i < k) {
+                if (matriceS.charAt(i) == ';') {
+                    i++;
+                    colonne = 0;
+                    ligne++;
+                } else {
+                    if (matriceS.charAt(i) != ',') {
+                        matrice[ligne][colonne] = Integer.parseInt(String.valueOf(matriceS.charAt(i)));
+                        colonne++;
+                    }
+                    i++;
+                }
+            }
+            return matrice;
+        }
+        return null;
+
     }
 
     public Player getPlayerI(int id) { // recherche d'un joueur d'apres son id et de le renvoyer
@@ -61,13 +113,18 @@ public class Court {
                 }
             }
         } else {
+            if (mode == 2) {
+                LinkedList<Integer> d = dijkstra();
+                int i = 0;
+                while (i < d.size() - 1) {
+                    if (!isRoadToken(d.get(i), d.get(i + 1)))
+                        return false;
+                }
+
+            }
 
         }
         return true;
-    }
-
-    public int calculateScore() {
-        return 0;
     }
 
     public int getPlayerScore() {
@@ -76,6 +133,11 @@ public class Court {
 
     public Graphe getGraphe() {
         return this.graphe;
+    }
+
+    public String getPositionString() {
+        ArrayList<String> gPositions = Database.readFile(positionFile);
+        return gPositions.get(gra);
     }
 
     public boolean updateSommet(int sId) {
@@ -108,6 +170,7 @@ public class Court {
     public boolean indice() {
         if (p.getScore() >= 50) {
             p.incScore(-50);
+
             if (mode == 1)
                 graphe.trouveCheminEulerian();
             else
@@ -146,7 +209,7 @@ public class Court {
     }
 
     public LinkedList<Integer> getCheminEuclerien() {
-        return graphe.trouveCheminEulerian();
+        return graphe.findEulerianPathDG();
     }
 
     public void setGrapheWeight(int[][] w) {
@@ -166,7 +229,7 @@ public class Court {
     public LinkedList<Integer> dijkstra() {
         LinkedList<Integer> path = new LinkedList<>();
         dist = new int[graphe.getNbSommets()];
-        sommets = new int[graphe.getNbSommets()];
+        int[] sommets = new int[graphe.getNbSommets()];
         Arrays.fill(sommets, -1);
         // boolean ajouter;
         visited = new boolean[graphe.getNbSommets()];
@@ -183,10 +246,6 @@ public class Court {
                     if (newDist < dist[j]) {
                         dist[j] = newDist;
                         sommets[j] = curr;
-                        // if (!ajouter) {
-                        //     path.add(curr);
-                        //     ajouter = true;
-                        // }
                     }
                 }
             }
@@ -209,16 +268,16 @@ public class Court {
         return minVertex;
     }
 
-    private LinkedList<Integer> getPath() {
-	    LinkedList<Integer> path = new LinkedList<Integer>();
-	    int curr = end;
-	    while (curr != start) {
-	        path.addFirst(curr);
-	        curr = sommets[curr];
-	    }
-	    path.addFirst(start);
-	    return path;
-	}
+    private LinkedList<Integer> getPath(int[] s) {
+        LinkedList<Integer> path = new LinkedList<Integer>();
+        int curr = end;
+        while (curr != start) {
+            path.addFirst(curr);
+            curr = s[curr];
+        }
+        path.addFirst(start);
+        return path;
+    }
 
     public int getShortestDistance() {
         return dist[end];

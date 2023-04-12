@@ -3,7 +3,6 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
-import model.Database;
 import model.Sound;
 
 import java.awt.*;
@@ -15,23 +14,22 @@ public class ModeJeu extends JPanel {
     private JButton normal, trouveChemin, retourner, hamilton;
     private JPanel boutons;
     private JLabel ligne = Abstract.getDecoDragon();
-    private Database database;
 
     // attribut for the resizing java components
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
-    public ModeJeu(View view, Database data) {
+    Action echape;
 
-        this.database = data;
-        this.setLayout(null);
-        this.setBackground(Abstract.appColor);
+    public ModeJeu(View view) {
+
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+        // this.echape = new Echape(view);
+        // this.getInputMap().put(KeyStroke.getKeyStroke("ESCAPE"), "echapeAction");
+        // this.getActionMap().put("echapeAction", echape);
+
         title = new JLabel("Mode");
-        title.setHorizontalAlignment(JLabel.CENTER);
-        title.setFont(Abstract.titleFont1);
-        title.setForeground(Abstract.titleColor);
 
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
@@ -45,11 +43,11 @@ public class ModeJeu extends JPanel {
         boutons.setBackground(Abstract.appColor);
         boutons.setLayout(new GridBagLayout());
 
-        normal = Abstract.createbutton("Normal");
+        normal = Abstract.createbutton("Classique");
         normal.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
-                view.goToGame();
+                view.goToNiveau(1);
             }
 
         });
@@ -57,8 +55,9 @@ public class ModeJeu extends JPanel {
         trouveChemin = Abstract.createbutton("trouve chemin");
         trouveChemin.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                // Sound.btn();
-                view.gotoTrouveChemin();
+                Sound.btn();
+                view.goToNiveau(2);
+                // view.gotoTrouveChemin(1, 1); // niveau 1 Graphe 1 pour le moment
             }
 
         });
@@ -78,25 +77,32 @@ public class ModeJeu extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize=new ResizeListener(this);
+        resize=new ResizeListener(this);
 
-        // addComponentListener(new ComponentAdapter(){
-        // public void componentResized(ComponentEvent e){
-        // currentFrameWidth=e.getComponent().getWidth();
-        // currentFrameHeight=e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        //
-        // }
-        // });
+        addComponentListener(new ComponentAdapter(){
+          public void componentResized(ComponentEvent e){
+            currentFrameWidth=e.getComponent().getWidth();
+            currentFrameHeight=e.getComponent().getHeight();
+            System.out.println(e.getComponent());
+            resize.setCurrentH(currentFrameHeight);
+            resize.setCurrentW(currentFrameWidth);
+            resize.ResizeAllComponent();
+            resetAllComponentFont();
+            
+            
+        }
+        });
 
     }
 
     private void setStyle() {
+        this.setLayout(null);
+        this.setBackground(Abstract.appColor);
+
+        title.setHorizontalAlignment(JLabel.CENTER);
+        title.setFont(Abstract.titleFont1);
+        title.setForeground(Abstract.titleColor);
+
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
         retourner.setBorderPainted(false);
@@ -104,7 +110,7 @@ public class ModeJeu extends JPanel {
         this.retourner.setFocusable(false);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight()+50, Abstract.WIDTH, 50);
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);
@@ -137,10 +143,20 @@ public class ModeJeu extends JPanel {
 
         for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+            if(this.getComponent(i).getClass() == JPanel.class){
+                resetComponentFont((JPanel)this.getComponent(i));
+            }
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
+        
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+    }
+    private void resetComponentFont(JPanel j){
+        for (int i = 0; i < j.getComponentCount(); i++) {
+            j.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+        }
+
     }
 
 }

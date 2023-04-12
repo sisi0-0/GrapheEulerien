@@ -4,6 +4,8 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.*;
 
+import gui.panes.CreationGraphe;
+
 public class SommetG extends Abstract.CircleButton {
     private int id;
     private int x;
@@ -38,6 +40,22 @@ public class SommetG extends Abstract.CircleButton {
                 if (creationEnCours) {
                     SommetG.this.x = e.getX();
                     SommetG.this.y = e.getY();
+                    System.out.println("sommet pressed ");
+                    System.out.println(CreationGraphe.premier + " " + CreationGraphe.second);
+                    if (CreationGraphe.premier == null) {
+
+                        CreationGraphe.premier = SommetG.this;
+                        System.out.println("premiere");
+                    } else {
+                        if (CreationGraphe.premier != SommetG.this) {
+                            CreationGraphe.second = SommetG.this;
+                            System.out.println("secooond");
+                        } else {
+                            CreationGraphe.reInitSommet();
+                            System.out.println("iniit");
+                        }
+
+                    }
                 }
             }
         });

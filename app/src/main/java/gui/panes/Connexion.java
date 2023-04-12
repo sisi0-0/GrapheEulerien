@@ -3,6 +3,7 @@ package gui.panes;
 //pas de mouse clicker interface
 import gui.*;
 import model.*;
+
 import javax.swing.*;
 import javax.swing.border.*;
 
@@ -31,6 +32,8 @@ public class Connexion extends JPanel {
     int currentFrameWidth, currentFrameHeight;
     private ResizeListener resize;
 
+    Action entrer;
+
     public Connexion(View view, Database data) {
 
         this.view = view;
@@ -38,7 +41,9 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
-        userTextField.addKeyListener(new KeyAdapter() {
+        passwordField.setEchoChar('*');
+        passwordField.setCaretColor(Color.YELLOW);
+        passwordField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
@@ -46,8 +51,8 @@ public class Connexion extends JPanel {
             }
         });
 
-        passwordField.setEchoChar('*');
-        passwordField.addKeyListener(new KeyAdapter() {
+        userTextField.setCaretColor(Color.YELLOW);
+        userTextField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
@@ -68,6 +73,7 @@ public class Connexion extends JPanel {
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 login();
+                Sound.btn();
             }
         });
 
@@ -77,7 +83,6 @@ public class Connexion extends JPanel {
                 view.goToInscription();
             }
         });
-        // int v = (int) Math.round(currentFrameHeight * 0.075);
         this.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 100));
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
         panel.setBounds(100, 60, 800, 700);
@@ -93,22 +98,22 @@ public class Connexion extends JPanel {
         addComponentsToContainer();
         this.setStyle();
 
-        // resize = new ResizeListener(this);
+        resize = new ResizeListener(this);
 
         // resize automatic java component after frame is resized
 
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        // }
-        // });
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
+
+            }
+        });
 
     }
 
@@ -174,19 +179,20 @@ public class Connexion extends JPanel {
         for (char i : passwordField.getPassword()) {
             password += i;
         }
-        System.out.println(password);
+        System.out.println("depuis connexion :" + password);
         try {
             loginPartiel(userTextField.getText(), password);
-        } catch (FontFormatException e1) {
+        } catch (Exception e1) {
             // e1.printStackTrace();
             System.out.println("userFild ou mot de passe vide ");
         }
     }
 
-    private void loginPartiel(String userID, String password) throws FontFormatException {
+    private void loginPartiel(String userID, String password) throws Exception {
         String msg = database.Login(userID, password);
         if (msg.length() == 0) {
             Sound.btn();
+            this.panel.setFocusable(false);
             view.goToMenu();
         } else {
             Sound.warning();
@@ -199,24 +205,6 @@ public class Connexion extends JPanel {
         userTextField.setText("");
         passwordField.setText("");
     }
-    // public void ResizeComponent(){
-    // int sizeWidth=(int)Math.round(currentFrameWidth*0.35);
-    // int sizeHeight=(int)Math.round(currentFrameWidth*0.055);
-    // for (int i = 1; i < panel.getComponentCount(); i++) {
-    // Component tmp = panel.getComponent(i);
-    // tmp.setFont(Abstract.changeSizeFontG(currentFrameWidth));
-    // tmp.setPreferredSize(new Dimension(sizeWidth, sizeHeight));
-    // }
-    // this.setPreferredSize(new Dimension(currentFrameWidth,currentFrameHeight));
-    // if(panel.getBorder()!=null) {
-    // panel.setBorder(new TitledBorder(
-    // new EtchedBorder(EtchedBorder.RAISED, Color.black, Color.white), "Connexion",
-    // TitledBorder.LEADING, TitledBorder.TOP,
-    // Abstract.changeSizeTitleFont(currentFrameWidth), Abstract.titleColor));
-    // }
-    //
-    // repaint();
-    // }
 
     public void resetAllComponentFont() {
         panel.setBorder(new TitledBorder(
