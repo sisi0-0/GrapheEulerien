@@ -14,7 +14,6 @@ public class Court {
 
     private int[][] graphWeight;
     private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
-    private int sommets[];
     private boolean[] visited;//
     private int start, end;
     Database database;
@@ -230,7 +229,7 @@ public class Court {
     public LinkedList<Integer> dijkstra() {
         LinkedList<Integer> path = new LinkedList<>();
         dist = new int[graphe.getNbSommets()];
-        sommets = new int[graphe.getNbSommets()];
+        int[] sommets = new int[graphe.getNbSommets()];
         Arrays.fill(sommets, -1);
         // boolean ajouter;
         visited = new boolean[graphe.getNbSommets()];
@@ -251,9 +250,9 @@ public class Court {
                 }
             }
         }
-        path.add(end);
+        path = getPath(sommets);
         for (int ele : path)
-            System.out.print(ele + " -mm> ");
+            System.out.print(ele + " -> ");
         return path;
     }
 
@@ -267,12 +266,12 @@ public class Court {
         return minVertex;
     }
 
-    private LinkedList<Integer> getPath() {
+    private LinkedList<Integer> getPath(int[] s) {
         LinkedList<Integer> path = new LinkedList<Integer>();
         int curr = end;
         while (curr != start) {
             path.addFirst(curr);
-            curr = sommets[curr];
+            curr = s[curr];
         }
         path.addFirst(start);
         return path;
