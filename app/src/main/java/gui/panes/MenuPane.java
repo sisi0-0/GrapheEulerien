@@ -40,7 +40,7 @@ public class MenuPane extends JPanel {
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Sound.btn();
-        view.goToGMode();
+        view.goToModeJeu();
       }
 
     });

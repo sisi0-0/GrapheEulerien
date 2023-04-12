@@ -603,7 +603,7 @@ public class Database {
             System.out.println("erreur de fonction getNbrGraph");
         }
 
-        return comt;
+        return comt - 1;
 
     }
 

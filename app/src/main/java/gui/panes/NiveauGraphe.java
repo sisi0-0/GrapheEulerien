@@ -75,7 +75,7 @@ public class NiveauGraphe extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize = new ResizeListener(this);
+        // resize = new ResizeListener(this);
 
         // addComponentListener(new ComponentAdapter(){
         // public void componentResized(ComponentEvent e){

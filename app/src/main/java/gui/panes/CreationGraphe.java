@@ -142,15 +142,15 @@ public class CreationGraphe extends JPanel {
         this.currentFrameWidth = Abstract.WIDTH;
         resize = new ResizeListener(this);
 
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-            }
-        });
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // }
+        // });
 
     }
 

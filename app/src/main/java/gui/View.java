@@ -111,7 +111,7 @@ public class View extends JFrame implements KeyListener {
 
   // -------------Fenetre pour choisir le Mode de Jeu ----
 
-  public void goToGMode() {
+  public void goToModeJeu() {
     remove(currentPane);
     currentPane = new ModeJeu(this);
     add(currentPane);

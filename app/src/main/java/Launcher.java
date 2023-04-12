@@ -1,4 +1,3 @@
-import javax.swing.JFrame;
 import gui.*;
 
 public class Launcher {
