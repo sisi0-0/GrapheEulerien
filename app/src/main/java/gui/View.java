@@ -31,38 +31,128 @@ public class View extends JFrame implements KeyListener {
     // currentPane = new NiveauGraphe(this, 5);
     // currentPane = new MenuPane(this, database); // si on veut directement passer
     // currentPane = new ModeEdit(this);
-    // a menu sans la base
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     add(currentPane);
-    // currentPane.setFocusable(true);
-    // currentPane.requestFocusInWindow();
 
     // setLayout(new BorderLayout());
     // add(currentPane,BorderLayout.CENTER);
-    // pack();
 
   }
 
-  public void retourArriere() {
+  // -------------Fenetre de connexion--------------------
 
+  public void goToConnection() {
+
+    remove(currentPane);
+    currentPane = new Connexion(this, database);
+    add(currentPane);
+    revalidate();
+    this.requestFocusInWindow();
   }
 
-  public void goToEditGraphe() {
+  // -------------Fenetre pour inscription du joueur--------------------
+
+  public void goToInscription() {
+    this.setFocusable(true);
+    remove(currentPane);
+    currentPane = new InscriptionPane(this, database);
+    add(currentPane);
+    revalidate();
+    this.requestFocusInWindow();
+  }
+
+  // -------------Fenetre pour Le Menu--------------------z
+  public void goToMenu() {
+    remove(currentPane);
+    currentPane = new MenuPane(this, database);
+    add(currentPane);
+    revalidate();
+  }
+
+  // -------------Fenetre Parametre --------------------
+  public void gotoParametrePane() {
+    this.setFocusable(true);
+    remove(currentPane);
+    currentPane = new ParametrePane(this, database);
+    add(currentPane);
+  }
+
+  // -------------Fenetre pour Voir les infrormations du joueur---
+
+  public void gotoInfoPane() {
+    this.setFocusable(true);
+    remove(currentPane);
+    currentPane = new InfoPane(this, database);
+    add(currentPane);
+  }
+
+  // -------------Fenetre pour choisir le Mode de Jeu ----
+
+  public void goToGMode() {
+    remove(currentPane);
+    currentPane = new ModeJeu(this);
+    add(currentPane);
+    revalidate();
+  }
+
+  // -------------Fenetre pour choisir le Niveau de difficulté----
+
+  public void goToNiveau(int modeDeJeu) {
+    remove(currentPane);
+    currentPane = new Niveau(this, modeDeJeu);
+    add(currentPane);
+    revalidate();
+  }
+
+  // -------------Fenetre pour le choix du graphes -------------------
+
+  public void goToNiveauGraphe(int modeDeJeu, char niveau) {
+    remove(currentPane);
+    currentPane = new NiveauGraphe(this, modeDeJeu, niveau);
+    add(currentPane);
+    revalidate();
+  }
+
+  // -------------Fenetre pour Le Jeu classique --------------------
+
+  public void goToGame(int mode, int niveau, int nGraphe) {
+    remove(currentPane);
+    currentPane = new JeuPane(this, 4, false, database, mode, niveau, nGraphe);
+    add(currentPane);
+    revalidate();
+  }
+
+  // -------------Fenetre pour le Jeu chemin plus court- -------------------
+  // c'est la meme que goToGame mais avec un mode == 2
+
+  // public void gotoTrouveChemin(int niveau, int nGraphe) {
+  // remove(currentPane);
+  // currentPane = new JeuPane(this, 5, false, database, 2, niveau, nGraphe);
+  // add(currentPane);
+  // revalidate();
+  // }
+
+  // -------------Fenetre pour le Jeu hamiltonien --------------------
+
+  public void goToHamilton() {
     Sound.warning();
     JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
         JOptionPane.ERROR_MESSAGE);
   }
 
-  public void goToCreationGraphe(boolean oriente) {
+  // -------------Fenetre pour les Graphes --------------------
+  public void goToModeEdit() {
     remove(currentPane);
-    currentPane = new CreationGraphe(this, oriente);
+    currentPane = new ModeEdit(this);
     add(currentPane);
     revalidate();
   }
 
-  public void goToModeEdit() {
+  // -------------Fenetre Pour la creation d'un graphe -------------------
+
+  public void goToCreationGraphe(boolean oriente) {
     remove(currentPane);
-    currentPane = new ModeEdit(this);
+    currentPane = new CreationGraphe(this, oriente);
     add(currentPane);
     revalidate();
   }
@@ -74,91 +164,12 @@ public class View extends JFrame implements KeyListener {
     revalidate();
   }
 
-  public void goToMenu() {
+  // -------------Fenetre pour Editer les graphes --------------------
 
-    remove(currentPane);
-    currentPane = new MenuPane(this, database);
-    add(currentPane);
-    revalidate();
-    // currentPane.getComponent(0).setFocusable(false);
-    // currentPane.setFocusable(false);
-  }
-
-  public void goToConnection() {
-
-    remove(currentPane);
-    currentPane = new Connexion(this, database);
-    add(currentPane);
-    revalidate();
-    this.requestFocusInWindow();
-  }
-
-  public void goToInscription() {
-    this.setFocusable(true);
-    remove(currentPane);
-    currentPane = new InscriptionPane(this, database);
-    add(currentPane);
-    revalidate();
-    this.requestFocusInWindow();
-  }
-
-  public void gotoParametrePane() {
-    this.setFocusable(true);
-    remove(currentPane);
-    currentPane = new ParametrePane(this, database);
-    add(currentPane);
-    revalidate();
-    this.requestFocusInWindow();
-  }
-
-  public void gotoInfoPane() {
-    this.setFocusable(true);
-    remove(currentPane);
-    currentPane = new InfoPane(this, database);
-    add(currentPane);
-    revalidate();
-    this.requestFocusInWindow();
-  }
-
-  public void goToNiveau() {
-    remove(currentPane);
-    currentPane = new Niveau(this);
-    add(currentPane);
-    revalidate();
-  }
-
-  public void goToNiveauGraphe(int niveau) {
-    remove(currentPane);
-    currentPane = new NiveauGraphe(this, niveau);
-    add(currentPane);
-    revalidate();
-  }
-
-  public void goToGame() {
-    remove(currentPane);
-    currentPane = new JeuPane(this, 1, 4, false, database, 1, 2);
-    add(currentPane);
-    revalidate();
-  }
-
-  public void gotoTrouveChemin() {
-    remove(currentPane);
-    currentPane = new JeuPane(this, 1, 5, false, database, 2, 2);
-    add(currentPane);
-    revalidate();
-  }
-
-  public void goToHamilton() {
+  public void goToEditGraphe() {
     Sound.warning();
     JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
         JOptionPane.ERROR_MESSAGE);
-  }
-
-  public void goToGMode() {
-    remove(currentPane);
-    currentPane = new ModeJeu(this);
-    add(currentPane);
-    revalidate();
   }
 
   @Override

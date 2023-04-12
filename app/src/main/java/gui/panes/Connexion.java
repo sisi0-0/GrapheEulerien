@@ -41,31 +41,6 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
-        // this.entrer = new Enter();
-        // this.panel.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
-        // this.panel.getActionMap().put("enterAction", entrer);
-
-        // this.panel.setFocusable(true);
-        // this.panel.requestFocusInWindow();
-        // this.panel.addKeyListener(new KeyListener() {
-        //
-        // public void keyPressed(KeyEvent e) {
-        // System.out.println("lolod");
-        // if (e.getKeyCode() == KeyEvent.VK_ENTER) {
-        // System.out.println(e.getKeyText(KeyEvent.VK_ENTER));
-        // login();
-        // }
-        //
-        // }
-        //
-        // public void keyReleased(KeyEvent e) {
-        // }
-        //
-        // @Override
-        // public void keyTyped(KeyEvent e) {
-        // }
-        // });
-
         passwordField.setEchoChar('*');
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
@@ -241,15 +216,5 @@ public class Connexion extends JPanel {
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
 
     }
-
-    // private class Enter extends AbstractAction {
-    //
-    // @Override
-    // public void actionPerformed(ActionEvent e) {
-    // System.out.println("yolo");
-    // login();
-    // }
-    //
-    // }
 
 }

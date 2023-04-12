@@ -14,8 +14,9 @@ public class NiveauGraphe extends JPanel {
     private JButton retourner;
     private JPanel boutons;
     private JLabel ligne = Abstract.getDecoDragon();
-    private int nbgraphe;
+    private int modeDeJeu, nbgraphe;
     private View view;
+    private char niveau;
 
     // attribut for the resizing java components
     private ResizeListener resize;
@@ -23,12 +24,15 @@ public class NiveauGraphe extends JPanel {
 
     Action echape;
 
-    public NiveauGraphe(View view, int niveau) {
+    public NiveauGraphe(View view, int modeDeJeu, char niveau) {
+
+        this.modeDeJeu = modeDeJeu;
+        this.niveau = niveau;
 
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-        this.nbgraphe = 5;
+        this.nbgraphe = 5; // le nombre de graphe == le nombre de ligne dans le fichier niveau
         this.view = view;
 
         title = new JLabel("Niveau");
@@ -54,7 +58,7 @@ public class NiveauGraphe extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize=new ResizeListener(this);
+        resize = new ResizeListener(this);
 
         // addComponentListener(new ComponentAdapter(){
         // public void componentResized(ComponentEvent e){
@@ -84,7 +88,7 @@ public class NiveauGraphe extends JPanel {
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);
-        boutons.setBounds((Abstract.WIDTH / 2) - 300, ligne.getY() + ligne.getHeight() + 80, 600,
+        boutons.setBounds((Abstract.WIDTH / 2) - 400, ligne.getY() + ligne.getHeight() + 80, 800,
                 (nbgraphe / 2 + 1) * 90);
 
     }
@@ -92,14 +96,11 @@ public class NiveauGraphe extends JPanel {
     private void addButtons() {
         boutons.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(10, 10, 5, 10);
+        c.insets = new Insets(10, 15, 5, 15);
         c.fill = GridBagConstraints.BOTH;
-        int n = nbgraphe;
-        // if (nbgraphe % 2 == 1)
-        // n--;
         c.gridx = 0;
         c.gridy = 0;
-        for (int i = 0; i < n - 1; i++) {
+        for (int i = 0; i < nbgraphe - 1; i++) {
             JButton b = Abstract.createbutton("Graphe " + (i + 1));
             b.getText();
             boutons.add(b, c);
@@ -116,6 +117,7 @@ public class NiveauGraphe extends JPanel {
         }
         JButton b = Abstract.createbutton("Graphe " + nbgraphe);
         boutons.add(b, c);
+        addListBtn();
     }
 
     private void addElements() {
@@ -136,9 +138,7 @@ public class NiveauGraphe extends JPanel {
     }
 
     private void addListBtn() {
-        int j;
         for (int i = 0; i < nbgraphe; i++) {
-            j = i;
             // boutons.getComponent(i).addMouseListener(new MouseAdapter() {
             // public void mouseEntered(MouseEvent evt) {
             // Sound.btn();
@@ -149,15 +149,22 @@ public class NiveauGraphe extends JPanel {
             // }
             // });
             JButton s = (JButton) boutons.getComponent(i);
-            boutons.getComponent(i).addMouseListener((MouseListener) new ActionListener() {
-                public void actionPerformed(ActionEvent e) {
-                    Sound.btn();
-                    // view.goToNiveauGraphe(Integer.parseInt(s.getText().charAt(s.getText().length()
-                    // - 1) + ""));
-                    System.out.println(Integer.parseInt(s.getText().charAt(s.getText().length() - 1) + ""));
-                }
+            // boutons.getComponent(i).addMouseListener(new MouseAdapter() {
+            // public void mouseEntered(MouseEvent evt) {
+            // //
+            // view.goToNiveauGraphe(Integer.parseInt(s.getText().charAt(s.getText().length()
+            // // - 1) + ""));
+            // System.out.println(Integer.parseInt(s.getText().charAt(s.getText().length() -
+            // 1) + ""));
+            // }
+            //
+            // });
+            s.addActionListener(e -> {
+                Sound.btn();
+                view.goToGame(modeDeJeu, niveau, Integer.parseInt(s.getText().charAt(s.getText().length() - 1) + ""));
             });
         }
+
     }
 
 }

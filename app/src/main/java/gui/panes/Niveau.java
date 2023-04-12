@@ -19,7 +19,7 @@ public class Niveau extends JPanel {
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
-    public Niveau(View view) {
+    public Niveau(View view, int modeDeJeu) {
 
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
@@ -46,7 +46,7 @@ public class Niveau extends JPanel {
         facile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
-                view.goToNiveauGraphe(0);
+                view.goToNiveauGraphe(modeDeJeu, 'f');
             }
 
         });
@@ -55,7 +55,7 @@ public class Niveau extends JPanel {
         moyen.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
-                view.goToNiveauGraphe(1);
+                view.goToNiveauGraphe(modeDeJeu, 'm');
             }
 
         });
@@ -64,7 +64,7 @@ public class Niveau extends JPanel {
         difficile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
-                view.goToNiveauGraphe(2);
+                view.goToNiveauGraphe(modeDeJeu, 'd');
             }
 
         });

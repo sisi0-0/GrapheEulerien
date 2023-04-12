@@ -17,34 +17,77 @@ public class Court {
     private boolean[] visited;//
     private int start, end;
     Database database;
+    String difficulte;
+    String position;
 
-    public Court(int nbSommet, boolean bidirection, Database data, int mode, int gra) {
+    public Court(int nbSommet, boolean bidirection, Database data, int mode, char niveau, int gra) {
         // this.players = new LinkedList<>();
+        setDifficultePosi(niveau);
         database = data;
         String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
-        String gData = data.getGraphByGraphID(gra);
+        String gData;// = data.getGraphByGraphID(difficulte, gra)
         p = new Player(Integer.parseInt(id), pseudo);
         p.setScore(Integer.parseInt(scr));
         // this.players.add(new Player());
         // this.players.get(0).setScore(100);
-        ArrayList<String> position = Database.readFile("grapheF.txt");
-        gData = position.get(gra);
+
+        // -------Recupe les matrices et les positions des bons fichiers -------
+        ArrayList<String> gMatrice = Database.readFile(difficulte);
+        ArrayList<String> gPositions = Database.readFile(difficulte);
+
+        // il faut une condition si gra > nbde graphe dans le fichier ...
+        gData = gMatrice.get(gra);
 
         if (gData == null)
             this.graphe = new Graphe(nbSommet, bidirection);
         else
             this.graphe = new Graphe(nbSommet, bidirection, gData);
         this.mode = mode;
-        // this.grapheG = new GrapheG(nbPlayers, nbSommet, null);
-        // this.graphe = new Graphe(nbSommet, bidirection, "011/101/110");
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
         this.sauv = new LinkedList<>();
 
         start = 0;
         graphWeight = graphe.getMatrice();
+    }
+
+    private void setDifficultePosi(char niv) {
+        if (niv == 'd') {
+            difficulte = "grapheD.txt";
+            position = "PositionsD.txt";
+        }
+
+        else {
+            if (niv == 'm') {
+                difficulte = "grapheM.txt";
+                position = "PositionsM.txt";
+            } else {
+                difficulte = "grapheF.txt";
+                position = "PositionsF.txt";
+            }
+        }
+
+    }
+
+    private int[][] stringToMatrice(String matriceS) {
+        int[][] matrice;
+        int ligne = 0, colonne = 0;
+        int i = 0;
+        while (i < matriceS.length() - 1) {
+            if (matriceS.charAt(i) == ';') {
+                i++;
+                colonne = 0;
+                ligne++;
+            } else {
+                if (matriceS.charAt(i) != ',') {
+                    this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
+                    colonne++;
+                }
+                i++;
+            }
+        }
     }
 
     public Player getPlayerI(int id) { // recherche d'un joueur d'apres son id et de le renvoyer
@@ -72,10 +115,6 @@ public class Court {
 
         }
         return true;
-    }
-
-    public int calculateScore() {
-        return 0;
     }
 
     public int getPlayerScore() {

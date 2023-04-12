@@ -23,8 +23,6 @@ public class ModeJeu extends JPanel {
 
     public ModeJeu(View view) {
 
-        this.setLayout(null);
-        this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         // this.echape = new Echape(view);
@@ -32,9 +30,6 @@ public class ModeJeu extends JPanel {
         // this.getActionMap().put("echapeAction", echape);
 
         title = new JLabel("Mode");
-        title.setHorizontalAlignment(JLabel.CENTER);
-        title.setFont(Abstract.titleFont1);
-        title.setForeground(Abstract.titleColor);
 
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
@@ -48,11 +43,11 @@ public class ModeJeu extends JPanel {
         boutons.setBackground(Abstract.appColor);
         boutons.setLayout(new GridBagLayout());
 
-        normal = Abstract.createbutton("Normal");
+        normal = Abstract.createbutton("Classique");
         normal.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
-                view.goToNiveau();
+                view.goToNiveau(1);
             }
 
         });
@@ -60,8 +55,9 @@ public class ModeJeu extends JPanel {
         trouveChemin = Abstract.createbutton("trouve chemin");
         trouveChemin.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                // Sound.btn();
-                view.gotoTrouveChemin();
+                Sound.btn();
+                view.goToNiveau(2);
+                // view.gotoTrouveChemin(1, 1); // niveau 1 Graphe 1 pour le moment
             }
 
         });
@@ -100,6 +96,13 @@ public class ModeJeu extends JPanel {
     }
 
     private void setStyle() {
+        this.setLayout(null);
+        this.setBackground(Abstract.appColor);
+
+        title.setHorizontalAlignment(JLabel.CENTER);
+        title.setFont(Abstract.titleFont1);
+        title.setForeground(Abstract.titleColor);
+
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
         retourner.setBorderPainted(false);

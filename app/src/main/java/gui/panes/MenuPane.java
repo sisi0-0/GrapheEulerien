@@ -31,18 +31,10 @@ public class MenuPane extends JPanel {
   public MenuPane(View view, Database data) {
 
     this.database = data;
-    this.setLayout(null);
-    this.setBackground(Abstract.appColor);
-    this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
     title = new JLabel("MENU ");
-    title.setHorizontalAlignment(JLabel.CENTER);
-    title.setFont(Abstract.titleFont1);
-    title.setForeground(Abstract.titleColor);
 
     buttons = new JPanel();
-    buttons.setBackground(Abstract.appColor);
-    buttons.setLayout(new GridBagLayout());
 
     play = Abstract.createbutton("JOUER");
     play.addActionListener(new ActionListener() {
@@ -80,6 +72,8 @@ public class MenuPane extends JPanel {
 
     });
     this.sonBtn = new JButton();
+
+    setStyle();
     addButtons();
     addElements();
     currentFrameHeight = 800;
@@ -106,16 +100,17 @@ public class MenuPane extends JPanel {
     });
   }
 
-  private void addElements() {
-    this.panel.setBounds(0, 0, Abstract.WIDTH, Abstract.HEIGHT);
+  private void setStyle() {
+    this.setLayout(null);
+    this.setBackground(Abstract.appColor);
+    this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
     this.panel.setLayout(null);
     this.panel.setBackground(Abstract.appColor);
+
     this.sonBtn.setBackground(Abstract.appColor);
     this.sonBtn.setIcon(Abstract.iconSoundOff);
-
-    this.sonBtn.setBounds(Abstract.WIDTH - 60, 10, Abstract.iconSoundOn.getIconWidth() + 10,
-        Abstract.iconSoundOn.getIconHeight() + 10);
-    this.sonBtn.setFocusable(false);
+    this.sonBtn.setBorderPainted(false);
     sonBtn.addMouseListener(new MouseAdapter() {
       public void mouseClicked(MouseEvent evt) {
         View.soundBool = !View.soundBool;
@@ -128,7 +123,22 @@ public class MenuPane extends JPanel {
         resize.ResizeComponent(sonBtn, true);
       }
     });
-    this.sonBtn.setBorderPainted(false);
+
+    title.setHorizontalAlignment(JLabel.CENTER);
+    title.setFont(Abstract.titleFont1);
+    title.setForeground(Abstract.titleColor);
+
+    buttons.setBackground(Abstract.appColor);
+    buttons.setLayout(new GridBagLayout());
+  }
+
+  private void addElements() {
+    this.panel.setBounds(0, 0, Abstract.WIDTH, Abstract.HEIGHT);
+
+    this.sonBtn.setBounds(Abstract.WIDTH - 60, 10, Abstract.iconSoundOn.getIconWidth() + 10,
+        Abstract.iconSoundOn.getIconHeight() + 10);
+    this.sonBtn.setFocusable(false);
+
     this.panel.add(sonBtn);
 
     title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
