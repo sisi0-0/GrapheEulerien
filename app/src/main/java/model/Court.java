@@ -247,10 +247,6 @@ public class Court {
                     if (newDist < dist[j]) {
                         dist[j] = newDist;
                         sommets[j] = curr;
-                        // if (!ajouter) {
-                        // path.add(curr);
-                        // ajouter = true;
-                        // }
                     }
                 }
             }
