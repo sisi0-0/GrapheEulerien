@@ -28,11 +28,22 @@ public class NiveauGraphe extends JPanel {
 
         this.modeDeJeu = modeDeJeu;
         this.niveau = niveau;
+        switch (niveau) {
+            case 'f':
+                this.nbgraphe = 4; // le nombre de graphe == le nombre de ligne dans le fichier niveau
+                break;
+            case 'm':
+                this.nbgraphe = 2;
+                break;
+            case 'd':
+                this.nbgraphe = 2;
+                break;
+        }
 
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-        this.nbgraphe = 5; // le nombre de graphe == le nombre de ligne dans le fichier niveau
+
         this.view = view;
 
         title = new JLabel("Niveau");

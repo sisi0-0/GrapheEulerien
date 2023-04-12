@@ -218,28 +218,26 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
     }
 
     private boolean drawSommet() {
-        ArrayList<String> position = Database.readFile("PositionsF.txt");
-        for (String i : position)
-            System.out.println(i);
+        String position = court.getPositionString();
         if (position == null)
             return false;
         int i = 0;
-        while (i < position.get(2).length()) {
+        while (i < position.length()) {
             String id = "", x = "", y = "";
-            if (position.get(2).charAt(i) == '(') {
+            if (position.charAt(i) == '(') {
                 i++;
-                while (position.get(2).charAt(i) != ';') {
-                    id += position.get(2).charAt(i);
+                while (position.charAt(i) != ';') {
+                    id += position.charAt(i);
                     i++;
                 }
                 i++;
-                while (position.get(2).charAt(i) != ';') {
-                    x += position.get(2).charAt(i);
+                while (position.charAt(i) != ';') {
+                    x += position.charAt(i);
                     i++;
                 }
                 i++;
-                while (position.get(2).charAt(i) != ')') {
-                    y += position.get(2).charAt(i);
+                while (position.charAt(i) != ')') {
+                    y += position.charAt(i);
                     i++;
                 }
 

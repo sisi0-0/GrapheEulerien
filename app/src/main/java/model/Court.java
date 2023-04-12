@@ -10,40 +10,37 @@ public class Court {
     private int depart;
     private boolean[][] matriceAretes;
     private LinkedList<Integer> sauv; // pour sauvegarder chaque mouvement du joueur
-    private int mode;
+    private int mode, nbSommet, gra;
 
     private int[][] graphWeight;
     private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
     private boolean[] visited;//
     private int start, end;
     Database database;
-    String difficulte;
-    String position;
+    String difficulteFile;
+    String positionFile;
 
-    public Court(int nbSommet, boolean bidirection, Database data, int mode, char niveau, int gra) {
+    public Court(boolean bidirection, Database data, int mode, char niveau, int gra) {
         // this.players = new LinkedList<>();
         setDifficultePosi(niveau);
+        this.gra = gra;
         database = data;
         String pseudo = data.getUserInfo().get("pseudo") != null ? data.getUserInfo().get("pseudo") : "Player";
         String id = data.getUserInfo().get("id") != null ? data.getUserInfo().get("id") : "0";
         String scr = data.getUserInfo().get("nbr_indice") != null ? data.getUserInfo().get("nbr_indice") : "100";
-        String gData;// = data.getGraphByGraphID(difficulte, gra)
+        // String gData; = data.getGraphByGraphID(difficulte, gra)
         p = new Player(Integer.parseInt(id), pseudo);
         p.setScore(Integer.parseInt(scr));
-        // this.players.add(new Player());
-        // this.players.get(0).setScore(100);
 
         // -------Recupe les matrices et les positions des bons fichiers -------
-        ArrayList<String> gMatrice = Database.readFile(difficulte);
-        ArrayList<String> gPositions = Database.readFile(position);
+        ArrayList<String> gMatrices = Database.readFile(difficulteFile);
 
         // il faut une condition si gra > nbde graphe dans le fichier ...
-        gData = gMatrice.get(gra);
 
-        if (gData == null)
-            this.graphe = new Graphe(nbSommet, bidirection);
-        else
-            this.graphe = new Graphe(nbSommet, bidirection, gData);
+        // -------- avec stringToMatrice on a la matrice et nbSommet------
+
+        this.graphe = new Graphe(bidirection, stringToMatrice(gMatrices.get(gra)));
+
         this.mode = mode;
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
@@ -55,39 +52,52 @@ public class Court {
 
     private void setDifficultePosi(char niv) {
         if (niv == 'd') {
-            difficulte = "grapheD.txt";
-            position = "PositionsD.txt";
-        }
-
-        else {
+            difficulteFile = "grapheD.txt";
+            positionFile = "PositionsD.txt";
+        } else {
             if (niv == 'm') {
-                difficulte = "grapheM.txt";
-                position = "PositionsM.txt";
+                difficulteFile = "grapheM.txt";
+                positionFile = "PositionsM.txt";
             } else {
-                difficulte = "grapheF.txt";
-                position = "PositionsF.txt";
+                difficulteFile = "grapheF.txt";
+                positionFile = "PositionsF.txt";
             }
         }
-
     }
 
     private int[][] stringToMatrice(String matriceS) {
-        int[][] matrice;
-        int ligne = 0, colonne = 0;
-        int i = 0;
-        while (i < matriceS.length() - 1) {
-            if (matriceS.charAt(i) == ';') {
-                i++;
-                colonne = 0;
-                ligne++;
-            } else {
-                if (matriceS.charAt(i) != ',') {
-                    this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
-                    colonne++;
-                }
-                i++;
+        if (matriceS != "") {
+            String nbSommeS = "";
+            int k = matriceS.length() - 1;
+            while (matriceS.charAt(k) != ';') {
+                nbSommeS = matriceS.charAt(k) + nbSommeS;
+                k--;
             }
+
+            // --------le k maintenant est a la position du dernier ";"
+            this.nbSommet = Integer.parseInt(nbSommeS);
+            System.out.println("on a recupe " + nbSommeS);
+
+            int[][] matrice = new int[nbSommet][nbSommet];
+            int ligne = 0, colonne = 0;
+            int i = 0;
+            while (i < k) {
+                if (matriceS.charAt(i) == ';') {
+                    i++;
+                    colonne = 0;
+                    ligne++;
+                } else {
+                    if (matriceS.charAt(i) != ',') {
+                        matrice[ligne][colonne] = Integer.parseInt(String.valueOf(matriceS.charAt(i)));
+                        colonne++;
+                    }
+                    i++;
+                }
+            }
+            return matrice;
         }
+        return null;
+
     }
 
     public Player getPlayerI(int id) { // recherche d'un joueur d'apres son id et de le renvoyer
@@ -123,6 +133,11 @@ public class Court {
 
     public Graphe getGraphe() {
         return this.graphe;
+    }
+
+    public String getPositionString() {
+        ArrayList<String> gPositions = Database.readFile(positionFile);
+        return gPositions.get(gra);
     }
 
     public boolean updateSommet(int sId) {

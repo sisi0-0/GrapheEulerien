@@ -115,7 +115,9 @@ public class View extends JFrame implements KeyListener {
 
   // -------------Fenetre pour Le Jeu classique --------------------
 
-  public void goToGame(int mode, int niveau, int nGraphe) {
+  public void goToGame(int mode, char niveau, int nGraphe) {
+
+    // tomporairement pour les graphe vu qu'on a pas 5 et j'ai mis nbgraphe 5
     remove(currentPane);
     currentPane = new JeuPane(this, 4, false, database, mode, niveau, nGraphe);
     add(currentPane);

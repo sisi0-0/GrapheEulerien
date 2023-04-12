@@ -218,6 +218,7 @@ public class CreationGraphe extends JPanel {
             else
                 builder.append(0 + ";");
         }
+        builder.append(matrice.size()); // enregister le nombre de sommets a la fin
         return (builder.toString());
     }
 

@@ -28,7 +28,7 @@ public class JeuPane extends JPanel {
 
     public JeuPane(View view, int nbSommets, boolean oriente, Database data, int mode, char niveau, int gra) {
 
-        this.court = new Court(nbSommets, oriente, data, mode, niveau, gra); // init court
+        this.court = new Court(oriente, data, mode, niveau, gra); // init court
         this.mode = mode;
         // ----------------------Container pane------------------
         this.setLayout(null);

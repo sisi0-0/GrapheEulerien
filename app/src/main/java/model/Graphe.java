@@ -28,8 +28,9 @@ public class Graphe {
         }
     }
 
-    public Graphe(int[][] matrice) {
+    public Graphe(boolean oriente, int[][] matrice) {
         this.nbSommets = matrice.length;
+        this.oriente = oriente;
         iden++;
         this.matrice = matrice;
         in = new int[nbSommets];
