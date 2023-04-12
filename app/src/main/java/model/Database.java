@@ -586,7 +586,7 @@ public class Database {
         return true;
     }
 
-    public int getNbrGraph(String filename) {
+    public static int getNbrGraph(String filename) {
         int comt = 0;
 
         try {

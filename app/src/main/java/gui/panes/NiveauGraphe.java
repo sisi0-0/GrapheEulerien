@@ -3,6 +3,7 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
+import model.Database;
 import model.Sound;
 
 import java.awt.*;
@@ -17,6 +18,7 @@ public class NiveauGraphe extends JPanel {
     private int modeDeJeu, nbgraphe;
     private View view;
     private char niveau;
+    private String file;
 
     // attribut for the resizing java components
     private ResizeListener resize;
@@ -27,18 +29,22 @@ public class NiveauGraphe extends JPanel {
     public NiveauGraphe(View view, int modeDeJeu, char niveau) {
 
         this.modeDeJeu = modeDeJeu;
+        setFile(niveau);
+        Database.getNbrGraph(TOOL_TIP_TEXT_KEY);
         this.niveau = niveau;
-        switch (niveau) {
-            case 'f':
-                this.nbgraphe = 4; // le nombre de graphe == le nombre de ligne dans le fichier niveau
-                break;
-            case 'm':
-                this.nbgraphe = 2;
-                break;
-            case 'd':
-                this.nbgraphe = 2;
-                break;
-        }
+        this.nbgraphe = Database.getNbrGraph(file);
+        // switch (niveau) {
+        // case 'f':
+        // this.nbgraphe = 4; // le nombre de graphe == le nombre de ligne dans le
+        // fichier niveau
+        // break;
+        // case 'm':
+        // this.nbgraphe = 2;
+        // break;
+        // case 'd':
+        // this.nbgraphe = 2;
+        // break;
+        // }
 
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
@@ -85,6 +91,17 @@ public class NiveauGraphe extends JPanel {
         // }
         // });
 
+    }
+
+    private void setFile(char niv) {
+        if (niv == 'd')
+            file = "grapheD.txt";
+        else {
+            if (niv == 'm')
+                file = "grapheM.txt";
+            else
+                file = "grapheF.txt";
+        }
     }
 
     private void setStyle() {

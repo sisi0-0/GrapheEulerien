@@ -72,8 +72,8 @@ public class Connexion extends JPanel {
 
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                login();
                 Sound.btn();
+                login();
             }
         });
 
