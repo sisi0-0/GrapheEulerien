@@ -255,7 +255,7 @@ public class Court {
         //     System.out.print(ele + " -mm> ");
         // return path;
 
-        return this.getPath();
+        return this.getPath(sommets);
     }
 
     private int getMinVertex() {
