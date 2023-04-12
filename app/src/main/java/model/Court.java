@@ -35,7 +35,7 @@ public class Court {
 
         // -------Recupe les matrices et les positions des bons fichiers -------
         ArrayList<String> gMatrice = Database.readFile(difficulte);
-        ArrayList<String> gPositions = Database.readFile(difficulte);
+        ArrayList<String> gPositions = Database.readFile(position);
 
         // il faut une condition si gra > nbde graphe dans le fichier ...
         gData = gMatrice.get(gra);
