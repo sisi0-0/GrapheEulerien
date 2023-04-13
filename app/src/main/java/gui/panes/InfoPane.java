@@ -1,6 +1,8 @@
 package gui.panes;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.*;
 import javax.swing.*;
 

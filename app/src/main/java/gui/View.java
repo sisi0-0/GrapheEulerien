@@ -15,7 +15,7 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.BorderLayout;
 
-public class View extends JFrame implements KeyListener {
+public class View extends JFrame {
 
   private JPanel currentPane;
   private Database database;
@@ -29,18 +29,18 @@ public class View extends JFrame implements KeyListener {
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-    // addComponentListener(new ComponentAdapter() {
-    // public void componentResized(ComponentEvent e) {
-    // // if (e.getComponent().getHeight() < Abstract.HEIGHT ||
-    // // e.getComponent().getWidth() < Abstract.WIDTH + 100) {
-    // // e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
-    // // }
-    // if (e.getComponent().getHeight() < Abstract.HEIGHT ||
-    // e.getComponent().getWidth() < Abstract.WIDTH) {
-    // e.getComponent().setSize(Abstract.WIDTH, Abstract.HEIGHT);
-    // }
-    // }
-    // });
+    addComponentListener(new ComponentAdapter() {
+      public void componentResized(ComponentEvent e) {
+        // if (e.getComponent().getHeight() < Abstract.HEIGHT ||
+        // e.getComponent().getWidth() < Abstract.WIDTH + 100) {
+        // e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
+        // }
+        if (e.getComponent().getHeight() < Abstract.HEIGHT ||
+            e.getComponent().getWidth() < Abstract.WIDTH) {
+          e.getComponent().setSize(Abstract.WIDTH, Abstract.HEIGHT);
+        }
+      }
+    });
 
     database = new Database();
 
@@ -163,8 +163,6 @@ public class View extends JFrame implements KeyListener {
 
   public void goToGame(int mode, char niveau, int nGraphe) {
     currentPane.setFocusable(false);
-
-    // tomporairement pour les graphe vu qu'on a pas 5 et j'ai mis nbgraphe 5
     remove(currentPane);
     currentPane = new JeuPane(this, false, database, mode, niveau, nGraphe);
     add(currentPane);
@@ -242,26 +240,27 @@ public class View extends JFrame implements KeyListener {
     revalidate();
   }
 
-  @Override
-  public void keyTyped(KeyEvent e) {
-    System.out
-        .println(
-            e.getKeyCode() + "\n" + e.toString() + "\n" + e.getID() + "\n" + (e.getKeyCode() == KeyEvent.VK_0));
-    System.out.println("pppppp");
-    if (e.getKeyCode() == KeyEvent.VK_Q) {
-      System.out.println("esccaape");
-      goToConnection();
-    }
-
-  }
-
-  @Override
-  public void keyPressed(KeyEvent e) {
-  }
-
-  @Override
-  public void keyReleased(KeyEvent e) {
-  }
+  // @Override
+  // public void keyTyped(KeyEvent e) {
+  // System.out
+  // .println(
+  // e.getKeyCode() + "\n" + e.toString() + "\n" + e.getID() + "\n" +
+  // (e.getKeyCode() == KeyEvent.VK_0));
+  // System.out.println("pppppp");
+  // if (e.getKeyCode() == KeyEvent.VK_Q) {
+  // System.out.println("esccaape");
+  // goToConnection();
+  // }
+  //
+  // }
+  //
+  // @Override
+  // public void keyPressed(KeyEvent e) {
+  // }
+  //
+  // @Override
+  // public void keyReleased(KeyEvent e) {
+  // }
 
   // @Override
   // public boolean dispatchKeyEvent(KeyEvent e) {

@@ -6,6 +6,8 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.geom.AffineTransform;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 
 import java.util.LinkedList;
 import javax.swing.*;
@@ -13,7 +15,8 @@ import javax.swing.*;
 import gui.Abstract;
 import gui.SommetG;
 import gui.View;
-
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Database;
 
 public class CreationGraphe extends JPanel {
@@ -154,7 +157,7 @@ public class CreationGraphe extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
         // resize = new ResizeListener(this);
-
+        //
         // addComponentListener(new ComponentAdapter() {
         // public void componentResized(ComponentEvent e) {
         // currentFrameWidth = e.getComponent().getWidth();

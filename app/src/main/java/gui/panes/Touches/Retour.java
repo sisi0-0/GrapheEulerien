@@ -1,4 +1,4 @@
-package gui.panes;
+package gui.panes.Touches;
 
 import java.awt.event.ActionEvent;
 
@@ -6,6 +6,16 @@ import javax.swing.AbstractAction;
 import javax.swing.JPanel;
 
 import gui.View;
+import gui.panes.InfoPane;
+import gui.panes.InscriptionPane;
+import gui.panes.JeuPane;
+import gui.panes.MenuPane;
+import gui.panes.ModeEdit;
+import gui.panes.ModeJeu;
+import gui.panes.ModeOriente;
+import gui.panes.Niveau;
+import gui.panes.NiveauGraphe;
+import gui.panes.ParametrePane;
 
 public class Retour extends AbstractAction {
     View view;

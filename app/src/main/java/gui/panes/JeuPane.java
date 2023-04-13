@@ -4,6 +4,8 @@ import javax.swing.*;
 import gui.Abstract;
 import gui.GrapheG;
 import gui.View;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Court;
 import model.Database;
 

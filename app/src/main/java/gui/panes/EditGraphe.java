@@ -14,6 +14,8 @@ import gui.Abstract;
 import gui.Arrete;
 import gui.SommetG;
 import gui.View;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 
 import java.awt.event.*;
 

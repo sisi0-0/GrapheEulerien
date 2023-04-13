@@ -3,6 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Database;
 import model.Sound;
 
@@ -88,23 +90,23 @@ public class MenuPane extends JPanel {
     currentFrameHeight = 800;
     currentFrameWidth = 1000;
 
-    // resize = new ResizeListener(this);
+    resize = new ResizeListener(this);
     // this.updateScalesForAllComponent();
     // change the size of currentScreenSize Value to resize all java components
 
-    // addComponentListener(new ComponentAdapter() {
-    // public void componentResized(ComponentEvent e) {
-    // currentFrameWidth = e.getComponent().getWidth();
-    // currentFrameHeight = e.getComponent().getHeight();
-    // // System.out.println(e.getComponent());
-    // resize.setCurrentH(currentFrameHeight);
-    // resize.setCurrentW(currentFrameWidth);
-    // resize.ResizeAllComponent();
-    //
-    // resetAllComponentFont();
-    //
-    // }
-    // });
+    addComponentListener(new ComponentAdapter() {
+      public void componentResized(ComponentEvent e) {
+        currentFrameWidth = e.getComponent().getWidth();
+        currentFrameHeight = e.getComponent().getHeight();
+        // System.out.println(e.getComponent());
+        resize.setCurrentH(currentFrameHeight);
+        resize.setCurrentW(currentFrameWidth);
+        resize.ResizeAllComponent();
+
+        resetAllComponentFont();
+
+      }
+    });
   }
 
   private void setStyle() {

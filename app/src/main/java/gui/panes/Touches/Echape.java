@@ -1,4 +1,4 @@
-package gui.panes;
+package gui.panes.Touches;
 
 import java.awt.event.ActionEvent;
 
