@@ -29,17 +29,21 @@ public class CreationGraphe extends JPanel {
     LinkedList<LinkedList<Integer>> matrice;
     public static SommetG premier, second;
 
-    Action touche;
-
     public CreationGraphe(View view, boolean oriente) {
 
         this.setLayout(null);
         this.setBackground(Color.red);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-        this.touche = new Touche(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("1"), "toucheAction");
-        this.getActionMap().put("toucheAction", touche);
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
 
         sommets = new LinkedList<>();
         matrice = new LinkedList<>();

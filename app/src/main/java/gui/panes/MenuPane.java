@@ -34,6 +34,8 @@ public class MenuPane extends JPanel {
 
     title = new JLabel("MENU ");
 
+    // ---------------touches-----------------------
+
     this.echape = new Echape(view);
     this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
     this.getActionMap().put("echapeAction", echape);

@@ -25,6 +25,17 @@ public class Niveau extends JPanel {
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         title = new JLabel("Niveau");
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setFont(Abstract.titleFont1);

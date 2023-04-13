@@ -35,6 +35,17 @@ public class JeuPane extends JPanel {
         this.setBackground(Color.RED);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         // -----------------navbar ---------------------
 
         nomP = new JLabel(court.getPlayerI(0).getNom());// data.getUserInfo().get("pseudo")

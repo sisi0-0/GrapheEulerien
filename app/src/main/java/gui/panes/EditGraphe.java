@@ -47,6 +47,16 @@ public class EditGraphe extends JPanel {
     this.setBackground(Abstract.appColor);
     this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+    Action echape, retourArr;
+
+    echape = new Echape(view);
+    this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+    this.getActionMap().put("echapeAction", echape);
+
+    retourArr = new Retour(view, this);
+    this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+    this.getActionMap().put("retourArrAction", retourArr);
+
     sommets = new LinkedList<>();
     matrice = new LinkedList<>();
 

@@ -50,7 +50,7 @@ public class InscriptionPane extends JPanel {
     private View view;
     private Database database;
 
-    Action entrer, echape;
+    Action entrer, echape, retourArr;
 
     // attribut for the resizing java components
     private ResizeListener resize;
@@ -60,13 +60,19 @@ public class InscriptionPane extends JPanel {
         this.setLayout(null);
         // this.setLayout(new GridBagLayout());
 
+        // ---------------touches-----------------------
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         this.entrer = new Entrer();
         this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
         this.getActionMap().put("enterAction", entrer);
-
-        this.echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("q"), "echapeAction");
-        this.getActionMap().put("echapeAction", echape);
 
         this.database = data;
         this.view = view;

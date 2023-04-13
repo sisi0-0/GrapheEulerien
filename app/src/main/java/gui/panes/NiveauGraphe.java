@@ -28,6 +28,17 @@ public class NiveauGraphe extends JPanel {
 
     public NiveauGraphe(View view, int modeDeJeu, char niveau) {
 
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         this.modeDeJeu = modeDeJeu;
         setFile(niveau);
         Database.getNbrGraph(TOOL_TIP_TEXT_KEY);

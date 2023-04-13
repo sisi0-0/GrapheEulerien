@@ -36,6 +36,16 @@ public class InfoPane extends JPanel {
     private int currentFrameWidth, currentFrameHeight;
 
     public InfoPane(View view, Database data) {
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         HashMap<String, String> userinfo = data.getUserInfo();
         ID.setText(userinfo.get("id"));
         pseudo.setText(userinfo.get("pseudo"));

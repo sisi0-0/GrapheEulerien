@@ -25,9 +25,16 @@ public class ModeJeu extends JPanel {
 
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-        this.echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("ESCAPE"), "echapeAction");
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
 
         title = new JLabel("Mode");
 
