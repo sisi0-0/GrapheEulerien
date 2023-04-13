@@ -110,9 +110,12 @@ public class JeuPane extends JPanel {
         bottomBar = new JPanel();
         addElementsbottom();
 
-        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - navBar.getHeight() - bottomBar.getHeight(), court);
+        grapheTmp = new GrapheG(Abstract.WIDTH, bottomBar.getY() - navBar.getHeight(), court);
 
         addElements();
+        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
+        this.setLocation(dim.width / 2 - this.getSize().width / 2,
+                dim.height / 2 - this.getSize().height / 2 - 50);
 
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
@@ -180,7 +183,7 @@ public class JeuPane extends JPanel {
 
     private void addElementsbottom() {
         bottomBar.setBackground(Abstract.appColor);
-        this.bottomBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 115, Abstract.WIDTH, 80);
         this.bottomBar.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;

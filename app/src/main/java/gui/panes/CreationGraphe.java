@@ -31,14 +31,15 @@ public class CreationGraphe extends JPanel {
 
     public CreationGraphe(View view, boolean oriente) {
 
+        this.setLayout(null);
+        this.setBackground(Color.red);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
         sommets = new LinkedList<>();
         matrice = new LinkedList<>();
 
         // ------------add Sommet check box----------------------
         addSommet = new JCheckBox("Sommet");
-        addSommet.setFont(Abstract.textFont1);
-        addSommet.setBackground(Abstract.appColor);
-        addSommet.setForeground(Abstract.textColor);
         addSommet.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (addSommet.isSelected()) {
@@ -98,17 +99,16 @@ public class CreationGraphe extends JPanel {
                 }
             }
         };
-        this.grapheTmp.setLayout(null);
         // ----------------------Container pane------------------
 
         // ------------------------bottomPart -------------------------
-        bottomBar = new JPanel();
         navBar = new JPanel();
+        this.navBar.setBounds(0, 0, Abstract.WIDTH, 80);
 
         retour = Abstract.createbuttonJeu2("src/main/resources/exit.png");
         retour.addActionListener(e -> {
             System.out.println("abandon");
-            view.goToModeJeu();
+            view.goToMenu();
         });
 
         sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");
@@ -127,12 +127,11 @@ public class CreationGraphe extends JPanel {
             System.out.println("recommencer");
         });
 
+        bottomBar = new JPanel();
+
         // ------------ un panel ------------
-
-        grapheTmp.setBounds(0, 0, Abstract.WIDTH, Abstract.HEIGHT - 120);
-        grapheTmp.setBackground(Color.white);
-
         addElements();
+        setstyle();
 
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
@@ -240,22 +239,35 @@ public class CreationGraphe extends JPanel {
     }
 
     private void setstyle() {
-        this.setBackground(Abstract.appColor);
-        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         navBar.setBackground(Abstract.appColor);
-        this.navBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
         this.navBar.setLayout(new GridBagLayout());
-        GridBagConstraints c = new GridBagConstraints();
-        c.fill = GridBagConstraints.BOTH;
         JLabel titre = new JLabel("Creation");
-        titre.setFont(Abstract.titleFont1);
+        titre.setFont(Abstract.textFont1);
         titre.setForeground(Abstract.titleColor);
+        GridBagConstraints c = new GridBagConstraints();
+        // c.fill = GridBagConstraints.BOTH;
         this.navBar.add(titre, c);
 
         bottomBar.setBackground(Abstract.appColor);
-        this.bottomBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 115, Abstract.WIDTH, 80);
         this.bottomBar.setLayout(new GridBagLayout());
+        addElementsbottom();
+
+        grapheTmp.setBounds(0, navBar.getHeight() + navBar.getY(), Abstract.WIDTH,
+                bottomBar.getY() - navBar.getHeight());
+
+        System.out.println(Abstract.HEIGHT - navBar.getHeight() - bottomBar.getHeight());
+        System.out.println(
+                this.getHeight() + " " + this.getPreferredSize().getHeight() + " " + bottomBar.getHeight() + " "
+                        + bottomBar.getY());
+
+        grapheTmp.setBackground(Color.ORANGE);
+        this.grapheTmp.setLayout(null);
+
+        addSommet.setFont(Abstract.textFont1);
+        addSommet.setBackground(Abstract.appColor);
+        addSommet.setForeground(Abstract.textColor);
     }
 
     private void addElementsbottom() {
@@ -276,8 +288,8 @@ public class CreationGraphe extends JPanel {
     }
 
     private void addElements() {
-        this.setLayout(null);
-        addElementsbottom();
+        // this.setLayout(null);
+        this.add(navBar);
         this.add(grapheTmp);
         this.add(bottomBar);
     }

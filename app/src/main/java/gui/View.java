@@ -48,6 +48,7 @@ public class View extends JFrame implements KeyListener {
     // setLayout(new BorderLayout());
 
     // currentPane = new MenuPane(this, database);
+    // currentPane = new CreationGraphe(this, false);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     //
     // add(currentPane, BorderLayout.CENTER);
