@@ -71,8 +71,8 @@ public class Retour extends AbstractAction {
             view.goToModeEdit();
             return;
         }
-        if (currentPane.getClass() == ModeOriente.class) {
-            view.goToModeEdit();
+        if (currentPane.getClass() == InfoPane.class) {
+            view.gotoParametrePane();
             return;
         }
     }

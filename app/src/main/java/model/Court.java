@@ -180,7 +180,7 @@ public class Court {
         return false;
     }
 
-    public boolean annuler() {
+    public boolean prec() {
         if (!fini()) {
             if (sauv.size() > 1) {
                 System.out.println(sauv.size());
@@ -201,7 +201,7 @@ public class Court {
         return false;
     }
 
-    public void recommencer() {
+    public void annuler() {
         depart = -1;
         this.matriceAretes = new boolean[graphe.getNbSommets()][graphe.getNbSommets()];
         this.sauv.removeAll(this.sauv);
@@ -209,6 +209,8 @@ public class Court {
     }
 
     public LinkedList<Integer> getCheminEuclerien() {
+        if (!graphe.isOriented())
+            return graphe.trouveCheminEulerian();
         return graphe.findEulerianPathDG();
     }
 

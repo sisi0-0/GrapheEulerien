@@ -19,7 +19,7 @@ public class JeuPane extends JPanel {
     private JPanel bottomBar;
     private Court court;
     private JLabel nomP, pointP, timerLable;
-    private JButton abandon, annuler, indice, recommencer;
+    private JButton abandon, prec, indice, annuler;
     private int mode;
     Timer timer;
     int count = 20;
@@ -36,7 +36,7 @@ public class JeuPane extends JPanel {
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         // ---------------touches-----------------------
-        Action echape, retourArr;
+        Action echape, retourArr, toucheIndice, touchePre, toucheAnnuler;
 
         echape = new Echape(view);
         this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
@@ -45,6 +45,18 @@ public class JeuPane extends JPanel {
         retourArr = new Retour(view, this);
         this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
+
+        toucheIndice = new ToucheIndice();
+        this.getInputMap().put(KeyStroke.getKeyStroke("I"), "toucheIndiceAction");
+        this.getActionMap().put("toucheIndiceAction", toucheIndice);
+
+        touchePre = new TouchePre();
+        this.getInputMap().put(KeyStroke.getKeyStroke("P"), "touchePreAction");
+        this.getActionMap().put("touchePreAction", touchePre);
+
+        toucheAnnuler = new ToucheAnnuler();
+        this.getInputMap().put(KeyStroke.getKeyStroke("A"), "toucheAnnulerAction");
+        this.getActionMap().put("toucheAnnulerAction", toucheAnnuler);
 
         // -----------------navbar ---------------------
 
@@ -81,17 +93,17 @@ public class JeuPane extends JPanel {
 
         // ------------------------bottomPart -------------------------
 
-        annuler = Abstract.createbuttonJeu2("src/main/resources/annuler.png");
-        annuler.addActionListener(e -> {
-            System.out.println("annuler");
-            court.annuler();
+        prec = Abstract.createbuttonJeu2("src/main/resources/annuler.png");
+        prec.addActionListener(e -> {
+            System.out.println("precedant");
+            court.prec();
             repaint();
         });
 
-        recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
-        recommencer.addActionListener(e -> {
-            System.out.println("recommencer");
-            court.recommencer();
+        annuler = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
+        annuler.addActionListener(e -> {
+            System.out.println("annuler");
+            court.annuler();
             repaint();
         });
         indice = Abstract.createbuttonJeu2("src/main/resources/indice.png");
@@ -100,19 +112,14 @@ public class JeuPane extends JPanel {
 
         indice.addActionListener(e -> {
             System.out.println("indice");
-            if (court.indice()) {
-                grapheTmp.afficheindice();
-                repaint();
-            } else {
-                JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
-            }
+            indiceFonc();
         });
         abandon = Abstract.createbuttonJeu2("src/main/resources/exit.png");
         abandon.addActionListener(e -> {
             System.out.println("abandon");
             if (timer != null)
                 timer.stop();
-            view.goToMenu();
+            view.goToModeJeu();
             grapheTmp.stopTimer();
         });
 
@@ -155,6 +162,16 @@ public class JeuPane extends JPanel {
         // if (mode != 1)
         this.timerLable.setText("00 : " + String.format("%02d", count));
         super.paint(arg0);
+    }
+
+    private void indiceFonc() {
+        if (court.indice()) {
+            grapheTmp.afficheindice();
+            repaint();
+        } else {
+            JOptionPane.showMessageDialog(this, "Vos points sont insuffisants", "ERREUR",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void addElements() {
@@ -203,9 +220,9 @@ public class JeuPane extends JPanel {
         c.gridy = 0;
         this.bottomBar.add(abandon, c);
         c.gridx++;
-        this.bottomBar.add(annuler, c);
+        this.bottomBar.add(prec, c);
         c.gridx++;
-        this.bottomBar.add(recommencer, c);
+        this.bottomBar.add(annuler, c);
         c.gridx++;
         this.bottomBar.add(indice, c);
 
@@ -224,6 +241,31 @@ public class JeuPane extends JPanel {
     private void resetAllComponentFont() {
         nomP.setFont(Abstract.changeSizeFontPix(currentFrameWidth));
         pointP.setFont(Abstract.changeSizeTextFont2(currentFrameWidth));
+    }
+
+    private class ToucheIndice extends AbstractAction {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            indiceFonc();
+        }
+    }
+
+    private class TouchePre extends AbstractAction {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("precedant");
+            court.prec();
+            repaint();
+        }
+    }
+
+    private class ToucheAnnuler extends AbstractAction {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("annuler");
+            court.annuler();
+            repaint();
+        }
     }
 
 }

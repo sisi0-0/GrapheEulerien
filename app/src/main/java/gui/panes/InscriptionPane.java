@@ -79,12 +79,6 @@ public class InscriptionPane extends JPanel {
 
         newUserId = database.getnombreUser() + 1;
         System.out.println("Nombre user " + newUserId);
-        // this.addKeyListener(new KeyAdapter() {
-        // @Override
-        // public void keyPressed(KeyEvent e) {
-        // System.out.println("inscriii ");
-        // }
-        // });
 
         reset.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {

@@ -40,9 +40,9 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         sommets = new LinkedList<>();
         drawSommet();
         /// charger l'image du pointeur
-        File f = new File("src/main/resources/finger.jpg");
+        File f = new File("src/main/resources/finger.png");
         finger = new ImageIcon(f.getAbsolutePath()).getImage();
-        timer = new Timer(20, this); // Timer(int delay,ActionListener actionlistener);
+        timer = new Timer(10, this); // Timer(int delay,ActionListener actionlistener);
 
     }
 
@@ -53,18 +53,20 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
             for (int j = i + 1; j < sommets.size(); j++) {
                 if (court.getGraphe().checkArrete(i, j)) {
                     if (court.isRoadToken(i, j)) {
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawArrete(gr,2);
+                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
+                                sommets.get(j).getY()).drawArrete(gr, 2);
                     } else {
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawArrete(gr,1);
+                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
+                                sommets.get(j).getY()).drawArrete(gr, 1);
                     }
                     // gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
-                    //         sommets.get(j).getX() + 10,
-                    //         sommets.get(j).getY());
+                    // sommets.get(j).getX() + 10,
+                    // sommets.get(j).getY());
                 }
             }
         }
         if (indice) {
-            g.drawImage(finger, (int)Math.round(x), (int)Math.round(y), null);
+            g.drawImage(finger, (int) Math.round(x), (int) Math.round(y), null);
         }
     }
 
@@ -129,14 +131,14 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
         if (x != x2) {
             x = x + xVelocity;
-             //System.out.println("xvelocity:" + xVelocity);
-            
-             //System.out.println("x:" + x + "x2:" + x2);
+            // System.out.println("xvelocity:" + xVelocity);
+
+            // System.out.println("x:" + x + "x2:" + x2);
         }
         if (y != y2) {
-             y =y + yVelocity;
-             //System.out.println("yvelocity:" + yVelocity);
-             //System.out.println("y:" + y + "y2:" + y2);
+            y = y + yVelocity;
+            // System.out.println("yvelocity:" + yVelocity);
+            // System.out.println("y:" + y + "y2:" + y2);
 
         }
 
@@ -146,17 +148,15 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
     public void updateCoeff(double x1, double y1, double x2, double y2) {
         xVelocity = (x2 < x1) ? -1 : 1;
-        double tmp=0;
+        double tmp = 0;
         if (x2 != x1) {
             // System.out.println("x:" + x1 + "x2:" + x2);
             // System.out.println("y:" + y1 + "y2:" + y2);
             tmp = (double) (y2 - y1) / (double) (x2 - x1);
-        }   
-        yVelocity=tmp*xVelocity;
-            
-            
+        }
+        yVelocity = tmp * xVelocity;
 
-         System.out.println("yvelocity:" + yVelocity);
+        System.out.println("yvelocity:" + yVelocity);
 
     }
 
@@ -175,8 +175,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         } else {
             path = court.dijkstra();
         }
-        
-        
+
         for (int i : path) {
             for (SommetG s : sommets) {
                 if (s.getId() == i) {
@@ -184,15 +183,14 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
                 }
             }
         }
-        
-        
+
         System.out.println("chemin retourne par Court :" + path);
         System.out.println("chemin mis à jour avec les positions sur le graph:" + cheminEulerien);
         System.out.println(sommets);
     }
 
     public void updateposition(int compt) {
-         System.out.println("comt:" + compt);
+        System.out.println("comt:" + compt);
         if (compt + 1 < cheminEulerien.size()) {
             System.out.println("comt:" + compt);
             x = cheminEulerien.get(compt).getX();

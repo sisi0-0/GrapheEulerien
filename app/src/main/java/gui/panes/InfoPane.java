@@ -36,6 +36,7 @@ public class InfoPane extends JPanel {
     private int currentFrameWidth, currentFrameHeight;
 
     public InfoPane(View view, Database data) {
+        // ---------------touches-----------------------
         Action echape, retourArr;
 
         echape = new Echape(view);
