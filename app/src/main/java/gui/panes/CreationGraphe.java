@@ -21,7 +21,7 @@ import model.Database;
 public class CreationGraphe extends JPanel {
     private int idS;
     private JButton retour, sauvegarder, recommencer, addArreteB;
-    private JPanel bottomBar, grapheTmp;
+    private JPanel navBar, bottomBar, grapheTmp;
     private LinkedList<SommetG> sommets;
     private JCheckBox addSommet;
     private int currentFrameWidth, currentFrameHeight;
@@ -30,9 +30,6 @@ public class CreationGraphe extends JPanel {
     public static SommetG premier, second;
 
     public CreationGraphe(View view, boolean oriente) {
-
-        this.setBackground(Abstract.appColor);
-        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         sommets = new LinkedList<>();
         matrice = new LinkedList<>();
@@ -106,11 +103,12 @@ public class CreationGraphe extends JPanel {
 
         // ------------------------bottomPart -------------------------
         bottomBar = new JPanel();
+        navBar = new JPanel();
 
         retour = Abstract.createbuttonJeu2("src/main/resources/exit.png");
         retour.addActionListener(e -> {
             System.out.println("abandon");
-            view.goToMenu();
+            view.goToModeJeu();
         });
 
         sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");
@@ -124,8 +122,7 @@ public class CreationGraphe extends JPanel {
             sommets.clear();
             grapheTmp.repaint();
             idS = 0;
-            premier = null;
-            second = null;
+            reInitSommet();
             System.out.println("removes " + matrice.removeAll(matrice));
             System.out.println("recommencer");
         });
@@ -140,7 +137,7 @@ public class CreationGraphe extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize = new ResizeListener(this);
+        // resize = new ResizeListener(this);
 
         // addComponentListener(new ComponentAdapter() {
         // public void componentResized(ComponentEvent e) {
@@ -242,13 +239,29 @@ public class CreationGraphe extends JPanel {
         Database.appendLineInFile(p, sauvPosition());
     }
 
-    private void addElementsbottom() {
+    private void setstyle() {
+        this.setBackground(Abstract.appColor);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        navBar.setBackground(Abstract.appColor);
+        this.navBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
+        this.navBar.setLayout(new GridBagLayout());
+        GridBagConstraints c = new GridBagConstraints();
+        c.fill = GridBagConstraints.BOTH;
+        JLabel titre = new JLabel("Creation");
+        titre.setFont(Abstract.titleFont1);
+        titre.setForeground(Abstract.titleColor);
+        this.navBar.add(titre, c);
+
         bottomBar.setBackground(Abstract.appColor);
-        this.bottomBar.setBounds(0, Abstract.HEIGHT - 120, Abstract.WIDTH, 120);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
         this.bottomBar.setLayout(new GridBagLayout());
+    }
+
+    private void addElementsbottom() {
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;
-        c.insets = new Insets(-30, 30, 10, 30);
+        c.insets = new Insets(0, 30, 0, 30);
         c.gridx = 0;
         c.gridy = 0;
         this.bottomBar.add(retour, c);
