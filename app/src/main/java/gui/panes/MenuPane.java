@@ -34,6 +34,10 @@ public class MenuPane extends JPanel {
 
     title = new JLabel("MENU ");
 
+    this.echape = new Echape(view);
+    this.getInputMap().put(KeyStroke.getKeyStroke("9"), "echapeAction");
+    this.getActionMap().put("echapeAction", echape);
+
     buttons = new JPanel();
 
     play = Abstract.createbutton("JOUER");

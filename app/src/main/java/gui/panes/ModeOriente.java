@@ -18,11 +18,17 @@ public class ModeOriente extends JPanel {
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
+    Action touche;
+
     public ModeOriente(View view) {
 
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        this.touche = new Touche(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "toucheAction");
+        this.getActionMap().put("toucheAction", touche);
 
         title = new JLabel("Mode de graphe");
         title.setHorizontalAlignment(JLabel.CENTER);
@@ -74,7 +80,6 @@ public class ModeOriente extends JPanel {
                 resize.setCurrentW(currentFrameWidth);
                 resize.ResizeAllComponent();
                 resetAllComponentFont();
-
             }
         });
 
@@ -123,6 +128,20 @@ public class ModeOriente extends JPanel {
         }
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+    }
+
+    private class Touche extends AbstractAction {
+        View v;
+
+        public Touche(View v) {
+            this.v = v;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("uuuuppp");
+        }
+
     }
 
 }

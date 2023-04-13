@@ -29,11 +29,17 @@ public class CreationGraphe extends JPanel {
     LinkedList<LinkedList<Integer>> matrice;
     public static SommetG premier, second;
 
+    Action touche;
+
     public CreationGraphe(View view, boolean oriente) {
 
         this.setLayout(null);
         this.setBackground(Color.red);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        this.touche = new Touche(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("1"), "toucheAction");
+        this.getActionMap().put("toucheAction", touche);
 
         sommets = new LinkedList<>();
         matrice = new LinkedList<>();
@@ -359,6 +365,20 @@ public class CreationGraphe extends JPanel {
             this.choix.setForeground(Abstract.textColor);
             this.choix.setBackground(Abstract.appColor);
 
+        }
+
+    }
+
+    private class Touche extends AbstractAction {
+        View v;
+
+        public Touche(View v) {
+            this.v = v;
+        }
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("yoooyoy");
         }
 
     }

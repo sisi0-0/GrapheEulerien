@@ -16,6 +16,7 @@ public class Echape extends AbstractAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         v.goToConnection();
+        System.out.println("quit");
     }
 
 }

@@ -45,6 +45,7 @@ public class View extends JFrame implements KeyListener {
     database = new Database();
 
     currentPane = new Connexion(this, database);
+    currentPane.requestFocusInWindow();
     // setLayout(new BorderLayout());
 
     // currentPane = new MenuPane(this, database);
@@ -54,9 +55,9 @@ public class View extends JFrame implements KeyListener {
     // add(currentPane, BorderLayout.CENTER);
     pack();
 
-    this.addKeyListener(this);
-    this.setFocusable(true);
-    requestFocusInWindow();
+    // this.addKeyListener(this);
+    // this.setFocusable(true);
+    // requestFocusInWindow();
     add(currentPane);
 
   }
@@ -64,20 +65,27 @@ public class View extends JFrame implements KeyListener {
   // -------------Fenetre de connexion--------------------
 
   public void goToConnection() {
-
+    this.setFocusable(false);
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new Connexion(this, database);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour inscription du joueur--------------------
 
   public void goToInscription() {
+    this.setFocusable(false);
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new InscriptionPane(this, database);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Le Menu--------------------z
@@ -86,6 +94,7 @@ public class View extends JFrame implements KeyListener {
     currentPane = new MenuPane(this, database);
     add(currentPane);
     revalidate();
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre Parametre --------------------
@@ -158,9 +167,6 @@ public class View extends JFrame implements KeyListener {
       EventQueue.invokeLater(() -> {
         jeu.setVisible(true);
       });
-      // currentPane = new Jeu(this,WIDTH, HEIGHT, 1, 4, false).getPanel();
-      // add(currentPane);
-      // revalidate();
     } catch (Exception e) {
       e.printStackTrace();
       JOptionPane.showMessageDialog(null, "This Window is not available right now.");
@@ -177,18 +183,21 @@ public class View extends JFrame implements KeyListener {
 
   // -------------Fenetre Pour la creation d'un graphe -------------------
 
-  public void goToCreationGraphe(boolean oriente) {
-    remove(currentPane);
-    currentPane = new CreationGraphe(this, oriente);
-    add(currentPane);
-    revalidate();
-  }
-
   public void goToModeOriente() {
     remove(currentPane);
     currentPane = new ModeOriente(this);
     add(currentPane);
     revalidate();
+    currentPane.requestFocusInWindow();
+  }
+
+  public void goToCreationGraphe(boolean oriente) {
+    this.setFocusable(false);
+    remove(currentPane);
+    currentPane = new CreationGraphe(this, oriente);
+    add(currentPane);
+    revalidate();
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Editer les graphes --------------------
@@ -214,17 +223,9 @@ public class View extends JFrame implements KeyListener {
         .println(
             e.getKeyCode() + "\n" + e.toString() + "\n" + e.getID() + "\n" + (e.getKeyCode() == KeyEvent.VK_0));
     System.out.println("pppppp");
-    if (e.getID() == 400) {
+    if (e.getKeyCode() == KeyEvent.VK_Q) {
       System.out.println("esccaape");
       goToConnection();
-    } else if (e.getKeyCode() == KeyEvent.VK_Q) {
-      if (currentPane.getClass() == CreationGraphe.class)
-        goToModeOriente();
-      else {
-        if (currentPane.getClass() == CreationGraphe.class) {
-
-        }
-      }
     }
 
   }

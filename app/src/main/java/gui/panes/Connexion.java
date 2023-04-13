@@ -41,12 +41,10 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
-        this.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                System.out.println("conneeeeex");
-            }
-        });
+        // -------------touche enter -----------
+        this.entrer = new Enter();
+        this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
+        this.getActionMap().put("enterAction", entrer);
 
         passwordField.setEchoChar('*');
         passwordField.setCaretColor(Color.YELLOW);
@@ -223,6 +221,16 @@ public class Connexion extends JPanel {
             tmp.setFont(Abstract.changeSizeFontG(currentFrameWidth));
         }
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+
+    }
+
+    private class Enter extends AbstractAction {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("yolo");
+            login();
+        }
 
     }
 
