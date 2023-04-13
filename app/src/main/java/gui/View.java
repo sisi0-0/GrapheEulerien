@@ -102,57 +102,75 @@ public class View extends JFrame implements KeyListener {
 
   // -------------Fenetre Parametre --------------------
   public void gotoParametrePane() {
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ParametrePane(this, database);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Voir les infrormations du joueur---
 
   public void gotoInfoPane() {
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new InfoPane(this, database);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour choisir le Mode de Jeu ----
 
   public void goToModeJeu() {
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeJeu(this);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour choisir le Niveau de difficulté----
 
   public void goToNiveau(int modeDeJeu) {
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new Niveau(this, modeDeJeu);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour le choix du graphes -------------------
 
   public void goToNiveauGraphe(int modeDeJeu, char niveau) {
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new NiveauGraphe(this, modeDeJeu, niveau);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Le Jeu classique --------------------
 
   public void goToGame(int mode, char niveau, int nGraphe) {
+    currentPane.setFocusable(false);
 
     // tomporairement pour les graphe vu qu'on a pas 5 et j'ai mis nbgraphe 5
     remove(currentPane);
     currentPane = new JeuPane(this, 4, false, database, mode, niveau, nGraphe);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // public void goToHamilton() {
@@ -178,6 +196,7 @@ public class View extends JFrame implements KeyListener {
 
   // -------------Fenetre pour les Graphes --------------------
   public void goToModeEdit() {
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeEdit(this);
     add(currentPane);
@@ -187,19 +206,22 @@ public class View extends JFrame implements KeyListener {
   // -------------Fenetre Pour la creation d'un graphe -------------------
 
   public void goToModeOriente() {
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeOriente(this);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
     currentPane.requestFocusInWindow();
   }
 
   public void goToCreationGraphe(boolean oriente) {
-    this.setFocusable(false);
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new CreationGraphe(this, oriente);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
     currentPane.requestFocusInWindow();
   }
 
