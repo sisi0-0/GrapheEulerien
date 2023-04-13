@@ -66,7 +66,7 @@ public class ModeJeu extends JPanel {
         hamilton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 // Sound.btn();
-                view.goToHamilton();
+                view.goToSelection();
             }
 
         });
@@ -77,21 +77,21 @@ public class ModeJeu extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize=new ResizeListener(this);
-
-        addComponentListener(new ComponentAdapter(){
-          public void componentResized(ComponentEvent e){
-            currentFrameWidth=e.getComponent().getWidth();
-            currentFrameHeight=e.getComponent().getHeight();
-            System.out.println(e.getComponent());
-            resize.setCurrentH(currentFrameHeight);
-            resize.setCurrentW(currentFrameWidth);
-            resize.ResizeAllComponent();
-            resetAllComponentFont();
-            
-            
-        }
-        });
+        // resize=new ResizeListener(this);
+        //
+        // addComponentListener(new ComponentAdapter(){
+        // public void componentResized(ComponentEvent e){
+        // currentFrameWidth=e.getComponent().getWidth();
+        // currentFrameHeight=e.getComponent().getHeight();
+        // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        //
+        // }
+        // });
 
     }
 
@@ -110,7 +110,7 @@ public class ModeJeu extends JPanel {
         this.retourner.setFocusable(false);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight()+50, Abstract.WIDTH, 50);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 50, Abstract.WIDTH, 50);
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);
@@ -143,16 +143,17 @@ public class ModeJeu extends JPanel {
 
         for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
-            if(this.getComponent(i).getClass() == JPanel.class){
-                resetComponentFont((JPanel)this.getComponent(i));
+            if (this.getComponent(i).getClass() == JPanel.class) {
+                resetComponentFont((JPanel) this.getComponent(i));
             }
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
-        
+
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
     }
-    private void resetComponentFont(JPanel j){
+
+    private void resetComponentFont(JPanel j) {
         for (int i = 0; i < j.getComponentCount(); i++) {
             j.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
         }

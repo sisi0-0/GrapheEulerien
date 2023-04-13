@@ -41,6 +41,13 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
+        this.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                System.out.println("conneeeeex");
+            }
+        });
+
         passwordField.setEchoChar('*');
         passwordField.setCaretColor(Color.YELLOW);
         passwordField.addKeyListener(new KeyAdapter() {

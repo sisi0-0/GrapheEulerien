@@ -55,7 +55,7 @@ public class Abstract {
                     .deriveFont(100f);
             return customFont;
         } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 80);
+            return new Font("Montserrat", Font.BOLD, 100);
         }
     }
 

@@ -79,23 +79,23 @@ public class MenuPane extends JPanel {
     currentFrameHeight = 800;
     currentFrameWidth = 1000;
 
-    resize = new ResizeListener(this);
+    // resize = new ResizeListener(this);
     // this.updateScalesForAllComponent();
     // change the size of currentScreenSize Value to resize all java components
 
-    addComponentListener(new ComponentAdapter() {
-      public void componentResized(ComponentEvent e) {
-        currentFrameWidth = e.getComponent().getWidth();
-        currentFrameHeight = e.getComponent().getHeight();
-        // System.out.println(e.getComponent());
-        resize.setCurrentH(currentFrameHeight);
-        resize.setCurrentW(currentFrameWidth);
-        resize.ResizeAllComponent();
-
-        resetAllComponentFont();
-
-      }
-    });
+    // addComponentListener(new ComponentAdapter() {
+    // public void componentResized(ComponentEvent e) {
+    // currentFrameWidth = e.getComponent().getWidth();
+    // currentFrameHeight = e.getComponent().getHeight();
+    // // System.out.println(e.getComponent());
+    // resize.setCurrentH(currentFrameHeight);
+    // resize.setCurrentW(currentFrameWidth);
+    // resize.ResizeAllComponent();
+    //
+    // resetAllComponentFont();
+    //
+    // }
+    // });
   }
 
   private void setStyle() {
@@ -139,10 +139,10 @@ public class MenuPane extends JPanel {
 
     this.panel.add(sonBtn);
 
-    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
+    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 70);
     this.panel.add(title);
 
-    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 50, Abstract.WIDTH, 50);
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 20, Abstract.WIDTH, 50);
     this.panel.add(ligne);
 
     this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() + 40, 500, 500);

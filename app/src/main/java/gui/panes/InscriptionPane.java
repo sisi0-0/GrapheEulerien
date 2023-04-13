@@ -11,6 +11,8 @@ import java.nio.file.StandardCopyOption;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import javax.swing.JLabel;
@@ -65,6 +67,12 @@ public class InscriptionPane extends JPanel {
         this.view = view;
         newUserId = database.getnombreUser() + 1;
         System.out.println("Nombre user " + newUserId);
+        this.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                System.out.println("inscriii ");
+            }
+        });
 
         reset.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -74,20 +82,19 @@ public class InscriptionPane extends JPanel {
         });
 
         submit.addActionListener(new ActionListener() {
-        	
+
             public void actionPerformed(ActionEvent e) {
-            	
-            	
+
                 String nameimg = (imageFile == null) ? "." : imageFile.getName();
-                if(!nameimg.equals(".")) {
-                	copieFile(imageFile);
-                	imageFile = new File(IconPath + "userIcon" + newUserId + "." + getFileExtension(imageFile));
-                	nameimg=imageFile.getName();
+                if (!nameimg.equals(".")) {
+                    copieFile(imageFile);
+                    imageFile = new File(IconPath + "userIcon" + newUserId + "." + getFileExtension(imageFile));
+                    nameimg = imageFile.getName();
                 }
                 String msg = database.signUp(pseudo.getText(), getPassword(password), getPassword(confirm_password),
                         nameimg);
-                
-                if (msg.length()==0) {   
+
+                if (msg.length() == 0) {
                     view.goToConnection();
                 } else {
                     msglabel.setText(msg);
@@ -101,12 +108,13 @@ public class InscriptionPane extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 openJFileChoose();
                 icon.setIcon(new ImageIcon(imageFile.getAbsolutePath()));
-                
+
             }
         });
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Sound.btn();
+                System.out.println(InscriptionPane.this.isRequestFocusEnabled());
                 view.goToConnection();
             }
         });
@@ -228,7 +236,7 @@ public class InscriptionPane extends JPanel {
     public void copieFile(File f) {
         Path source = Paths.get(f.getAbsolutePath());
         Path dest = Paths.get(IconPath + "userIcon" + newUserId + "." + getFileExtension(f));
-        System.out.println("source:"+source);
+        System.out.println("source:" + source);
         System.out.println(dest);
         try {
             Files.copy(source, dest, StandardCopyOption.REPLACE_EXISTING);

@@ -24,41 +24,39 @@ public class View extends JFrame implements KeyListener {
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    setPreferredSize(new Dimension(Abstract.WIDTH + 100, Abstract.HEIGHT));
-    // setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+    // setPreferredSize(new Dimension(Abstract.WIDTH + 100, Abstract.HEIGHT));
+    setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
 
-    addComponentListener(new ComponentAdapter() {
-      public void componentResized(ComponentEvent e) {
-        if (e.getComponent().getHeight() < Abstract.HEIGHT || e.getComponent().getWidth() < Abstract.WIDTH + 100) {
-          e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
-        }
-      }
-    });
+    // addComponentListener(new ComponentAdapter() {
+    // public void componentResized(ComponentEvent e) {
+    // // if (e.getComponent().getHeight() < Abstract.HEIGHT ||
+    // // e.getComponent().getWidth() < Abstract.WIDTH + 100) {
+    // // e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
+    // // }
+    // if (e.getComponent().getHeight() < Abstract.HEIGHT ||
+    // e.getComponent().getWidth() < Abstract.WIDTH) {
+    // e.getComponent().setSize(Abstract.WIDTH, Abstract.HEIGHT);
+    // }
+    // }
+    // });
 
     database = new Database();
 
     currentPane = new Connexion(this, database);
-    setLayout(new BorderLayout());
+    // setLayout(new BorderLayout());
 
     // currentPane = new MenuPane(this, database);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-
-    add(currentPane, BorderLayout.CENTER);
+    //
+    // add(currentPane, BorderLayout.CENTER);
     pack();
 
     this.addKeyListener(this);
     this.setFocusable(true);
     requestFocusInWindow();
-
-    // database = new Database();
-    // currentPane = new Connexion(this, database);
-    // // currentPane = new MenuPane(this, database); // si on veut directement
-    // passer
-    // // a menu sans la base
-    // currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    // add(currentPane);
+    add(currentPane);
 
   }
 
@@ -70,18 +68,15 @@ public class View extends JFrame implements KeyListener {
     currentPane = new Connexion(this, database);
     add(currentPane);
     revalidate();
-    this.requestFocusInWindow();
   }
 
   // -------------Fenetre pour inscription du joueur--------------------
 
   public void goToInscription() {
-    this.setFocusable(true);
     remove(currentPane);
     currentPane = new InscriptionPane(this, database);
     add(currentPane);
     revalidate();
-    this.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Le Menu--------------------z
@@ -94,19 +89,19 @@ public class View extends JFrame implements KeyListener {
 
   // -------------Fenetre Parametre --------------------
   public void gotoParametrePane() {
-    this.setFocusable(true);
     remove(currentPane);
     currentPane = new ParametrePane(this, database);
     add(currentPane);
+    revalidate();
   }
 
   // -------------Fenetre pour Voir les infrormations du joueur---
 
   public void gotoInfoPane() {
-    this.setFocusable(true);
     remove(currentPane);
     currentPane = new InfoPane(this, database);
     add(currentPane);
+    revalidate();
   }
 
   // -------------Fenetre pour choisir le Mode de Jeu ----
@@ -156,7 +151,7 @@ public class View extends JFrame implements KeyListener {
   public void goToHamilton() {
     try {
       dispose();
-      JeuHamiltonien jeu = new JeuHamiltonien(this, WIDTH, HEIGHT);
+      JeuHamiltonien jeu = new JeuHamiltonien(this, Abstract.WIDTH, Abstract.HEIGHT);
       jeu.pack();
       jeu.setVisible(true);
       EventQueue.invokeLater(() -> {

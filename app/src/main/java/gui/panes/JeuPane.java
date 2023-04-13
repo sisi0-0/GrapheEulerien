@@ -33,6 +33,7 @@ public class JeuPane extends JPanel {
         // ----------------------Container pane------------------
         this.setLayout(null);
         this.setBackground(Color.RED);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         // -----------------navbar ---------------------
 
@@ -112,11 +113,8 @@ public class JeuPane extends JPanel {
         grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - navBar.getHeight() - bottomBar.getHeight(), court);
 
         addElements();
-        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
-        this.setLocation(dim.width / 2 - this.getSize().width / 2,
-                dim.height / 2 - this.getSize().height / 2 - 50);
 
-       // To resize all component after JFrame resized
+        // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
         // resize = new ResizeListener(this);
@@ -135,6 +133,7 @@ public class JeuPane extends JPanel {
         // });
 
     }
+
     @Override
     public void paint(Graphics arg0) {
         // this.nomP.setText(court.getPlayerI(0).getNom());
