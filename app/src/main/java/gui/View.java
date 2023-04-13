@@ -90,10 +90,13 @@ public class View extends JFrame implements KeyListener {
 
   // -------------Fenetre pour Le Menu--------------------z
   public void goToMenu() {
+    this.setFocusable(false);
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new MenuPane(this, database);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
     currentPane.requestFocusInWindow();
   }
 

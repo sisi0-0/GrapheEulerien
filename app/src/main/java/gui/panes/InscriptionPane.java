@@ -13,8 +13,6 @@ import java.nio.file.StandardCopyOption;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import javax.swing.*;

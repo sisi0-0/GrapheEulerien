@@ -26,7 +26,7 @@ public class MenuPane extends JPanel {
   private int currentFrameWidth, currentFrameHeight;
   private ResizeListener resize;
 
-  Action echape;
+  Action echape, retourArr;
 
   public MenuPane(View view, Database data) {
 
@@ -35,8 +35,12 @@ public class MenuPane extends JPanel {
     title = new JLabel("MENU ");
 
     this.echape = new Echape(view);
-    this.getInputMap().put(KeyStroke.getKeyStroke("9"), "echapeAction");
+    this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
     this.getActionMap().put("echapeAction", echape);
+
+    this.retourArr = new Retour(view, this);
+    this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+    this.getActionMap().put("retourArrAction", retourArr);
 
     buttons = new JPanel();
 
