@@ -64,7 +64,6 @@ public class ModeJeu extends JPanel {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
                 view.goToNiveau(2);
-                // view.gotoTrouveChemin(1, 1); // niveau 1 Graphe 1 pour le moment
             }
 
         });

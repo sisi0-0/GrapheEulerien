@@ -13,7 +13,6 @@ public class SommetG extends Abstract.CircleButton {
     private final int size = 40;
     private boolean creationEnCours;
     private GrapheG grapheG;
-    // private JLabel idLabel;
 
     public SommetG(int id, int x, int y, boolean creationEnCours, GrapheG grapheG) {
         super("", Integer.toString(id));

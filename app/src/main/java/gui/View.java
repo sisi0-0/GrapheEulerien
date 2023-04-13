@@ -24,7 +24,6 @@ public class View extends JFrame {
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    // setPreferredSize(new Dimension(Abstract.WIDTH + 100, Abstract.HEIGHT));
     setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -51,13 +50,7 @@ public class View extends JFrame {
     // currentPane = new MenuPane(this, database);
     // currentPane = new CreationGraphe(this, false);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    //
     // add(currentPane, BorderLayout.CENTER);
-    pack();
-
-    // this.addKeyListener(this);
-    // this.setFocusable(true);
-    // requestFocusInWindow();
     add(currentPane);
 
   }
@@ -239,36 +232,5 @@ public class View extends JFrame {
     add(currentPane);
     revalidate();
   }
-
-  // @Override
-  // public void keyTyped(KeyEvent e) {
-  // System.out
-  // .println(
-  // e.getKeyCode() + "\n" + e.toString() + "\n" + e.getID() + "\n" +
-  // (e.getKeyCode() == KeyEvent.VK_0));
-  // System.out.println("pppppp");
-  // if (e.getKeyCode() == KeyEvent.VK_Q) {
-  // System.out.println("esccaape");
-  // goToConnection();
-  // }
-  //
-  // }
-  //
-  // @Override
-  // public void keyPressed(KeyEvent e) {
-  // }
-  //
-  // @Override
-  // public void keyReleased(KeyEvent e) {
-  // }
-
-  // @Override
-  // public boolean dispatchKeyEvent(KeyEvent e) {
-  // if (currentPane.getClass() == Connexion.class) {
-  // System.out.println("llll");
-  // } else if (currentPane.getClass() == MenuPane.class)
-  // System.out.println("menuuuuu");
-  // return true;
-  // }
 
 }
