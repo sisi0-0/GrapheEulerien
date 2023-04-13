@@ -59,7 +59,8 @@ public class CreationGraphe extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 if (addSommet.isSelected()) {
                     System.out.println("check sommet selected");
-                    SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true);
+                    SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true,
+                            null);
                     idS++;
                     sommets.add(sommet);
                     grapheTmp.add(sommet);
@@ -76,7 +77,6 @@ public class CreationGraphe extends JPanel {
                 reInitSommet();
                 grapheTmp.repaint();
                 CreationGraphe.this.repaint();
-
             }
 
         });

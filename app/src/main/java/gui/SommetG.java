@@ -4,6 +4,7 @@ import java.awt.Font;
 import java.awt.event.*;
 
 import gui.panes.CreationGraphe;
+import model.Court;
 
 public class SommetG extends Abstract.CircleButton {
     private int id;
@@ -11,13 +12,16 @@ public class SommetG extends Abstract.CircleButton {
     private int y;
     private final int size = 40;
     private boolean creationEnCours;
+    private GrapheG grapheG;
     // private JLabel idLabel;
 
-    public SommetG(int id, int x, int y, boolean creationEnCours) {
+    public SommetG(int id, int x, int y, boolean creationEnCours, GrapheG grapheG) {
         super("", Integer.toString(id));
         this.setFont(new Font("Montserrat", Font.BOLD, 10));
         this.setForeground(Abstract.textColor);
         this.creationEnCours = creationEnCours;
+
+        this.grapheG = grapheG;
 
         this.id = id;
         this.x = x;
@@ -55,6 +59,9 @@ public class SommetG extends Abstract.CircleButton {
                         }
 
                     }
+                } else { // dans le mode jeu
+                    System.out.println("sommet clicked jeu");
+                    grapheG.jeuUpdate(id);
                 }
             }
         });

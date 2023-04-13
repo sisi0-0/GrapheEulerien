@@ -178,8 +178,6 @@ public class JeuPane extends JPanel {
         this.setLayout(null);
         this.add(navBar);
         this.add(grapheTmp);
-        this.addMouseListener(grapheTmp);
-        this.addMouseMotionListener(grapheTmp);
         this.add(bottomBar);
     }
 

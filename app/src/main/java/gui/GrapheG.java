@@ -12,7 +12,7 @@ import java.io.File;
 import model.Court;
 import model.Database;
 
-public class GrapheG extends JPanel implements MouseInputListener, ActionListener {
+public class GrapheG extends JPanel implements ActionListener {
     private LinkedList<SommetG> sommets;
     // Liste qui suavegarde les positions des sommets en fonction de leur indice;
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
@@ -70,58 +70,61 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
         }
     }
 
-    @Override
-    public void mouseClicked(MouseEvent e) {
-    }
+    // @Override
+    // public void mouseClicked(MouseEvent e) {
+    // }
+    //
+    // @Override
+    // public void mouseEntered(MouseEvent arg0) {
+    // }
+    //
+    // @Override
+    // public void mouseExited(MouseEvent arg0) {
+    // }
+    //
+    // @Override
+    // public void mousePressed(MouseEvent e) {
+    // System.out.println("mouse pressd");
+    // int x = e.getX();
+    // int y = e.getY();
+    // System.out.println("x:" + x + " y : " + y);
+    // for (SommetG s : sommets) {
+    // System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " +
+    // s.getY());
+    // if (x >= (s.getX()) - 40 && x <= (s.getX()) + 40 && y >= (s.getY() - 80)
+    // && y <= (s.getY() + 80) + 40) {
+    // System.out.println("sommet " + s.getId());
+    // jeuUpdate(s.getId());
+    // }
+    // }
+    // }
 
-    @Override
-    public void mouseEntered(MouseEvent arg0) {
-    }
+    public boolean jeuUpdate(int id) {
+        if (court.updateSommet(id)) {
+            repaint();
+            if (court.fini()) {
+                court.getPlayerI(0).incScore(50);
+                court.updateBonus(court.getPlayerScore());
 
-    @Override
-    public void mouseExited(MouseEvent arg0) {
-    }
-
-    @Override
-    public void mousePressed(MouseEvent e) {
-        System.out.println("mouse pressd");
-        int x = e.getX();
-        int y = e.getY();
-        System.out.println("x:" + x + " y : " + y);
-        for (SommetG s : sommets) {
-            System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " +
-                    s.getY());
-            if (x >= (s.getX()) - 40 && x <= (s.getX()) + 40 && y >= (s.getY() - 80)
-                    && y <= (s.getY() + 80) + 40) {
-                System.out.println("sommet " + s.getId());
-                if (court.updateSommet(s.getId())) {
-                    repaint();
-                    // System.out.println("5ra");
-                    if (court.fini()) {
-                        court.getPlayerI(0).incScore(50);
-
-                        court.updateBonus(court.getPlayerScore());
-
-                        repaint();
-                        JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-                        return;
-                    }
-                }
+                repaint();
+                JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+                return true;
             }
         }
+        return false;
     }
 
-    @Override
-    public void mouseReleased(MouseEvent arg0) {
-    }
-
-    @Override
-    public void mouseDragged(MouseEvent e) {
-    }
-
-    @Override
-    public void mouseMoved(MouseEvent arg0) {
-    }
+    // @Override
+    // public void mouseReleased(MouseEvent arg0) {
+    // }
+    //
+    // @Override
+    // public void mouseDragged(MouseEvent e) {
+    // }
+    //
+    // @Override
+    // public void mouseMoved(MouseEvent arg0) {
+    // }
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -236,7 +239,7 @@ public class GrapheG extends JPanel implements MouseInputListener, ActionListene
 
                 SommetG s = new SommetG(Integer.parseInt(String.valueOf(id)),
                         Integer.parseInt(String.valueOf(x)),
-                        Integer.parseInt(String.valueOf(y)), false);
+                        Integer.parseInt(String.valueOf(y)), false, this);
                 sommets.add(s);
                 this.add(s);
                 System.out.println("x= " + s.getX() + " y = " + s.getY());

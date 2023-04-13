@@ -79,7 +79,7 @@ public class EditGraphe extends JPanel {
         if (addSommet.isSelected()) {
           System.out.println("check sommet selected");
           if (sommets.size() < nbSommets) {
-            SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true);
+            SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true, null);
             idS++;
             // on ajoute tjs au mileu
             sommets.add(sommet);
