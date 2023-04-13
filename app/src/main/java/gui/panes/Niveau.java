@@ -44,8 +44,7 @@ public class Niveau extends JPanel {
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.goToMenu();
+                Retour.retourArriere(view, Niveau.this);
             }
         });
 

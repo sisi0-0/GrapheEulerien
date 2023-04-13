@@ -61,8 +61,7 @@ public class InfoPane extends JPanel {
         retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.gotoParametrePane();
+                Retour.retourArriere(view, InfoPane.this);
             }
         });
 

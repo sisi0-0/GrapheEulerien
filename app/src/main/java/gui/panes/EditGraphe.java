@@ -138,8 +138,7 @@ public class EditGraphe extends JPanel {
 
     retour = Abstract.createbuttonJeu2("src/main/resources/exit.png");
     retour.addActionListener(e -> {
-      System.out.println("abandon");
-      view.goToMenu();
+      Retour.retourArriere(view, EditGraphe.this);
     });
 
     sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");

@@ -166,7 +166,7 @@ public class View extends JFrame implements KeyListener {
 
     // tomporairement pour les graphe vu qu'on a pas 5 et j'ai mis nbgraphe 5
     remove(currentPane);
-    currentPane = new JeuPane(this, 4, false, database, mode, niveau, nGraphe);
+    currentPane = new JeuPane(this, false, database, mode, niveau, nGraphe);
     add(currentPane);
     revalidate();
     currentPane.setFocusable(true);

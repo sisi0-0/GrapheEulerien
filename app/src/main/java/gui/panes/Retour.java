@@ -16,39 +16,7 @@ public class Retour extends AbstractAction {
         this.currentPane = currentPane;
     }
 
-    // public static void retourArriere(View view, JPanel currentPane) {
-    // if (currentPane.getClass() == MenuPane.class || currentPane.getClass() ==
-    // InscriptionPane.class) {
-    // view.goToConnection();
-    // return;
-    // }
-    // if (currentPane.getClass() == ParametrePane.class || currentPane.getClass()
-    // == ModeEdit.class
-    // || currentPane.getClass() == ModeJeu.class) {
-    // view.goToMenu();
-    // return;
-    // }
-    // if (currentPane.getClass() == Niveau.class) {
-    // view.goToModeJeu();
-    // return;
-    // }
-    // if (currentPane.getClass() == Niveau.class || currentPane.getClass() ==
-    // NiveauGraphe.class
-    // || currentPane.getClass() == JeuPane.class) {
-    // view.goToModeJeu();
-    // return;
-    // }
-    // if (currentPane.getClass() == ModeOriente.class) {
-    // view.goToModeEdit();
-    // return;
-    // }
-    // if (currentPane.getClass() == ModeOriente.class) {
-    // view.goToModeEdit();
-    // return;
-    // }}
-
-    @Override
-    public void actionPerformed(ActionEvent e) {
+    public static void retourArriere(View view, JPanel currentPane) {
         if (currentPane.getClass() == MenuPane.class || currentPane.getClass() == InscriptionPane.class) {
             view.goToConnection();
             return;
@@ -56,10 +24,6 @@ public class Retour extends AbstractAction {
         if (currentPane.getClass() == ParametrePane.class || currentPane.getClass() == ModeEdit.class
                 || currentPane.getClass() == ModeJeu.class) {
             view.goToMenu();
-            return;
-        }
-        if (currentPane.getClass() == Niveau.class) {
-            view.goToModeJeu();
             return;
         }
         if (currentPane.getClass() == Niveau.class || currentPane.getClass() == NiveauGraphe.class
@@ -75,6 +39,11 @@ public class Retour extends AbstractAction {
             view.gotoParametrePane();
             return;
         }
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        retourArriere(view, currentPane);
     }
 
 }

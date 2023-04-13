@@ -12,8 +12,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
-public class JeuPane extends JPanel {
+public class JeuPane extends JPanel implements KeyListener {
     GrapheG grapheTmp;
     private JPanel navBar;
     private JPanel bottomBar;
@@ -26,7 +28,7 @@ public class JeuPane extends JPanel {
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
-    public JeuPane(View view, int nbSommets, boolean oriente, Database data, int mode, char niveau, int gra) {
+    public JeuPane(View view, boolean oriente, Database data, int mode, char niveau, int gra) {
 
         this.court = new Court(oriente, data, mode, niveau, gra); // init court
         this.mode = mode;
@@ -34,6 +36,8 @@ public class JeuPane extends JPanel {
         this.setLayout(null);
         this.setBackground(Color.RED);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        this.addKeyListener(this);
 
         // ---------------touches-----------------------
         Action echape, retourArr, toucheIndice, touchePre, toucheAnnuler;
@@ -106,6 +110,7 @@ public class JeuPane extends JPanel {
             court.annuler();
             repaint();
         });
+
         indice = Abstract.createbuttonJeu2("src/main/resources/indice.png");
 
         // ------------ panel GRAPHE------------
@@ -119,8 +124,9 @@ public class JeuPane extends JPanel {
             System.out.println("abandon");
             if (timer != null)
                 timer.stop();
-            view.goToModeJeu();
+
             grapheTmp.stopTimer();
+            Retour.retourArriere(view, JeuPane.this);
         });
 
         addElementsNav();
@@ -264,6 +270,22 @@ public class JeuPane extends JPanel {
             court.annuler();
             repaint();
         }
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        System.out.println("event keycode " + e.getKeyChar());
+        if (e.getKeyChar() >= '0' && e.getKeyChar() <= '9')
+            grapheTmp.jeuUpdate(Integer.parseInt(e.getKeyChar() + ""));
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+
     }
 
 }

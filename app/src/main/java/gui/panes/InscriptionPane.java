@@ -102,9 +102,7 @@ public class InscriptionPane extends JPanel {
         });
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                System.out.println(InscriptionPane.this.isRequestFocusEnabled());
-                view.goToConnection();
+                Retour.retourArriere(view, InscriptionPane.this);
             }
         });
         userid.setText("" + newUserId);

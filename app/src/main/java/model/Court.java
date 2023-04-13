@@ -291,4 +291,12 @@ public class Court {
         database.updateUserBonus(nbr_indice);
     }
 
+    public int getNbSommets() {
+        return graphe.getNbSommets();
+    }
+
+    public boolean isgGrapheOriented() {
+        return graphe.isOriented();
+    }
+
 }

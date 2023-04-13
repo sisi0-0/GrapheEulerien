@@ -41,8 +41,7 @@ public class ModeJeu extends JPanel {
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.goToMenu();
+                Retour.retourArriere(view, ModeJeu.this);
             }
         });
 
@@ -56,7 +55,6 @@ public class ModeJeu extends JPanel {
                 Sound.btn();
                 view.goToNiveau(1);
             }
-
         });
 
         trouveChemin = Abstract.createbutton("trouve chemin");

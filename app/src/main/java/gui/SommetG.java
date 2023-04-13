@@ -27,6 +27,7 @@ public class SommetG extends Abstract.CircleButton {
         this.x = x;
         this.y = y;
         this.setBounds(x, y, size, size);
+
         this.addMouseMotionListener(new MouseAdapter() {
             public void mouseDragged(MouseEvent e) {
                 if (creationEnCours) {
@@ -57,7 +58,6 @@ public class SommetG extends Abstract.CircleButton {
                             CreationGraphe.reInitSommet();
                             System.out.println("iniit");
                         }
-
                     }
                 } else { // dans le mode jeu
                     System.out.println("sommet clicked jeu");
