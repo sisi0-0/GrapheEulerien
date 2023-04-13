@@ -14,8 +14,6 @@ import gui.Abstract;
 import gui.SommetG;
 import gui.View;
 
-import java.awt.event.*;
-
 import model.Database;
 
 public class CreationGraphe extends JPanel {
@@ -28,6 +26,7 @@ public class CreationGraphe extends JPanel {
     private ResizeListener resize;
     LinkedList<LinkedList<Integer>> matrice;
     public static SommetG premier, second;
+    private Sauv sauv;
 
     public CreationGraphe(View view, boolean oriente) {
 
@@ -35,7 +34,9 @@ public class CreationGraphe extends JPanel {
         this.setBackground(Color.red);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-        Action echape, retourArr;
+        // ---------------touches----------------------
+
+        Action echape, retourArr, toucheSauv;
 
         echape = new Echape(view);
         this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
@@ -44,6 +45,10 @@ public class CreationGraphe extends JPanel {
         retourArr = new Retour(view, this);
         this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
+
+        toucheSauv = new ToucheSauv();
+        this.getInputMap().put(KeyStroke.getKeyStroke("S"), "toucheSauvAction");
+        this.getActionMap().put("toucheSauvAction", toucheSauv);
 
         sommets = new LinkedList<>();
         matrice = new LinkedList<>();
@@ -123,7 +128,10 @@ public class CreationGraphe extends JPanel {
 
         sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");
         sauvegarder.addActionListener(e -> {
-            new Sauv();
+            if (sauv == null) {
+                sauv = new Sauv();
+            } else
+                sauv.setVisible(true);
         });
 
         recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
@@ -202,7 +210,7 @@ public class CreationGraphe extends JPanel {
         return -1;
     }
 
-    public String sauvPosition() {
+    private String sauvPosition() {
         String position = "";
         for (SommetG sommet : sommets) {
             position += "(" + sommet.getId() + ";" + sommet.getX() + ";" + sommet.getY() + ")";
@@ -210,7 +218,7 @@ public class CreationGraphe extends JPanel {
         return position;
     }
 
-    public String sauvMatrix() {
+    private String sauvMatrix() {
         StringBuilder builder = new StringBuilder();
         for (int i = 0; i < matrice.size(); i++) {
             for (int j = 0; j < matrice.size() - 1; j++) {
@@ -272,7 +280,7 @@ public class CreationGraphe extends JPanel {
                 this.getHeight() + " " + this.getPreferredSize().getHeight() + " " + bottomBar.getHeight() + " "
                         + bottomBar.getY());
 
-        grapheTmp.setBackground(Color.ORANGE);
+        grapheTmp.setBackground(Color.WHITE);
         this.grapheTmp.setLayout(null);
 
         addSommet.setFont(Abstract.textFont1);
@@ -298,7 +306,6 @@ public class CreationGraphe extends JPanel {
     }
 
     private void addElements() {
-        // this.setLayout(null);
         this.add(navBar);
         this.add(grapheTmp);
         this.add(bottomBar);
@@ -373,16 +380,14 @@ public class CreationGraphe extends JPanel {
 
     }
 
-    private class Touche extends AbstractAction {
-        View v;
-
-        public Touche(View v) {
-            this.v = v;
-        }
+    private class ToucheSauv extends AbstractAction {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            System.out.println("yoooyoy");
+            if (sauv == null) {
+                sauv = new Sauv();
+            } else
+                sauv.setVisible(true);
         }
 
     }
