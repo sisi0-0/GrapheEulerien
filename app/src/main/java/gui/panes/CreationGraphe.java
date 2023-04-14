@@ -21,7 +21,7 @@ import model.Database;
 
 public class CreationGraphe extends JPanel {
     private int idS;
-    private JButton retour, sauvegarder, recommencer, addArreteB;
+    private JButton retour, sauvegarder, recommencer, addArreteB, valider;
     private JPanel navBar, bottomBar, grapheTmp;
     private LinkedList<SommetG> sommets;
     private JCheckBox addSommet;
@@ -146,6 +146,12 @@ public class CreationGraphe extends JPanel {
             idS = 0;
             reInitSommet();
             System.out.println("removes " + matrice.removeAll(matrice));
+            System.out.println("recommencer");
+        });
+
+        valider = Abstract.createbuttonJeu2("");
+        valider.setText("Valider");
+        valider.addActionListener(e -> {
             System.out.println("recommencer");
         });
 
