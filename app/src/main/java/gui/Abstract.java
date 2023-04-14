@@ -151,31 +151,6 @@ public class Abstract {
         return btn;
     }
 
-    public static JButton createbuttonJeuu(String text, String url) {
-        JButton btn = new JButton(text);
-        btn.setForeground(Abstract.textColor);
-        btn.setHorizontalAlignment(JButton.CENTER);
-        if (url != "") {
-            System.out.println("urlllll ");
-            Icon icon = new ImageIcon(url);
-            btn.setIcon(icon);
-        } else {
-            btn.setPreferredSize(new Dimension(100, 30));
-            btn.setBackground(Abstract.btnColor);// new Color(238, 238, 238)
-        }
-        btn.setBorder(new RoundedBorder(10));
-        btn.addMouseListener(new MouseAdapter() {
-            public void mouseEntered(MouseEvent evt) {
-                btn.setBackground(appColor);
-            }
-
-            public void mouseExited(MouseEvent evt) {
-                btn.setBackground(Abstract.btnColor);
-            }
-        });
-        return btn;
-    }
-
     public static JButton createbuttonJeu2(String url) {
         JButton btn = new CircleButton(url, "");
         return btn;
