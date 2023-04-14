@@ -25,11 +25,13 @@ public class MenuPane extends JPanel {
 
   private int currentFrameWidth, currentFrameHeight;
   private ResizeListener resize;
+  private View view;
 
   Action echape;
 
   public MenuPane(View view, Database data) {
 
+	this.view=view;
     this.database = data;
     this.setLayout(null);
     this.setBackground(Abstract.appColor);
@@ -41,7 +43,7 @@ public class MenuPane extends JPanel {
     // this.panel.getActionMap().put("echapeAction", echape);
 
     // this.panel.requestFocusInWindow();
-
+    
     title = new JLabel("MENU ");
     title.setHorizontalAlignment(JLabel.CENTER);
     title.setFont(Abstract.titleFont1);
@@ -72,8 +74,16 @@ public class MenuPane extends JPanel {
     editGraphe = Abstract.createbutton("EDITER GRAPHE");
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
-        view.goToEditGraphe();
+    	  if(database.getUserInfo().get("id").equals("1")) {
+    		  Sound.btn();
+    	      view.goToEditGraphe();
+    		  
+    	  }else {
+    		  Sound.warning();
+    		  setMessageErreur("Access denied. Admin only");
+    		  
+    	  }
+        
       }
 
     });
@@ -109,6 +119,8 @@ public class MenuPane extends JPanel {
         
       }
     });
+    
+   
   }
 
   private void addElements() {
@@ -126,8 +138,11 @@ public class MenuPane extends JPanel {
         View.soundBool = !View.soundBool;
         if (!View.soundBool) {
           sonBtn.setIcon(Abstract.iconSoundOff);
+          Sound.stopMusic();
+          
         } else {
           sonBtn.setIcon(Abstract.iconSoundOn);
+          Sound.playMusic();
 
         }
         resize.ResizeComponent(sonBtn, true);
@@ -146,6 +161,8 @@ public class MenuPane extends JPanel {
     this.panel.add(buttons);
 
     this.add(panel);
+   
+    
   }
 
   private void addButtons() {
@@ -174,6 +191,9 @@ public class MenuPane extends JPanel {
     settings.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     editGraphe.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     repaint();
+  }
+  private void setMessageErreur(String msg) {
+      JOptionPane.showMessageDialog(view, msg, "ERREUR", JOptionPane.ERROR_MESSAGE);
   }
 
 }
