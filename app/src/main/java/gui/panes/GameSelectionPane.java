@@ -52,7 +52,7 @@ public class GameSelectionPane extends JPanel {
     normal.setPreferredSize(new Dimension(300, 60));
     normal.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        view.goToGame();
+        // view.goToGame();
       }
 
     });
@@ -72,7 +72,6 @@ public class GameSelectionPane extends JPanel {
     });
     c.gridy++;
     buttons.add(hamilton, c);
-
 
     exit = new JButton("Menu");
     exit.setBackground(new Color(238, 238, 238));

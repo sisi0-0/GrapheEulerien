@@ -1,6 +1,4 @@
-package gui;
-
-import gui.panes.ResizeListener;
+package gui.panes;
 
 import java.awt.BasicStroke;
 
@@ -10,13 +8,15 @@ import java.awt.event.ActionListener;
 import java.awt.geom.AffineTransform;
 
 import java.util.LinkedList;
-import javax.swing.JButton;
-import javax.swing.JCheckBox;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
+import javax.swing.*;
+
+import gui.Abstract;
+import gui.Arrete;
+import gui.SommetG;
+import gui.View;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
+
 import java.awt.event.*;
 
 import model.Database;
@@ -49,6 +49,16 @@ public class EditGraphe extends JPanel {
     this.setBackground(Abstract.appColor);
     this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+    Action echape, retourArr;
+
+    echape = new Echape(view);
+    this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+    this.getActionMap().put("echapeAction", echape);
+
+    retourArr = new Retour(view, this);
+    this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+    this.getActionMap().put("retourArrAction", retourArr);
+
     sommets = new LinkedList<>();
     matrice = new LinkedList<>();
 
@@ -63,7 +73,7 @@ public class EditGraphe extends JPanel {
 
     // ------------add Sommet check box----------------------
     addSommet = new JCheckBox("Sommet");
-    addSommet.setFont(Abstract.textFont1);
+    addSommet.setFont(Abstract.textFont);
     addSommet.setBackground(Abstract.appColor);
     addSommet.setForeground(Abstract.textColor);
     addSommet.addActionListener(new ActionListener() {
@@ -71,7 +81,7 @@ public class EditGraphe extends JPanel {
         if (addSommet.isSelected()) {
           System.out.println("check sommet selected");
           if (sommets.size() < nbSommets) {
-            SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true);
+            SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true, null);
             idS++;
             // on ajoute tjs au mileu
             sommets.add(sommet);
@@ -101,39 +111,23 @@ public class EditGraphe extends JPanel {
             if (matrix[i][j] == 1 || matrix[j][i] == 1) {
               // g2d.setColor(Color.BLUE);
               // g2d.setStroke(new BasicStroke(4));
-              new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawArrete(g,3);
-              if(matrix[j][i] == 1 && matrix [i][j] == 1) {
-                new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY()).drawFleche(g);
-                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawFleche(g);
-              }else {
-                if(matrix[i][j] == 1){
-                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY()).drawFleche(g);
-                }else{
-                  new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY()).drawFleche(g);
+              new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY())
+                  .drawArrete(g, 3);
+              if (matrix[j][i] == 1 && matrix[i][j] == 1) {
+                new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY())
+                    .drawFleche(g);
+                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY())
+                    .drawFleche(g);
+              } else {
+                if (matrix[i][j] == 1) {
+                  new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY())
+                      .drawFleche(g);
+                } else {
+                  new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY())
+                      .drawFleche(g);
                 }
               }
-            }  
-            // else {
-            //   new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY()).drawArrete(g,3);
-            // }
-              // g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12, sommets.get(j).getX() + 8,
-              //     sommets.get(j).getY() + 12);
-              // if (matrix[j][i] == 0) {
-              //   g2d.setColor(Color.GREEN);
-              //   double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
-              //       sommets.get(i).getX() - sommets.get(j).getX());
-
-              //   int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
-              //   int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
-
-              //   AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
-
-              //   transform.rotate(theta);
-              //   Shape arrowhead = transform
-              //       .createTransformedShape(new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
-              //   g2d.fill(arrowhead);
-              // }
-            // }
+            }
           }
         }
       }
@@ -146,8 +140,7 @@ public class EditGraphe extends JPanel {
 
     retour = Abstract.createbuttonJeu2("src/main/resources/exit.png");
     retour.addActionListener(e -> {
-      System.out.println("abandon");
-      view.goToMenu();
+      Retour.retourArriere(view, EditGraphe.this);
     });
 
     sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");
@@ -156,8 +149,8 @@ public class EditGraphe extends JPanel {
       System.out.println(m);
       m = sauvPosition();
       System.out.println(m);
-      Database.appendLineInFile("graph.txt", sauvMatrix());
-      Database.appendLineInFile("Positions.txt", sauvPosition());
+      Database.appendLineInFile("grapheF.txt", sauvMatrix());
+      Database.appendLineInFile("PositionsF.txt", sauvPosition());
       // data.addGraph(this.nbSommets, sauvMatrix(), sauvPosition(), niveau);
       idG++;
       System.out.println(data.getGraphByGraphID(0));
@@ -314,7 +307,7 @@ public class EditGraphe extends JPanel {
       oriente = new JLabel("Oriente");
       comboOriente = new JComboBox<>(choixb);
 
-      enter = Abstract.createbuttonJeu("Enter", "");
+      enter = Abstract.createbutton("Enter", 50, 20);
       enter.addActionListener(e -> {
         System.out.println("sommet s " + comboSource.getSelectedIndex() + " or " + comboOriente.getSelectedItem());
         if (addArreteMatrice(comboSource.getSelectedIndex(), comboDes.getSelectedIndex(),
@@ -379,17 +372,17 @@ public class EditGraphe extends JPanel {
     }
 
     private void setStyle() {
-      this.msg.setFont(Abstract.loadFontP());
-      this.msg.setForeground(Abstract.textColor);
-
-      this.source.setFont(Abstract.loadFontP());
-      this.source.setForeground(Abstract.textColor);
-
-      this.des.setFont(Abstract.loadFontP());
-      this.des.setForeground(Abstract.textColor);
-
-      this.oriente.setFont(Abstract.loadFontP());
-      this.oriente.setForeground(Abstract.textColor);
+      // this.msg.setFont(Abstract.loadFont);
+      // this.msg.setForeground(Abstract.textColor);
+      //
+      // this.source.setFont(Abstract.loadFontP());
+      // this.source.setForeground(Abstract.textColor);
+      //
+      // this.des.setFont(Abstract.loadFontP());
+      // this.des.setForeground(Abstract.textColor);
+      //
+      // this.oriente.setFont(Abstract.loadFontP());
+      // this.oriente.setForeground(Abstract.textColor);
 
     }
 

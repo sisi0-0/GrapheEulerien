@@ -10,109 +10,91 @@ import java.awt.event.*;
 import javax.swing.border.Border;
 
 public class Abstract {
-    public static Font titleFont1 = loadTitleFont();
-    public static Font textFont1 = loadFont1();
-    public static Font textFontG = loadFontG();
-    public static Font textFont2 = loadFont2();
-    public static Font textFontP = loadFontP();
+    public static int WIDTH = 1000;
+    public static int HEIGHT = 800;
+    public static int titleSize = 100;
+    public static int textSize = 30;
+    public static int gameTextSize = 40;
+    public static int btnSize = 12;
+    public static int bntWidth = 350;
+    public static int btnheight = 60;
+
+    public static Font titleFont1 = loadFont(titleSize);
+    // public static Font textFont1 = loadFont1();
+    public static Font textFont = loadFont(textSize);
+    public static Font textFontGame = loadFontGame(gameTextSize);
     public static Font textFontNum = loadFontNum();
-    public static Font textFontpix = loadFontPix();
     public static Font textFontFantasy = loadFontFantasy();
-    public static Font textFontheral = loadFontHeral();
     public static Color appColor = new Color(0, 8, 20); // (68, 60, 104) //(37, 23, 73)
     public static Color textColor = new Color(255, 195, 0); // (255, 251, 235) //(238, 238, 238)
     public static Color titleColor = new Color(255, 214, 10); // (255, 251, 235)
     public static Color btnColor = new Color(0, 29, 61); // (38, 49, 89)
     public static Color btnHColorHover;
-    public static int WIDTH = 1000;
-    public static int HEIGHT = 800;
-    public static int titleSize = 90;
-    public static int textSize = 30;
     public static File fileSoundOn = new File("src/main/resources/sonOn.png");
     public static Icon iconSoundOn = new ImageIcon(fileSoundOn.getAbsolutePath());
     public static File fileSoundOff = new File("src/main/resources/sonOff.png");
     public static Icon iconSoundOff = new ImageIcon(fileSoundOff.getAbsolutePath());
     public static Icon iconRetour = new ImageIcon(new File("src/main/resources/retour.png").getAbsolutePath());
 
-    public static Font loadFontBtn() {
+    // ------------------titres des fenetres -----------------------------
+
+    public static JLabel titreJlabel(String s, int size) {
+        JLabel texte = new JLabel(s);
+        texte.setForeground(titleColor);
+        texte.setFont(loadFont(size));
+        texte.setHorizontalAlignment(JLabel.CENTER);
+        return texte;
+    }
+
+    public static JLabel gameJlabel(String s, int size) {
+        JLabel texte = new JLabel(s);
+        texte.setForeground(textColor);
+        texte.setFont(loadFontGame(size));
+        texte.setHorizontalAlignment(JLabel.CENTER);
+        return texte;
+    }
+
+    private static Font loadFont(int size) {
+        if (size == 0)
+            size = 30;
+        try {
+            Font customFont = Font
+                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBold.ttf"))
+                    .deriveFont((float) size);
+            return customFont;
+        } catch (Exception e) {
+            return new Font("Montserrat", Font.BOLD, size);
+        }
+    }
+
+    public static Font loadFontBtn(int size) {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Pixelbroidery-0n0G.ttf"))
-                    .deriveFont(12f);
+                    .deriveFont((float) size);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             // return new Font("Montserrat", Font.BOLD, 10);
             return customFont;
         } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 10);
+            return new Font("Montserrat", Font.BOLD, size);
         }
     }
 
-    private static Font loadTitleFont() {
-        try {
-            Font customFont = Font
-                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBoldItalic.ttf"))
-                    .deriveFont(100f);
-            return customFont;
-        } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 80);
-        }
-    }
-
-    private static Font loadFont1() {
-        try {
-            // create the font to use. Specify the size!
-            Font customFont = Font
-                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/TheWildBreathOfZelda-15Lv.ttf"))
-                    .deriveFont(25f);
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(customFont);
-            return customFont;
-        } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 30);
-        }
-    }
-
-    public static Font loadFont2() {
+    public static Font loadFontGame(int size) {
+        if (size == 0)
+            size = gameTextSize;
         try {
             // create the font to use. Specify the size!
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Pixelbroidery-0n0G.ttf"))
-                    .deriveFont(30f);
+                    .deriveFont((float) size);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             // register the font
             ge.registerFont(customFont);
             return customFont;
         } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 30);
-        }
-    }
-
-    public static Font loadFontP() {
-        try {
-            // create the font to use. Specify the size!
-            Font customFont = Font
-                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Pixelbroidery-0n0G.ttf"))
-                    .deriveFont(20f);
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            // register the font
-            ge.registerFont(customFont);
-            return customFont;
-        } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 10);
-        }
-    }
-
-    private static Font loadFontG() {
-        try {
-            Font customFont = Font
-                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBold.ttf"))
-                    .deriveFont(30f);
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(customFont);
-            return customFont;
-        } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 30);
+            return new Font("Montserrat", Font.BOLD, size);
         }
     }
 
@@ -124,19 +106,6 @@ public class Abstract {
             return customFont;
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, 30);
-        }
-    }
-
-    private static Font loadFontPix() {
-        try {
-            Font customFont = Font
-                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Pixelbroidery-0n0G.ttf"))
-                    .deriveFont(40f);
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(customFont);
-            return customFont;
-        } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 40);
         }
     }
 
@@ -153,68 +122,30 @@ public class Abstract {
         }
     }
 
-    private static Font loadFontHeral() {
-        try {
-            Font customFont = Font
-                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/HeraldicCrests-YE5a.ttf"))
-                    .deriveFont(30f);
-            GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(customFont);
-            return customFont;
-        } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 30);
-        }
-    }
-
     public static JLabel getDecoDragon() {
         JLabel text = new JLabel("II  II  II  II ");
         text.setFont(textFontFantasy);
-
         text.setForeground(Color.WHITE);
-
         return text;
     }
 
-    public static JButton createbutton(String text) {
+    public static JButton createbutton(String text, int width, int height) {
         JButton btn = new JButton(text);
         btn.setForeground(Abstract.textColor);
-        btn.setFont(Abstract.textFontG);
+        btn.setFont(Abstract.textFont);
         btn.setBackground(Abstract.btnColor);
         btn.setHorizontalAlignment(JButton.CENTER);
         btn.setBorder(new RoundedBorder(20));
-        btn.setPreferredSize(new Dimension(350, 60));
+        btn.setPreferredSize(new Dimension(width, height));
         btn.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent evt) {
                 btn.setBackground(appColor);
+                btn.getGraphics().setColor(appColor);
             }
 
             public void mouseExited(MouseEvent evt) {
                 btn.setBackground(Abstract.btnColor);
-            }
-        });
-        return btn;
-    }
-
-    public static JButton createbuttonJeu(String text, String url) {
-        JButton btn = new JButton(text);
-        btn.setForeground(Abstract.textColor);
-        btn.setHorizontalAlignment(JButton.CENTER);
-        if (url != "") {
-            System.out.println("urlllll ");
-            Icon icon = new ImageIcon(url);
-            btn.setIcon(icon);
-        } else {
-            btn.setPreferredSize(new Dimension(100, 30));
-            btn.setBackground(Abstract.btnColor);// new Color(238, 238, 238)
-        }
-        btn.setBorder(new RoundedBorder(10));
-        btn.addMouseListener(new MouseAdapter() {
-            public void mouseEntered(MouseEvent evt) {
-                btn.setBackground(new Color(0, 8, 20));
-            }
-
-            public void mouseExited(MouseEvent evt) {
-                btn.setBackground(Abstract.btnColor);
+                btn.getGraphics().setColor(btnColor);
             }
         });
         return btn;
@@ -242,6 +173,7 @@ public class Abstract {
 
         public void paintBorder(Component c, Graphics g, int x, int y,
                 int width, int height) {
+            g.setColor(textColor);
             g.drawRoundRect(x, y, width - 1, height - 1, r, r);
         }
     }
@@ -292,7 +224,7 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBold.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
@@ -307,19 +239,20 @@ public class Abstract {
         try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AnglocelestialBoldItalic.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             return customFont;
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, textSize);
         }
 
     }
+
     public static Font changeSizeFontFantasy(int width) {
-    	int textSize=(int)Math.round(width*0.045);
-    	try {
+        int textSize = (int) Math.round(width * 0.045);
+        try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/FantasyClipart-ZEGZ.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
@@ -327,28 +260,30 @@ public class Abstract {
             return new Font("Montserrat", Font.BOLD, textSize);
         }
     }
-    public static Font changeSizeFontPix(int width) {
-    	int textSize=(int)Math.round(width*0.04);
 
-    	try {
+    public static Font changeSizeFontPix(int width) {
+        int textSize = (int) Math.round(width * 0.04);
+
+        try {
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Pixelbroidery-0n0G.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             ge.registerFont(customFont);
             return customFont;
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, textSize);
         }
-    	
+
     }
+
     public static Font changeSizeTextFont2(int width) {
-    	int textSize=(int)Math.round(width*0.03);
-    	try {
+        int textSize = (int) Math.round(width * 0.03);
+        try {
             // create the font to use. Specify the size!
             Font customFont = Font
                     .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/AncientModernTales-a7Po.ttf"))
-                    .deriveFont((float)textSize);
+                    .deriveFont((float) textSize);
             GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
             // register the font
             ge.registerFont(customFont);
@@ -357,8 +292,7 @@ public class Abstract {
         } catch (Exception e) {
             return new Font("Montserrat", Font.BOLD, textSize);
         }
-    	
-    }
-    
-}
 
+    }
+
+}

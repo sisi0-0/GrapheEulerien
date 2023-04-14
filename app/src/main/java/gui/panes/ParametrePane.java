@@ -1,6 +1,8 @@
 package gui.panes;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.*;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -13,8 +15,6 @@ public class ParametrePane extends JPanel {
     private JLabel title = new JLabel("Parametre ");
     private JLabel ligne = Abstract.getDecoDragon();
     private JButton retourner, son, indefini, infoButton;
-    private View view;
-    private Database database;
     private JPanel boutons;
 
     // attribut for the resizing java components
@@ -24,17 +24,25 @@ public class ParametrePane extends JPanel {
     Action echape;
 
     public ParametrePane(View view, Database data) {
-        this.view = view;
-        database = data;
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         this.retourner = new JButton();
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.goToMenu();
+                Retour.retourArriere(view, ParametrePane.this);
             }
         });
 
@@ -42,14 +50,14 @@ public class ParametrePane extends JPanel {
         title.setForeground(Abstract.titleColor);
         title.setHorizontalAlignment(JLabel.CENTER);
 
-        this.son = Abstract.createbutton("SON");
+        this.son = Abstract.createbutton("SON", Abstract.bntWidth, Abstract.btnheight);
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // View.soundBool = !View.soundBool;
             }
         });
 
-        indefini = Abstract.createbutton("A voir");
+        indefini = Abstract.createbutton("A voir", Abstract.bntWidth, Abstract.btnheight);
         indefini.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Sound.btn();
@@ -57,7 +65,7 @@ public class ParametrePane extends JPanel {
             }
         });
 
-        infoButton = Abstract.createbutton("Information");
+        infoButton = Abstract.createbutton("Information", Abstract.bntWidth, Abstract.btnheight);
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Sound.btn();
@@ -98,7 +106,7 @@ public class ParametrePane extends JPanel {
         this.retourner.setFocusable(false);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight()+50, Abstract.WIDTH, 50);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 50, Abstract.WIDTH, 50);
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);
@@ -131,16 +139,17 @@ public class ParametrePane extends JPanel {
 
         for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
-            if(this.getComponent(i).getClass() == JPanel.class){
-                resetComponentFont((JPanel)this.getComponent(i));
+            if (this.getComponent(i).getClass() == JPanel.class) {
+                resetComponentFont((JPanel) this.getComponent(i));
             }
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
-        
+
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
     }
-    private void resetComponentFont(JPanel j){
+
+    private void resetComponentFont(JPanel j) {
         for (int i = 0; i < j.getComponentCount(); i++) {
             j.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
         }

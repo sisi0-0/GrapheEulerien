@@ -1,4 +1,4 @@
-package gui.panes;
+package gui.panes.Touches;
 
 import java.awt.event.ActionEvent;
 
@@ -16,6 +16,7 @@ public class Echape extends AbstractAction {
     @Override
     public void actionPerformed(ActionEvent e) {
         v.goToConnection();
+        System.out.println("quit");
     }
 
 }

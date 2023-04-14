@@ -3,6 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Database;
 import model.Sound;
 
@@ -27,42 +29,46 @@ public class MenuPane extends JPanel {
   private ResizeListener resize;
   private View view;
 
-  Action echape;
+  Action echape, retourArr;
 
   public MenuPane(View view, Database data) {
 
 	this.view=view;
     this.database = data;
-    this.setLayout(null);
-    this.setBackground(Abstract.appColor);
-    this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
-    // this.echape = new Echape(view);
-    // this.panel.getInputMap().put(KeyStroke.getKeyStroke("UP"),
-    // "echapeAction");
-    // this.panel.getActionMap().put("echapeAction", echape);
+    title = Abstract.titreJlabel("MENU", Abstract.textSize);
 
+<<<<<<< HEAD
     // this.panel.requestFocusInWindow();
     
     title = new JLabel("MENU ");
     title.setHorizontalAlignment(JLabel.CENTER);
     title.setFont(Abstract.titleFont1);
     title.setForeground(Abstract.titleColor);
+=======
+    // ---------------touches-----------------------
+
+    this.echape = new Echape(view);
+    this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+    this.getActionMap().put("echapeAction", echape);
+
+    this.retourArr = new Retour(view, this);
+    this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+    this.getActionMap().put("retourArrAction", retourArr);
+>>>>>>> 8b2577d677366f35cc612e277044858a1c2b6170
 
     buttons = new JPanel();
-    buttons.setBackground(Abstract.appColor);
-    buttons.setLayout(new GridBagLayout());
 
-    play = Abstract.createbutton("JOUER");
+    play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight);
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Sound.btn();
-        view.goToGMode();
+        view.goToModeJeu();
       }
 
     });
 
-    settings = Abstract.createbutton("Parametres");
+    settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight);
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Sound.btn();
@@ -71,9 +77,10 @@ public class MenuPane extends JPanel {
 
     });
 
-    editGraphe = Abstract.createbutton("EDITER GRAPHE");
+    editGraphe = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
+
     	  if(database.getUserInfo().get("id").equals("1")) {
     		  Sound.btn();
     	      view.goToEditGraphe();
@@ -84,19 +91,21 @@ public class MenuPane extends JPanel {
     		  
     	  }
         
+
       }
 
     });
 
-    exit = Abstract.createbutton("Quitter");
+    exit = Abstract.createbutton("Quitter", Abstract.bntWidth, Abstract.btnheight);
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
-        view.goToConnection();
+        Retour.retourArriere(view, MenuPane.this);
       }
 
     });
     this.sonBtn = new JButton();
+
+    setStyle();
     addButtons();
     addElements();
     currentFrameHeight = 800;
@@ -116,23 +125,24 @@ public class MenuPane extends JPanel {
         resize.ResizeAllComponent();
 
         resetAllComponentFont();
-        
+
       }
     });
     
    
   }
 
-  private void addElements() {
-    this.panel.setBounds(0, 0, Abstract.WIDTH, Abstract.HEIGHT);
+  private void setStyle() {
+    this.setLayout(null);
+    this.setBackground(Abstract.appColor);
+    this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
     this.panel.setLayout(null);
     this.panel.setBackground(Abstract.appColor);
+
     this.sonBtn.setBackground(Abstract.appColor);
     this.sonBtn.setIcon(Abstract.iconSoundOff);
-
-    this.sonBtn.setBounds(Abstract.WIDTH - 60, 10, Abstract.iconSoundOn.getIconWidth() + 10,
-        Abstract.iconSoundOn.getIconHeight() + 10);
-    this.sonBtn.setFocusable(false);
+    this.sonBtn.setBorderPainted(false);
     sonBtn.addMouseListener(new MouseAdapter() {
       public void mouseClicked(MouseEvent evt) {
         View.soundBool = !View.soundBool;
@@ -148,13 +158,28 @@ public class MenuPane extends JPanel {
         resize.ResizeComponent(sonBtn, true);
       }
     });
-    this.sonBtn.setBorderPainted(false);
+
+    // title.setHorizontalAlignment(JLabel.CENTER);
+    // title.setFont(Abstract.titleFont1);
+    // title.setForeground(Abstract.titleColor);
+
+    buttons.setBackground(Abstract.appColor);
+    buttons.setLayout(new GridBagLayout());
+  }
+
+  private void addElements() {
+    this.panel.setBounds(0, 0, Abstract.WIDTH, Abstract.HEIGHT);
+
+    this.sonBtn.setBounds(Abstract.WIDTH - 60, 10, Abstract.iconSoundOn.getIconWidth() + 10,
+        Abstract.iconSoundOn.getIconHeight() + 10);
+    this.sonBtn.setFocusable(false);
+
     this.panel.add(sonBtn);
 
-    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
+    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 70);
     this.panel.add(title);
 
-    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight()+50, Abstract.WIDTH, 50);
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 20, Abstract.WIDTH, 50);
     this.panel.add(ligne);
 
     this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() + 40, 500, 500);
@@ -180,7 +205,6 @@ public class MenuPane extends JPanel {
     buttons.add(exit, c);
   }
 
- 
   public void resetAllComponentFont() {
     title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
     buttons.setFont(Abstract.changeSizeFontG(currentFrameWidth));
