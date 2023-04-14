@@ -33,12 +33,10 @@ public class MenuPane extends JPanel {
 
   public MenuPane(View view, Database data) {
 
-	this.view=view;
+    this.view = view;
     this.database = data;
 
     title = Abstract.titreJlabel("MENU", Abstract.textSize);
-
-   
 
     // ---------------touches-----------------------
 
@@ -49,7 +47,6 @@ public class MenuPane extends JPanel {
     this.retourArr = new Retour(view, this);
     this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
     this.getActionMap().put("retourArrAction", retourArr);
-
 
     buttons = new JPanel();
 
@@ -75,16 +72,15 @@ public class MenuPane extends JPanel {
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
 
-    	  if(database.getUserInfo().get("id").equals("1")) {
-    		  Sound.btn();
-    	      view.goToEditGraphe();
-    		  
-    	  }else {
-    		  Sound.warning();
-    		  setMessageErreur("Access denied. Admin only");
-    		  
-    	  }
-        
+        if (database.getUserInfo().get("id").equals("1")) {
+          Sound.btn();
+          view.goToModeEdit();
+
+        } else {
+          Sound.warning();
+          setMessageErreur("Access denied. Admin only");
+
+        }
 
       }
 
@@ -122,8 +118,7 @@ public class MenuPane extends JPanel {
 
       }
     });
-    
-   
+
   }
 
   private void setStyle() {
@@ -143,7 +138,7 @@ public class MenuPane extends JPanel {
         if (!View.soundBool) {
           sonBtn.setIcon(Abstract.iconSoundOff);
           Sound.stopMusic();
-          
+
         } else {
           sonBtn.setIcon(Abstract.iconSoundOn);
           Sound.playMusic();
@@ -173,15 +168,14 @@ public class MenuPane extends JPanel {
     title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
     this.panel.add(title);
 
-    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight()+25 , Abstract.WIDTH, 100);
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
     this.panel.add(ligne);
 
-    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight()-100, 500, 700);
+    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() - 100, 500, 700);
     this.panel.add(buttons);
 
     this.add(panel);
-   
-    
+
   }
 
   private void addButtons() {
@@ -210,8 +204,9 @@ public class MenuPane extends JPanel {
     editGraphe.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     repaint();
   }
+
   private void setMessageErreur(String msg) {
-      JOptionPane.showMessageDialog(view, msg, "ERREUR", JOptionPane.ERROR_MESSAGE);
+    JOptionPane.showMessageDialog(view, msg, "ERREUR", JOptionPane.ERROR_MESSAGE);
   }
 
 }
