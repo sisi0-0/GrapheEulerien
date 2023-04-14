@@ -6,6 +6,7 @@ import javax.swing.AbstractAction;
 import javax.swing.JPanel;
 
 import gui.View;
+import gui.panes.CreationGraphe;
 import gui.panes.InfoPane;
 import gui.panes.InscriptionPane;
 import gui.panes.JeuPane;
@@ -47,6 +48,10 @@ public class Retour extends AbstractAction {
         }
         if (currentPane.getClass() == InfoPane.class) {
             view.gotoParametrePane();
+            return;
+        }
+        if (currentPane.getClass() == CreationGraphe.class) {
+            view.goToModeOriente();
             return;
         }
     }

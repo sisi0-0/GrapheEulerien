@@ -67,16 +67,17 @@ public class JeuPane extends JPanel implements KeyListener {
         // -----------------navbar ---------------------
 
         nomP = new JLabel(court.getPlayerI(0).getNom());// data.getUserInfo().get("pseudo")
-        nomP.setFont(Abstract.textFontpix);
+        nomP.setFont(Abstract.textFontGame);
         nomP.setForeground(Abstract.textColor);
 
         pointP = new JLabel(data.getUserInfo().get("nbr_indice"));// Integer.toString(court.getPlayerI(0).getScore())
-        pointP.setFont(Abstract.textFont2);
+        pointP.setFont(Abstract.textFontGame);
         pointP.setForeground(Abstract.textColor);// new Color(245, 237, 206)
 
-        timerLable = new JLabel("00 : " + String.format("%02d", count));
-        timerLable.setForeground(Abstract.textColor);
-        timerLable.setFont(Abstract.textFontpix);
+        timerLable = Abstract.gameJlabel("00 : " + String.format("%02d", count), 40);
+        new JLabel("00 : " + String.format("%02d", count));
+        // timerLable.setForeground(Abstract.textColor);
+        // timerLable.setFont(Abstract.textFontpix);
         if (mode != 1) {
             timer = new Timer(1000, new ActionListener() {
                 @Override

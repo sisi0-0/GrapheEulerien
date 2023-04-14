@@ -39,10 +39,6 @@ public class ModeOriente extends JPanel {
         this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
-        this.touche = new Touche(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("UP"), "toucheAction");
-        this.getActionMap().put("toucheAction", touche);
-
         title = new JLabel("Mode de graphe");
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setFont(Abstract.titleFont1);
@@ -56,7 +52,7 @@ public class ModeOriente extends JPanel {
         });
 
         boutons = new JPanel();
-        nOriente = Abstract.createbutton("Non oriente");
+        nOriente = Abstract.createbutton("Non oriente", Abstract.bntWidth, Abstract.btnheight);
         nOriente.setHorizontalAlignment(JLabel.CENTER);
         nOriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
@@ -66,7 +62,7 @@ public class ModeOriente extends JPanel {
 
         });
 
-        oriente = Abstract.createbutton("Oriente");
+        oriente = Abstract.createbutton("Oriente", Abstract.bntWidth, Abstract.btnheight);
         oriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
@@ -140,20 +136,6 @@ public class ModeOriente extends JPanel {
         }
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
-    }
-
-    private class Touche extends AbstractAction {
-        View v;
-
-        public Touche(View v) {
-            this.v = v;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            System.out.println("uuuuppp");
-        }
-
     }
 
 }

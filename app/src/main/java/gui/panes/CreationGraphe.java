@@ -58,6 +58,7 @@ public class CreationGraphe extends JPanel {
 
         // ------------add Sommet check box----------------------
         addSommet = new JCheckBox("Sommet");
+        addSommet.setFocusable(false);
         addSommet.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (addSommet.isSelected()) {
@@ -67,6 +68,7 @@ public class CreationGraphe extends JPanel {
                     idS++;
                     sommets.add(sommet);
                     grapheTmp.add(sommet);
+                    addSommet.setFocusable(false);
                     repaint();
                 }
             }
@@ -262,11 +264,8 @@ public class CreationGraphe extends JPanel {
 
         navBar.setBackground(Abstract.appColor);
         this.navBar.setLayout(new GridBagLayout());
-        JLabel titre = new JLabel("Creation");
-        titre.setFont(Abstract.textFont1);
-        titre.setForeground(Abstract.titleColor);
+        JLabel titre = Abstract.titreJlabel("Creation", 50);
         GridBagConstraints c = new GridBagConstraints();
-        // c.fill = GridBagConstraints.BOTH;
         this.navBar.add(titre, c);
 
         bottomBar.setBackground(Abstract.appColor);
@@ -285,7 +284,7 @@ public class CreationGraphe extends JPanel {
         grapheTmp.setBackground(Color.WHITE);
         this.grapheTmp.setLayout(null);
 
-        addSommet.setFont(Abstract.textFont1);
+        addSommet.setFont(Abstract.textFont);
         addSommet.setBackground(Abstract.appColor);
         addSommet.setForeground(Abstract.textColor);
     }
@@ -325,12 +324,12 @@ public class CreationGraphe extends JPanel {
 
         public Sauv() {
 
-            msg = new JLabel("veuillez chosir pour sauvegarder");
+            msg = Abstract.gameJlabel("veuillez chosir pour sauvegarder", 20);
 
             String[] choixb = { "Facile", "Moyen", "Difficile" };
             choix = new JComboBox<>(choixb);
 
-            enter = Abstract.createbuttonJeu("Enter", "");
+            enter = Abstract.createbutton("Enter", 50, 30);
             enter.addActionListener(e -> {
                 sauvegarde(choix.getSelectedIndex());
                 dispose();
@@ -371,10 +370,10 @@ public class CreationGraphe extends JPanel {
             this.getContentPane().setBackground(Abstract.appColor);
             this.setMinimumSize(new Dimension(300, 200));
 
-            this.msg.setFont(Abstract.textFont1);
-            this.msg.setForeground(Abstract.textColor);
+            // this.msg.setFont(Abstract.textFont);
+            // this.msg.setForeground(Abstract.textColor);
 
-            this.choix.setFont(Abstract.textFont1);
+            this.choix.setFont(Abstract.textFont);
             this.choix.setForeground(Abstract.textColor);
             this.choix.setBackground(Abstract.appColor);
 

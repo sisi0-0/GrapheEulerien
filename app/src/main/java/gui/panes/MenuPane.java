@@ -34,7 +34,7 @@ public class MenuPane extends JPanel {
 
     this.database = data;
 
-    title = new JLabel("MENU ");
+    title = Abstract.titreJlabel("MENU", Abstract.textSize);
 
     // ---------------touches-----------------------
 
@@ -48,7 +48,7 @@ public class MenuPane extends JPanel {
 
     buttons = new JPanel();
 
-    play = Abstract.createbutton("JOUER");
+    play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight);
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Sound.btn();
@@ -57,7 +57,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    settings = Abstract.createbutton("Parametres");
+    settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight);
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Sound.btn();
@@ -66,7 +66,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    editGraphe = Abstract.createbutton("GRAPHE");
+    editGraphe = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Sound.btn();
@@ -75,7 +75,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    exit = Abstract.createbutton("Quitter");
+    exit = Abstract.createbutton("Quitter", Abstract.bntWidth, Abstract.btnheight);
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Retour.retourArriere(view, MenuPane.this);
@@ -133,9 +133,9 @@ public class MenuPane extends JPanel {
       }
     });
 
-    title.setHorizontalAlignment(JLabel.CENTER);
-    title.setFont(Abstract.titleFont1);
-    title.setForeground(Abstract.titleColor);
+    // title.setHorizontalAlignment(JLabel.CENTER);
+    // title.setFont(Abstract.titleFont1);
+    // title.setForeground(Abstract.titleColor);
 
     buttons.setBackground(Abstract.appColor);
     buttons.setLayout(new GridBagLayout());

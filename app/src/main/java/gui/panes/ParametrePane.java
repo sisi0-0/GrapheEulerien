@@ -15,8 +15,6 @@ public class ParametrePane extends JPanel {
     private JLabel title = new JLabel("Parametre ");
     private JLabel ligne = Abstract.getDecoDragon();
     private JButton retourner, son, indefini, infoButton;
-    private View view;
-    private Database database;
     private JPanel boutons;
 
     // attribut for the resizing java components
@@ -26,8 +24,6 @@ public class ParametrePane extends JPanel {
     Action echape;
 
     public ParametrePane(View view, Database data) {
-        this.view = view;
-        database = data;
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
@@ -54,14 +50,14 @@ public class ParametrePane extends JPanel {
         title.setForeground(Abstract.titleColor);
         title.setHorizontalAlignment(JLabel.CENTER);
 
-        this.son = Abstract.createbutton("SON");
+        this.son = Abstract.createbutton("SON", Abstract.bntWidth, Abstract.btnheight);
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // View.soundBool = !View.soundBool;
             }
         });
 
-        indefini = Abstract.createbutton("A voir");
+        indefini = Abstract.createbutton("A voir", Abstract.bntWidth, Abstract.btnheight);
         indefini.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Sound.btn();
@@ -69,7 +65,7 @@ public class ParametrePane extends JPanel {
             }
         });
 
-        infoButton = Abstract.createbutton("Information");
+        infoButton = Abstract.createbutton("Information", Abstract.bntWidth, Abstract.btnheight);
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Sound.btn();

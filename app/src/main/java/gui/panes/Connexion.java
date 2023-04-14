@@ -16,9 +16,9 @@ public class Connexion extends JPanel {
     JLabel passwordLabel = new JLabel("Mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();
-    JButton loginButton = Abstract.createbutton("Entrer");
-    JButton resetButton = Abstract.createbutton("RESET");
-    JButton inscriButton = Abstract.createbutton("Nouveau?");
+    JButton loginButton = Abstract.createbutton("Entrer", Abstract.bntWidth, Abstract.btnheight);
+    JButton resetButton = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight);
+    JButton inscriButton = Abstract.createbutton("Nouveau?", Abstract.bntWidth, Abstract.btnheight);
     JCheckBox showPassword = new JCheckBox("afficher");
 
     private JLabel ligne = Abstract.getDecoDragon();
@@ -48,6 +48,7 @@ public class Connexion extends JPanel {
 
         passwordField.setEchoChar('*');
         passwordField.setCaretColor(Color.YELLOW);
+        System.out.println(passwordField.getCaretPosition());
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
@@ -67,6 +68,7 @@ public class Connexion extends JPanel {
 
         showPassword.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 if (showPassword.isSelected()) {
                     passwordField.setEchoChar((char) 0);
                 } else {
@@ -165,7 +167,7 @@ public class Connexion extends JPanel {
     public void setStyle() {
         for (int i = 1; i < panel.getComponentCount() - 3; i++) {
             Component tmp = panel.getComponent(i);
-            tmp.setFont(Abstract.textFontG);
+            tmp.setFont(Abstract.textFont);
             tmp.setForeground(Abstract.textColor);
             tmp.setBackground(Abstract.appColor);
             tmp.setPreferredSize(new Dimension(350, 60));

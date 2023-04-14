@@ -63,6 +63,10 @@ public class SommetG extends Abstract.CircleButton {
                     grapheG.jeuUpdate(id);
                 }
             }
+
+            public void mouseExited(MouseEvent e) {
+                setFocusable(false);
+            }
         });
 
         repaint();

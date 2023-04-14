@@ -73,7 +73,7 @@ public class EditGraphe extends JPanel {
 
     // ------------add Sommet check box----------------------
     addSommet = new JCheckBox("Sommet");
-    addSommet.setFont(Abstract.textFont1);
+    addSommet.setFont(Abstract.textFont);
     addSommet.setBackground(Abstract.appColor);
     addSommet.setForeground(Abstract.textColor);
     addSommet.addActionListener(new ActionListener() {
@@ -307,7 +307,7 @@ public class EditGraphe extends JPanel {
       oriente = new JLabel("Oriente");
       comboOriente = new JComboBox<>(choixb);
 
-      enter = Abstract.createbuttonJeu("Enter", "");
+      enter = Abstract.createbutton("Enter", 50, 20);
       enter.addActionListener(e -> {
         System.out.println("sommet s " + comboSource.getSelectedIndex() + " or " + comboOriente.getSelectedItem());
         if (addArreteMatrice(comboSource.getSelectedIndex(), comboDes.getSelectedIndex(),
@@ -372,17 +372,17 @@ public class EditGraphe extends JPanel {
     }
 
     private void setStyle() {
-      this.msg.setFont(Abstract.loadFontP());
-      this.msg.setForeground(Abstract.textColor);
-
-      this.source.setFont(Abstract.loadFontP());
-      this.source.setForeground(Abstract.textColor);
-
-      this.des.setFont(Abstract.loadFontP());
-      this.des.setForeground(Abstract.textColor);
-
-      this.oriente.setFont(Abstract.loadFontP());
-      this.oriente.setForeground(Abstract.textColor);
+      // this.msg.setFont(Abstract.loadFont);
+      // this.msg.setForeground(Abstract.textColor);
+      //
+      // this.source.setFont(Abstract.loadFontP());
+      // this.source.setForeground(Abstract.textColor);
+      //
+      // this.des.setFont(Abstract.loadFontP());
+      // this.des.setForeground(Abstract.textColor);
+      //
+      // this.oriente.setFont(Abstract.loadFontP());
+      // this.oriente.setForeground(Abstract.textColor);
 
     }
 

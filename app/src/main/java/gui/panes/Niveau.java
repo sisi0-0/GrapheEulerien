@@ -54,7 +54,7 @@ public class Niveau extends JPanel {
         boutons.setBackground(Abstract.appColor);
         boutons.setLayout(new GridBagLayout());
 
-        facile = Abstract.createbutton("Facile");
+        facile = Abstract.createbutton("Facile", Abstract.bntWidth, Abstract.btnheight);
         facile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
@@ -63,7 +63,7 @@ public class Niveau extends JPanel {
 
         });
 
-        moyen = Abstract.createbutton("Moyen");
+        moyen = Abstract.createbutton("Moyen", Abstract.bntWidth, Abstract.btnheight);
         moyen.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
@@ -72,7 +72,7 @@ public class Niveau extends JPanel {
 
         });
 
-        difficile = Abstract.createbutton("Difficile");
+        difficile = Abstract.createbutton("Difficile", Abstract.bntWidth, Abstract.btnheight);
         difficile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();

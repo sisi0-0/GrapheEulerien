@@ -140,7 +140,7 @@ public class NiveauGraphe extends JPanel {
         c.gridx = 0;
         c.gridy = 0;
         for (int i = 0; i < nbgraphe - 1; i++) {
-            JButton b = Abstract.createbutton("Graphe " + (i + 1));
+            JButton b = Abstract.createbutton("Graphe " + (i + 1), Abstract.bntWidth, Abstract.btnheight);
             b.getText();
             boutons.add(b, c);
             if ((i + 1) % 2 == 1)
@@ -154,7 +154,7 @@ public class NiveauGraphe extends JPanel {
         if (nbgraphe % 2 == 1) {
             c.gridwidth = 2;
         }
-        JButton b = Abstract.createbutton("Graphe " + nbgraphe);
+        JButton b = Abstract.createbutton("Graphe " + nbgraphe, Abstract.bntWidth, Abstract.btnheight);
         boutons.add(b, c);
         addListBtn();
     }

@@ -50,7 +50,7 @@ public class ModeEdit extends JPanel {
         });
 
         boutons = new JPanel();
-        creation = Abstract.createbutton("Creation");
+        creation = Abstract.createbutton("Creation", Abstract.bntWidth, Abstract.btnheight);
         creation.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 Sound.btn();
@@ -59,7 +59,7 @@ public class ModeEdit extends JPanel {
 
         });
 
-        edition = Abstract.createbutton("Edition");
+        edition = Abstract.createbutton("Edition", Abstract.bntWidth, Abstract.btnheight);
         edition.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 // Sound.btn();

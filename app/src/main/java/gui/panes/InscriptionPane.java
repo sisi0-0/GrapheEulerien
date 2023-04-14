@@ -42,8 +42,8 @@ public class InscriptionPane extends JPanel {
     private JLabel PseudoLabel = new JLabel(" Pseudo : ");
     private JLabel passwordlabel = new JLabel("mot de passe : ");
     private JLabel confirm_pass = new JLabel("confirmer : ");
-    private JButton reset = Abstract.createbutton("RESET");
-    private JButton submit = Abstract.createbutton("enter");
+    private JButton reset = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight);
+    private JButton submit = Abstract.createbutton("enter", Abstract.bntWidth, Abstract.btnheight);
     private int TextHeight = 60;
     private int TextWight = 250;
     private int vgap = 100;
@@ -92,11 +92,13 @@ public class InscriptionPane extends JPanel {
         submit.addActionListener(new ActionListener() {
 
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 submitFonc();
             }
         });
         icon.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 openJFileChoose();
                 icon.setIcon(new ImageIcon(imageFile.getAbsolutePath()));
 
@@ -110,7 +112,6 @@ public class InscriptionPane extends JPanel {
         userid.setText("" + newUserId);
         addComponentsToContainer();
         setSizeAndLocation();
-        this.setBackground(Abstract.appColor);
         this.setStyle();
 
         // To resize all component after JFrame resized
@@ -267,12 +268,11 @@ public class InscriptionPane extends JPanel {
     }
 
     public void setStyle() {
-
+        this.setBackground(Abstract.appColor);
         for (int i = 1; i < this.getComponentCount() - 2; i++) {
-            this.getComponent(i).setFont(Abstract.textFontG);
+            this.getComponent(i).setFont(Abstract.textFont);
             this.getComponent(i).setForeground(Abstract.textColor);
             this.getComponent(i).setBackground(Abstract.appColor);
-            // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
 
     }
