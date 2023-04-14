@@ -38,14 +38,8 @@ public class MenuPane extends JPanel {
 
     title = Abstract.titreJlabel("MENU", Abstract.textSize);
 
-<<<<<<< HEAD
-    // this.panel.requestFocusInWindow();
-    
-    title = new JLabel("MENU ");
-    title.setHorizontalAlignment(JLabel.CENTER);
-    title.setFont(Abstract.titleFont1);
-    title.setForeground(Abstract.titleColor);
-=======
+   
+
     // ---------------touches-----------------------
 
     this.echape = new Echape(view);
@@ -55,7 +49,7 @@ public class MenuPane extends JPanel {
     this.retourArr = new Retour(view, this);
     this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
     this.getActionMap().put("retourArrAction", retourArr);
->>>>>>> 8b2577d677366f35cc612e277044858a1c2b6170
+
 
     buttons = new JPanel();
 
@@ -176,13 +170,13 @@ public class MenuPane extends JPanel {
 
     this.panel.add(sonBtn);
 
-    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 70);
+    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
     this.panel.add(title);
 
-    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 20, Abstract.WIDTH, 50);
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight()+25 , Abstract.WIDTH, 100);
     this.panel.add(ligne);
 
-    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() + 40, 500, 500);
+    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight()-100, 500, 700);
     this.panel.add(buttons);
 
     this.add(panel);

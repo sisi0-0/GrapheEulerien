@@ -150,7 +150,15 @@ public class Sound {
     	frameLength=clip.getFramePosition();
     	clip.start();
     }
-    
+    public static void victory() {
+    	bgMusic("src/main/resources/win.wav");
+    	clip.start();
+    	
+    }
+    public static void fail() {
+    	bgMusic("src/main/resources/echec.wav");
+    	clip.start();
+    }
  
     
     

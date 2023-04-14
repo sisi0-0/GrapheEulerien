@@ -43,17 +43,19 @@ public class Connexion extends JPanel {
 
         // -------------touche enter -----------
         this.entrer = new Enter();
+        
         this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
         this.getActionMap().put("enterAction", entrer);
 
         passwordField.setEchoChar('*');
         passwordField.setCaretColor(Color.YELLOW);
         System.out.println(passwordField.getCaretPosition());
+        
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                    login();
+                	loginButton.doClick();
             }
         });
 
@@ -62,7 +64,7 @@ public class Connexion extends JPanel {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                    login();
+                	loginButton.doClick();
             }
         });
 
@@ -109,10 +111,10 @@ public class Connexion extends JPanel {
 
         // resize automatic java component after frame is resized
 
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
+       //  addComponentListener(new ComponentAdapter() {
+        //   public void componentResized(ComponentEvent e) {
+        //     currentFrameWidth = e.getComponent().getWidth();
+          //   currentFrameHeight = e.getComponent().getHeight();
         // // System.out.println(e.getComponent());
         // resize.setCurrentH(currentFrameHeight);
         // resize.setCurrentW(currentFrameWidth);
@@ -226,12 +228,14 @@ public class Connexion extends JPanel {
 
     }
 
+  
     private class Enter extends AbstractAction {
+   
 
         @Override
         public void actionPerformed(ActionEvent e) {
             System.out.println("yolo");
-            login();
+            loginButton.doClick();
         }
 
     }
