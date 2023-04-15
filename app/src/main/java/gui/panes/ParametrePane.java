@@ -4,8 +4,6 @@ import gui.*;
 import gui.panes.Touches.Echape;
 import gui.panes.Touches.Retour;
 import model.*;
-
-import javax.naming.ldap.SortControl;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -53,15 +51,15 @@ public class ParametrePane extends JPanel {
         title.setFont(Abstract.titleFont1);
         title.setForeground(Abstract.titleColor);
         title.setHorizontalAlignment(JLabel.CENTER);
-        testeSound();
         this.son = Abstract.createbutton("Son " + sonS, Abstract.bntWidth, Abstract.btnheight);
+        testeSound();
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Sound.soundOff = !Sound.soundOff;
                 son.setFocusable(false);
                 testeSound();
-                son.setText("Son " + sonS);
 
+                son.setText("Son " + sonS);
             }
         });
 
@@ -90,26 +88,30 @@ public class ParametrePane extends JPanel {
         this.currentFrameWidth = Abstract.WIDTH;
         resize = new ResizeListener(this);
 
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                // System.out.println(e.getComponent());
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-                resetAllComponentFont();
-
-            }
-        });
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        // }
+        // });
 
     }
 
     private void testeSound() {
-        if (Sound.soundOff)
+        if (Sound.soundOff) {
             sonS = "OFF";
-        else
+            Sound.stopMusic();
+        } else {
             sonS = "ON";
+            Sound.playMusic();
+        }
+
     }
 
     private void setStyle() {

@@ -160,7 +160,7 @@ public class JeuPane extends JPanel implements KeyListener {
         // public void componentResized(ComponentEvent e) {
         // currentFrameWidth = e.getComponent().getWidth();
         // currentFrameHeight = e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
+        // System.out.println(e.getComponent());
         // resize.setCurrentH(currentFrameHeight);
         // resize.setCurrentW(currentFrameWidth);
         // resize.ResizeAllComponent();

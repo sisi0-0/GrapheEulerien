@@ -1,8 +1,6 @@
 package gui;
 
 import java.awt.Dimension;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.awt.EventQueue;
 
 import javax.swing.*;
@@ -13,13 +11,11 @@ import model.Database;
 import model.Sound;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.awt.BorderLayout;
 
 public class View extends JFrame {
 
   private JPanel currentPane;
   private Database database;
-  public static boolean soundBool;
   Action echape;
 
   public View(GuiHandler guiHandler) {

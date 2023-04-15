@@ -176,9 +176,11 @@ public class Court {
     }
 
     public LinkedList<Integer> getCheminEuclerien() {
+
         if (!graphe.isOriented())
             return graphe.trouveCheminEulerian();
         return graphe.findEulerianPathDG();
+
     }
 
     public void setGrapheWeight(int[][] w) {

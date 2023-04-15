@@ -11,6 +11,7 @@ import java.io.File;
 
 import model.Court;
 import model.Database;
+import model.Sound;
 
 public class GrapheG extends JPanel implements ActionListener {
     private LinkedList<SommetG> sommets;
@@ -99,7 +100,7 @@ public class GrapheG extends JPanel implements ActionListener {
     // }
     // }
 
-    public boolean jeuUpdate(int id) {
+    public boolean jeuUpdate(int id)  {
         if (court.updateSommet(id)) {
             repaint();
             if (court.fini()) {
@@ -107,7 +108,16 @@ public class GrapheG extends JPanel implements ActionListener {
                 court.updateBonus(court.getPlayerScore());
 
                 repaint();
+                Sound.victory();
+                
                 JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+                try {
+					Thread.sleep(5000);
+				} catch (InterruptedException e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+                Sound.stopMusic();
                 return true;
             }
         }
