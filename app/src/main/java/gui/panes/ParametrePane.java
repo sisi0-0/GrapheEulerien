@@ -4,6 +4,8 @@ import gui.*;
 import gui.panes.Touches.Echape;
 import gui.panes.Touches.Retour;
 import model.*;
+
+import javax.naming.ldap.SortControl;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -58,9 +60,8 @@ public class ParametrePane extends JPanel {
                 Sound.soundOff = !Sound.soundOff;
                 son.setFocusable(false);
                 testeSound();
-                repaint();
-                view.repaint();
-                view.revalidate();
+                son.setText("Son " + sonS);
+
             }
         });
 

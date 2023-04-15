@@ -113,19 +113,13 @@ public class MenuPane extends JPanel {
 
     this.panel.setLayout(null);
     this.panel.setBackground(Abstract.appColor);
-
+    setIconSound();
     this.sonBtn.setBackground(Abstract.appColor);
-    this.sonBtn.setIcon(Abstract.iconSoundOff);
     this.sonBtn.setBorderPainted(false);
     sonBtn.addMouseListener(new MouseAdapter() {
       public void mouseClicked(MouseEvent evt) {
-        View.soundBool = !View.soundBool;
-        if (!View.soundBool) {
-          sonBtn.setIcon(Abstract.iconSoundOff);
-        } else {
-          sonBtn.setIcon(Abstract.iconSoundOn);
-
-        }
+        Sound.soundOff = !Sound.soundOff;
+        setIconSound();
         resize.ResizeComponent(sonBtn, true);
       }
     });
@@ -136,6 +130,15 @@ public class MenuPane extends JPanel {
 
     buttons.setBackground(Abstract.appColor);
     buttons.setLayout(new GridBagLayout());
+  }
+
+  private void setIconSound() {
+    if (Sound.soundOff) {
+      sonBtn.setIcon(Abstract.iconSoundOff);
+    } else {
+      sonBtn.setIcon(Abstract.iconSoundOn);
+
+    }
   }
 
   private void addElements() {
