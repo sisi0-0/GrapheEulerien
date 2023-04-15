@@ -242,7 +242,6 @@ public class GrapheG extends JPanel implements ActionListener {
                         Integer.parseInt(String.valueOf(y)), false, this);
                 sommets.add(s);
                 this.add(s);
-                System.out.println("x= " + s.getX() + " y = " + s.getY());
             }
             i++;
         }

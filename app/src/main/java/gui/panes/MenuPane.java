@@ -51,7 +51,6 @@ public class MenuPane extends JPanel {
     play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight);
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
         view.goToModeJeu();
       }
 
@@ -60,7 +59,6 @@ public class MenuPane extends JPanel {
     settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight);
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
         view.gotoParametrePane();
       }
 
@@ -69,7 +67,6 @@ public class MenuPane extends JPanel {
     editGraphe = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
         view.goToModeEdit();
       }
 

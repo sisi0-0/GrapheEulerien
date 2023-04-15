@@ -8,6 +8,7 @@ import gui.panes.Touches.Echape;
 import gui.panes.Touches.Retour;
 import model.Court;
 import model.Database;
+import model.Sound;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -65,10 +66,12 @@ public class JeuPane extends JPanel implements KeyListener {
         this.getActionMap().put("toucheAnnulerAction", toucheAnnuler);
 
         // -----------------navbar ---------------------
-
-        nomP = new JLabel(court.getPlayerI(0).getNom());// data.getUserInfo().get("pseudo")
-        nomP.setFont(Abstract.textFontGame);
-        nomP.setForeground(Abstract.textColor);
+        nomP = Abstract.gameJlabel(court.getPlayerI(0).getNom(), 40);
+        // nomP = new JLabel(court.getPlayerI(0).getNom());//
+        // data.getUserInfo().get("pseudo")
+        // nomP.setFont(Abstract.textFontGame);
+        // nomP.setForeground(Abstract.textColor);
+        nomP.setBackground(Color.white);
 
         pointP = new JLabel(data.getUserInfo().get("nbr_indice"));// Integer.toString(court.getPlayerI(0).getScore())
         pointP.setFont(Abstract.textFontGame);
@@ -100,30 +103,34 @@ public class JeuPane extends JPanel implements KeyListener {
 
         // ------------------------bottomPart -------------------------
 
-        prec = Abstract.createbuttonJeu2("src/main/resources/annuler.png");
+        prec = Abstract.createbuttonJeu2("src/main/resources/annuler.png", "");
         prec.addActionListener(e -> {
+            Sound.btn();
             System.out.println("precedant");
             court.prec();
             repaint();
         });
 
-        annuler = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
+        annuler = Abstract.createbuttonJeu2("src/main/resources/recommencer.png", "");
         annuler.addActionListener(e -> {
+            Sound.btn();
             System.out.println("annuler");
             court.annuler();
             repaint();
         });
 
-        indice = Abstract.createbuttonJeu2("src/main/resources/indice.png");
+        indice = Abstract.createbuttonJeu2("src/main/resources/indice.png", "");
 
         // ------------ panel GRAPHE------------
 
         indice.addActionListener(e -> {
             System.out.println("indice");
+            Sound.btn();
             indiceFonc();
         });
-        abandon = Abstract.createbuttonJeu2("src/main/resources/exit.png");
+        abandon = Abstract.createbuttonJeu2("src/main/resources/exit.png", "");
         abandon.addActionListener(e -> {
+            Sound.btn();
             System.out.println("abandon");
             if (timer != null)
                 timer.stop();
@@ -193,27 +200,43 @@ public class JeuPane extends JPanel implements KeyListener {
     private void addElementsNav() {
         navBar = new JPanel();
         navBar.setBackground(Abstract.appColor);
-        this.navBar.setLayout(new GridBagLayout());
-        GridBagConstraints c = new GridBagConstraints();
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.gridx = 0;
-        c.gridy = 0;
+        navBar.setLayout(null);
+        this.navBar.setBounds(0, 0, Abstract.WIDTH, 80);
+        // this.navBar.setLayout(new GridBagLayout());
+        // GridBagConstraints c = new GridBagConstraints();
+        // c.fill = GridBagConstraints.HORIZONTAL;
+        // c.gridx = 0;
+        // c.gridy = 0;
         if (mode != 1) {
-            this.navBar.add(timerLable, c);
+            timerLable.setLocation(10, 10);
+            this.navBar.add(timerLable);
             timer.start();
-            c.gridx++;
+            // c.gridx++;
         }
-        c.insets = new Insets(0, 100, 0, 100);
-        this.navBar.add(nomP, c);
-        c.gridx++;
-        this.navBar.add(pointP, c);
+        // c.insets = new Insets(0, 100, 0, 100);
+        // this.navBar.add(nomP, c);
+        System.out.println(nomP.getPreferredSize().width + "ppppp " + pointP.getWidth());
+        nomP.setBounds((Abstract.WIDTH - nomP.getPreferredSize().width) / 2 - 100,
+                (navBar.getPreferredSize().height - nomP.getPreferredSize().height) / 2, nomP.getPreferredSize().width,
+                nomP.getPreferredSize().height);
+        this.navBar.add(nomP);
+        // c.gridx++;
+        pointP.setBounds(nomP.getX() + nomP.getWidth() + 20,
+                (navBar.getPreferredSize().height - pointP.getPreferredSize().height) / 2,
+                pointP.getPreferredSize().width,
+                pointP.getPreferredSize().height);
+        this.navBar.add(pointP);
         JLabel deco = new JLabel("999");
         deco.setForeground(Abstract.textColor);
         deco.setFont(Abstract.textFontFantasy);
+        deco.setBounds(pointP.getX() + pointP.getWidth() + 10,
+                (navBar.getPreferredSize().height - deco.getPreferredSize().height) / 2,
+                deco.getPreferredSize().width + 20,
+                deco.getPreferredSize().height);
+        this.navBar.add(deco);
         // c.gridx++;
-        c.insets = new Insets(0, 160, 0, 0);
-        this.navBar.add(deco, c);
-        this.navBar.setBounds(0, 0, Abstract.WIDTH, 80);
+        // c.insets = new Insets(0, 160, 0, 0);
+        // this.navBar.add(deco, c);
     }
 
     private void addElementsbottom() {
@@ -261,6 +284,7 @@ public class JeuPane extends JPanel implements KeyListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             System.out.println("precedant");
+            Sound.btn();
             court.prec();
             repaint();
         }
@@ -270,6 +294,7 @@ public class JeuPane extends JPanel implements KeyListener {
         @Override
         public void actionPerformed(ActionEvent e) {
             System.out.println("annuler");
+            Sound.btn();
             court.annuler();
             repaint();
         }

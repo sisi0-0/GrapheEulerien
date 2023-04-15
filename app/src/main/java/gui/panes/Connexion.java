@@ -79,14 +79,12 @@ public class Connexion extends JPanel {
 
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
                 login();
             }
         });
 
         inscriButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
                 view.goToInscription();
             }
         });
@@ -198,7 +196,6 @@ public class Connexion extends JPanel {
     private void loginPartiel(String userID, String password) throws Exception {
         String msg = database.Login(userID, password);
         if (msg.length() == 0) {
-            Sound.btn();
             this.panel.setFocusable(false);
             view.goToMenu();
         } else {

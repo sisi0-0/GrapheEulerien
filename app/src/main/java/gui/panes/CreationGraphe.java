@@ -18,6 +18,7 @@ import gui.View;
 import gui.panes.Touches.Echape;
 import gui.panes.Touches.Retour;
 import model.Database;
+import model.Graphe;
 
 public class CreationGraphe extends JPanel {
     private int idS;
@@ -30,6 +31,8 @@ public class CreationGraphe extends JPanel {
     LinkedList<LinkedList<Integer>> matrice;
     public static SommetG premier, second;
     private Sauv sauv;
+
+    private Graphe graphe;
 
     public CreationGraphe(View view, boolean oriente) {
 
@@ -74,11 +77,13 @@ public class CreationGraphe extends JPanel {
             }
         });
 
-        this.addArreteB = Abstract.createbuttonJeu2("src/main/resources/fleche.png");
+        this.addArreteB = Abstract.createbuttonJeu2("src/main/resources/fleche.png", "");
         this.addArreteB.addActionListener(e -> {
             if (premier != null && second != null) {
                 addArreteMatrice(premier.getId(), second.getId(), oriente);
                 System.out.println(sauvMatrix());
+                premier.setBackground(Abstract.appColor);
+                second.setBackground(Abstract.appColor);
                 reInitSommet();
                 grapheTmp.repaint();
                 CreationGraphe.this.repaint();
@@ -89,12 +94,18 @@ public class CreationGraphe extends JPanel {
             @Override
             public void paintComponent(Graphics g) {
                 super.paintComponent(g);
+                if (premier != null) {
+                    premier.setBtnColor(Color.RED);
+                }
+                if (second != null) {
+                    second.setBtnColor(Color.RED);
+                }
                 Graphics2D g2d = (Graphics2D) g;
                 for (int i = 0; i < matrice.size(); i++) {
                     for (int j : matrice.get(i)) {
                         // if (matrix[i][j] == 1) {
                         g2d.setColor(Color.BLUE);
-                        g2d.setStroke(new BasicStroke(1));
+                        g2d.setStroke(new BasicStroke(2));
                         g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
                                 sommets.get(j).getX() + 8,
                                 sommets.get(j).getY() + 12);
@@ -125,12 +136,12 @@ public class CreationGraphe extends JPanel {
         navBar = new JPanel();
         this.navBar.setBounds(0, 0, Abstract.WIDTH, 80);
 
-        retour = Abstract.createbuttonJeu2("src/main/resources/exit.png");
+        retour = Abstract.createbuttonJeu2("src/main/resources/exit.png", "");
         retour.addActionListener(e -> {
             Retour.retourArriere(view, CreationGraphe.this);
         });
 
-        sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");
+        sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png", "");
         sauvegarder.addActionListener(e -> {
             if (sauv == null) {
                 sauv = new Sauv();
@@ -138,7 +149,7 @@ public class CreationGraphe extends JPanel {
                 sauv.setVisible(true);
         });
 
-        recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
+        recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png", "");
         recommencer.addActionListener(e -> {
             grapheTmp.removeAll();
             sommets.clear();
@@ -149,10 +160,17 @@ public class CreationGraphe extends JPanel {
             System.out.println("recommencer");
         });
 
-        valider = Abstract.createbuttonJeu2("");
-        valider.setText("Valider");
+        valider = Abstract.createbuttonJeu2("", "Valider");
+        // valider.setPreferredSize(recommencer.getPreferredSize());
         valider.addActionListener(e -> {
-            System.out.println("recommencer");
+            this.graphe = new Graphe(oriente, sauvMatrix());
+            String msg;
+            if (graphe.isEulirian() == -1)
+                msg = "votre Graphe n'est pas eulerian ";
+            else
+                msg = "Votre graphe est bien eulerian";
+            JOptionPane.showMessageDialog(this, msg, "INFORMATION",
+                    JOptionPane.INFORMATION_MESSAGE);
         });
 
         bottomBar = new JPanel();
@@ -269,10 +287,26 @@ public class CreationGraphe extends JPanel {
     private void setstyle() {
 
         navBar.setBackground(Abstract.appColor);
-        this.navBar.setLayout(new GridBagLayout());
+
         JLabel titre = Abstract.titreJlabel("Creation", 50);
-        GridBagConstraints c = new GridBagConstraints();
-        this.navBar.add(titre, c);
+        // this.navBar.setLayout(new GridBagLayout());
+        // GridBagConstraints c = new GridBagConstraints();
+        // c.fill = GridBagConstraints.HORIZONTAL;
+        // c.gridx = 0;
+        // c.gridy = 0;
+        // this.navBar.add(titre, c);
+        // c.insets = new Insets(0, 100, 0, 0);
+        // c.gridx++;
+        // this.navBar.add(valider, c);
+
+        this.navBar.setLayout(null);
+        titre.setBounds(Abstract.WIDTH / 2 - 150, 10, 300, 50);
+        this.navBar.add(titre);
+        // Abstract.WIDTH - valider.getPreferredSize().width - 20,
+        valider.setBounds(10, (navBar.getHeight() - recommencer.getPreferredSize().height) / 2,
+                valider.getPreferredSize().width, recommencer.getPreferredSize().height);
+        System.out.println(valider.getPreferredSize().width + " i  " + valider.getPreferredSize().height);
+        this.navBar.add(valider);
 
         bottomBar.setBackground(Abstract.appColor);
         this.bottomBar.setBounds(0, Abstract.HEIGHT - 115, Abstract.WIDTH, 80);
@@ -298,7 +332,7 @@ public class CreationGraphe extends JPanel {
     private void addElementsbottom() {
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;
-        c.insets = new Insets(0, 30, 0, 30);
+        c.insets = new Insets(0, 25, 0, 25);
         c.gridx = 0;
         c.gridy = 0;
         this.bottomBar.add(retour, c);
@@ -310,6 +344,8 @@ public class CreationGraphe extends JPanel {
         this.bottomBar.add(addArreteB, c);
         c.gridx++;
         this.bottomBar.add(addSommet, c);
+        c.gridx++;
+        // this.bottomBar.add(valider, c);
     }
 
     private void addElements() {
@@ -319,6 +355,8 @@ public class CreationGraphe extends JPanel {
     }
 
     public static void reInitSommet() {
+        premier.setBtnColor(Abstract.appColor);
+        second.setBtnColor(Abstract.appColor);
         premier = null;
         second = null;
     }

@@ -57,7 +57,6 @@ public class Niveau extends JPanel {
         facile = Abstract.createbutton("Facile", Abstract.bntWidth, Abstract.btnheight);
         facile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'f');
             }
 
@@ -66,7 +65,6 @@ public class Niveau extends JPanel {
         moyen = Abstract.createbutton("Moyen", Abstract.bntWidth, Abstract.btnheight);
         moyen.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'm');
             }
 
@@ -75,7 +73,6 @@ public class Niveau extends JPanel {
         difficile = Abstract.createbutton("Difficile", Abstract.bntWidth, Abstract.btnheight);
         difficile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'd');
             }
 

@@ -56,7 +56,6 @@ public class ModeOriente extends JPanel {
         nOriente.setHorizontalAlignment(JLabel.CENTER);
         nOriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToCreationGraphe(false);
             }
 
@@ -65,7 +64,6 @@ public class ModeOriente extends JPanel {
         oriente = Abstract.createbutton("Oriente", Abstract.bntWidth, Abstract.btnheight);
         oriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToCreationGraphe(true);
             }
 

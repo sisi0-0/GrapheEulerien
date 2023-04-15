@@ -68,7 +68,6 @@ public class ParametrePane extends JPanel {
         infoButton = Abstract.createbutton("Information", Abstract.bntWidth, Abstract.btnheight);
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
                 view.gotoInfoPane();
             }
         });

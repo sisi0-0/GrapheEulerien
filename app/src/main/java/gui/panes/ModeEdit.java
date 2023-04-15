@@ -53,7 +53,6 @@ public class ModeEdit extends JPanel {
         creation = Abstract.createbutton("Creation", Abstract.bntWidth, Abstract.btnheight);
         creation.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToModeOriente();
             }
 
@@ -62,7 +61,6 @@ public class ModeEdit extends JPanel {
         edition = Abstract.createbutton("Edition", Abstract.bntWidth, Abstract.btnheight);
         edition.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                // Sound.btn();
                 view.goToEditGraphe();
             }
 

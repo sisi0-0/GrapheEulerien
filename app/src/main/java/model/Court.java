@@ -34,12 +34,14 @@ public class Court {
 
         // -------Recupe les matrices et les positions des bons fichiers -------
         ArrayList<String> gMatrices = Database.readFile(difficulteFile);
+        System.out.println("mmmmmmm" + gMatrices.size());
 
         // il faut une condition si gra > nbde graphe dans le fichier ...
 
         // -------- avec stringToMatrice on a la matrice et nbSommet------
 
-        this.graphe = new Graphe(bidirection, stringToMatrice(gMatrices.get(gra)));
+        this.graphe = new Graphe(bidirection, gMatrices.get(gra));
+        nbSommet = this.graphe.getNbSommets();
 
         this.mode = mode;
         this.matriceAretes = new boolean[nbSommet][nbSommet];
@@ -63,41 +65,6 @@ public class Court {
                 positionFile = "PositionsF.txt";
             }
         }
-    }
-
-    private int[][] stringToMatrice(String matriceS) {
-        if (matriceS != "") {
-            String nbSommeS = "";
-            int k = matriceS.length() - 1;
-            while (matriceS.charAt(k) != ';') {
-                nbSommeS = matriceS.charAt(k) + nbSommeS;
-                k--;
-            }
-
-            // --------le k maintenant est a la position du dernier ";"
-            this.nbSommet = Integer.parseInt(nbSommeS);
-            System.out.println("on a recupe " + nbSommeS);
-
-            int[][] matrice = new int[nbSommet][nbSommet];
-            int ligne = 0, colonne = 0;
-            int i = 0;
-            while (i < k) {
-                if (matriceS.charAt(i) == ';') {
-                    i++;
-                    colonne = 0;
-                    ligne++;
-                } else {
-                    if (matriceS.charAt(i) != ',') {
-                        matrice[ligne][colonne] = Integer.parseInt(String.valueOf(matriceS.charAt(i)));
-                        colonne++;
-                    }
-                    i++;
-                }
-            }
-            return matrice;
-        }
-        return null;
-
     }
 
     public Player getPlayerI(int id) { // recherche d'un joueur d'apres son id et de le renvoyer
@@ -288,7 +255,8 @@ public class Court {
     }
 
     public void updateBonus(int nbr_indice) {
-        database.updateUserBonus(nbr_indice);
+        if (database != null)
+            database.updateUserBonus(nbr_indice);
     }
 
     public int getNbSommets() {

@@ -54,7 +54,6 @@ public class ModeJeu extends JPanel {
         normal = Abstract.createbutton("Classique", Abstract.bntWidth, Abstract.btnheight);
         normal.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveau(1);
             }
         });
@@ -62,7 +61,6 @@ public class ModeJeu extends JPanel {
         trouveChemin = Abstract.createbutton("trouve chemin", Abstract.bntWidth, Abstract.btnheight);
         trouveChemin.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveau(2);
             }
 
@@ -71,7 +69,6 @@ public class ModeJeu extends JPanel {
         hamilton = Abstract.createbutton("hamiltonien", Abstract.bntWidth, Abstract.btnheight);
         hamilton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                // Sound.btn();
                 view.goToSelection();
             }
 

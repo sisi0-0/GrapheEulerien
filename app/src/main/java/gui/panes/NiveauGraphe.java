@@ -43,7 +43,6 @@ public class NiveauGraphe extends JPanel {
 
         this.modeDeJeu = modeDeJeu;
         setFile(niveau);
-        Database.getNbrGraph(TOOL_TIP_TEXT_KEY);
         this.niveau = niveau;
         this.nbgraphe = Database.getNbrGraph(file);
         // switch (niveau) {
@@ -199,8 +198,8 @@ public class NiveauGraphe extends JPanel {
             //
             // });
             s.addActionListener(e -> {
-                Sound.btn();
-                view.goToGame(modeDeJeu, niveau, Integer.parseInt(s.getText().charAt(s.getText().length() - 1) + ""));
+                view.goToGame(modeDeJeu, niveau,
+                        Integer.parseInt(s.getText().charAt(s.getText().length() - 1) + "") - 1);
             });
         }
 

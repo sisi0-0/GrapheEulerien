@@ -29,11 +29,11 @@ public class Graphe {
     // }
     // }
 
-    public Graphe(boolean oriente, int[][] matrice) {
-        this.nbSommets = matrice.length;
+    public Graphe(boolean oriente, String matriceS) {
         this.oriente = oriente;
         iden++;
-        this.matrice = matrice;
+        stringToMatrice(matriceS);
+        // this.nbSommets = matrice.length;
         in = new int[nbSommets];
         out = new int[nbSommets];
 
@@ -70,6 +70,44 @@ public class Graphe {
     // public void addSommet(Sommet<T> sommet) {
     //
     // }
+
+    private void stringToMatrice(String matriceS) {
+        System.out.println(matriceS);
+        if (matriceS != "") {
+            String nbSommeS = "";
+            int k = matriceS.length() - 1;
+            while (matriceS.charAt(k) != ';') {
+                nbSommeS = matriceS.charAt(k) + nbSommeS;
+                k--;
+            }
+
+            // --------le k maintenant est a la position du dernier ";"
+            this.nbSommets = Integer.parseInt(nbSommeS);
+            System.out.println("on a recupe " + nbSommeS);
+
+            matrice = new int[nbSommets][nbSommets];
+            int ligne = 0, colonne = 0;
+            int i = 0;
+            while (i < k) {
+                if (matriceS.charAt(i) == ';') {
+                    i++;
+                    colonne = 0;
+                    ligne++;
+                } else {
+                    if (matriceS.charAt(i) != ',') {
+                        matrice[ligne][colonne] = Integer.parseInt(String.valueOf(matriceS.charAt(i)));
+                        colonne++;
+                    }
+                    i++;
+                }
+            }
+            System.out.println(toString());
+            // return matrice;
+        }
+        // return null;
+
+    }
+
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
@@ -100,31 +138,6 @@ public class Graphe {
     public boolean checkArrete(int source, int destination) { // pour voir si il existe un chemin entre la source et la
                                                               // destinantion
         return matrice[source][destination] == 1;
-    }
-
-    public void genererMatriceRd() { // pour la generation de la matrice
-        Random rd = new Random();
-        int tmp, direction = 0;
-        for (int i = 0; i < nbSommets; i++) {
-            matrice[i][i] = 0;
-            for (int j = i + 1; j < nbSommets; j++) {
-                tmp = rd.nextInt(2);
-                if (oriente) {
-                    direction = rd.nextInt(2);
-                    if (direction == 1) {
-                        matrice[i][j] = tmp;
-                        matrice[j][i] = 1 - tmp;
-                    } else {
-                        matrice[i][j] = 1 - tmp;
-                        matrice[j][i] = tmp;
-                    }
-                } else {
-                    matrice[i][j] = tmp;
-                    matrice[j][i] = tmp;
-                }
-            }
-        }
-
     }
 
     public int isEulirian() {
