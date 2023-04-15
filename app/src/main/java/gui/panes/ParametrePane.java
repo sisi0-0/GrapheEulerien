@@ -23,6 +23,8 @@ public class ParametrePane extends JPanel {
 
     Action echape;
 
+    private String sonS = "ON";
+
     public ParametrePane(View view, Database data) {
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
@@ -49,11 +51,16 @@ public class ParametrePane extends JPanel {
         title.setFont(Abstract.titleFont1);
         title.setForeground(Abstract.titleColor);
         title.setHorizontalAlignment(JLabel.CENTER);
-
-        this.son = Abstract.createbutton("SON", Abstract.bntWidth, Abstract.btnheight);
+        testeSound();
+        this.son = Abstract.createbutton("Son " + sonS, Abstract.bntWidth, Abstract.btnheight);
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                // View.soundBool = !View.soundBool;
+                Sound.soundOff = !Sound.soundOff;
+                son.setFocusable(false);
+                testeSound();
+                repaint();
+                view.repaint();
+                view.revalidate();
             }
         });
 
@@ -97,11 +104,19 @@ public class ParametrePane extends JPanel {
 
     }
 
+    private void testeSound() {
+        if (Sound.soundOff)
+            sonS = "OFF";
+        else
+            sonS = "ON";
+    }
+
     private void setStyle() {
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
         retourner.setBorderPainted(false);
-        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
+        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10,
+                Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
