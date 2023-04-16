@@ -43,12 +43,12 @@ public class View extends JFrame {
 
     database = new Database();
 
-    currentPane = new Connexion(this, database);
+    // currentPane = new Connexion(this, database);
 
     // setLayout(new BorderLayout());
 
     // currentPane = new MenuPane(this, database);
-    // currentPane = new CreationGraphe(this, false);
+    currentPane = new CreationGraphe(this, false);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     // add(currentPane, BorderLayout.CENTER);
     currentPane.requestFocusInWindow();

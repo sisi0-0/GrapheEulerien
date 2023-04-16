@@ -206,8 +206,12 @@ public class CreationGraphe extends JPanel {
     }
 
     public static void reInitSommet() {
-        premier.setBtnColor(Abstract.appColor); // remettre les boutons a leur couleur normal
-        second.setBtnColor(Abstract.appColor);
+        if (premier != null) {
+            premier.setBtnColor(Abstract.appColor); // remettre les boutons a leur couleur normal
+        }
+        if (second != null) {
+            second.setBtnColor(Abstract.appColor);
+        }
         premier = null;
         second = null;
     }

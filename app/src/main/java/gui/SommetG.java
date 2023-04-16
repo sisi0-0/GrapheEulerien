@@ -56,15 +56,15 @@ public class SommetG extends JButton {
                     System.out.println("sommet pressed ");
                     if (CreationGraphe.premier == null) {
                         CreationGraphe.premier = SommetG.this;
-                        bntC = Color.RED;
-                        System.out.println("premiere");
+                        // bntC = Color.RED;
+                        // System.out.println("premiere");
                     } else {
                         if (CreationGraphe.premier != SommetG.this) {
-                            if (CreationGraphe.second != null)
-                                CreationGraphe.second.setBtnColor(Abstract.appColor);
+                            // if (CreationGraphe.second != null)
+                            // CreationGraphe.second.setBtnColor(Abstract.appColor);
                             CreationGraphe.second = SommetG.this;
                             System.out.println("secooond");
-                            bntC = Color.RED;
+                            // bntC = Color.RED;
                         } else {
                             CreationGraphe.reInitSommet();
                             bntC = Abstract.appColor;
@@ -78,12 +78,8 @@ public class SommetG extends JButton {
             }
 
             public void mouseEntered(MouseEvent evt) {
-                // if (CreationGraphe.second == SommetG.this || CreationGraphe.premier ==
-                // SommetG.this) {
-                // bntC = Color.RED;
-                // } else {
-                // bntC = Abstract.appColor;
-                // }
+                if (CreationGraphe.second != SommetG.this && CreationGraphe.premier != SommetG.this)
+                    bntC = Abstract.appColor;
             }
 
             public void mouseExited(MouseEvent e) {
