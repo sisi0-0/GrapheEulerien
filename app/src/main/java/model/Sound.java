@@ -8,14 +8,14 @@ import javax.sound.sampled.LineListener;
 import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.*;
 import java.net.URL;
 import java.util.LinkedList;
 
 public class Sound {
-
     public static boolean soundOff = false;
-
     private static LinkedList<String> BGM = new LinkedList<String>();
     private static Clip clip;
     private static int currentIndex = 0;
@@ -75,6 +75,7 @@ public class Sound {
             Clip clip = AudioSystem.getClip();
             // Open audio clip and load samples from the audio input stream.
             clip.open(audioIn);
+
             clip.start();
 
         } catch (UnsupportedAudioFileException e) {
@@ -88,7 +89,6 @@ public class Sound {
 
     private static void bgMusic(String path) {
         try {
-
             File f = new File(path);
             AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
             // Get a sound clip resource.
@@ -152,19 +152,14 @@ public class Sound {
     }
 
     public static void victory() {
-        if (!soundOff) {
-            bgMusic("src/main/resources/win.wav");
-            clip.start();
-        }
+        bgMusic("src/main/resources/win.wav");
+        clip.start();
 
     }
 
     public static void fail() {
-        if (!soundOff) {
-            bgMusic("src/main/resources/echec.wav");
-            clip.start();
-        }
-
+        bgMusic("src/main/resources/echec.wav");
+        clip.start();
     }
 
 }

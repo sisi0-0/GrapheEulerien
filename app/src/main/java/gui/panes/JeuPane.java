@@ -70,7 +70,8 @@ public class JeuPane extends JPanel implements KeyListener {
         // -----------------navbar ---------------------
         nomP = Abstract.gameJlabel(court.getPlayerI(0).getNom(), 40);
 
-        pointP = new JLabel(data.getUserInfo().get("nbr_indice"));// Integer.toString(court.getPlayerI(0).getScore())
+        pointP = Abstract.gameJlabel(data.getUserInfo().get("nbr_indice"), 40);
+        // Integer.toString(court.getPlayerI(0).getScore())
 
         deco = new JLabel("999");
         timerLable = Abstract.gameJlabel("00 : " + String.format("%02d", count), 35);
@@ -258,8 +259,6 @@ public class JeuPane extends JPanel implements KeyListener {
 
     private void setstyle() {
         this.setLayout(null);
-        pointP.setFont(Abstract.textFontGame);
-        pointP.setForeground(Abstract.textColor);
 
         navBar.setBackground(Abstract.appColor);
 

@@ -69,7 +69,6 @@ public class Database {
                 return "USERID n'existe pas";
             }
             System.out.println("depuis fonction login");
-
             if (!researchUser(UserID, mdp)) {
                 return "PASSWORD incorrect";
             }
@@ -532,7 +531,6 @@ public class Database {
 
             }
             scanner.close();
-
             System.out.println("compteur:" + comt);
 
             String[] info = line.split(";");

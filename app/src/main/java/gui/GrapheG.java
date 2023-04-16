@@ -120,7 +120,6 @@ public class GrapheG extends JPanel implements ActionListener {
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }
-                Sound.stopMusic();
                 return true;
             }
         }

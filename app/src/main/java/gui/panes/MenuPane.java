@@ -71,6 +71,7 @@ public class MenuPane extends JPanel {
       public void actionPerformed(ActionEvent arg0) {
 
         if (database.getUserInfo().get("id").equals("1")) {
+          Sound.btn();
           view.goToModeEdit();
 
         } else {
@@ -134,7 +135,8 @@ public class MenuPane extends JPanel {
         if (Sound.soundOff) {
           Sound.stopMusic();
         } else {
-          Sound.playMusic();
+          sonBtn.setIcon(Abstract.iconSoundOn);
+
         }
         setIconSound();
         resize.ResizeComponent(sonBtn, true);
@@ -178,7 +180,6 @@ public class MenuPane extends JPanel {
     this.panel.add(buttons);
 
     this.add(panel);
-
   }
 
   private void addButtons() {
