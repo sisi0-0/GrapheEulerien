@@ -135,7 +135,7 @@ public class MenuPane extends JPanel {
         if (Sound.soundOff) {
           Sound.stopMusic();
         } else {
-          sonBtn.setIcon(Abstract.iconSoundOn);
+          Sound.playMusic();
 
         }
         setIconSound();

@@ -48,7 +48,7 @@ public class Connexion extends JPanel {
 
         this.nvUser = new ToucheNouveauUser();
         this.getInputMap().put(KeyStroke.getKeyStroke("N"), "nvUserAction");
-        this.getActionMap().put("nvUserAction", entrer);
+        this.getActionMap().put("nvUserAction", nvUser);
 
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
