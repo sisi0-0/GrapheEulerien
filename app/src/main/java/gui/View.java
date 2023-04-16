@@ -2,6 +2,7 @@ package gui;
 
 import java.awt.Dimension;
 import java.awt.EventQueue;
+import java.awt.Image;
 
 import javax.swing.*;
 
@@ -11,6 +12,7 @@ import model.Database;
 import model.Sound;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.io.File;
 
 public class View extends JFrame {
 
@@ -23,6 +25,8 @@ public class View extends JFrame {
     setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+    this.setIconImage(getIconImage());
+    Sound.playMusic();
 
     addComponentListener(new ComponentAdapter() {
       public void componentResized(ComponentEvent e) {

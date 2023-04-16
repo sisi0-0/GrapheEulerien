@@ -58,8 +58,12 @@ public class ParametrePane extends JPanel {
                 Sound.soundOff = !Sound.soundOff;
                 son.setFocusable(false);
                 testeSound();
-
                 son.setText("Son " + sonS);
+                if (Sound.soundOff) {
+                    Sound.stopMusic();
+                } else {
+                    Sound.playMusic();
+                }
             }
         });
 
@@ -106,10 +110,8 @@ public class ParametrePane extends JPanel {
     private void testeSound() {
         if (Sound.soundOff) {
             sonS = "OFF";
-            Sound.stopMusic();
         } else {
             sonS = "ON";
-            Sound.playMusic();
         }
 
     }

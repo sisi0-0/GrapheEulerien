@@ -131,7 +131,11 @@ public class MenuPane extends JPanel {
     sonBtn.addMouseListener(new MouseAdapter() {
       public void mouseClicked(MouseEvent evt) {
         Sound.soundOff = !Sound.soundOff;
-
+        if (Sound.soundOff) {
+          Sound.stopMusic();
+        } else {
+          Sound.playMusic();
+        }
         setIconSound();
         resize.ResizeComponent(sonBtn, true);
       }
@@ -148,10 +152,10 @@ public class MenuPane extends JPanel {
   private void setIconSound() {
     if (Sound.soundOff) {
       sonBtn.setIcon(Abstract.iconSoundOff);
-      Sound.stopMusic();
+      // Sound.stopMusic();
     } else {
       sonBtn.setIcon(Abstract.iconSoundOn);
-      Sound.playMusic();
+      // Sound.playMusic();
     }
   }
 

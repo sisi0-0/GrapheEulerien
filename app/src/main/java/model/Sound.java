@@ -68,16 +68,14 @@ public class Sound {
 
     public static void GameFinished() {
         try {
-            if (!soundOff) {
-                File f = new File("src/main/resources/button_click.wav");
-                // URL url = this.getClass().getClassLoader().getResource("gameover.wav");
-                AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
-                // Get a sound clip resource.
-                Clip clip = AudioSystem.getClip();
-                // Open audio clip and load samples from the audio input stream.
-                clip.open(audioIn);
-                clip.start();
-            }
+            File f = new File("src/main/resources/button_click.wav");
+            // URL url = this.getClass().getClassLoader().getResource("gameover.wav");
+            AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
+            // Get a sound clip resource.
+            Clip clip = AudioSystem.getClip();
+            // Open audio clip and load samples from the audio input stream.
+            clip.open(audioIn);
+            clip.start();
 
         } catch (UnsupportedAudioFileException e) {
             e.printStackTrace();
@@ -90,15 +88,14 @@ public class Sound {
 
     private static void bgMusic(String path) {
         try {
-            if (!soundOff) {
-                File f = new File(path);
-                AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
-                // Get a sound clip resource.
-                clip = AudioSystem.getClip();
 
-                // Open audio clip and load samples from the audio input stream.
-                clip.open(audioIn);
-            }
+            File f = new File(path);
+            AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
+            // Get a sound clip resource.
+            clip = AudioSystem.getClip();
+
+            // Open audio clip and load samples from the audio input stream.
+            clip.open(audioIn);
 
         } catch (UnsupportedAudioFileException e) {
             e.printStackTrace();
@@ -155,14 +152,19 @@ public class Sound {
     }
 
     public static void victory() {
-        bgMusic("src/main/resources/win.wav");
-        clip.start();
+        if (!soundOff) {
+            bgMusic("src/main/resources/win.wav");
+            clip.start();
+        }
 
     }
 
     public static void fail() {
-        bgMusic("src/main/resources/echec.wav");
-        clip.start();
+        if (!soundOff) {
+            bgMusic("src/main/resources/echec.wav");
+            clip.start();
+        }
+
     }
 
 }
