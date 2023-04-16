@@ -56,13 +56,13 @@ public class SommetG extends JButton {
                     System.out.println("sommet pressed ");
                     if (CreationGraphe.premier == null) {
                         CreationGraphe.premier = SommetG.this;
+                        CreationGraphe.premier.setBtnColor(Color.red);
                         System.out.println("premiere");
                     } else {
                         if (CreationGraphe.premier != SommetG.this) {
                             if (CreationGraphe.second != SommetG.this) {
-                                if (CreationGraphe.second != null)
-                                    CreationGraphe.second.setBtnColor(Abstract.appColor);
                                 CreationGraphe.second = SommetG.this;
+                                bntC = Color.RED;
                                 System.out.println("secooond");
                                 return;
                             }

@@ -82,16 +82,12 @@ public class CreationGraphe extends JPanel implements KeyListener {
             @Override
             public void paintComponent(Graphics g) {
                 super.paintComponent(g);
-                if (premier != null) {
-                    premier.setBtnColor(Color.RED);
-                }
-                if (second != null) {
-                    second.setBtnColor(Color.RED);
-                }
                 Graphics2D g2d = (Graphics2D) g;
                 for (int i = 0; i < matrice.size(); i++) {
+                    // SommetG s = sommets.get(i);
+                    // if (s != premier && s != second)
+                    // s.setBtnColor(Abstract.appColor);
                     for (int j : matrice.get(i)) {
-                        // if (matrix[i][j] == 1) {
                         g2d.setColor(Color.BLUE);
                         g2d.setStroke(new BasicStroke(2));
                         g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
@@ -113,7 +109,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
                                             new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
                             g2d.fill(arrowhead);
                         }
-                        // }
                     }
                 }
             }
