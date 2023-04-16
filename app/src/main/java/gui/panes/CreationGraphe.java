@@ -118,7 +118,7 @@ public class CreationGraphe extends JPanel {
                         for (int j = i + 1; j < sommets.size(); j++) {
                             if (matrix[i][j] == 1 || matrix[j][i] == 1) {
                             // g2d.setColor(Color.BLUE);
-                            // g2d.setStroke(new BasicStroke(4));
+                            g2d.setStroke(new BasicStroke(4));
                             new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize()).drawArrete(g, 3);
                             if (matrix[j][i] == 1 && matrix[i][j] == 1) {
                               new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),sommets.get(j).returnSize())
