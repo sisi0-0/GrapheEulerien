@@ -53,7 +53,6 @@ public class ModeEdit extends JPanel {
         creation = Abstract.createbutton("Creation", Abstract.bntWidth, Abstract.btnheight);
         creation.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToModeOriente();
             }
 
@@ -62,7 +61,6 @@ public class ModeEdit extends JPanel {
         edition = Abstract.createbutton("Edition", Abstract.bntWidth, Abstract.btnheight);
         edition.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                // Sound.btn();
                 view.goToEditGraphe();
             }
 
@@ -98,8 +96,8 @@ public class ModeEdit extends JPanel {
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
 
-        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 50);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 200);
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);

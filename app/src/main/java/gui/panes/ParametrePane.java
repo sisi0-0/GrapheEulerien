@@ -23,6 +23,8 @@ public class ParametrePane extends JPanel {
 
     Action echape;
 
+    private String sonS = "ON";
+
     public ParametrePane(View view, Database data) {
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
@@ -49,11 +51,19 @@ public class ParametrePane extends JPanel {
         title.setFont(Abstract.titleFont1);
         title.setForeground(Abstract.titleColor);
         title.setHorizontalAlignment(JLabel.CENTER);
-
-        this.son = Abstract.createbutton("SON", Abstract.bntWidth, Abstract.btnheight);
+        this.son = Abstract.createbutton("Son " + sonS, Abstract.bntWidth, Abstract.btnheight);
+        testeSound();
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                // View.soundBool = !View.soundBool;
+                Sound.soundOff = !Sound.soundOff;
+                son.setFocusable(false);
+                testeSound();
+                son.setText("Son " + sonS);
+                if (Sound.soundOff) {
+                    Sound.stopMusic();
+                } else {
+                    Sound.playMusic();
+                }
             }
         });
 
@@ -68,7 +78,6 @@ public class ParametrePane extends JPanel {
         infoButton = Abstract.createbutton("Information", Abstract.bntWidth, Abstract.btnheight);
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
                 view.gotoInfoPane();
             }
         });
@@ -83,18 +92,27 @@ public class ParametrePane extends JPanel {
         this.currentFrameWidth = Abstract.WIDTH;
         resize = new ResizeListener(this);
 
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                // System.out.println(e.getComponent());
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-                resetAllComponentFont();
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        // }
+        // });
 
-            }
-        });
+    }
+
+    private void testeSound() {
+        if (Sound.soundOff) {
+            sonS = "OFF";
+        } else {
+            sonS = "ON";
+        }
 
     }
 
@@ -102,7 +120,8 @@ public class ParametrePane extends JPanel {
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
         retourner.setBorderPainted(false);
-        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
+        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10,
+                Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);

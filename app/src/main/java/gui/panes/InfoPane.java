@@ -50,7 +50,8 @@ public class InfoPane extends JPanel {
         this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
-        HashMap<String, String> userinfo = data.getUserInfo();
+        HashMap<String, String> userinfo = data.getUserInfo(); // user actuel
+
         ID.setText(userinfo.get("id"));
         pseudo.setText(userinfo.get("pseudo"));
         nbr_indice.setText(userinfo.get("nbr_indice"));

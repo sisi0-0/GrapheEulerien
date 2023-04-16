@@ -1,9 +1,8 @@
 package gui;
 
 import java.awt.Dimension;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.awt.EventQueue;
+import java.awt.Image;
 
 import javax.swing.*;
 
@@ -13,13 +12,12 @@ import model.Database;
 import model.Sound;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.awt.BorderLayout;
+import java.io.File;
 
 public class View extends JFrame {
 
   private JPanel currentPane;
   private Database database;
-  public static boolean soundBool;
   Action echape;
 
   public View(GuiHandler guiHandler) {
@@ -27,6 +25,8 @@ public class View extends JFrame {
     setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+    this.setIconImage(getIconImage());
+    Sound.playMusic();
 
     addComponentListener(new ComponentAdapter() {
       public void componentResized(ComponentEvent e) {
@@ -44,13 +44,14 @@ public class View extends JFrame {
     database = new Database();
 
     currentPane = new Connexion(this, database);
-    currentPane.requestFocusInWindow();
+
     // setLayout(new BorderLayout());
 
     // currentPane = new MenuPane(this, database);
     // currentPane = new CreationGraphe(this, false);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     // add(currentPane, BorderLayout.CENTER);
+    currentPane.requestFocusInWindow();
     add(currentPane);
 
   }
@@ -58,6 +59,7 @@ public class View extends JFrame {
   // -------------Fenetre de connexion--------------------
 
   public void goToConnection() {
+    Sound.btn();
     this.setFocusable(false);
     currentPane.setFocusable(false);
     remove(currentPane);
@@ -71,6 +73,7 @@ public class View extends JFrame {
   // -------------Fenetre pour inscription du joueur--------------------
 
   public void goToInscription() {
+    Sound.btn();
     this.setFocusable(false);
     currentPane.setFocusable(false);
     remove(currentPane);
@@ -83,6 +86,7 @@ public class View extends JFrame {
 
   // -------------Fenetre pour Le Menu--------------------z
   public void goToMenu() {
+    Sound.btn();
     this.setFocusable(false);
     currentPane.setFocusable(false);
     remove(currentPane);
@@ -95,6 +99,7 @@ public class View extends JFrame {
 
   // -------------Fenetre Parametre --------------------
   public void gotoParametrePane() {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ParametrePane(this, database);
@@ -107,6 +112,7 @@ public class View extends JFrame {
   // -------------Fenetre pour Voir les infrormations du joueur---
 
   public void gotoInfoPane() {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new InfoPane(this, database);
@@ -119,6 +125,7 @@ public class View extends JFrame {
   // -------------Fenetre pour choisir le Mode de Jeu ----
 
   public void goToModeJeu() {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeJeu(this);
@@ -131,6 +138,7 @@ public class View extends JFrame {
   // -------------Fenetre pour choisir le Niveau de difficulté----
 
   public void goToNiveau(int modeDeJeu) {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new Niveau(this, modeDeJeu);
@@ -143,6 +151,7 @@ public class View extends JFrame {
   // -------------Fenetre pour le choix du graphes -------------------
 
   public void goToNiveauGraphe(int modeDeJeu, char niveau) {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new NiveauGraphe(this, modeDeJeu, niveau);
@@ -155,6 +164,7 @@ public class View extends JFrame {
   // -------------Fenetre pour Le Jeu classique --------------------
 
   public void goToGame(int mode, char niveau, int nGraphe) {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new JeuPane(this, false, database, mode, niveau, nGraphe);
@@ -171,6 +181,7 @@ public class View extends JFrame {
   // JOptionPane.ERROR_MESSAGE);
   // }
   public void goToHamilton() {
+    Sound.btn();
     try {
       dispose();
       JeuHamiltonien jeu = new JeuHamiltonien(this, Abstract.WIDTH, Abstract.HEIGHT);
@@ -187,16 +198,20 @@ public class View extends JFrame {
 
   // -------------Fenetre pour les Graphes --------------------
   public void goToModeEdit() {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeEdit(this);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre Pour la creation d'un graphe -------------------
 
   public void goToModeOriente() {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeOriente(this);
@@ -207,6 +222,7 @@ public class View extends JFrame {
   }
 
   public void goToCreationGraphe(boolean oriente) {
+    Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new CreationGraphe(this, oriente);
@@ -219,6 +235,7 @@ public class View extends JFrame {
   // -------------Fenetre pour Editer les graphes --------------------
 
   public void goToEditGraphe() {
+
     Sound.warning();
     JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
         JOptionPane.ERROR_MESSAGE);
@@ -227,6 +244,7 @@ public class View extends JFrame {
   // -------------------------------
 
   public void goToSelection() {
+    Sound.btn();
     remove(currentPane);
     currentPane = new GameSelectionPane(this);
     add(currentPane);

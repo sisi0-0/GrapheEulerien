@@ -69,6 +69,7 @@ public class Database {
                 return "USERID n'existe pas";
             }
             System.out.println("depuis fonction login");
+
             if (!researchUser(UserID, mdp)) {
                 return "PASSWORD incorrect";
             }
@@ -298,7 +299,7 @@ public class Database {
         try {
             createFile(filePath);
             FileWriter fw = new FileWriter(filePath, true);
-            lineToAppend = "\r\n" + lineToAppend;
+            lineToAppend = lineToAppend + "\n";
             // lineToAppend = lineToAppend + "\n";
             fw.write(lineToAppend);
             fw.close();
@@ -531,6 +532,7 @@ public class Database {
 
             }
             scanner.close();
+
             System.out.println("compteur:" + comt);
 
             String[] info = line.split(";");
@@ -603,7 +605,7 @@ public class Database {
             System.out.println("erreur de fonction getNbrGraph");
         }
 
-        return comt - 1;
+        return comt;
 
     }
 

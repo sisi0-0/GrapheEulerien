@@ -57,7 +57,6 @@ public class Niveau extends JPanel {
         facile = Abstract.createbutton("Facile", Abstract.bntWidth, Abstract.btnheight);
         facile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'f');
             }
 
@@ -66,7 +65,6 @@ public class Niveau extends JPanel {
         moyen = Abstract.createbutton("Moyen", Abstract.bntWidth, Abstract.btnheight);
         moyen.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'm');
             }
 
@@ -75,7 +73,6 @@ public class Niveau extends JPanel {
         difficile = Abstract.createbutton("Difficile", Abstract.bntWidth, Abstract.btnheight);
         difficile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'd');
             }
 
@@ -112,7 +109,7 @@ public class Niveau extends JPanel {
         this.retourner.setFocusable(false);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);
@@ -145,10 +142,21 @@ public class Niveau extends JPanel {
 
         for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+            if (this.getComponent(i).getClass() == JPanel.class) {
+                resetComponentFont((JPanel) this.getComponent(i));
+            }
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
+
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+    }
+
+    private void resetComponentFont(JPanel j) {
+        for (int i = 0; i < j.getComponentCount(); i++) {
+            j.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+        }
+
     }
 
 }

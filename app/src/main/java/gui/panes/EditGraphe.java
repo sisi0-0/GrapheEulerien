@@ -31,7 +31,6 @@ public class EditGraphe extends JPanel {
   private JPanel bottomBar, grapheTmp;
   private LinkedList<SommetG> sommets;
   // int compteurClics = 0;
-  private String niveau;
   private JCheckBox addSommet;
   private int currentFrameWidth, currentFrameHeight;
   private ResizeListener resize;
@@ -64,12 +63,6 @@ public class EditGraphe extends JPanel {
 
     matrix = new int[nbSommets][nbSommets];
     this.nbSommets = nbSommets;
-    if (nbSommets < 5)
-      niveau = "Facile";
-    else if (nbSommets < 10 && nbSommets >= 5)
-      niveau = "Moyenne";
-    else
-      niveau = "Difficile";
 
     // ------------add Sommet check box----------------------
     addSommet = new JCheckBox("Sommet");
@@ -94,7 +87,7 @@ public class EditGraphe extends JPanel {
         }
       }
     });
-    this.addArreteB = Abstract.createbuttonJeu2("src/main/resources/fleche.png");
+    this.addArreteB = Abstract.createbuttonJeu2("src/main/resources/fleche.png", "");
     this.addArreteB.addActionListener(e -> {
       System.out.println("abandon");
       new AjouterArrete(sommets.size());
@@ -138,12 +131,12 @@ public class EditGraphe extends JPanel {
     // ------------------------bottomPart -------------------------
     bottomBar = new JPanel();
 
-    retour = Abstract.createbuttonJeu2("src/main/resources/exit.png");
+    retour = Abstract.createbuttonJeu2("src/main/resources/exit.png", "");
     retour.addActionListener(e -> {
       Retour.retourArriere(view, EditGraphe.this);
     });
 
-    sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png");
+    sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png", "");
     sauvegarder.addActionListener(e -> {
       String m = sauvMatrix();
       System.out.println(m);
@@ -157,7 +150,7 @@ public class EditGraphe extends JPanel {
       System.out.println("Sauv");
     });
 
-    recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
+    recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png", "");
     recommencer.addActionListener(e -> {
       grapheTmp.removeAll();
       sommets.clear();

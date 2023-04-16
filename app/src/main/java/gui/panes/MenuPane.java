@@ -27,11 +27,13 @@ public class MenuPane extends JPanel {
 
   private int currentFrameWidth, currentFrameHeight;
   private ResizeListener resize;
+  private View view;
 
   Action echape, retourArr;
 
   public MenuPane(View view, Database data) {
 
+    this.view = view;
     this.database = data;
 
     title = Abstract.titreJlabel("MENU", Abstract.textSize);
@@ -51,7 +53,6 @@ public class MenuPane extends JPanel {
     play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight);
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
         view.goToModeJeu();
       }
 
@@ -60,7 +61,6 @@ public class MenuPane extends JPanel {
     settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight);
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
         view.gotoParametrePane();
       }
 
@@ -69,8 +69,16 @@ public class MenuPane extends JPanel {
     editGraphe = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
-        view.goToModeEdit();
+
+        if (database.getUserInfo().get("id").equals("1")) {
+          view.goToModeEdit();
+
+        } else {
+          Sound.warning();
+          setMessageErreur("Access denied. Admin only");
+
+        }
+
       }
 
     });
@@ -107,6 +115,7 @@ public class MenuPane extends JPanel {
 
       }
     });
+
   }
 
   private void setStyle() {
@@ -116,19 +125,18 @@ public class MenuPane extends JPanel {
 
     this.panel.setLayout(null);
     this.panel.setBackground(Abstract.appColor);
-
+    setIconSound();
     this.sonBtn.setBackground(Abstract.appColor);
-    this.sonBtn.setIcon(Abstract.iconSoundOff);
     this.sonBtn.setBorderPainted(false);
     sonBtn.addMouseListener(new MouseAdapter() {
       public void mouseClicked(MouseEvent evt) {
-        View.soundBool = !View.soundBool;
-        if (!View.soundBool) {
-          sonBtn.setIcon(Abstract.iconSoundOff);
+        Sound.soundOff = !Sound.soundOff;
+        if (Sound.soundOff) {
+          Sound.stopMusic();
         } else {
-          sonBtn.setIcon(Abstract.iconSoundOn);
-
+          Sound.playMusic();
         }
+        setIconSound();
         resize.ResizeComponent(sonBtn, true);
       }
     });
@@ -141,6 +149,16 @@ public class MenuPane extends JPanel {
     buttons.setLayout(new GridBagLayout());
   }
 
+  private void setIconSound() {
+    if (Sound.soundOff) {
+      sonBtn.setIcon(Abstract.iconSoundOff);
+      // Sound.stopMusic();
+    } else {
+      sonBtn.setIcon(Abstract.iconSoundOn);
+      // Sound.playMusic();
+    }
+  }
+
   private void addElements() {
     this.panel.setBounds(0, 0, Abstract.WIDTH, Abstract.HEIGHT);
 
@@ -150,16 +168,17 @@ public class MenuPane extends JPanel {
 
     this.panel.add(sonBtn);
 
-    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 70);
+    title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
     this.panel.add(title);
 
-    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 20, Abstract.WIDTH, 50);
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
     this.panel.add(ligne);
 
-    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() + 40, 500, 500);
+    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() - 100, 500, 700);
     this.panel.add(buttons);
 
     this.add(panel);
+
   }
 
   private void addButtons() {
@@ -187,6 +206,10 @@ public class MenuPane extends JPanel {
     settings.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     editGraphe.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     repaint();
+  }
+
+  private void setMessageErreur(String msg) {
+    JOptionPane.showMessageDialog(view, msg, "ERREUR", JOptionPane.ERROR_MESSAGE);
   }
 
 }

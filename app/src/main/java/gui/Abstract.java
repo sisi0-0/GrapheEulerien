@@ -151,8 +151,8 @@ public class Abstract {
         return btn;
     }
 
-    public static JButton createbuttonJeu2(String url) {
-        JButton btn = new CircleButton(url, "");
+    public static JButton createbuttonJeu2(String url, String txt) {
+        JButton btn = new CircleButton(url, txt);
         return btn;
     }
 
@@ -187,6 +187,10 @@ public class Abstract {
             if (url != "") {
                 File file = new File(url);
                 setIcon(new ImageIcon(file.getAbsolutePath()));
+            }
+            if (txt != "") {
+                setForeground(titleColor);
+                setFont(loadFont(16));
             }
 
             setFocusable(false);
