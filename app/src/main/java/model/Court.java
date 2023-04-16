@@ -12,7 +12,7 @@ public class Court {
     private LinkedList<Integer> sauv; // pour sauvegarder chaque mouvement du joueur
     private int mode, nbSommet, gra;
 
-    private int[][] graphWeight;
+    public int[][] graphWeight;
     private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
     private boolean[] visited;//
     private int start, end;
@@ -34,21 +34,66 @@ public class Court {
 
         // -------Recupe les matrices et les positions des bons fichiers -------
         ArrayList<String> gMatrices = Database.readFile(difficulteFile);
-
         // il faut une condition si gra > nbde graphe dans le fichier ...
 
         // -------- avec stringToMatrice on a la matrice et nbSommet------
 
         this.graphe = new Graphe(bidirection, stringToMatrice(gMatrices.get(gra)));
-
         this.mode = mode;
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
         this.sauv = new LinkedList<>();
 
         start = 0;
-        graphWeight = graphe.getMatrice();
+        this.graphWeight = grapheWeight();
     }
+    private int [][] grapheWeight() {
+        int [][] weight = new int [graphe.getNbSommets()][graphe.getNbSommets()] ;
+        for(int i = 0 ; i < weight.length ; i++ ){
+            for(int j = 0 ; j < weight.length ; j++ ){
+                if(i != j ){
+                    weight[i][j] = weightArrete( getPIXY(i,true), getPIXY(i,false),getPIXY(j,true),getPIXY(j,false));
+                }
+            }
+        }
+        return weight ;
+    }
+
+    private int getPIXY(int indice , boolean isX) {
+        //true si c'est x 
+        String position = getPositionString();
+        String coord = null ;
+        for(int i = 0 ; i<position.length() ; i++ ){
+            if(String.valueOf(position.charAt(i)).equals(String.valueOf(indice)) && String.valueOf(position.charAt(i-1)).equals("(") ){
+                i++;i++;
+                if(isX){coord = position.substring(i, i + 3);return Integer.parseInt(coord) ;}
+                else coord = position.substring(i+4, i + 7);return Integer.parseInt(coord);
+            }else {
+                i++ ;
+            }
+        }
+        return -1;
+        
+
+    }
+
+        // System.out.println(position);
+        // String[] sous_chaine = position.replaceAll("\\(\\)", "").split(";");
+        // System.out.println(sous_chaine);
+        // String indiceC = null ;
+
+        // for(String chaine : sous_chaine ){
+        //     if(chaine.startsWith(indice+";")){
+        //         indiceC = chaine ;
+        //         System.out.println(chaine);
+        //         break ; 
+        //     }
+        // }
+        // if(indiceC != null ){
+        //     String[] xy = indiceC.split(";");
+        //     return Integer.parseInt(isX ? xy[1] : xy[2]);
+        // }
+        // return -1 ; 
 
     private void setDifficultePosi(char niv) {
         if (niv == 'd') {
@@ -277,6 +322,14 @@ public class Court {
         }
         path.addFirst(start);
         return path;
+    }
+
+
+
+    private int weightArrete(int x1 , int y1 , int x2 , int y2) {
+        int dx = x2 - x1;
+        int dy = y2 - y1;
+        return (int) Math.sqrt(dx * dx + dy * dy);
     }
 
     public int getShortestDistance() {

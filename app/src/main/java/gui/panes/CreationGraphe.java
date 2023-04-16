@@ -11,6 +11,7 @@ import java.util.LinkedList;
 import javax.swing.*;
 
 import gui.Abstract;
+import gui.Arrete;
 import gui.SommetG;
 import gui.View;
 
@@ -96,8 +97,30 @@ public class CreationGraphe extends JPanel {
                                             new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
                             g2d.fill(arrowhead);
                         }
-                        // }
-                    }
+                        }
+                    /*int [][] matrix = ListeToMatrice(); 
+                    for (int i = 0; i < sommets.size(); i++) {
+                        for (int j = i + 1; j < sommets.size(); j++) {
+                            if (matrix[i][j] == 1 || matrix[j][i] == 1) {
+                            // g2d.setColor(Color.BLUE);
+                            // g2d.setStroke(new BasicStroke(4));
+                            new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize()).drawArrete(g, 3);
+                            if (matrix[j][i] == 1 && matrix[i][j] == 1) {
+                              new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),sommets.get(j).returnSize())
+                                  .drawFleche(g);
+                              new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize())
+                                  .drawFleche(g);
+                            } else {
+                              if (matrix[i][j] == 1) {
+                                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize())
+                                    .drawFleche(g);
+                              } else {
+                                new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),  sommets.get(j).returnSize())
+                                    .drawFleche(g);
+                              }
+                            }
+                          }
+                    }*/
                 }
             }
         };
@@ -194,6 +217,20 @@ public class CreationGraphe extends JPanel {
             }
         }
         return -1;
+    }
+
+    public int [][] ListeToMatrice() {
+        int n = matrice.size();
+        int[][] matrix = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+            matrix[i][j] = matrice.get(i).get(j).intValue();
+            System.out.println(matrix[i][j]);
+            }
+        }
+        System.out.println(matrix.length);
+        System.out.println(n);
+        return matrix ;
     }
 
     public String sauvPosition() {

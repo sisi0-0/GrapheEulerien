@@ -50,6 +50,7 @@ public class SommetG extends Abstract.CircleButton {
                         if (CreationGraphe.premier != SommetG.this) {
                             CreationGraphe.second = SommetG.this;
                             System.out.println("secooond");
+                            
                         } else {
                             CreationGraphe.reInitSommet();
                             System.out.println("iniit");
