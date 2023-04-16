@@ -8,7 +8,8 @@ import java.awt.event.ActionListener;
 import java.awt.geom.AffineTransform;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.LinkedList;
 import javax.swing.*;
 
@@ -20,7 +21,7 @@ import gui.panes.Touches.Retour;
 import model.Database;
 import model.Graphe;
 
-public class CreationGraphe extends JPanel {
+public class CreationGraphe extends JPanel implements KeyListener {
     private int idS;
     private JButton retour, sauvegarder, recommencer, addArreteB, valider;
     private JPanel navBar, bottomBar, grapheTmp;
@@ -45,6 +46,7 @@ public class CreationGraphe extends JPanel {
         // ---------------touches----------------------
 
         Action echape, retourArr, toucheSauv;
+        this.addKeyListener(this);
 
         echape = new Echape(view);
         this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
@@ -438,6 +440,40 @@ public class CreationGraphe extends JPanel {
             sauvFonc();
         }
 
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        System.out.println("event keycode " + e.getKeyChar());
+        if (e.getKeyChar() >= '0' && e.getKeyChar() <= '9') {
+            SommetG s = sommets.get((Integer.parseInt(e.getKeyChar() + "")));
+            if (CreationGraphe.premier == null) {
+                CreationGraphe.premier = s;
+                // System.out.println("premiere");
+            } else {
+                if (CreationGraphe.premier != s) {
+                    // if (CreationGraphe.second != null)
+                    // CreationGraphe.second.setBtnColor(Abstract.appColor);
+                    CreationGraphe.second = s;
+                    System.out.println("secooond");
+                    // bntC = Color.RED;
+                } else {
+                    CreationGraphe.reInitSommet();
+                    // bntC = Abstract.appColor;
+                    System.out.println("reiiniit");
+                }
+            }
+
+            repaint();
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
     }
 
 }
