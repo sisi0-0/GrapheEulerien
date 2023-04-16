@@ -1,29 +1,43 @@
 package gui;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.event.*;
+
+import javax.swing.JButton;
 
 import gui.panes.CreationGraphe;
 
-public class SommetG extends Abstract.CircleButton {
+public class SommetG extends JButton {
     private int id;
     private int x;
     private int y;
     private int size = 40;
     private boolean creationEnCours;
-    // private JLabel idLabel;
+    private GrapheG grapheG;
+    private Color bntC;
 
-    public SommetG(int id, int x, int y, boolean creationEnCours) {
-        super("", Integer.toString(id));
+    public SommetG(int id, int x, int y, boolean creationEnCours, GrapheG grapheG) {
+        super(Integer.toString(id));
         this.setFont(new Font("Montserrat", Font.BOLD, 10));
         this.setForeground(Abstract.textColor);
         this.creationEnCours = creationEnCours;
+
+        this.grapheG = grapheG;
+        this.bntC = Abstract.appColor;
 
         this.id = id;
         this.x = x;
         this.y = y;
         this.setBounds(x, y, size, size);
+        setFocusable(false);
+        Dimension size = getPreferredSize();
+        size.width = size.height = Math.max(size.width, size.height);
+        setPreferredSize(size);
+        setContentAreaFilled(false);
+
         this.addMouseMotionListener(new MouseAdapter() {
             public void mouseDragged(MouseEvent e) {
                 if (creationEnCours) {
@@ -31,7 +45,6 @@ public class SommetG extends Abstract.CircleButton {
                     int newY = SommetG.this.getY() + e.getY() - SommetG.this.y;
                     SommetG.this.setLocation(newX, newY);
                 }
-
             }
         });
 
@@ -41,27 +54,67 @@ public class SommetG extends Abstract.CircleButton {
                     SommetG.this.x = e.getX();
                     SommetG.this.y = e.getY();
                     System.out.println("sommet pressed ");
-                    System.out.println(CreationGraphe.premier + " " + CreationGraphe.second);
                     if (CreationGraphe.premier == null) {
-
                         CreationGraphe.premier = SommetG.this;
+                        bntC = Color.RED;
                         System.out.println("premiere");
                     } else {
                         if (CreationGraphe.premier != SommetG.this) {
+                            if (CreationGraphe.second != null)
+                                CreationGraphe.second.setBtnColor(Abstract.appColor);
                             CreationGraphe.second = SommetG.this;
                             System.out.println("secooond");
-                            
+                            bntC = Color.RED;
                         } else {
                             CreationGraphe.reInitSommet();
-                            System.out.println("iniit");
+                            bntC = Abstract.appColor;
+                            System.out.println("reiiniit");
                         }
-
                     }
+                } else { // dans le mode jeu
+                    System.out.println("sommet clicked jeu");
+                    grapheG.jeuUpdate(id);
                 }
+            }
+
+            public void mouseEntered(MouseEvent evt) {
+                // if (CreationGraphe.second == SommetG.this || CreationGraphe.premier ==
+                // SommetG.this) {
+                // bntC = Color.RED;
+                // } else {
+                // bntC = Abstract.appColor;
+                // }
+            }
+
+            public void mouseExited(MouseEvent e) {
+                setFocusable(false);
+                // if (CreationGraphe.second == SommetG.this || CreationGraphe.premier ==
+                // SommetG.this) {
+                // bntC = Color.RED;
+                // } else {
+                // bntC = Abstract.appColor;
+                // }
             }
         });
 
         repaint();
+    }
+
+    protected void paintComponent(Graphics g) {
+        if (getModel().isArmed()) {
+            g.setColor(bntC);
+        } else {
+            g.setColor(getBackground());
+        }
+        g.setColor(bntC);
+        g.fillOval(0, 0, getSize().width - 1, getSize().height - 1);
+
+        super.paintComponent(g);
+    }
+
+    protected void paintBorder(Graphics g) {
+        g.setColor(Color.white);
+        g.drawOval(0, 0, getSize().width - 1, getSize().height - 1);
     }
 
     public boolean getCreationEnCours() {
@@ -80,11 +133,16 @@ public class SommetG extends Abstract.CircleButton {
         this.id = id;
     }
 
+    @Override
     public String toString() {
         return "id: " + id + ",x : " + x + ", y: " + y;
     }
 
     public int returnSize () {
         return size ;
+    }
+
+    public void setBtnColor(Color c) {
+        this.bntC = c;
     }
 }

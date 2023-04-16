@@ -3,6 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Sound;
 import java.awt.*;
 import java.awt.event.*;
@@ -18,11 +20,24 @@ public class ModeOriente extends JPanel {
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
+    Action touche;
+
     public ModeOriente(View view) {
 
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
 
         title = new JLabel("Mode de graphe");
         title.setHorizontalAlignment(JLabel.CENTER);
@@ -32,26 +47,23 @@ public class ModeOriente extends JPanel {
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.goToMenu();
+                Retour.retourArriere(view, ModeOriente.this);
             }
         });
 
         boutons = new JPanel();
-        nOriente = Abstract.createbutton("Non oriente");
+        nOriente = Abstract.createbutton("Non oriente", Abstract.bntWidth, Abstract.btnheight);
         nOriente.setHorizontalAlignment(JLabel.CENTER);
         nOriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToCreationGraphe(false);
             }
 
         });
 
-        oriente = Abstract.createbutton("Oriente");
+        oriente = Abstract.createbutton("Oriente", Abstract.bntWidth, Abstract.btnheight);
         oriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToCreationGraphe(true);
             }
 
@@ -74,7 +86,6 @@ public class ModeOriente extends JPanel {
                 resize.setCurrentW(currentFrameWidth);
                 resize.ResizeAllComponent();
                 resetAllComponentFont();
-
             }
         });
 

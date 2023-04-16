@@ -3,6 +3,9 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
+import model.Database;
 import model.Sound;
 
 import java.awt.*;
@@ -17,6 +20,7 @@ public class NiveauGraphe extends JPanel {
     private int modeDeJeu, nbgraphe;
     private View view;
     private char niveau;
+    private String file;
 
     // attribut for the resizing java components
     private ResizeListener resize;
@@ -26,19 +30,33 @@ public class NiveauGraphe extends JPanel {
 
     public NiveauGraphe(View view, int modeDeJeu, char niveau) {
 
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         this.modeDeJeu = modeDeJeu;
+        setFile(niveau);
         this.niveau = niveau;
-        switch (niveau) {
-            case 'f':
-                this.nbgraphe = 4; // le nombre de graphe == le nombre de ligne dans le fichier niveau
-                break;
-            case 'm':
-                this.nbgraphe = 2;
-                break;
-            case 'd':
-                this.nbgraphe = 2;
-                break;
-        }
+        this.nbgraphe = Database.getNbrGraph(file);
+        // switch (niveau) {
+        // case 'f':
+        // this.nbgraphe = 4; // le nombre de graphe == le nombre de ligne dans le
+        // fichier niveau
+        // break;
+        // case 'm':
+        // this.nbgraphe = 2;
+        // break;
+        // case 'd':
+        // this.nbgraphe = 2;
+        // break;
+        // }
 
         this.setLayout(null);
         this.setBackground(Abstract.appColor);
@@ -54,8 +72,7 @@ public class NiveauGraphe extends JPanel {
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.goToMenu();
+                Retour.retourArriere(view, NiveauGraphe.this);
             }
         });
 
@@ -71,20 +88,30 @@ public class NiveauGraphe extends JPanel {
         this.currentFrameWidth = Abstract.WIDTH;
         resize = new ResizeListener(this);
 
-        // addComponentListener(new ComponentAdapter(){
-        // public void componentResized(ComponentEvent e){
-        // currentFrameWidth=e.getComponent().getWidth();
-        // currentFrameHeight=e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        //
-        // }
-        // });
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
 
+            }
+        });
+
+    }
+
+    private void setFile(char niv) {
+        if (niv == 'd')
+            file = "grapheD.txt";
+        else {
+            if (niv == 'm')
+                file = "grapheM.txt";
+            else
+                file = "grapheF.txt";
+        }
     }
 
     private void setStyle() {
@@ -95,7 +122,7 @@ public class NiveauGraphe extends JPanel {
         this.retourner.setFocusable(false);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);
@@ -112,7 +139,7 @@ public class NiveauGraphe extends JPanel {
         c.gridx = 0;
         c.gridy = 0;
         for (int i = 0; i < nbgraphe - 1; i++) {
-            JButton b = Abstract.createbutton("Graphe " + (i + 1));
+            JButton b = Abstract.createbutton("Graphe " + (i + 1), Abstract.bntWidth, Abstract.btnheight);
             b.getText();
             boutons.add(b, c);
             if ((i + 1) % 2 == 1)
@@ -126,7 +153,7 @@ public class NiveauGraphe extends JPanel {
         if (nbgraphe % 2 == 1) {
             c.gridwidth = 2;
         }
-        JButton b = Abstract.createbutton("Graphe " + nbgraphe);
+        JButton b = Abstract.createbutton("Graphe " + nbgraphe, Abstract.bntWidth, Abstract.btnheight);
         boutons.add(b, c);
         addListBtn();
     }
@@ -142,10 +169,21 @@ public class NiveauGraphe extends JPanel {
 
         for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+            if (this.getComponent(i).getClass() == JPanel.class) {
+                resetComponentFont((JPanel) this.getComponent(i));
+            }
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
+
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+    }
+
+    private void resetComponentFont(JPanel j) {
+        for (int i = 0; i < j.getComponentCount(); i++) {
+            j.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+        }
+
     }
 
     private void addListBtn() {
@@ -171,8 +209,8 @@ public class NiveauGraphe extends JPanel {
             //
             // });
             s.addActionListener(e -> {
-                Sound.btn();
-                view.goToGame(modeDeJeu, niveau, Integer.parseInt(s.getText().charAt(s.getText().length() - 1) + ""));
+                view.goToGame(modeDeJeu, niveau,
+                        Integer.parseInt(s.getText().charAt(s.getText().length() - 1) + "") - 1);
             });
         }
 

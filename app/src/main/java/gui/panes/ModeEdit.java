@@ -3,6 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Sound;
 import java.awt.*;
 import java.awt.event.*;
@@ -24,6 +26,17 @@ public class ModeEdit extends JPanel {
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         title = new JLabel("Mode d'edition");
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setFont(Abstract.titleFont1);
@@ -32,25 +45,22 @@ public class ModeEdit extends JPanel {
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.goToMenu();
+                Retour.retourArriere(view, ModeEdit.this);
             }
         });
 
         boutons = new JPanel();
-        creation = Abstract.createbutton("Creation");
+        creation = Abstract.createbutton("Creation", Abstract.bntWidth, Abstract.btnheight);
         creation.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToModeOriente();
             }
 
         });
 
-        edition = Abstract.createbutton("Edition");
+        edition = Abstract.createbutton("Edition", Abstract.bntWidth, Abstract.btnheight);
         edition.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                // Sound.btn();
                 view.goToEditGraphe();
             }
 
@@ -86,8 +96,8 @@ public class ModeEdit extends JPanel {
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
 
-        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 50);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 200);
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);

@@ -1,7 +1,11 @@
 package gui.panes;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.*;
+
+import javax.swing.Action;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
@@ -11,15 +15,13 @@ import java.nio.file.StandardCopyOption;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JPasswordField;
+import javax.swing.*;
 import javax.swing.JTextField;
 import javax.swing.filechooser.FileSystemView;
-
-import com.mysql.cj.protocol.x.SyncFlushDeflaterOutputStream;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,10 +44,8 @@ public class InscriptionPane extends JPanel {
     private JLabel PseudoLabel = new JLabel(" Pseudo : ");
     private JLabel passwordlabel = new JLabel("mot de passe : ");
     private JLabel confirm_pass = new JLabel("confirmer : ");
-    private JButton reset = Abstract.createbutton("RESET");
-    private JButton submit = Abstract.createbutton("enter");
-
-    private JLabel msglabel = new JLabel();
+    private JButton reset = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight);
+    private JButton submit = Abstract.createbutton("enter", Abstract.bntWidth, Abstract.btnheight);
     private int TextHeight = 60;
     private int TextWight = 250;
     private int vgap = 100;
@@ -54,17 +54,42 @@ public class InscriptionPane extends JPanel {
     private View view;
     private Database database;
 
+    Action entrer, echape, retourArr;
+
     // attribut for the resizing java components
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
 
     public InscriptionPane(View view, Database data) {
         this.setLayout(null);
-        // this.setLayout(new GridBagLayout());
+
+        // ---------------touches-----------------------
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
+        this.entrer = new Entrer();
+        this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
+        this.getActionMap().put("enterAction", entrer);
+
         this.database = data;
         this.view = view;
+
         newUserId = database.getnombreUser() + 1;
         System.out.println("Nombre user " + newUserId);
+
+        confirm_password.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                    submitFonc();
+            }
+        });
 
         reset.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -74,46 +99,27 @@ public class InscriptionPane extends JPanel {
         });
 
         submit.addActionListener(new ActionListener() {
-        	
             public void actionPerformed(ActionEvent e) {
-            	
-            	
-                String nameimg = (imageFile == null) ? "." : imageFile.getName();
-                if(!nameimg.equals(".")) {
-                	copieFile(imageFile);
-                	imageFile = new File(IconPath + "userIcon" + newUserId + "." + getFileExtension(imageFile));
-                	nameimg=imageFile.getName();
-                }
-                String msg = database.signUp(pseudo.getText(), getPassword(password), getPassword(confirm_password),
-                        nameimg);
-                
-                if (msg.length()==0) {   
-                    view.goToConnection();
-                } else {
-                    msglabel.setText(msg);
-                    msglabel.setForeground(Color.red);
-                    reset();
-                }
-                Sound.btn();
+                submitFonc();
             }
         });
         icon.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 openJFileChoose();
                 icon.setIcon(new ImageIcon(imageFile.getAbsolutePath()));
-                
+
             }
         });
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.goToConnection();
+                Retour.retourArriere(view, InscriptionPane.this);
             }
         });
+
         userid.setText("" + newUserId);
         addComponentsToContainer();
         setSizeAndLocation();
-        this.setBackground(Abstract.appColor);
         this.setStyle();
 
         // To resize all component after JFrame resized
@@ -152,6 +158,29 @@ public class InscriptionPane extends JPanel {
 
     }
 
+    private void submitFonc() {
+        System.out.println("trying to submit");
+        String nameimg = (imageFile == null) ? "." : imageFile.getName();
+        if (!nameimg.equals(".")) {
+            copieFile(imageFile);
+            imageFile = new File(IconPath + "userIcon" + newUserId + "." + getFileExtension(imageFile));
+            nameimg = imageFile.getName();
+        }
+        String msg = database.signUp(pseudo.getText(), getPassword(password), getPassword(confirm_password),
+                nameimg);
+
+        if (msg.length() == 0) {
+            System.out.println("submition successful");
+            view.goToConnection();
+        } else {
+            System.out.println("submition failed");
+            Sound.warning();
+            JOptionPane.showMessageDialog(this, msg, "ERREUR",
+                    JOptionPane.ERROR_MESSAGE);
+            reset();
+        }
+    }
+
     private void setSizeAndLocation() {
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
@@ -172,25 +201,19 @@ public class InscriptionPane extends JPanel {
         passwordlabel.setBounds(120, 310 + vgap, TextWight, TextHeight);
 
         password.setBounds(370 + hgap, 325 + vgap, TextWight, TextHeight);
-        password.setCaretColor(Color.YELLOW);
 
         confirm_pass.setBounds(120, 396 + vgap, TextWight, TextHeight);
 
         confirm_password.setBounds(370 + hgap, 396 + vgap, TextWight, TextHeight);
-        confirm_password.setCaretColor(Color.YELLOW);
 
         reset.setBounds(120, 501 + vgap, TextWight, TextHeight);
 
         submit.setBounds(370 + hgap, 501 + vgap, TextWight, TextHeight);
 
-        msglabel.setBounds(120, 550 + vgap, 800, 100);
-
         userid.setBounds(370 + hgap, 147 + vgap, TextWight, TextHeight);
 
         pseudo.setBounds(370 + hgap, 224 + vgap, TextWight, TextHeight);
         pseudo.setColumns(10);
-        pseudo.setCaretColor(Color.YELLOW);
-
     }
 
     private void addComponentsToContainer() {
@@ -205,7 +228,6 @@ public class InscriptionPane extends JPanel {
         add(password);
         add(confirm_pass);
         add(confirm_password);
-        add(msglabel);
         add(reset);
         add(submit);
     }
@@ -228,7 +250,7 @@ public class InscriptionPane extends JPanel {
     public void copieFile(File f) {
         Path source = Paths.get(f.getAbsolutePath());
         Path dest = Paths.get(IconPath + "userIcon" + newUserId + "." + getFileExtension(f));
-        System.out.println("source:"+source);
+        System.out.println("source:" + source);
         System.out.println(dest);
         try {
             Files.copy(source, dest, StandardCopyOption.REPLACE_EXISTING);
@@ -252,13 +274,17 @@ public class InscriptionPane extends JPanel {
     }
 
     public void setStyle() {
-
+        this.setBackground(Abstract.appColor);
         for (int i = 1; i < this.getComponentCount() - 2; i++) {
-            this.getComponent(i).setFont(Abstract.textFontG);
+            this.getComponent(i).setFont(Abstract.textFont);
             this.getComponent(i).setForeground(Abstract.textColor);
             this.getComponent(i).setBackground(Abstract.appColor);
-            // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
+        confirm_password.setEchoChar('*');
+        confirm_password.setCaretColor(Abstract.titleColor);
+        password.setEchoChar('*');
+        password.setCaretColor(Abstract.titleColor);
+        pseudo.setCaretColor(Abstract.titleColor);
 
     }
 
@@ -268,6 +294,14 @@ public class InscriptionPane extends JPanel {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
+    }
+
+    private class Entrer extends AbstractAction {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            submitFonc();
+        }
+
     }
 
 }

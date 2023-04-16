@@ -4,49 +4,77 @@ import javax.swing.*;
 import gui.Abstract;
 import gui.GrapheG;
 import gui.View;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Court;
 import model.Database;
+import model.Sound;
 
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 
-public class JeuPane extends JPanel {
+public class JeuPane extends JPanel implements KeyListener {
     GrapheG grapheTmp;
     private JPanel navBar;
     private JPanel bottomBar;
     private Court court;
-    private JLabel nomP, pointP, timerLable;
-    private JButton abandon, annuler, indice, recommencer;
+    private JLabel nomP, pointP, timerLable, deco;
+    private JButton abandon, prec, indice, annuler;
     private int mode;
     Timer timer;
     int count = 20;
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
+    private View view;
 
-    public JeuPane(View view, int nbSommets, boolean oriente, Database data, int mode, char niveau, int gra) {
+    public JeuPane(View view, boolean oriente, Database data, int mode, char niveau, int gra) {
 
         this.court = new Court(oriente, data, mode, niveau, gra); // init court
         this.mode = mode;
-        // ----------------------Container pane------------------
+        this.view = view;
+        // ----------------------pane------------------
         this.setLayout(null);
         this.setBackground(Color.RED);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        this.addKeyListener(this);
+
+        // ---------------touches-----------------------
+        Action echape, retourArr, toucheIndice, touchePre, toucheAnnuler;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
+        toucheIndice = new ToucheIndice();
+        this.getInputMap().put(KeyStroke.getKeyStroke("I"), "toucheIndiceAction");
+        this.getActionMap().put("toucheIndiceAction", toucheIndice);
+
+        touchePre = new TouchePre();
+        this.getInputMap().put(KeyStroke.getKeyStroke("P"), "touchePreAction");
+        this.getActionMap().put("touchePreAction", touchePre);
+
+        toucheAnnuler = new ToucheAnnuler();
+        this.getInputMap().put(KeyStroke.getKeyStroke("A"), "toucheAnnulerAction");
+        this.getActionMap().put("toucheAnnulerAction", toucheAnnuler);
 
         // -----------------navbar ---------------------
+        nomP = Abstract.gameJlabel(court.getPlayerI(0).getNom(), 40);
 
-        nomP = new JLabel(court.getPlayerI(0).getNom());// data.getUserInfo().get("pseudo")
-        nomP.setFont(Abstract.textFontpix);
-        nomP.setForeground(Abstract.textColor);
+        pointP = Abstract.gameJlabel(data.getUserInfo().get("nbr_indice"), 40);
+        // Integer.toString(court.getPlayerI(0).getScore())
 
-        pointP = new JLabel(data.getUserInfo().get("nbr_indice"));// Integer.toString(court.getPlayerI(0).getScore())
-        pointP.setFont(Abstract.textFont2);
-        pointP.setForeground(Abstract.textColor);// new Color(245, 237, 206)
-
-        timerLable = new JLabel("00 : " + String.format("%02d", count));
-        timerLable.setForeground(Abstract.textColor);
-        timerLable.setFont(Abstract.textFontpix);
+        deco = new JLabel("999");
+        timerLable = Abstract.gameJlabel("00 : " + String.format("%02d", count), 35);
         if (mode != 1) {
             timer = new Timer(1000, new ActionListener() {
                 @Override
@@ -69,54 +97,43 @@ public class JeuPane extends JPanel {
 
         // ------------------------bottomPart -------------------------
 
-        annuler = Abstract.createbuttonJeu2("src/main/resources/annuler.png");
-        annuler.addActionListener(e -> {
-            System.out.println("annuler");
-            court.annuler();
-            repaint();
+        prec = Abstract.createbuttonJeu2("src/main/resources/annuler.png", "");
+        prec.addActionListener(e -> {
+            Sound.btn();
+            precFonc();
         });
 
-        recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png");
-        recommencer.addActionListener(e -> {
-            System.out.println("recommencer");
-            court.recommencer();
-            repaint();
+        annuler = Abstract.createbuttonJeu2("src/main/resources/recommencer.png", "");
+        annuler.addActionListener(e -> {
+            Sound.btn();
+            annulerFonc();
         });
-        indice = Abstract.createbuttonJeu2("src/main/resources/indice.png");
+
+        indice = Abstract.createbuttonJeu2("src/main/resources/indice.png", "");
 
         // ------------ panel GRAPHE------------
 
         indice.addActionListener(e -> {
-            System.out.println("indice");
-            if (court.indice()) {
-                grapheTmp.afficheindice();
-                repaint();
-            } else {
-                JOptionPane.showMessageDialog(null, "Vos points sont insuffisants");
-            }
+            Sound.btn();
+            indiceFonc();
         });
-        abandon = Abstract.createbuttonJeu2("src/main/resources/exit.png");
+        abandon = Abstract.createbuttonJeu2("src/main/resources/exit.png", "");
         abandon.addActionListener(e -> {
-            System.out.println("abandon");
-            if (timer != null)
-                timer.stop();
-            view.goToMenu();
-            grapheTmp.stopTimer();
+            Sound.btn();
+            abandonFonc();
         });
+
+        navBar = new JPanel();
+        bottomBar = new JPanel();
+        setstyle();
 
         addElementsNav();
-
-        bottomBar = new JPanel();
         addElementsbottom();
 
-        grapheTmp = new GrapheG(Abstract.WIDTH, Abstract.HEIGHT - navBar.getHeight() - bottomBar.getHeight(), court);
+        grapheTmp = new GrapheG(Abstract.WIDTH, bottomBar.getY() - navBar.getHeight(), this);
 
         addElements();
-        Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
-        this.setLocation(dim.width / 2 - this.getSize().width / 2,
-                dim.height / 2 - this.getSize().height / 2 - 50);
-
-       // To resize all component after JFrame resized
+        // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
         // resize = new ResizeListener(this);
@@ -125,7 +142,7 @@ public class JeuPane extends JPanel {
         // public void componentResized(ComponentEvent e) {
         // currentFrameWidth = e.getComponent().getWidth();
         // currentFrameHeight = e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
+        // System.out.println(e.getComponent());
         // resize.setCurrentH(currentFrameHeight);
         // resize.setCurrentW(currentFrameWidth);
         // resize.ResizeAllComponent();
@@ -135,53 +152,95 @@ public class JeuPane extends JPanel {
         // });
 
     }
+
     @Override
     public void paint(Graphics arg0) {
-        // this.nomP.setText(court.getPlayerI(0).getNom());
         this.pointP.setText(Integer.toString(court.getPlayerI(0).getScore()));
         // if (mode != 1)
         this.timerLable.setText("00 : " + String.format("%02d", count));
+        navBar.repaint();
         super.paint(arg0);
     }
 
+    private void annulerFonc() {
+        System.out.println("annuler");
+        court.annuler();
+        repaint();
+    }
+
+    private void indiceFonc() {
+        System.out.println("indice");
+        if (court.indice()) {
+            grapheTmp.afficheindice();
+            repaint();
+        } else {
+            JOptionPane.showMessageDialog(this, "Vos points sont insuffisants", "ERREUR",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void precFonc() {
+        System.out.println("precedant");
+        court.prec();
+        repaint();
+    }
+
+    private void abandonFonc() {
+        System.out.println("abandon");
+        if (timer != null)
+            timer.stop();
+
+        grapheTmp.stopTimer();
+        Retour.retourArriere(view, JeuPane.this);
+    }
+
     private void addElements() {
-        this.setLayout(null);
         this.add(navBar);
         this.add(grapheTmp);
-        this.addMouseListener(grapheTmp);
-        this.addMouseMotionListener(grapheTmp);
         this.add(bottomBar);
     }
 
     private void addElementsNav() {
-        navBar = new JPanel();
-        navBar.setBackground(Abstract.appColor);
-        this.navBar.setLayout(new GridBagLayout());
-        GridBagConstraints c = new GridBagConstraints();
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.gridx = 0;
-        c.gridy = 0;
-        if (mode != 1) {
-            this.navBar.add(timerLable, c);
-            timer.start();
-            c.gridx++;
-        }
-        c.insets = new Insets(0, 100, 0, 100);
-        this.navBar.add(nomP, c);
-        c.gridx++;
-        this.navBar.add(pointP, c);
-        JLabel deco = new JLabel("999");
-        deco.setForeground(Abstract.textColor);
-        deco.setFont(Abstract.textFontFantasy);
-        // c.gridx++;
-        c.insets = new Insets(0, 160, 0, 0);
-        this.navBar.add(deco, c);
+        navBar.setLayout(null);
         this.navBar.setBounds(0, 0, Abstract.WIDTH, 80);
+        // this.navBar.setLayout(new GridBagLayout());
+        // GridBagConstraints c = new GridBagConstraints();
+        // c.fill = GridBagConstraints.HORIZONTAL;
+        // c.gridx = 0;
+        // c.gridy = 0;
+        if (mode != 1) {
+            timerLable.setBounds(10, (navBar.getPreferredSize().height - timerLable.getPreferredSize().height) / 2,
+                    timerLable.getPreferredSize().width + 20,
+                    timerLable.getPreferredSize().height);
+            this.navBar.add(timerLable);
+            timer.start();
+            // c.gridx++;
+        }
+        // c.insets = new Insets(0, 100, 0, 100);
+        // this.navBar.add(nomP, c);
+        nomP.setBounds((Abstract.WIDTH - nomP.getPreferredSize().width) / 2 - 100,
+                (navBar.getPreferredSize().height - nomP.getPreferredSize().height) / 2, nomP.getPreferredSize().width,
+                nomP.getPreferredSize().height);
+        this.navBar.add(nomP);
+        // c.gridx++;
+        pointP.setBounds(nomP.getX() + nomP.getWidth() + 20,
+                (navBar.getPreferredSize().height - pointP.getPreferredSize().height) / 2,
+                pointP.getPreferredSize().width + 20,
+                pointP.getPreferredSize().height);
+        this.navBar.add(pointP);
+        deco.setBounds(pointP.getX() + pointP.getWidth() + 10,
+                (navBar.getPreferredSize().height - deco.getPreferredSize().height) / 2,
+                deco.getPreferredSize().width + 20,
+                deco.getPreferredSize().height);
+        this.navBar.add(deco);
+        // c.gridx++;
+        // c.insets = new Insets(0, 160, 0, 0);
+        // this.navBar.add(deco, c);
     }
 
     private void addElementsbottom() {
         bottomBar.setBackground(Abstract.appColor);
-        this.bottomBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 115, Abstract.WIDTH, 80);
         this.bottomBar.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;
@@ -190,12 +249,21 @@ public class JeuPane extends JPanel {
         c.gridy = 0;
         this.bottomBar.add(abandon, c);
         c.gridx++;
-        this.bottomBar.add(annuler, c);
+        this.bottomBar.add(prec, c);
         c.gridx++;
-        this.bottomBar.add(recommencer, c);
+        this.bottomBar.add(annuler, c);
         c.gridx++;
         this.bottomBar.add(indice, c);
 
+    }
+
+    private void setstyle() {
+        this.setLayout(null);
+
+        navBar.setBackground(Abstract.appColor);
+
+        deco.setForeground(Abstract.textColor);
+        deco.setFont(Abstract.textFontFantasy);
     }
 
     public void stopTimer() {
@@ -208,9 +276,59 @@ public class JeuPane extends JPanel {
         this.count = c;
     }
 
+    public Court getCourt() {
+        return this.court;
+    }
+
     private void resetAllComponentFont() {
         nomP.setFont(Abstract.changeSizeFontPix(currentFrameWidth));
         pointP.setFont(Abstract.changeSizeTextFont2(currentFrameWidth));
+    }
+
+    private class ToucheIndice extends AbstractAction {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            indiceFonc();
+        }
+    }
+
+    private class TouchePre extends AbstractAction {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("precedant");
+            Sound.btn();
+            court.prec();
+            repaint();
+        }
+    }
+
+    private class ToucheAnnuler extends AbstractAction {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("annuler");
+            Sound.btn();
+            court.annuler();
+            repaint();
+        }
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        System.out.println("event keycode " + e.getKeyChar());
+        if (e.getKeyChar() >= '0' && e.getKeyChar() <= '9') {
+            grapheTmp.jeuUpdate(Integer.parseInt(e.getKeyChar() + ""));
+            repaint();
+        }
+
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+
     }
 
 }

@@ -1,9 +1,8 @@
 package gui;
 
 import java.awt.Dimension;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.awt.EventQueue;
+import java.awt.Image;
 
 import javax.swing.*;
 
@@ -13,26 +12,31 @@ import model.Database;
 import model.Sound;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.awt.BorderLayout;
+import java.io.File;
 
-public class View extends JFrame implements KeyListener {
+public class View extends JFrame {
 
   private JPanel currentPane;
   private Database database;
-  public static boolean soundBool;
   Action echape;
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
-    setPreferredSize(new Dimension(Abstract.WIDTH + 100, Abstract.HEIGHT));
-    // setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+    setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+    this.setIconImage(getIconImage());
+    Sound.playMusic();
 
     addComponentListener(new ComponentAdapter() {
       public void componentResized(ComponentEvent e) {
-        if (e.getComponent().getHeight() < Abstract.HEIGHT || e.getComponent().getWidth() < Abstract.WIDTH + 100) {
-          e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
+        // if (e.getComponent().getHeight() < Abstract.HEIGHT ||
+        // e.getComponent().getWidth() < Abstract.WIDTH + 100) {
+        // e.getComponent().setSize(Abstract.WIDTH + 100, Abstract.HEIGHT);
+        // }
+        if (e.getComponent().getHeight() < Abstract.HEIGHT ||
+            e.getComponent().getWidth() < Abstract.WIDTH) {
+          e.getComponent().setSize(Abstract.WIDTH, Abstract.HEIGHT);
         }
       }
     });
@@ -40,111 +44,134 @@ public class View extends JFrame implements KeyListener {
     database = new Database();
 
     currentPane = new Connexion(this, database);
-    setLayout(new BorderLayout());
+
+    // setLayout(new BorderLayout());
 
     // currentPane = new MenuPane(this, database);
+    // currentPane = new CreationGraphe(this, false);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-
-    add(currentPane, BorderLayout.CENTER);
-    pack();
-
-    this.addKeyListener(this);
-    this.setFocusable(true);
-    requestFocusInWindow();
-
-    // database = new Database();
-    // currentPane = new Connexion(this, database);
-    // // currentPane = new MenuPane(this, database); // si on veut directement
-    // passer
-    // // a menu sans la base
-    // currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
-    // add(currentPane);
+    // add(currentPane, BorderLayout.CENTER);
+    currentPane.requestFocusInWindow();
+    add(currentPane);
 
   }
 
   // -------------Fenetre de connexion--------------------
 
   public void goToConnection() {
-
+    Sound.btn();
+    this.setFocusable(false);
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new Connexion(this, database);
     add(currentPane);
     revalidate();
-    this.requestFocusInWindow();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour inscription du joueur--------------------
 
   public void goToInscription() {
-    this.setFocusable(true);
+    Sound.btn();
+    this.setFocusable(false);
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new InscriptionPane(this, database);
     add(currentPane);
     revalidate();
-    this.requestFocusInWindow();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Le Menu--------------------z
   public void goToMenu() {
+    Sound.btn();
+    this.setFocusable(false);
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new MenuPane(this, database);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre Parametre --------------------
   public void gotoParametrePane() {
-    this.setFocusable(true);
+    Sound.btn();
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ParametrePane(this, database);
     add(currentPane);
+    revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Voir les infrormations du joueur---
 
   public void gotoInfoPane() {
-    this.setFocusable(true);
+    Sound.btn();
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new InfoPane(this, database);
     add(currentPane);
+    revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour choisir le Mode de Jeu ----
 
-  public void goToGMode() {
+  public void goToModeJeu() {
+    Sound.btn();
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeJeu(this);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour choisir le Niveau de difficulté----
 
   public void goToNiveau(int modeDeJeu) {
+    Sound.btn();
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new Niveau(this, modeDeJeu);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour le choix du graphes -------------------
 
   public void goToNiveauGraphe(int modeDeJeu, char niveau) {
+    Sound.btn();
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new NiveauGraphe(this, modeDeJeu, niveau);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Le Jeu classique --------------------
 
   public void goToGame(int mode, char niveau, int nGraphe) {
-
-    // tomporairement pour les graphe vu qu'on a pas 5 et j'ai mis nbgraphe 5
+    Sound.btn();
+    currentPane.setFocusable(false);
     remove(currentPane);
-    currentPane = new JeuPane(this, 4, false, database, mode, niveau, nGraphe);
+    currentPane = new JeuPane(this, false, database, mode, niveau, nGraphe);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // public void goToHamilton() {
@@ -154,17 +181,15 @@ public class View extends JFrame implements KeyListener {
   // JOptionPane.ERROR_MESSAGE);
   // }
   public void goToHamilton() {
+    Sound.btn();
     try {
       dispose();
-      JeuHamiltonien jeu = new JeuHamiltonien(this, WIDTH, HEIGHT);
+      JeuHamiltonien jeu = new JeuHamiltonien(this, Abstract.WIDTH, Abstract.HEIGHT);
       jeu.pack();
       jeu.setVisible(true);
       EventQueue.invokeLater(() -> {
         jeu.setVisible(true);
       });
-      // currentPane = new Jeu(this,WIDTH, HEIGHT, 1, 4, false).getPanel();
-      // add(currentPane);
-      // revalidate();
     } catch (Exception e) {
       e.printStackTrace();
       JOptionPane.showMessageDialog(null, "This Window is not available right now.");
@@ -173,31 +198,44 @@ public class View extends JFrame implements KeyListener {
 
   // -------------Fenetre pour les Graphes --------------------
   public void goToModeEdit() {
+    Sound.btn();
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeEdit(this);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre Pour la creation d'un graphe -------------------
 
-  public void goToCreationGraphe(boolean oriente) {
-    remove(currentPane);
-    currentPane = new CreationGraphe(this, oriente);
-    add(currentPane);
-    revalidate();
-  }
-
   public void goToModeOriente() {
+    Sound.btn();
+    currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ModeOriente(this);
     add(currentPane);
     revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
+  }
+
+  public void goToCreationGraphe(boolean oriente) {
+    Sound.btn();
+    currentPane.setFocusable(false);
+    remove(currentPane);
+    currentPane = new CreationGraphe(this, oriente);
+    add(currentPane);
+    revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre pour Editer les graphes --------------------
 
   public void goToEditGraphe() {
+
     Sound.warning();
     JOptionPane.showMessageDialog(this, "Ce mode n'est pas encore disponible.", "ERREUR",
         JOptionPane.ERROR_MESSAGE);
@@ -206,48 +244,11 @@ public class View extends JFrame implements KeyListener {
   // -------------------------------
 
   public void goToSelection() {
+    Sound.btn();
     remove(currentPane);
     currentPane = new GameSelectionPane(this);
     add(currentPane);
     revalidate();
   }
-
-  @Override
-  public void keyTyped(KeyEvent e) {
-    System.out
-        .println(
-            e.getKeyCode() + "\n" + e.toString() + "\n" + e.getID() + "\n" + (e.getKeyCode() == KeyEvent.VK_0));
-    System.out.println("pppppp");
-    if (e.getID() == 400) {
-      System.out.println("esccaape");
-      goToConnection();
-    } else if (e.getKeyCode() == KeyEvent.VK_Q) {
-      if (currentPane.getClass() == CreationGraphe.class)
-        goToModeOriente();
-      else {
-        if (currentPane.getClass() == CreationGraphe.class) {
-
-        }
-      }
-    }
-
-  }
-
-  @Override
-  public void keyPressed(KeyEvent e) {
-  }
-
-  @Override
-  public void keyReleased(KeyEvent e) {
-  }
-
-  // @Override
-  // public boolean dispatchKeyEvent(KeyEvent e) {
-  // if (currentPane.getClass() == Connexion.class) {
-  // System.out.println("llll");
-  // } else if (currentPane.getClass() == MenuPane.class)
-  // System.out.println("menuuuuu");
-  // return true;
-  // }
 
 }

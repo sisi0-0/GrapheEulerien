@@ -3,6 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Database;
 import model.Sound;
 
@@ -25,49 +27,67 @@ public class MenuPane extends JPanel {
 
   private int currentFrameWidth, currentFrameHeight;
   private ResizeListener resize;
+  private View view;
 
-  Action echape;
+  Action echape, retourArr;
 
   public MenuPane(View view, Database data) {
 
+    this.view = view;
     this.database = data;
 
-    title = new JLabel("MENU ");
+    title = Abstract.titreJlabel("MENU", Abstract.textSize);
+
+    // ---------------touches-----------------------
+
+    this.echape = new Echape(view);
+    this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+    this.getActionMap().put("echapeAction", echape);
+
+    this.retourArr = new Retour(view, this);
+    this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+    this.getActionMap().put("retourArrAction", retourArr);
 
     buttons = new JPanel();
 
-    play = Abstract.createbutton("JOUER");
+    play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight);
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
-        view.goToGMode();
+        view.goToModeJeu();
       }
 
     });
 
-    settings = Abstract.createbutton("Parametres");
+    settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight);
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
         view.gotoParametrePane();
       }
 
     });
 
-    editGraphe = Abstract.createbutton("GRAPHE");
+    editGraphe = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
     editGraphe.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
-        view.goToModeEdit();
+
+        if (database.getUserInfo().get("id").equals("1")) {
+          Sound.btn();
+          view.goToModeEdit();
+
+        } else {
+          Sound.warning();
+          setMessageErreur("Access denied. Admin only");
+
+        }
+
       }
 
     });
 
-    exit = Abstract.createbutton("Quitter");
+    exit = Abstract.createbutton("Quitter", Abstract.bntWidth, Abstract.btnheight);
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-        Sound.btn();
-        view.goToConnection();
+        Retour.retourArriere(view, MenuPane.this);
       }
 
     });
@@ -96,6 +116,7 @@ public class MenuPane extends JPanel {
 
       }
     });
+
   }
 
   private void setStyle() {
@@ -105,29 +126,39 @@ public class MenuPane extends JPanel {
 
     this.panel.setLayout(null);
     this.panel.setBackground(Abstract.appColor);
-
+    setIconSound();
     this.sonBtn.setBackground(Abstract.appColor);
-    this.sonBtn.setIcon(Abstract.iconSoundOff);
     this.sonBtn.setBorderPainted(false);
     sonBtn.addMouseListener(new MouseAdapter() {
       public void mouseClicked(MouseEvent evt) {
-        View.soundBool = !View.soundBool;
-        if (!View.soundBool) {
-          sonBtn.setIcon(Abstract.iconSoundOff);
+        Sound.soundOff = !Sound.soundOff;
+        if (Sound.soundOff) {
+          Sound.stopMusic();
         } else {
-          sonBtn.setIcon(Abstract.iconSoundOn);
+          Sound.playMusic();
 
         }
+        setIconSound();
         resize.ResizeComponent(sonBtn, true);
       }
     });
 
-    title.setHorizontalAlignment(JLabel.CENTER);
-    title.setFont(Abstract.titleFont1);
-    title.setForeground(Abstract.titleColor);
+    // title.setHorizontalAlignment(JLabel.CENTER);
+    // title.setFont(Abstract.titleFont1);
+    // title.setForeground(Abstract.titleColor);
 
     buttons.setBackground(Abstract.appColor);
     buttons.setLayout(new GridBagLayout());
+  }
+
+  private void setIconSound() {
+    if (Sound.soundOff) {
+      sonBtn.setIcon(Abstract.iconSoundOff);
+      // Sound.stopMusic();
+    } else {
+      sonBtn.setIcon(Abstract.iconSoundOn);
+      // Sound.playMusic();
+    }
   }
 
   private void addElements() {
@@ -142,10 +173,10 @@ public class MenuPane extends JPanel {
     title.setBounds(Abstract.WIDTH / 2 - 200, sonBtn.getY() + 60, 400, 100);
     this.panel.add(title);
 
-    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 50, Abstract.WIDTH, 50);
+    this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
     this.panel.add(ligne);
 
-    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() + 40, 500, 500);
+    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() - 100, 500, 700);
     this.panel.add(buttons);
 
     this.add(panel);
@@ -176,6 +207,10 @@ public class MenuPane extends JPanel {
     settings.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     editGraphe.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     repaint();
+  }
+
+  private void setMessageErreur(String msg) {
+    JOptionPane.showMessageDialog(view, msg, "ERREUR", JOptionPane.ERROR_MESSAGE);
   }
 
 }

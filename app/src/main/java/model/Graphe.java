@@ -13,63 +13,101 @@ public class Graphe {
     public int out[];
     public int edges = 0;
 
-    public Graphe(int nbSommets, boolean oriente) {
-        this.nbSommets = nbSommets;
+    // public Graphe(int nbSommets, boolean oriente) {
+    // this.nbSommets = nbSommets;
+    // iden++;
+    // this.matrice = new int[nbSommets][nbSommets];
+    // in = new int[nbSommets];
+    // out = new int[nbSommets];
+    //
+    // this.oriente = oriente;
+    // if (oriente)
+    // in = new int[nbSommets];
+    // genererMatriceRd();
+    // while (isEulirian() == -1) {
+    // genererMatriceRd();
+    // }
+    // }
+
+    public Graphe(boolean oriente, String matriceS) {
+        this.oriente = oriente;
         iden++;
-        this.matrice = new int[nbSommets][nbSommets];
-        in = new int[nbSommets];
-        out = new int[nbSommets];
-        
-        this.oriente = oriente;
-        if (oriente)
-            in = new int[nbSommets];
-        genererMatriceRd();
-        while (isEulirian() == -1) {
-            genererMatriceRd();
-        }
-    }
-
-    public Graphe(boolean oriente, int[][] matrice) {
-        this.nbSommets = matrice.length;
-        this.oriente = oriente;
-        iden++;
-        this.matrice = matrice;
+        stringToMatrice(matriceS);
+        // this.nbSommets = matrice.length;
         in = new int[nbSommets];
         out = new int[nbSommets];
 
     }
 
-    public Graphe(int nbSommets, boolean oriente, String m) {
-        this.nbSommets = nbSommets;
-        this.matrice = new int[nbSommets][nbSommets];
-        this.oriente = oriente;
-        
-        in = new int[nbSommets];
-        out = new int[nbSommets];
-        
-        int ligne = 0, colonne = 0;
-        int i = 0;
-        while (i < m.length() - 1) {
-            if (m.charAt(i) == ';') {
-                i++;
-                colonne = 0;
-                ligne++;
-            } else {
-                if (m.charAt(i) != ',') {
-                    this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
-                    colonne++;
-                }
-                i++;
-            }
-        }
-
-    }
+    // public Graphe(int nbSommets, boolean oriente, String m) {
+    // this.nbSommets = nbSommets;
+    // this.matrice = new int[nbSommets][nbSommets];
+    // this.oriente = oriente;
+    //
+    // in = new int[nbSommets];
+    // out = new int[nbSommets];
+    //
+    // int ligne = 0, colonne = 0;
+    // int i = 0;
+    // while (i < m.length() - 1) {
+    // if (m.charAt(i) == ';') {
+    // i++;
+    // colonne = 0;
+    // ligne++;
+    // } else {
+    // if (m.charAt(i) != ',') {
+    // this.matrice[ligne][colonne] = Integer.parseInt(String.valueOf(m.charAt(i)));
+    // colonne++;
+    // }
+    // i++;
+    // }
+    // }
+    //
+    // }
 
     // methode pour ajouter un nouveau sommet
 
     // public void addSommet(Sommet<T> sommet) {
     //
     // }
+
+    private void stringToMatrice(String matriceS) {
+        System.out.println(matriceS);
+        if (matriceS != "") {
+            String nbSommeS = "";
+            int k = matriceS.length() - 1;
+            while (matriceS.charAt(k) != ';') {
+                nbSommeS = matriceS.charAt(k) + nbSommeS;
+                k--;
+            }
+
+            // --------le k maintenant est a la position du dernier ";"
+            this.nbSommets = Integer.parseInt(nbSommeS);
+            System.out.println("on a recupe " + nbSommeS);
+
+            matrice = new int[nbSommets][nbSommets];
+            int ligne = 0, colonne = 0;
+            int i = 0;
+            while (i < k) {
+                if (matriceS.charAt(i) == ';') {
+                    i++;
+                    colonne = 0;
+                    ligne++;
+                } else {
+                    if (matriceS.charAt(i) != ',') {
+                        matrice[ligne][colonne] = Integer.parseInt(String.valueOf(matriceS.charAt(i)));
+                        colonne++;
+                    }
+                    i++;
+                }
+            }
+            System.out.println(toString());
+            // return matrice;
+        }
+        // return null;
+
+    }
+
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
@@ -102,38 +140,12 @@ public class Graphe {
         return matrice[source][destination] == 1;
     }
 
-    public void genererMatriceRd() { // pour la generation de la matrice
-        Random rd = new Random();
-        int tmp, direction = 0;
-        for (int i = 0; i < nbSommets; i++) {
-            matrice[i][i] = 0;
-            for (int j = i + 1; j < nbSommets; j++) {
-                tmp = rd.nextInt(2);
-                if (oriente) {
-                    direction = rd.nextInt(2);
-                    if (direction == 1) {
-                        matrice[i][j] = tmp;
-                        matrice[j][i] = 1 - tmp;
-                    } else {
-                        matrice[i][j] = 1 - tmp;
-                        matrice[j][i] = tmp;
-                    }
-                } else {
-                    matrice[i][j] = tmp;
-                    matrice[j][i] = tmp;
-                }
-            }
-        }
-
-    }
-
     public int isEulirian() {
         int impaire = 0;
         if (!allConnected())
             return -1; // faux
 
         for (int i = 0; i < nbSommets; i++) { // on check si le nombre d'arrtes pour chaque sommet est pair ou on trouv
-                                              //
                                               // impaires
             if (nbArete(i) % 2 != 0) {
                 impaire++;
@@ -145,7 +157,7 @@ public class Graphe {
         if (impaire == 2) {
             return 1; // y'a 2 sommets avec nb impair d'aretes
         }
-        return 0; // tous impaire
+        return 0; // tous paire
     }
 
     public boolean allConnected() { // pour checké si tous nos sommets sont bien relies entre eux
@@ -299,9 +311,9 @@ public class Graphe {
     //
     // Retourne true si il existe au plus un sommet i avec out[i]-in[i]==1 et au
     // plus un sommet j qui a in[j]-out[j]==1 et tous les restes ont out[i]=in[i].
-    
+
     // On a un circuit eulerien si tous les sommets ont leur out[i]=in[i].
-    
+
     // Retourne false sinon
     public boolean isEulerianDG() {
         int vertexOut = 0;

@@ -298,7 +298,7 @@ public class Database {
         try {
             createFile(filePath);
             FileWriter fw = new FileWriter(filePath, true);
-            lineToAppend = "\r\n" + lineToAppend;
+            lineToAppend = lineToAppend + "\n";
             // lineToAppend = lineToAppend + "\n";
             fw.write(lineToAppend);
             fw.close();
@@ -586,7 +586,7 @@ public class Database {
         return true;
     }
 
-    public int getNbrGraph(String filename) {
+    public static int getNbrGraph(String filename) {
         int comt = 0;
 
         try {

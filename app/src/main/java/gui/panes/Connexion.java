@@ -16,9 +16,9 @@ public class Connexion extends JPanel {
     JLabel passwordLabel = new JLabel("Mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();
-    JButton loginButton = Abstract.createbutton("Entrer");
-    JButton resetButton = Abstract.createbutton("RESET");
-    JButton inscriButton = Abstract.createbutton("Nouveau?");
+    JButton loginButton = Abstract.createbutton("Entrer", Abstract.bntWidth, Abstract.btnheight);
+    JButton resetButton = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight);
+    JButton inscriButton = Abstract.createbutton("Nouveau?", Abstract.bntWidth, Abstract.btnheight);
     JCheckBox showPassword = new JCheckBox("afficher");
 
     private JLabel ligne = Abstract.getDecoDragon();
@@ -32,7 +32,7 @@ public class Connexion extends JPanel {
     int currentFrameWidth, currentFrameHeight;
     private ResizeListener resize;
 
-    Action entrer;
+    Action entrer, nvUser;
 
     public Connexion(View view, Database data) {
 
@@ -41,8 +41,15 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
-        passwordField.setEchoChar('*');
-        passwordField.setCaretColor(Color.YELLOW);
+        // -------------touches -----------
+        this.entrer = new Enter();
+        this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "entrerAction");
+        this.getActionMap().put("entrerAction", entrer);
+
+        this.nvUser = new ToucheNouveauUser();
+        this.getInputMap().put(KeyStroke.getKeyStroke("N"), "nvUserAction");
+        this.getActionMap().put("nvUserAction", nvUser);
+
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
@@ -51,17 +58,17 @@ public class Connexion extends JPanel {
             }
         });
 
-        userTextField.setCaretColor(Color.YELLOW);
         userTextField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                    login();
+                    loginButton.doClick();
             }
         });
 
         showPassword.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
+                Sound.btn();
                 if (showPassword.isSelected()) {
                     passwordField.setEchoChar((char) 0);
                 } else {
@@ -73,13 +80,11 @@ public class Connexion extends JPanel {
         loginButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 login();
-                Sound.btn();
             }
         });
 
         inscriButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
                 view.goToInscription();
             }
         });
@@ -102,22 +107,22 @@ public class Connexion extends JPanel {
 
         // resize automatic java component after frame is resized
 
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                // System.out.println(e.getComponent());
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-                resetAllComponentFont();
-
-            }
-        });
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        // }
+        // });
 
     }
 
-    public void addComponentsToContainer() {
+    private void addComponentsToContainer() {
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.VERTICAL;
         c.gridx = 0;
@@ -157,17 +162,18 @@ public class Connexion extends JPanel {
 
     }
 
-    public void setStyle() {
+    private void setStyle() {
         for (int i = 1; i < panel.getComponentCount() - 3; i++) {
             Component tmp = panel.getComponent(i);
-            tmp.setFont(Abstract.textFontG);
+            tmp.setFont(Abstract.textFont);
             tmp.setForeground(Abstract.textColor);
             tmp.setBackground(Abstract.appColor);
             tmp.setPreferredSize(new Dimension(350, 60));
         }
-
+        userTextField.setCaretColor(Abstract.titleColor);
+        passwordField.setEchoChar('*');
+        passwordField.setCaretColor(Abstract.titleColor);
         repaint();
-
     }
 
     private void setMessageErreur(String msg) {
@@ -191,10 +197,10 @@ public class Connexion extends JPanel {
     private void loginPartiel(String userID, String password) throws Exception {
         String msg = database.Login(userID, password);
         if (msg.length() == 0) {
-            Sound.btn();
-            this.panel.setFocusable(false);
+            System.out.println("Login successful");
             view.goToMenu();
         } else {
+            System.out.println("Login failed");
             Sound.warning();
             reset();
             setMessageErreur(msg);
@@ -202,6 +208,7 @@ public class Connexion extends JPanel {
     }
 
     private void reset() {
+        System.out.println("Reset user + pass");
         userTextField.setText("");
         passwordField.setText("");
     }
@@ -216,6 +223,26 @@ public class Connexion extends JPanel {
             tmp.setFont(Abstract.changeSizeFontG(currentFrameWidth));
         }
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
+
+    }
+
+    private class Enter extends AbstractAction {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("touche clavier entrer");
+            loginButton.doClick();
+        }
+
+    }
+
+    private class ToucheNouveauUser extends AbstractAction {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("touche clavier N");
+            view.goToInscription();
+        }
 
     }
 

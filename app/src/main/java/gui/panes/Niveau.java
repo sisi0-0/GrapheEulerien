@@ -3,6 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
+import gui.panes.Touches.Echape;
+import gui.panes.Touches.Retour;
 import model.Sound;
 
 import java.awt.*;
@@ -25,6 +27,17 @@ public class Niveau extends JPanel {
         this.setBackground(Abstract.appColor);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
+        // ---------------touches-----------------------
+        Action echape, retourArr;
+
+        echape = new Echape(view);
+        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getActionMap().put("echapeAction", echape);
+
+        retourArr = new Retour(view, this);
+        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getActionMap().put("retourArrAction", retourArr);
+
         title = new JLabel("Niveau");
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setFont(Abstract.titleFont1);
@@ -33,8 +46,7 @@ public class Niveau extends JPanel {
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                view.goToMenu();
+                Retour.retourArriere(view, Niveau.this);
             }
         });
 
@@ -42,28 +54,25 @@ public class Niveau extends JPanel {
         boutons.setBackground(Abstract.appColor);
         boutons.setLayout(new GridBagLayout());
 
-        facile = Abstract.createbutton("Facile");
+        facile = Abstract.createbutton("Facile", Abstract.bntWidth, Abstract.btnheight);
         facile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'f');
             }
 
         });
 
-        moyen = Abstract.createbutton("Moyen");
+        moyen = Abstract.createbutton("Moyen", Abstract.bntWidth, Abstract.btnheight);
         moyen.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'm');
             }
 
         });
 
-        difficile = Abstract.createbutton("Difficile");
+        difficile = Abstract.createbutton("Difficile", Abstract.bntWidth, Abstract.btnheight);
         difficile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
-                Sound.btn();
                 view.goToNiveauGraphe(modeDeJeu, 'd');
             }
 
@@ -100,7 +109,7 @@ public class Niveau extends JPanel {
         this.retourner.setFocusable(false);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
+        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
         this.add(ligne);
 
         boutons.setBackground(Abstract.appColor);
@@ -133,10 +142,21 @@ public class Niveau extends JPanel {
 
         for (int i = 0; i < this.getComponentCount(); i++) {
             this.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+            if (this.getComponent(i).getClass() == JPanel.class) {
+                resetComponentFont((JPanel) this.getComponent(i));
+            }
             // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
+
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
+    }
+
+    private void resetComponentFont(JPanel j) {
+        for (int i = 0; i < j.getComponentCount(); i++) {
+            j.getComponent(i).setFont(Abstract.changeSizeFontG(currentFrameWidth));
+        }
+
     }
 
 }
