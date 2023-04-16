@@ -15,6 +15,8 @@ import java.nio.file.StandardCopyOption;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import javax.swing.*;
@@ -60,7 +62,6 @@ public class InscriptionPane extends JPanel {
 
     public InscriptionPane(View view, Database data) {
         this.setLayout(null);
-        // this.setLayout(new GridBagLayout());
 
         // ---------------touches-----------------------
 
@@ -82,6 +83,14 @@ public class InscriptionPane extends JPanel {
         newUserId = database.getnombreUser() + 1;
         System.out.println("Nombre user " + newUserId);
 
+        confirm_password.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent e) {
+                if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                    submitFonc();
+            }
+        });
+
         reset.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 Sound.btn();
@@ -90,9 +99,7 @@ public class InscriptionPane extends JPanel {
         });
 
         submit.addActionListener(new ActionListener() {
-
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
                 submitFonc();
             }
         });
@@ -109,6 +116,7 @@ public class InscriptionPane extends JPanel {
                 Retour.retourArriere(view, InscriptionPane.this);
             }
         });
+
         userid.setText("" + newUserId);
         addComponentsToContainer();
         setSizeAndLocation();
@@ -151,6 +159,7 @@ public class InscriptionPane extends JPanel {
     }
 
     private void submitFonc() {
+        System.out.println("trying to submit");
         String nameimg = (imageFile == null) ? "." : imageFile.getName();
         if (!nameimg.equals(".")) {
             copieFile(imageFile);
@@ -161,14 +170,15 @@ public class InscriptionPane extends JPanel {
                 nameimg);
 
         if (msg.length() == 0) {
+            System.out.println("submition successful");
             view.goToConnection();
         } else {
+            System.out.println("submition failed");
             Sound.warning();
             JOptionPane.showMessageDialog(this, msg, "ERREUR",
                     JOptionPane.ERROR_MESSAGE);
             reset();
         }
-        // return false;
     }
 
     private void setSizeAndLocation() {
@@ -191,12 +201,10 @@ public class InscriptionPane extends JPanel {
         passwordlabel.setBounds(120, 310 + vgap, TextWight, TextHeight);
 
         password.setBounds(370 + hgap, 325 + vgap, TextWight, TextHeight);
-        password.setCaretColor(Color.YELLOW);
 
         confirm_pass.setBounds(120, 396 + vgap, TextWight, TextHeight);
 
         confirm_password.setBounds(370 + hgap, 396 + vgap, TextWight, TextHeight);
-        confirm_password.setCaretColor(Color.YELLOW);
 
         reset.setBounds(120, 501 + vgap, TextWight, TextHeight);
 
@@ -206,8 +214,6 @@ public class InscriptionPane extends JPanel {
 
         pseudo.setBounds(370 + hgap, 224 + vgap, TextWight, TextHeight);
         pseudo.setColumns(10);
-        pseudo.setCaretColor(Color.YELLOW);
-
     }
 
     private void addComponentsToContainer() {
@@ -274,6 +280,11 @@ public class InscriptionPane extends JPanel {
             this.getComponent(i).setForeground(Abstract.textColor);
             this.getComponent(i).setBackground(Abstract.appColor);
         }
+        confirm_password.setEchoChar('*');
+        confirm_password.setCaretColor(Abstract.titleColor);
+        password.setEchoChar('*');
+        password.setCaretColor(Abstract.titleColor);
+        pseudo.setCaretColor(Abstract.titleColor);
 
     }
 

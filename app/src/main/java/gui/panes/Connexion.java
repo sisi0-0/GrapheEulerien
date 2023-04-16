@@ -32,7 +32,7 @@ public class Connexion extends JPanel {
     int currentFrameWidth, currentFrameHeight;
     private ResizeListener resize;
 
-    Action entrer;
+    Action entrer, nvUser;
 
     public Connexion(View view, Database data) {
 
@@ -41,30 +41,28 @@ public class Connexion extends JPanel {
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
 
-        // -------------touche enter -----------
+        // -------------touches -----------
         this.entrer = new Enter();
-        
-        this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
-        this.getActionMap().put("enterAction", entrer);
+        this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "entrerAction");
+        this.getActionMap().put("entrerAction", entrer);
 
-        passwordField.setEchoChar('*');
-        passwordField.setCaretColor(Color.YELLOW);
-        System.out.println(passwordField.getCaretPosition());
-        
+        this.nvUser = new ToucheNouveauUser();
+        this.getInputMap().put(KeyStroke.getKeyStroke("N"), "nvUserAction");
+        this.getActionMap().put("nvUserAction", entrer);
+
         passwordField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                	loginButton.doClick();
+                    loginButton.doClick();
             }
         });
 
-        userTextField.setCaretColor(Color.YELLOW);
         userTextField.addKeyListener(new KeyAdapter() {
             @Override
             public void keyPressed(KeyEvent e) {
                 if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                	loginButton.doClick();
+                    loginButton.doClick();
             }
         });
 
@@ -109,10 +107,10 @@ public class Connexion extends JPanel {
 
         // resize automatic java component after frame is resized
 
-       //  addComponentListener(new ComponentAdapter() {
-        //   public void componentResized(ComponentEvent e) {
-        //     currentFrameWidth = e.getComponent().getWidth();
-          //   currentFrameHeight = e.getComponent().getHeight();
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
         // // System.out.println(e.getComponent());
         // resize.setCurrentH(currentFrameHeight);
         // resize.setCurrentW(currentFrameWidth);
@@ -124,7 +122,7 @@ public class Connexion extends JPanel {
 
     }
 
-    public void addComponentsToContainer() {
+    private void addComponentsToContainer() {
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.VERTICAL;
         c.gridx = 0;
@@ -164,7 +162,7 @@ public class Connexion extends JPanel {
 
     }
 
-    public void setStyle() {
+    private void setStyle() {
         for (int i = 1; i < panel.getComponentCount() - 3; i++) {
             Component tmp = panel.getComponent(i);
             tmp.setFont(Abstract.textFont);
@@ -172,9 +170,10 @@ public class Connexion extends JPanel {
             tmp.setBackground(Abstract.appColor);
             tmp.setPreferredSize(new Dimension(350, 60));
         }
-
+        userTextField.setCaretColor(Abstract.titleColor);
+        passwordField.setEchoChar('*');
+        passwordField.setCaretColor(Abstract.titleColor);
         repaint();
-
     }
 
     private void setMessageErreur(String msg) {
@@ -198,9 +197,10 @@ public class Connexion extends JPanel {
     private void loginPartiel(String userID, String password) throws Exception {
         String msg = database.Login(userID, password);
         if (msg.length() == 0) {
-            this.panel.setFocusable(false);
+            System.out.println("Login successful");
             view.goToMenu();
         } else {
+            System.out.println("Login failed");
             Sound.warning();
             reset();
             setMessageErreur(msg);
@@ -208,6 +208,7 @@ public class Connexion extends JPanel {
     }
 
     private void reset() {
+        System.out.println("Reset user + pass");
         userTextField.setText("");
         passwordField.setText("");
     }
@@ -225,14 +226,22 @@ public class Connexion extends JPanel {
 
     }
 
-  
     private class Enter extends AbstractAction {
-   
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            System.out.println("yolo");
+            System.out.println("touche clavier entrer");
             loginButton.doClick();
+        }
+
+    }
+
+    private class ToucheNouveauUser extends AbstractAction {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("touche clavier N");
+            view.goToInscription();
         }
 
     }

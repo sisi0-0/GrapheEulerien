@@ -1,1 +1,2 @@
-admin;admin;0;1050;userIcon1.jpg
+admin;admin;0;1200;userIcon1.jpg
+manel;m;0;50;.

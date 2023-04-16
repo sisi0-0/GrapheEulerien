@@ -31,11 +31,13 @@ public class CreationGraphe extends JPanel {
     LinkedList<LinkedList<Integer>> matrice;
     public static SommetG premier, second;
     private Sauv sauv;
+    private boolean oriente;
 
     private Graphe graphe;
 
     public CreationGraphe(View view, boolean oriente) {
 
+        this.oriente = oriente;
         this.setLayout(null);
         this.setBackground(Color.red);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
@@ -65,30 +67,14 @@ public class CreationGraphe extends JPanel {
         addSommet.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (addSommet.isSelected()) {
-                    System.out.println("check sommet selected");
-                    SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true,
-                            null);
-                    idS++;
-                    sommets.add(sommet);
-                    grapheTmp.add(sommet);
-                    addSommet.setFocusable(false);
-                    repaint();
+                    addSommetFonc();
                 }
             }
         });
 
         this.addArreteB = Abstract.createbuttonJeu2("src/main/resources/fleche.png", "");
         this.addArreteB.addActionListener(e -> {
-            if (premier != null && second != null) {
-                addArreteMatrice(premier.getId(), second.getId(), oriente);
-                System.out.println(sauvMatrix());
-                premier.setBackground(Abstract.appColor);
-                second.setBackground(Abstract.appColor);
-                reInitSommet();
-                grapheTmp.repaint();
-                CreationGraphe.this.repaint();
-            }
-
+            addArreteFonc();
         });
         this.grapheTmp = new JPanel() {
             @Override
@@ -143,34 +129,17 @@ public class CreationGraphe extends JPanel {
 
         sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png", "");
         sauvegarder.addActionListener(e -> {
-            if (sauv == null) {
-                sauv = new Sauv();
-            } else
-                sauv.setVisible(true);
+            sauvFonc();
         });
 
         recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png", "");
         recommencer.addActionListener(e -> {
-            grapheTmp.removeAll();
-            sommets.clear();
-            grapheTmp.repaint();
-            idS = 0;
-            reInitSommet();
-            System.out.println("removes " + matrice.removeAll(matrice));
-            System.out.println("recommencer");
+            recommencerFonc();
         });
 
         valider = Abstract.createbuttonJeu2("", "Valider");
-        // valider.setPreferredSize(recommencer.getPreferredSize());
         valider.addActionListener(e -> {
-            this.graphe = new Graphe(oriente, sauvMatrix());
-            String msg;
-            if (graphe.isEulirian() == -1)
-                msg = "votre Graphe n'est pas eulerian ";
-            else
-                msg = "Votre graphe est bien eulerian";
-            JOptionPane.showMessageDialog(this, msg, "INFORMATION",
-                    JOptionPane.INFORMATION_MESSAGE);
+            validerFonc();
         });
 
         bottomBar = new JPanel();
@@ -196,37 +165,51 @@ public class CreationGraphe extends JPanel {
 
     }
 
-    private boolean addArreteMatrice(int s, int d, boolean oriente) {
+    private void addSommetFonc() {
+        System.out.println("addSommetFonc");
+        SommetG sommet = new SommetG(idS, (Abstract.WIDTH - 25) / 2, (Abstract.HEIGHT - 25) / 2, true,
+                null);
+        idS++;
+        sommets.add(sommet); // ajout dans la liste des sommets
+        grapheTmp.add(sommet);
+        addSommet.setFocusable(false);
+        repaint();
+    }
+
+    private void addArreteFonc() {
+        if (premier != null && second != null) {
+            if (addArreteMatrice(premier.getId(), second.getId())) { // on ajoute un 1 dans la matrice
+                System.out.println("Matrice actuelle " + sauvMatrice());
+                reInitSommet(); // on remet premier et secon a null
+                grapheTmp.repaint();
+                CreationGraphe.this.repaint();
+            }
+
+        }
+    }
+
+    private boolean addArreteMatrice(int s, int d) {
         int m = (s > d) ? s : d;
         int i = matrice.size() - 1;
-        while (i < m) {
+        while (i < m) { // si le sommet selec > size , on cree des listes vides
             matrice.add(new LinkedList<Integer>());
             i++;
         }
-        if (rechMatrice(s, d) == -1) {
+        if (rechMatrice(s, d) == -1) { // si l'element n'y figure pas
             matrice.get(s).add(d);
             if (!oriente) {
                 matrice.get(d).add(s);
             }
             return true;
         }
-
-        // for (int k = 0; k < matrice.size(); k++) {
-        // System.out.println("k == " + k + " ");
-        // for (int j = 0; j < matrice.get(k).size(); j++) {
-        // System.out.print(matrice.get(k).get(j) + " ");
-        // }
-        // System.out.println("\n");
-        // }
-        // if (matrix[s][d] == 0) {
-        // matrix[s][d] = 1;
-        // if (!oriente) {
-        // matrix[d][s] = 1;
-        // }
-        // System.out.println(sauvMatrix());
-        // return true;
-        // }
         return false;
+    }
+
+    public static void reInitSommet() {
+        premier.setBtnColor(Abstract.appColor); // remettre les boutons a leur couleur normal
+        second.setBtnColor(Abstract.appColor);
+        premier = null;
+        second = null;
     }
 
     private int rechMatrice(int s, int d) {
@@ -243,10 +226,11 @@ public class CreationGraphe extends JPanel {
         for (SommetG sommet : sommets) {
             position += "(" + sommet.getId() + ";" + sommet.getX() + ";" + sommet.getY() + ")";
         }
+        System.out.println("Position " + position);
         return position;
     }
 
-    private String sauvMatrix() {
+    private String sauvMatrice() {
         StringBuilder builder = new StringBuilder();
         for (int i = 0; i < matrice.size(); i++) {
             for (int j = 0; j < matrice.size() - 1; j++) {
@@ -264,7 +248,7 @@ public class CreationGraphe extends JPanel {
         return (builder.toString());
     }
 
-    private void sauvegarde(int i) {
+    private void sauvegardeFile(int i) {
         String f, p;
         if (i == 0) {
             f = "grapheF.txt";
@@ -276,18 +260,42 @@ public class CreationGraphe extends JPanel {
             f = "grapheD.txt";
             p = "PositionsD.txt";
         }
-        String m = sauvMatrix();
+        String m = sauvMatrice();
         System.out.println(m);
-        m = sauvPosition();
-        System.out.println(m);
-        Database.appendLineInFile(f, sauvMatrix());
+        Database.appendLineInFile(f, sauvMatrice());
         Database.appendLineInFile(p, sauvPosition());
     }
 
+    private void validerFonc() {
+        this.graphe = new Graphe(oriente, sauvMatrice());
+        String msg;
+        if (graphe.isEulirian() == -1)
+            msg = "votre Graphe n'est pas eulerian ";
+        else
+            msg = "Votre graphe est bien eulerian";
+        JOptionPane.showMessageDialog(this, msg, "INFORMATION",
+                JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    private void recommencerFonc() {
+        System.out.println("recommencer");
+        grapheTmp.removeAll();
+        sommets.clear();
+        grapheTmp.repaint();
+        idS = 0;
+        reInitSommet();
+        System.out.println("removes " + matrice.removeAll(matrice));
+    }
+
+    private void sauvFonc() {
+        if (sauv == null) {
+            sauv = new Sauv();
+        } else
+            sauv.setVisible(true);
+    }
+
     private void setstyle() {
-
         navBar.setBackground(Abstract.appColor);
-
         JLabel titre = Abstract.titreJlabel("Creation", 50);
         // this.navBar.setLayout(new GridBagLayout());
         // GridBagConstraints c = new GridBagConstraints();
@@ -354,13 +362,6 @@ public class CreationGraphe extends JPanel {
         this.add(bottomBar);
     }
 
-    public static void reInitSommet() {
-        premier.setBtnColor(Abstract.appColor);
-        second.setBtnColor(Abstract.appColor);
-        premier = null;
-        second = null;
-    }
-
     private class Sauv extends JFrame {
         JLabel msg;
         JButton enter;
@@ -368,14 +369,15 @@ public class CreationGraphe extends JPanel {
 
         public Sauv() {
 
-            msg = Abstract.gameJlabel("veuillez chosir pour sauvegarder", 20);
+            msg = Abstract.gameJlabel("veuillez chosir le niveau", 20);
+            msg.setHorizontalAlignment(JLabel.CENTER);
 
             String[] choixb = { "Facile", "Moyen", "Difficile" };
             choix = new JComboBox<>(choixb);
 
             enter = Abstract.createbutton("Enter", 50, 30);
             enter.addActionListener(e -> {
-                sauvegarde(choix.getSelectedIndex());
+                sauvegardeFile(choix.getSelectedIndex());
                 dispose();
                 JOptionPane.showMessageDialog(Sauv.this, "Sauvegarde terminee ", "INFORMATION",
                         JOptionPane.INFORMATION_MESSAGE);
@@ -429,10 +431,7 @@ public class CreationGraphe extends JPanel {
 
         @Override
         public void actionPerformed(ActionEvent e) {
-            if (sauv == null) {
-                sauv = new Sauv();
-            } else
-                sauv.setVisible(true);
+            sauvFonc();
         }
 
     }

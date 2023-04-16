@@ -5,6 +5,8 @@ import java.util.LinkedList;
 import javax.swing.*;
 import javax.swing.event.*;
 
+import gui.panes.JeuPane;
+
 import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
@@ -20,15 +22,16 @@ public class GrapheG extends JPanel implements ActionListener {
     private Timer timer;
     private Image finger;
     private double x = 0, y = 0, x2 = 0, y2 = 0;
-    private double xVelocity = 1;
-    private double yVelocity = 1;
+    private double xVelocity = 1, yVelocity = 1;
     private boolean indice = false;
     private int compt = -1;
-    Court court;
+    private Court court;
+    private JeuPane jeu;
 
-    public GrapheG(int width, int height, Court court) {
+    public GrapheG(int width, int height, JeuPane jeu) {
         // ------------ graphe modele ----------------
-        this.court = court;
+        this.jeu = jeu;
+        this.court = jeu.getCourt();
         // this.requestFocusInWindow();
 
         System.out.println(court.getGraphe().toString());
@@ -100,23 +103,23 @@ public class GrapheG extends JPanel implements ActionListener {
     // }
     // }
 
-    public boolean jeuUpdate(int id)  {
+    public boolean jeuUpdate(int id) {
         if (court.updateSommet(id)) {
             repaint();
+            jeu.repaint();
             if (court.fini()) {
                 court.getPlayerI(0).incScore(50);
                 court.updateBonus(court.getPlayerScore());
 
                 repaint();
                 Sound.victory();
-                
+
                 JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
                 try {
-					Thread.sleep(5000);
-				} catch (InterruptedException e) {
-					// TODO Auto-generated catch block
-					e.printStackTrace();
-				}
+                    Thread.sleep(5000);
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
                 Sound.stopMusic();
                 return true;
             }
@@ -138,25 +141,19 @@ public class GrapheG extends JPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (x == x2) {
+        if (x == x2)
             updateposition(++compt);
-        }
-
         if (x != x2) {
             x = x + xVelocity;
             // System.out.println("xvelocity:" + xVelocity);
-
             // System.out.println("x:" + x + "x2:" + x2);
         }
         if (y != y2) {
             y = y + yVelocity;
             // System.out.println("yvelocity:" + yVelocity);
             // System.out.println("y:" + y + "y2:" + y2);
-
         }
-
         repaint();
-
     }
 
     public void updateCoeff(double x1, double y1, double x2, double y2) {
