@@ -25,11 +25,16 @@ public class Abstract {
     public static Font textFontGame = loadFontGame(gameTextSize);
     public static Font textFontNum = loadFontNum();
     public static Font textFontFantasy = loadFontFantasy();
-    public static Color appColor = new Color(0, 8, 20); // (68, 60, 104) //(37, 23, 73)
-    public static Color textColor = new Color(255, 195, 0); // (255, 251, 235) //(238, 238, 238)
-    public static Color titleColor = new Color(255, 214, 10); // (255, 251, 235)
-    public static Color btnColor = new Color(0, 29, 61); // (38, 49, 89)
-    public static Color btnHColorHover;
+    public static Color appColor = new Color(0, 8, 20);
+    public static Color textColor = new Color(255, 195, 0);
+    public static Color titleColor = new Color(255, 214, 10);
+    public static Color btnColor = new Color(0, 29, 61);
+
+    public static Color appColorLight = new Color(184, 192, 255);
+    public static Color textColorLight = new Color(231, 198, 255); // (255, 251, 235) //(238, 238, 238)
+    public static Color titleColorLight = new Color(255, 214, 255); // (255, 251, 235)
+    public static Color btnColorLight = new Color(187, 208, 255); // (38, 49, 89)
+
     public static File fileSoundOn = new File("src/main/resources/sonOn.png");
     public static Icon iconSoundOn = new ImageIcon(fileSoundOn.getAbsolutePath());
     public static File fileSoundOff = new File("src/main/resources/sonOff.png");

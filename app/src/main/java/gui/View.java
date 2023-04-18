@@ -19,6 +19,7 @@ public class View extends JFrame {
   private JPanel currentPane;
   private Database database;
   Action echape;
+  public static boolean themeLight = false;
 
   public View(GuiHandler guiHandler) {
     setTitle("2022-AL1-GB");
@@ -43,12 +44,12 @@ public class View extends JFrame {
 
     database = new Database();
 
-    // currentPane = new Connexion(this, database);
+    currentPane = new Connexion(this, database);
 
     // setLayout(new BorderLayout());
 
     // currentPane = new MenuPane(this, database);
-    currentPane = new CreationGraphe(this, false);
+    // currentPane = new CreationGraphe(this, false);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     // add(currentPane, BorderLayout.CENTER);
     currentPane.requestFocusInWindow();

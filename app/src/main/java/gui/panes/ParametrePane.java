@@ -72,6 +72,12 @@ public class ParametrePane extends JPanel {
             public void actionPerformed(ActionEvent e) {
                 Sound.btn();
                 System.out.println("indefini");
+                Abstract.appColor = Abstract.appColorLight;
+                Abstract.titleColor = Abstract.titleColorLight;
+                Abstract.textColor = Abstract.textColorLight;
+                Abstract.btnColor = Abstract.btnColorLight;
+                repaint();
+                view.repaint();
             }
         });
 

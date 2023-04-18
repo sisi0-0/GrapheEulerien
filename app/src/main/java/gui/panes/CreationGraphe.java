@@ -84,9 +84,12 @@ public class CreationGraphe extends JPanel implements KeyListener {
                 super.paintComponent(g);
                 Graphics2D g2d = (Graphics2D) g;
                 for (int i = 0; i < matrice.size(); i++) {
-                    // SommetG s = sommets.get(i);
-                    // if (s != premier && s != second)
-                    // s.setBtnColor(Abstract.appColor);
+                    if (premier != null) {
+                        premier.setBtnColor(Color.red); // remettre les boutons a leur couleur normal
+                    }
+                    if (second != null) {
+                        second.setBtnColor(Color.red);
+                    }
                     for (int j : matrice.get(i)) {
                         g2d.setColor(Color.BLUE);
                         g2d.setStroke(new BasicStroke(2));
@@ -134,7 +137,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
             recommencerFonc();
         });
 
-        valider = Abstract.createbuttonJeu2("", "Valider");
+        valider = Abstract.createbuttonJeu2("", "Valide?");
         valider.addActionListener(e -> {
             validerFonc();
         });
