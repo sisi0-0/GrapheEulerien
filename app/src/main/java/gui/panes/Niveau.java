@@ -3,8 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.Sound;
 
 import java.awt.*;

@@ -12,14 +12,14 @@ import java.awt.event.*;
 
 public class Connexion extends JPanel {
 
-    JLabel userLabel = new JLabel("Pseudo :");
+    JLabel userLabel = new JLabel("ID :");
     JLabel passwordLabel = new JLabel("Mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();
     JButton loginButton = Abstract.createbutton("Entrer", Abstract.bntWidth, Abstract.btnheight);
     JButton resetButton = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight);
     JButton inscriButton = Abstract.createbutton("Nouveau?", Abstract.bntWidth, Abstract.btnheight);
-    JCheckBox showPassword = new JCheckBox("afficher");
+    JCheckBox showPassword = new JCheckBox("Afficher");
 
     private JLabel ligne = Abstract.getDecoDragon();
     private Database database;
@@ -231,7 +231,7 @@ public class Connexion extends JPanel {
         @Override
         public void actionPerformed(ActionEvent e) {
             System.out.println("touche clavier entrer");
-            loginButton.doClick();
+            login();
         }
 
     }

@@ -1,8 +1,8 @@
 package gui.panes;
 
 import gui.*;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.*;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
@@ -14,7 +14,7 @@ import java.awt.*;
 public class ParametrePane extends JPanel {
     private JLabel title = new JLabel("Parametre ");
     private JLabel ligne = Abstract.getDecoDragon();
-    private JButton retourner, son, indefini, infoButton;
+    private JButton retourner, son, touche, infoButton;
     private JPanel boutons;
 
     // attribut for the resizing java components
@@ -67,17 +67,18 @@ public class ParametrePane extends JPanel {
             }
         });
 
-        indefini = Abstract.createbutton("A voir", Abstract.bntWidth, Abstract.btnheight);
-        indefini.addActionListener(new ActionListener() {
+        touche = Abstract.createbutton("Touches", Abstract.bntWidth, Abstract.btnheight);
+        touche.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                System.out.println("indefini");
-                Abstract.appColor = Abstract.appColorLight;
-                Abstract.titleColor = Abstract.titleColorLight;
-                Abstract.textColor = Abstract.textColorLight;
-                Abstract.btnColor = Abstract.btnColorLight;
-                repaint();
-                view.repaint();
+                // Sound.btn();
+                // System.out.println("touche");
+                // Abstract.appColor = Abstract.appColorLight;
+                // Abstract.titleColor = Abstract.titleColorLight;
+                // Abstract.textColor = Abstract.textColorLight;
+                // Abstract.btnColor = Abstract.btnColorLight;
+                // repaint();
+                // view.repaint();
+                view.goToTouche();
             }
         });
 
@@ -148,7 +149,7 @@ public class ParametrePane extends JPanel {
         c.gridy = 0;
         boutons.add(son, c);
         c.gridy++;
-        boutons.add(indefini, c);
+        boutons.add(touche, c);
         c.gridy++;
         boutons.add(infoButton, c);
     }

@@ -2,8 +2,6 @@ package gui;
 
 import java.awt.Dimension;
 import java.awt.EventQueue;
-import java.awt.Image;
-
 import javax.swing.*;
 
 import gui.hamiltongame.JeuHamiltonien;
@@ -12,7 +10,6 @@ import model.Database;
 import model.Sound;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.io.File;
 
 public class View extends JFrame {
 
@@ -110,6 +107,19 @@ public class View extends JFrame {
     currentPane.requestFocusInWindow();
   }
 
+  // -------------Fenetre Pour Voir/modifications des touches -------------------
+
+  public void goToTouche() {
+    Sound.btn();
+    currentPane.setFocusable(false);
+    remove(currentPane);
+    currentPane = new TouchePane(this);
+    add(currentPane);
+    revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
+  }
+
   // -------------Fenetre pour Voir les infrormations du joueur---
 
   public void gotoInfoPane() {
@@ -195,18 +205,6 @@ public class View extends JFrame {
       e.printStackTrace();
       JOptionPane.showMessageDialog(null, "This Window is not available right now.");
     }
-  }
-
-  // -------------Fenetre pour les Graphes --------------------
-  public void goToModeEdit() {
-    Sound.btn();
-    currentPane.setFocusable(false);
-    remove(currentPane);
-    currentPane = new ModeEdit(this);
-    add(currentPane);
-    revalidate();
-    currentPane.setFocusable(true);
-    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre Pour la creation d'un graphe -------------------

@@ -16,8 +16,8 @@ import javax.swing.*;
 import gui.Abstract;
 import gui.SommetG;
 import gui.View;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.Database;
 import model.Graphe;
 
@@ -301,15 +301,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
     private void setstyle() {
         navBar.setBackground(Abstract.appColor);
         JLabel titre = Abstract.titreJlabel("Creation", 50);
-        // this.navBar.setLayout(new GridBagLayout());
-        // GridBagConstraints c = new GridBagConstraints();
-        // c.fill = GridBagConstraints.HORIZONTAL;
-        // c.gridx = 0;
-        // c.gridy = 0;
-        // this.navBar.add(titre, c);
-        // c.insets = new Insets(0, 100, 0, 0);
-        // c.gridx++;
-        // this.navBar.add(valider, c);
 
         this.navBar.setLayout(null);
         titre.setBounds(Abstract.WIDTH / 2 - 150, 10, 300, 50);
@@ -451,14 +442,13 @@ public class CreationGraphe extends JPanel implements KeyListener {
             SommetG s = sommets.get((Integer.parseInt(e.getKeyChar() + "")));
             if (CreationGraphe.premier == null) {
                 CreationGraphe.premier = s;
-                // System.out.println("premiere");
+                CreationGraphe.premier.setBtnColor(Color.RED);
             } else {
                 if (CreationGraphe.premier != s) {
                     // if (CreationGraphe.second != null)
-                    // CreationGraphe.second.setBtnColor(Abstract.appColor);
+                    CreationGraphe.second.setBtnColor(Color.RED);
                     CreationGraphe.second = s;
                     System.out.println("secooond");
-                    // bntC = Color.RED;
                 } else {
                     CreationGraphe.reInitSommet();
                     // bntC = Abstract.appColor;

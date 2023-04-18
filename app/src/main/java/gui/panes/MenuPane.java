@@ -3,8 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.Database;
 import model.Sound;
 
@@ -16,7 +16,7 @@ import java.util.HashMap;
 public class MenuPane extends JPanel {
 
   private JLabel title;
-  private JButton play, settings, exit, editGraphe;
+  private JButton play, settings, exit, grapheBtn;
   private JPanel buttons;
   JLabel ligne = Abstract.getDecoDragon();
   Database database;
@@ -66,20 +66,15 @@ public class MenuPane extends JPanel {
 
     });
 
-    editGraphe = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
-    editGraphe.addActionListener(new ActionListener() {
+    grapheBtn = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
+    grapheBtn.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-
         if (database.getUserInfo().get("id").equals("1")) {
-          Sound.btn();
-          view.goToModeEdit();
-
+          view.goToModeOriente();
         } else {
           Sound.warning();
           setMessageErreur("Access denied. Admin only");
-
         }
-
       }
 
     });
@@ -192,7 +187,7 @@ public class MenuPane extends JPanel {
     c.gridy++;
     buttons.add(settings, c);
     c.gridy++;
-    buttons.add(editGraphe, c);
+    buttons.add(grapheBtn, c);
     c.gridy++;
     buttons.add(exit, c);
   }
@@ -205,7 +200,7 @@ public class MenuPane extends JPanel {
     play.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     exit.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     settings.setFont(Abstract.changeSizeFontG(currentFrameWidth));
-    editGraphe.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+    grapheBtn.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     repaint();
   }
 
