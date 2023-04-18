@@ -88,7 +88,7 @@ public class CreationGraphe extends JPanel {
                     second.setBtnColor(Color.RED);
                 }
                 Graphics2D g2d = (Graphics2D) g;
-                /*for (int i = 0; i < matrice.size(); i++) {
+                for (int i = 0; i < matrice.size(); i++) {
                     for (int j : matrice.get(i)) {
                         // if (matrix[i][j] == 1) {
                         g2d.setColor(Color.BLUE);
@@ -112,9 +112,9 @@ public class CreationGraphe extends JPanel {
                                             new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
                             g2d.fill(arrowhead);
                         }
-                        }*/
-                    int [][] matrix = ListeToMatrice(); 
-                    for (int i = 0; i < sommets.size(); i++) {
+
+                   // int [][] matrix = ListeToMatrice(); 
+                /*    for (int i = 0; i < sommets.size(); i++) {
                         for (int j = i + 1; j < sommets.size(); j++) {
                             if (matrix[i][j] == 1 || matrix[j][i] == 1) {
                             // g2d.setColor(Color.BLUE);
@@ -122,20 +122,20 @@ public class CreationGraphe extends JPanel {
                             new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize()).drawArrete(g, 3);
                             if (matrix[j][i] == 1 && matrix[i][j] == 1) {
                               new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),sommets.get(j).returnSize())
-                                  .drawFleche(g);
+                                  .drawFleche(g,oriente);
                               new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize())
-                                  .drawFleche(g);
+                                  .drawFleche(g,oriente);
                             } else {
                               if (matrix[i][j] == 1) {
                                 new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize())
-                                    .drawFleche(g);
+                                    .drawFleche(g,oriente);
                               } else {
                                 new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),  sommets.get(j).returnSize())
-                                    .drawFleche(g);
+                                    .drawFleche(g,oriente);
                               }
                             }
-                          }
-                    }
+                          }*/
+                    }                        
                 }
             }
         };

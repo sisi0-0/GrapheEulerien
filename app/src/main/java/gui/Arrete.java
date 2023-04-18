@@ -32,32 +32,38 @@ public class Arrete {
         g2d.drawLine(x1, y1, x2, y2);
 
     }
-    public void drawFleche(Graphics g) {
-        Graphics2D g2d = (Graphics2D) g ;
-        //le milieu
+    public void drawFleche(Graphics g, boolean oriente) {
+        if(oriente){
+            Graphics2D g2d = (Graphics2D) g ;
+            //le milieu
 
-        int miX = (x1 + x2 )/2 ;
-        System.out.println("x1 est "+x1+"x2 est : "+x2+" leur mid est   :");
-        int miY = (y1 + y2 )/2 ;
-        
-        //l'angle de la fleche
-        
-        double angle = Math.atan2(y2 - y1, x2 - x1);
-        
-        //dessiner la fleche au milieu 
-        
-        int arrowSize = 10;
-        Polygon arrowHead = new Polygon();
-        arrowHead.addPoint(0, 0);
-        arrowHead.addPoint(-arrowSize, arrowSize);
-        arrowHead.addPoint(-arrowSize, -arrowSize);
-        AffineTransform oldTransform = g2d.getTransform();
-        g2d.translate(miX, miY);
-        g2d.rotate(angle);
-        g2d.setColor(Color.BLACK);
-        g2d.fill(arrowHead);
-        g2d.draw(arrowHead);
-        g2d.setTransform(oldTransform);
+            int miX = (x1 + x2 )/2 ;
+            System.out.println("x1 est "+x1+"x2 est : "+x2+" leur mid est   :");
+            int miY = (y1 + y2 )/2 ;
+            
+            //l'angle de la fleche
+            
+            double angle = Math.atan2(y2 - y1, x2 - x1);
+            
+            //dessiner la fleche au milieu 
+            
+            int arrowSize = 10;
+            Polygon arrowHead = new Polygon();
+            arrowHead.addPoint(0, 0);
+            arrowHead.addPoint(-arrowSize, arrowSize);
+            arrowHead.addPoint(-arrowSize, -arrowSize);
+            AffineTransform oldTransform = g2d.getTransform();
+            g2d.translate(miX, miY);
+            g2d.rotate(angle);
+            g2d.setColor(Color.BLACK);
+            g2d.fill(arrowHead);
+            g2d.draw(arrowHead);
+            g2d.setTransform(oldTransform);
+        }else {
+            String s ="";
+            if(oriente==true )s ="true";else s ="false";
+            System.out.println("le graphe est non-oriente"+s );
+        }
     }
     
 }

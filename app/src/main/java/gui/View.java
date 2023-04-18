@@ -1,5 +1,6 @@
 package gui;
 
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.EventQueue;
 import java.awt.Image;
@@ -169,6 +170,10 @@ public class View extends JFrame {
     remove(currentPane);
     currentPane = new JeuPane(this, false, database, mode, niveau, nGraphe);
     add(currentPane);
+    if(mode == 2 ){
+      JLabel start_end = new JLabel("getName()");
+      currentPane.add(start_end);
+    }
     revalidate();
     currentPane.setFocusable(true);
     currentPane.requestFocusInWindow();

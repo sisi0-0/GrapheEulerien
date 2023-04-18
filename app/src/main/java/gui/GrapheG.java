@@ -47,26 +47,28 @@ public class GrapheG extends JPanel implements ActionListener {
         File f = new File("src/main/resources/finger.png");
         finger = new ImageIcon(f.getAbsolutePath()).getImage();
         timer = new Timer(10, this); // Timer(int delay,ActionListener actionlistener);
-
     }
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D gr = (Graphics2D) g;
+        drawInteger(gr);
+        System.out.println("je suis à la ligne 56");
         gr.setStroke(new BasicStroke(4));
+        boolean oriente = court.getGraphe().isOriented();
         for (int i = 0; i < sommets.size(); i++) {
             for (int j = i + 1; j < sommets.size(); j++) {
                 if (court.getGraphe().checkArrete(i, j)) {
                     if (court.isRoadToken(i, j)) {
                         System.out.println("les positions sont :: ");
-                            court.getPositionString();
+                            System.out.println(court.getPositionString());
                             System.out.println("e weight des arretes  :: ");
-                            court.graphWeight.toString();
+                            court.affiche(court.graphWeight);
                             System.out.println("_________________________________");
                         new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,2);
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr);
+                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr,oriente);
                     } else {
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr);
+                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr,oriente);
                         new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,1);
                     }
                     // gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
@@ -223,6 +225,24 @@ public class GrapheG extends JPanel implements ActionListener {
 
     public void stopTimer() {
         timer.stop();
+    }
+
+    private void drawInteger(Graphics g) {
+        // super.paintComponent(g);
+        Graphics2D gr = (Graphics2D) g;
+        for (int i = 0; i < sommets.size(); i++) {
+            for (int j = i + 1; j < sommets.size(); j++) {
+                if (court.getGraphe().checkArrete(i, j)) {
+                        if(court.getMode() == 2) {
+                            int milieuX = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
+                            int milieuY = (sommets.get(i).getY() + sommets.get(j).getY()) / 2; 
+                            gr.setColor(Color.BLACK);
+                            gr.setStroke(new BasicStroke(4));
+                            gr.drawString(Integer.toString(court.getWeight(i,j)), milieuX, milieuY);
+                        }
+                }
+            }
+        }
     }
 
     private boolean drawSommet() {
