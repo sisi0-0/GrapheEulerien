@@ -14,9 +14,7 @@ import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-
 import gui.Labyrinthe.Path.Vertex;
-
 import java.util.*;
 
 public class Labyrinthe extends JFrame implements Runnable{
@@ -26,7 +24,6 @@ public class Labyrinthe extends JFrame implements Runnable{
   public class Player extends JPanel { // Classe interne Player -> représente le cercle que contrôle le joueur
     int x,y,radius;
     Vertex currentVertex = null;
-    Vertex lastCrossed = null;
     int dx = 0,
         dy = 0;
 
@@ -37,19 +34,19 @@ public class Labyrinthe extends JFrame implements Runnable{
     }
 
     public void moveUp() {
-      dy = -2;
+      dy = -1;
     }
 
     public void moveDown() {
-      dy = +2;
+      dy = +1;
     }
     
     public void moveLeft() {
-      dx = -2;
+      dx = -1;
     }
 
     public void moveRight() {
-      dx = +2;
+      dx = +1;
     }
 
     public void setDx(int dx) {
@@ -93,6 +90,7 @@ public class Labyrinthe extends JFrame implements Runnable{
       }
       if (currentVertex.isPlayerCrossing() && color == Color.WHITE.getRGB()) {
         currentVertex.cross();
+        path.setLast(currentVertex);
       }
       if (path.lastVertex()) {
         path.getPlayerStart().setColor(Color.BLUE);
@@ -128,7 +126,9 @@ public class Labyrinthe extends JFrame implements Runnable{
     int[][] bridges; // tableau de taille int[x][2] qui indique 2 points reliés. Par exemple, bridge[0][0] : 1 et bridge[0][1] : 2 donc il existe une liaison entre vertex[0] et vertex[1].
     Vertex[] vertexG;
     boolean end = false;
+    Vertex last;
     int nbCrossed = 0;
+    int currentLevel;
 
     public class Vertex extends JPanel{ // Classe interne de Path qui représentera les sommets à traverser
       int key;
@@ -192,6 +192,14 @@ public class Labyrinthe extends JFrame implements Runnable{
         return isPlayerCrossing;
       }
 
+      public void uncross() {
+        isCrossed = false;
+        isPlayerCrossing = false;
+        color = Color.GREEN;
+        nbCrossed--;
+        repaint();
+      }
+
       public void setColor(Color color) {
         this.color = color;
       }
@@ -205,15 +213,19 @@ public class Labyrinthe extends JFrame implements Runnable{
       }
     }
 
-    public Path(int nbVertex) { // L'initialisation du chemin se fait à partir d'un fichier contenant les coordonnées de tous les sommets
-      vertexG = new Vertex[nbVertex];
-      bridges = new int[30][2];
+    public Path(int level) { // L'initialisation du chemin se fait à partir d'un fichier contenant les coordonnées de tous les sommets
+      last = null;
+      currentLevel = level;
+      int nbVertex;
       setBackground(Color.DARK_GRAY);
       setBounds(0, 0, 1000, 600);
       requestFocus();
       try { 
-        BufferedReader bRead = new BufferedReader(new FileReader("src/main/res/labyrintheCoords.txt"));
+        BufferedReader bRead = new BufferedReader(new FileReader("src/main/res/labyrintheCoords"+ level + ".txt"));
         String line = bRead.readLine();
+        nbVertex = Integer.parseInt(line);
+        vertexG = new Vertex[nbVertex];
+        line = bRead.readLine();
         String[] info;
         for(int i = 0; i < nbVertex; i++) {
           info = line.split("[,]",0);
@@ -226,6 +238,9 @@ public class Labyrinthe extends JFrame implements Runnable{
         }
 
         int i = 0;
+        int nbBridges = Integer.parseInt(line);
+        bridges = new int[nbBridges][2];
+        line = bRead.readLine();
         while (line != null) {
           info = line.split("[,]",0);
           bridges[i][0] = Integer.parseInt(info[0]);
@@ -234,7 +249,7 @@ public class Labyrinthe extends JFrame implements Runnable{
           i++;
         }
         System.out.println("\nbridges init done.");
-        for (int j = 0; j < 30; j++) {
+        for (int j = 0; j < nbBridges; j++) {
           System.out.println(bridges[j][0]+","+bridges[j][1]);
         }
         bRead.close();
@@ -262,14 +277,22 @@ public class Labyrinthe extends JFrame implements Runnable{
       g.setFont(new Font("Courier", Font.PLAIN, 20));
       g.drawString("R pour recommencer.",20,20);
       g.drawString("↑↓←→ pour se déplacer",20,50);
+      g.drawString("U pour annuler le dernier vertex",20,80);
       Graphics2D g2 = (Graphics2D) g;
       g2.setStroke(new BasicStroke(18, BasicStroke.CAP_ROUND,BasicStroke.JOIN_MITER));
       // drawing path
+      int x1,y1,x2,y2;
       for (int i = 0; i < bridges.length; i++) {
-        int x1 = (int)(vertexG[bridges[i][0]-1].getX());
-        int y1 = (int)(vertexG[bridges[i][0]-1].getY());
-        int x2 = (int)(vertexG[bridges[i][1]-1].getX());
-        int y2 = (int)(vertexG[bridges[i][1]-1].getY());
+        x1 = (int)(vertexG[bridges[i][0]-1].getX());
+        y1 = (int)(vertexG[bridges[i][0]-1].getY());
+        if (currentLevel == 1) {
+          x2 = (int)(vertexG[bridges[i][1]-1].getX())+10;
+          y2 = (int)(vertexG[bridges[i][1]-1].getY())+10;
+        }
+        else {
+          x2 = (int)(vertexG[bridges[i][1]-1].getX());
+          y2 = (int)(vertexG[bridges[i][1]-1].getY());
+        }
         g2.drawLine(x1, y1, x2, y2);
       }
 
@@ -303,14 +326,24 @@ public class Labyrinthe extends JFrame implements Runnable{
       }
     }
 
+    public void setLast(Vertex g) {
+      last = g;
+    }
+
+    public void undo() {
+      last.uncross();
+    }
+
   }
 
   public class Game extends JPanel {
     private Path path;
     private Player player;
+    int currentLevel;
 
     public Game() {
-      path = new Path(20);
+      currentLevel = 1;
+      path = new Path(currentLevel);
       player = new Player((int)(path.getPlayerStart().getX()),(int)(path.getPlayerStart().getY()),20);
 
       addKeyListener(new KeyListener() {
@@ -318,19 +351,22 @@ public class Labyrinthe extends JFrame implements Runnable{
           int keyCode = e.getKeyCode();
           switch (keyCode) {
             case KeyEvent.VK_UP:
-              player.moveUp();
-              break;
+            player.moveUp();
+            break;
             case KeyEvent.VK_DOWN:
-              player.moveDown();
-              break;
+            player.moveDown();
+            break;
             case KeyEvent.VK_LEFT:
-              player.moveLeft();
-              break;
+            player.moveLeft();
+            break;
             case KeyEvent.VK_RIGHT:
-              player.moveRight();
-              break;
+            player.moveRight();
+            break;
+            case KeyEvent.VK_U:
+            path.undo();
+            break;
             case KeyEvent.VK_R:
-              reset();
+            reset();
           }
         }
 
@@ -339,15 +375,15 @@ public class Labyrinthe extends JFrame implements Runnable{
           switch (keyCode) {
             case KeyEvent.VK_UP:
             case KeyEvent.VK_DOWN:
-              player.setDy(0);
-              break;
+            player.setDy(0);
+            break;
             case KeyEvent.VK_LEFT:
             case KeyEvent.VK_RIGHT:
-              player.setDx(0);
-              break;
+            player.setDx(0);
+            break;
           }
         }
-        
+
         public void keyTyped(KeyEvent e) {
           // Nothing
         }
@@ -359,16 +395,16 @@ public class Labyrinthe extends JFrame implements Runnable{
       super.paintComponent(g);
       g.setColor(new Color(64, 64, 64));
       g.fillRect(0,0,1000,600);
-  
+
       path.paintComponent(g);
 
       player.paintComponent(g);
-    
+
 
     }
-    
+
     public void reset() {
-      path = new Path(20);
+      path = new Path(currentLevel);
       player = new Player((int) (path.getPlayerStart().getX()), (int) (path.getPlayerStart().getY()), 20);
     }
 
@@ -379,6 +415,14 @@ public class Labyrinthe extends JFrame implements Runnable{
     public Path getPath() {
       return path;
     }
+
+    public int getCurrentLevel() {
+      return currentLevel;
+    }
+
+    public void nextLevel() {
+      currentLevel++;
+    }
   }
 
   public Labyrinthe() {
@@ -386,11 +430,11 @@ public class Labyrinthe extends JFrame implements Runnable{
 
     game.setFocusable(true);
     game.requestFocusInWindow();
-    
+
     add(game);
     setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     setSize(1000, 600);
- 
+
     Thread t = new Thread(this);
     t.start();
 
@@ -401,8 +445,12 @@ public class Labyrinthe extends JFrame implements Runnable{
     while (running) {
       game.getPlayer().update(game.getPath()); 
       game.repaint();
-      if (game.getPath().end()) {
+      if (game.getPath().end() && game.getCurrentLevel() == 2) {
         JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+        game.reset();
+      }
+      else if (game.getPath().end()) {
+        game.nextLevel();
         game.reset();
       }
       try {

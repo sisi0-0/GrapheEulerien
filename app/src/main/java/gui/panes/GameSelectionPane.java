@@ -9,7 +9,7 @@ import java.awt.event.ActionListener;
 public class GameSelectionPane extends JPanel {
 
   private JLabel title;
-  private JButton normal, hamilton, exit;
+  private JButton normal, hamilton, labyrinthe, exit;
   private Font titleFont, buttonFont;
 
   public GameSelectionPane(View view) {
@@ -72,6 +72,20 @@ public class GameSelectionPane extends JPanel {
     });
     c.gridy++;
     buttons.add(hamilton, c);
+
+    labyrinthe = new JButton("Jeu Hamiltonien");
+    labyrinthe.setBackground(new Color(238, 238, 238));
+    labyrinthe.setFont(buttonFont);
+    labyrinthe.setHorizontalAlignment(JButton.CENTER);
+    labyrinthe.setPreferredSize(new Dimension(300, 60));
+    labyrinthe.addActionListener(new ActionListener() {
+      public void actionPerformed(ActionEvent arg0) {
+        view.goToLabyrinthe();
+      }
+
+    });
+    c.gridy++;
+    buttons.add(labyrinthe, c);
 
     exit = new JButton("Menu");
     exit.setBackground(new Color(238, 238, 238));

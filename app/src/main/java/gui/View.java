@@ -252,4 +252,11 @@ public class View extends JFrame {
     revalidate();
   }
 
+  public void goToLabyrinthe() {
+    Sound.btn();
+    goToMenu();
+    setVisible(false);
+    Labyrinthe lab = new Labyrinthe();
+  }
+
 }
