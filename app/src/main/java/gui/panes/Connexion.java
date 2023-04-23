@@ -52,24 +52,9 @@ public class Connexion extends JPanel {
 
         passwordField.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[0]), "entrerAction");
         passwordField.getActionMap().put("entrerAction", entrer);
-        // passwordField.addKeyListener(new KeyAdapter() {
-        // @Override
-        // public void keyPressed(KeyEvent e) {
-        // if (e.getKeyCode() == KeyEvent.VK_ENTER)
-        // login();
-        // }
-        // });
+
         userTextField.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[0]), "entrerAction");
         userTextField.getActionMap().put("entrerAction", entrer);
-        // userTextField.addKeyListener(new KeyAdapter() {
-        // @Override
-        // public void keyPressed(KeyEvent e) {
-        // System.out.println(e.getKeyCode() + " " + String.valueOf(e.getKeyChar()) + "
-        // " + e.getKeyText(0));
-        // if (e.getKeyCode() == KeyEvent.VK_ENTER)
-        // loginButton.doClick();
-        // }
-        // });
 
         showPassword.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
