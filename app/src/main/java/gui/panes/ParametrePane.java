@@ -34,11 +34,11 @@ public class ParametrePane extends JPanel {
         Action echape, retourArr;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         this.retourner = new JButton();
@@ -51,7 +51,7 @@ public class ParametrePane extends JPanel {
         title.setFont(Abstract.titleFont1);
         title.setForeground(Abstract.titleColor);
         title.setHorizontalAlignment(JLabel.CENTER);
-        this.son = Abstract.createbutton("Son " + sonS, Abstract.bntWidth, Abstract.btnheight);
+        this.son = Abstract.createbutton("Son " + sonS, Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         testeSound();
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -67,7 +67,7 @@ public class ParametrePane extends JPanel {
             }
         });
 
-        touche = Abstract.createbutton("Touches", Abstract.bntWidth, Abstract.btnheight);
+        touche = Abstract.createbutton("Touches", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         touche.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 // Sound.btn();
@@ -82,7 +82,7 @@ public class ParametrePane extends JPanel {
             }
         });
 
-        infoButton = Abstract.createbutton("Information", Abstract.bntWidth, Abstract.btnheight);
+        infoButton = Abstract.createbutton("Information", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 view.gotoInfoPane();

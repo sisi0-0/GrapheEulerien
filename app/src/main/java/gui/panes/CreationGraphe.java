@@ -33,11 +33,13 @@ public class CreationGraphe extends JPanel implements KeyListener {
     public static SommetG premier, second;
     private Sauv sauv;
     private boolean oriente;
+    private View view;
 
     private Graphe graphe;
 
     public CreationGraphe(View view, boolean oriente) {
 
+        this.view = view;
         this.oriente = oriente;
         this.setLayout(null);
         this.setBackground(Color.red);
@@ -49,15 +51,15 @@ public class CreationGraphe extends JPanel implements KeyListener {
         this.addKeyListener(this);
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[3]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         toucheSauv = new ToucheSauv();
-        this.getInputMap().put(KeyStroke.getKeyStroke("S"), "toucheSauvAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[6]), "toucheSauvAction");
         this.getActionMap().put("toucheSauvAction", toucheSauv);
 
         sommets = new LinkedList<>();
@@ -370,7 +372,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
             String[] choixb = { "Facile", "Moyen", "Difficile" };
             choix = new JComboBox<>(choixb);
 
-            enter = Abstract.createbutton("Enter", 50, 30);
+            enter = Abstract.createbutton(view.touche.toucheTakan[0], 50, 30, Abstract.textSize);
             enter.addActionListener(e -> {
                 sauvegardeFile(choix.getSelectedIndex());
                 dispose();

@@ -32,7 +32,7 @@ public class Retour extends AbstractAction {
             view.goToModeJeu();
             return;
         }
-        if (currentPane.getClass() == InfoPane.class) {
+        if (currentPane.getClass() == InfoPane.class || currentPane.getClass() == TouchePane.class) {
             view.gotoParametrePane();
             return;
         }

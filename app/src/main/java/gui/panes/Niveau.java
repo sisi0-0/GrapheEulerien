@@ -31,11 +31,11 @@ public class Niveau extends JPanel {
         Action echape, retourArr;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         title = new JLabel("Niveau");
@@ -54,7 +54,7 @@ public class Niveau extends JPanel {
         boutons.setBackground(Abstract.appColor);
         boutons.setLayout(new GridBagLayout());
 
-        facile = Abstract.createbutton("Facile", Abstract.bntWidth, Abstract.btnheight);
+        facile = Abstract.createbutton("Facile", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         facile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToNiveauGraphe(modeDeJeu, 'f');
@@ -62,7 +62,7 @@ public class Niveau extends JPanel {
 
         });
 
-        moyen = Abstract.createbutton("Moyen", Abstract.bntWidth, Abstract.btnheight);
+        moyen = Abstract.createbutton("Moyen", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         moyen.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToNiveauGraphe(modeDeJeu, 'm');
@@ -70,7 +70,7 @@ public class Niveau extends JPanel {
 
         });
 
-        difficile = Abstract.createbutton("Difficile", Abstract.bntWidth, Abstract.btnheight);
+        difficile = Abstract.createbutton("Difficile", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         difficile.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToNiveauGraphe(modeDeJeu, 'd');

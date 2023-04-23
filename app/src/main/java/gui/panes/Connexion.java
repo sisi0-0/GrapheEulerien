@@ -16,9 +16,9 @@ public class Connexion extends JPanel {
     JLabel passwordLabel = new JLabel("Mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();
-    JButton loginButton = Abstract.createbutton("Entrer", Abstract.bntWidth, Abstract.btnheight);
-    JButton resetButton = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight);
-    JButton inscriButton = Abstract.createbutton("Nouveau?", Abstract.bntWidth, Abstract.btnheight);
+    JButton loginButton = Abstract.createbutton("Entrer", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
+    JButton resetButton = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
+    JButton inscriButton = Abstract.createbutton("Nouveau?", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     JCheckBox showPassword = new JCheckBox("Afficher");
 
     private JLabel ligne = Abstract.getDecoDragon();
@@ -43,28 +43,33 @@ public class Connexion extends JPanel {
 
         // -------------touches -----------
         this.entrer = new Enter();
-        this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "entrerAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[0]), "entrerAction");
         this.getActionMap().put("entrerAction", entrer);
 
         this.nvUser = new ToucheNouveauUser();
-        this.getInputMap().put(KeyStroke.getKeyStroke("N"), "nvUserAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[7]), "nvUserAction");
         this.getActionMap().put("nvUserAction", nvUser);
 
-        passwordField.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                    login();
-            }
-        });
-
-        userTextField.addKeyListener(new KeyAdapter() {
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if (e.getKeyCode() == KeyEvent.VK_ENTER)
-                    loginButton.doClick();
-            }
-        });
+        passwordField.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[0]), "entrerAction");
+        passwordField.getActionMap().put("entrerAction", entrer);
+        // passwordField.addKeyListener(new KeyAdapter() {
+        // @Override
+        // public void keyPressed(KeyEvent e) {
+        // if (e.getKeyCode() == KeyEvent.VK_ENTER)
+        // login();
+        // }
+        // });
+        userTextField.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[0]), "entrerAction");
+        userTextField.getActionMap().put("entrerAction", entrer);
+        // userTextField.addKeyListener(new KeyAdapter() {
+        // @Override
+        // public void keyPressed(KeyEvent e) {
+        // System.out.println(e.getKeyCode() + " " + String.valueOf(e.getKeyChar()) + "
+        // " + e.getKeyText(0));
+        // if (e.getKeyCode() == KeyEvent.VK_ENTER)
+        // loginButton.doClick();
+        // }
+        // });
 
         showPassword.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {

@@ -12,7 +12,7 @@ import javax.swing.border.Border;
 public class Abstract {
     public static int WIDTH = 1000;
     public static int HEIGHT = 800;
-    public static int titleSize = 100;
+    public static int titleSize = 95;
     public static int textSize = 30;
     public static int gameTextSize = 40;
     public static int btnSize = 12;
@@ -45,6 +45,7 @@ public class Abstract {
 
     public static JLabel titreJlabel(String s, int size) {
         JLabel texte = new JLabel(s);
+        texte.setHorizontalAlignment(JLabel.CENTER);
         texte.setForeground(titleColor);
         texte.setFont(loadFont(size));
         texte.setHorizontalAlignment(JLabel.CENTER);
@@ -134,10 +135,10 @@ public class Abstract {
         return text;
     }
 
-    public static JButton createbutton(String text, int width, int height) {
+    public static JButton createbutton(String text, int width, int height, int size) {
         JButton btn = new JButton(text);
         btn.setForeground(Abstract.textColor);
-        btn.setFont(Abstract.textFont);
+        btn.setFont(loadFont(size));
         btn.setBackground(Abstract.btnColor);
         btn.setHorizontalAlignment(JButton.CENTER);
         btn.setBorder(new RoundedBorder(20));
@@ -149,6 +150,7 @@ public class Abstract {
             }
 
             public void mouseExited(MouseEvent evt) {
+                btn.setFocusable(false);
                 btn.setBackground(Abstract.btnColor);
                 btn.getGraphics().setColor(btnColor);
             }
@@ -198,7 +200,6 @@ public class Abstract {
                 setFont(loadFont(16));
             }
 
-            setFocusable(false);
             btnC = appColor;
             Dimension size = getPreferredSize();
             size.width = size.height = Math.max(size.width, size.height);
@@ -211,6 +212,7 @@ public class Abstract {
 
                 public void mouseExited(MouseEvent evt) {
                     btnC = appColor;
+                    setFocusable(false);
                 }
             });
         }

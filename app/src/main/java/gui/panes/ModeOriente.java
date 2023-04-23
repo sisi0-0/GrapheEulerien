@@ -32,11 +32,11 @@ public class ModeOriente extends JPanel {
         Action echape, retourArr;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         title = new JLabel("Mode de graphe");
@@ -52,7 +52,7 @@ public class ModeOriente extends JPanel {
         });
 
         boutons = new JPanel();
-        nOriente = Abstract.createbutton("Non oriente", Abstract.bntWidth, Abstract.btnheight);
+        nOriente = Abstract.createbutton("Non oriente", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         nOriente.setHorizontalAlignment(JLabel.CENTER);
         nOriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
@@ -61,7 +61,7 @@ public class ModeOriente extends JPanel {
 
         });
 
-        oriente = Abstract.createbutton("Oriente", Abstract.bntWidth, Abstract.btnheight);
+        oriente = Abstract.createbutton("Oriente", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         oriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToCreationGraphe(true);

@@ -300,7 +300,7 @@ public class EditGraphe extends JPanel {
       oriente = new JLabel("Oriente");
       comboOriente = new JComboBox<>(choixb);
 
-      enter = Abstract.createbutton("Enter", 50, 20);
+      enter = Abstract.createbutton("Enter", 50, 20, Abstract.textSize);
       enter.addActionListener(e -> {
         System.out.println("sommet s " + comboSource.getSelectedIndex() + " or " + comboOriente.getSelectedItem());
         if (addArreteMatrice(comboSource.getSelectedIndex(), comboDes.getSelectedIndex(),

@@ -15,8 +15,9 @@ import java.util.HashMap;
 
 public class TouchePane extends JPanel {
 
-    private JLabel title, enterLabel, retourLabel, echapLabel, annulerLabel, indiceLabel, preclLabel, sauvLabel;
-    private JButton changer, retourner;
+    private JLabel title, enterLabel, retourLabel, echapLabel, annulerLabel, indiceLabel, preclLabel, sauvLabel,
+            nvUserLabel;
+    private JButton retourner;
     JLabel ligne = Abstract.getDecoDragon();
     Database database;
     private JButton sonBtn;
@@ -33,27 +34,30 @@ public class TouchePane extends JPanel {
 
         this.view = view;
 
-        title = Abstract.titreJlabel("Les touches", Abstract.textSize);
+        title = Abstract.titreJlabel("Les touches", Abstract.titleSize);
+        // title = new JLabel("Les touches ");
+        // title.setHorizontalAlignment(JLabel.CENTER);
+        // title.setFont(Abstract.titleFont1);
+        // title.setForeground(Abstract.titleColor);
 
         // ---------------touches-----------------------
 
         this.echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         this.retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
-        enterLabel = Abstract.gameJlabel("Touche pour Entrer : " + Touches.entrer, 10);
-        retourLabel = Abstract.gameJlabel("Touche pour retour : " + Touches.retour, 10);
-        echapLabel = Abstract.gameJlabel("Touche pour echap : " + Touches.echape, 10);
-        annulerLabel = Abstract.gameJlabel("Touche pour annuler : " + Touches.annuler, 10);
-        indiceLabel = Abstract.gameJlabel("Touche pour indice : " + Touches.indice, 10);
-        preclLabel = Abstract.gameJlabel("Touche pour precedant : " + Touches.prec, 10);
-        sauvLabel = Abstract.gameJlabel("Touche pour sauv : " + Touches.sauv, 10);
-
-        changer = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight);
+        enterLabel = Abstract.gameJlabel("Touche pour Entrer : " + view.touche.toucheTakan[0], 30);
+        retourLabel = Abstract.gameJlabel("Touche pour retour : " + view.touche.toucheTakan[1], 30);
+        echapLabel = Abstract.gameJlabel("Touche pour echap : " + view.touche.toucheTakan[2], 30);
+        indiceLabel = Abstract.gameJlabel("Touche pour indice : " + view.touche.toucheTakan[3], 30);
+        annulerLabel = Abstract.gameJlabel("Touche pour annuler : " + view.touche.toucheTakan[4], 30);
+        preclLabel = Abstract.gameJlabel("Touche pour precedant : " + view.touche.toucheTakan[5], 30);
+        sauvLabel = Abstract.gameJlabel("Touche pour sauv : " + view.touche.toucheTakan[6], 30);
+        nvUserLabel = Abstract.gameJlabel("Touche pour User : " + view.touche.toucheTakan[7], 30);
 
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
@@ -67,7 +71,7 @@ public class TouchePane extends JPanel {
         currentFrameHeight = 800;
         currentFrameWidth = 1000;
 
-        resize = new ResizeListener(this);
+        // resize = new ResizeListener(this);
         // this.updateScalesForAllComponent();
         // change the size of currentScreenSize Value to resize all java components
 
@@ -96,56 +100,77 @@ public class TouchePane extends JPanel {
         retourner.setBackground(Abstract.appColor);
         retourner.setBorderPainted(false);
 
-        // title.setHorizontalAlignment(JLabel.CENTER);
-        // title.setFont(Abstract.titleFont1);
-        // title.setForeground(Abstract.titleColor);
-
     }
 
     private void addElements() {
 
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
+        this.add(retourner);
 
-        title.setBounds((Abstract.WIDTH - title.getPreferredSize().width) / 2, retourner.getY() + 60, 800, 100);
+        title.setBounds((Abstract.WIDTH - title.getPreferredSize().width) / 2,
+                retourner.getY() + 40,
+                title.getPreferredSize().width + 20, title.getPreferredSize().height + 20);
         this.add(title);
-
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
+        this.ligne.setBounds((Abstract.WIDTH - ligne.getPreferredSize().width - 10) / 2,
+                this.title.getY() + this.title.getPreferredSize().height, Abstract.WIDTH, 100);
         this.add(ligne);
 
-        this.enterLabel.setBounds(50, ligne.getX() + ligne.getHeight() + 100, enterLabel.getPreferredSize().width + 20,
+        this.enterLabel.setBounds(150, ligne.getY() + ligne.getHeight() + 20,
+                enterLabel.getPreferredSize().width + 20,
                 enterLabel.getPreferredSize().height);
         this.add(enterLabel);
 
-        this.retourLabel.setBounds(50, enterLabel.getX() + 30,
+        this.retourLabel.setBounds(150, enterLabel.getY() + enterLabel.getPreferredSize().height + 20,
                 retourLabel.getPreferredSize().width + 20,
                 retourLabel.getPreferredSize().height);
         this.add(retourLabel);
 
-        this.echapLabel.setBounds(50, retourLabel.getX() + 30,
+        this.echapLabel.setBounds(150, retourLabel.getY() + retourLabel.getPreferredSize().height + 20,
                 echapLabel.getPreferredSize().width + 20,
                 echapLabel.getPreferredSize().height);
         this.add(echapLabel);
 
-        this.indiceLabel.setBounds(50, echapLabel.getX() + 30,
+        this.indiceLabel.setBounds(150, echapLabel.getY() + enterLabel.getPreferredSize().height + 20,
                 indiceLabel.getPreferredSize().width + 20,
                 indiceLabel.getPreferredSize().height);
         this.add(indiceLabel);
 
-        this.annulerLabel.setBounds(50, indiceLabel.getX() + 30,
+        this.annulerLabel.setBounds(150, indiceLabel.getY() + enterLabel.getPreferredSize().height + 20,
                 annulerLabel.getPreferredSize().width + 20,
                 annulerLabel.getPreferredSize().height);
         this.add(annulerLabel);
 
-        this.preclLabel.setBounds(50, annulerLabel.getX() + 30,
+        this.preclLabel.setBounds(150, annulerLabel.getY() + enterLabel.getPreferredSize().height + 20,
                 preclLabel.getPreferredSize().width + 20,
                 preclLabel.getPreferredSize().height);
         this.add(preclLabel);
 
-        this.sauvLabel.setBounds(50, preclLabel.getX() + 30,
+        this.sauvLabel.setBounds(150, preclLabel.getY() + enterLabel.getPreferredSize().height + 20,
                 sauvLabel.getPreferredSize().width + 20,
                 sauvLabel.getPreferredSize().height);
         this.add(sauvLabel);
+
+        this.nvUserLabel.setBounds(150, sauvLabel.getY() + enterLabel.getPreferredSize().height + 20,
+                nvUserLabel.getPreferredSize().width + 20,
+                nvUserLabel.getPreferredSize().height);
+        this.add(nvUserLabel);
+
+        for (int i = 0; i < 8; i++) {
+            JLabel label = (JLabel) this.getComponent(i + 3);
+            JButton b = Abstract.createbutton("Changer", 200, label.getPreferredSize().height, Abstract.textSize);
+            int j = i;
+            b.setBounds(label.getX() + label.getPreferredSize().width + 50, label.getY(), b.getPreferredSize().width,
+                    b.getPreferredSize().height);
+            b.addActionListener(e -> {
+                System.out.println("bnt " + label.getText());
+                view.touche.changerTouche(j);
+                label.repaint();
+                TouchePane.this.repaint();
+            });
+            this.add(b);
+
+        }
 
     }
 
@@ -153,7 +178,6 @@ public class TouchePane extends JPanel {
         title.setFont(Abstract.changeSizeTitleFont(currentFrameWidth));
         sonBtn.setFont(Abstract.changeSizeFontG(currentFrameWidth));
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
-        changer.setFont(Abstract.changeSizeFontG(currentFrameWidth));
         repaint();
     }
 

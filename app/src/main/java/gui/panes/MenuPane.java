@@ -41,16 +41,16 @@ public class MenuPane extends JPanel {
     // ---------------touches-----------------------
 
     this.echape = new Echape(view);
-    this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+    this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
     this.getActionMap().put("echapeAction", echape);
 
     this.retourArr = new Retour(view, this);
-    this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+    this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
     this.getActionMap().put("retourArrAction", retourArr);
 
     buttons = new JPanel();
 
-    play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight);
+    play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.goToModeJeu();
@@ -58,7 +58,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight);
+    settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.gotoParametrePane();
@@ -66,7 +66,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    grapheBtn = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
+    grapheBtn = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     grapheBtn.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         if (database.getUserInfo().get("id").equals("1")) {
@@ -79,7 +79,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    exit = Abstract.createbutton("Quitter", Abstract.bntWidth, Abstract.btnheight);
+    exit = Abstract.createbutton("Quitter", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Retour.retourArriere(view, MenuPane.this);

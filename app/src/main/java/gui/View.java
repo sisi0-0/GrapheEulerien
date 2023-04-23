@@ -17,14 +17,18 @@ public class View extends JFrame {
   private Database database;
   Action echape;
   public static boolean themeLight = false;
+  public Touches touche;
 
   public View(GuiHandler guiHandler) {
+
     setTitle("2022-AL1-GB");
     setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+
     this.setIconImage(getIconImage());
     Sound.playMusic();
+    touche = new Touches();
 
     addComponentListener(new ComponentAdapter() {
       public void componentResized(ComponentEvent e) {
@@ -47,6 +51,7 @@ public class View extends JFrame {
 
     // currentPane = new MenuPane(this, database);
     // currentPane = new CreationGraphe(this, false);
+    // currentPane = new TouchePane(this);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     // add(currentPane, BorderLayout.CENTER);
     currentPane.requestFocusInWindow();

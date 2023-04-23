@@ -34,11 +34,11 @@ public class NiveauGraphe extends JPanel {
         Action echape, retourArr;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         this.modeDeJeu = modeDeJeu;
@@ -139,7 +139,8 @@ public class NiveauGraphe extends JPanel {
         c.gridx = 0;
         c.gridy = 0;
         for (int i = 0; i < nbgraphe - 1; i++) {
-            JButton b = Abstract.createbutton("Graphe " + (i + 1), Abstract.bntWidth, Abstract.btnheight);
+            JButton b = Abstract.createbutton("Graphe " + (i + 1), Abstract.bntWidth, Abstract.btnheight,
+                    Abstract.textSize);
             b.getText();
             boutons.add(b, c);
             if ((i + 1) % 2 == 1)
@@ -153,7 +154,8 @@ public class NiveauGraphe extends JPanel {
         if (nbgraphe % 2 == 1) {
             c.gridwidth = 2;
         }
-        JButton b = Abstract.createbutton("Graphe " + nbgraphe, Abstract.bntWidth, Abstract.btnheight);
+        JButton b = Abstract.createbutton("Graphe " + nbgraphe, Abstract.bntWidth, Abstract.btnheight,
+                Abstract.textSize);
         boutons.add(b, c);
         addListBtn();
     }

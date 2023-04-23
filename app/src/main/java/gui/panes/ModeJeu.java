@@ -31,11 +31,11 @@ public class ModeJeu extends JPanel {
         Action echape, retourArr;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         title = new JLabel("Mode");
@@ -51,14 +51,14 @@ public class ModeJeu extends JPanel {
         boutons.setBackground(Abstract.appColor);
         boutons.setLayout(new GridBagLayout());
 
-        normal = Abstract.createbutton("Classique", Abstract.bntWidth, Abstract.btnheight);
+        normal = Abstract.createbutton("Classique", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         normal.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToNiveau(1);
             }
         });
 
-        trouveChemin = Abstract.createbutton("trouve chemin", Abstract.bntWidth, Abstract.btnheight);
+        trouveChemin = Abstract.createbutton("trouve chemin", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         trouveChemin.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToNiveau(2);
@@ -66,7 +66,7 @@ public class ModeJeu extends JPanel {
 
         });
 
-        hamilton = Abstract.createbutton("hamiltonien", Abstract.bntWidth, Abstract.btnheight);
+        hamilton = Abstract.createbutton("hamiltonien", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         hamilton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToSelection();
