@@ -61,9 +61,10 @@ public class ParametrePane extends JPanel {
                 Abstract.lightTheme = !Abstract.lightTheme;
                 Abstract.changeTheme();
                 setIconTheme();
-                repaint();
                 view.repaint();
-                view.revalidate();
+                view.gotoParametrePane();
+                // repaint();
+                // view.revalidate();
             }
         });
 
