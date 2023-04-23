@@ -93,7 +93,7 @@ public class Connexion extends JPanel {
         addComponentsToContainer();
         this.setStyle();
 
-        resize = new ResizeListener(this);
+        // resize = new ResizeListener(this);
 
         // resize automatic java component after frame is resized
 

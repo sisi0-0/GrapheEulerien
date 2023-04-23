@@ -9,12 +9,14 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.*;
 
 public class ParametrePane extends JPanel {
     private JLabel title = new JLabel("Parametre ");
     private JLabel ligne = Abstract.getDecoDragon();
-    private JButton retourner, son, touche, infoButton;
+    private JButton retourner, son, touche, infoButton, themeBtn;
     private JPanel boutons;
 
     // attribut for the resizing java components
@@ -51,6 +53,20 @@ public class ParametrePane extends JPanel {
         title.setFont(Abstract.titleFont1);
         title.setForeground(Abstract.titleColor);
         title.setHorizontalAlignment(JLabel.CENTER);
+
+        this.themeBtn = new JButton();
+        setIconTheme();
+        themeBtn.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent evt) {
+                Abstract.lightTheme = !Abstract.lightTheme;
+                Abstract.changeTheme();
+                setIconTheme();
+                repaint();
+                view.repaint();
+                view.revalidate();
+            }
+        });
+
         this.son = Abstract.createbutton("Son " + sonS, Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         testeSound();
         this.son.addActionListener(new ActionListener() {
@@ -70,14 +86,6 @@ public class ParametrePane extends JPanel {
         touche = Abstract.createbutton("Touches", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         touche.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                // Sound.btn();
-                // System.out.println("touche");
-                // Abstract.appColor = Abstract.appColorLight;
-                // Abstract.titleColor = Abstract.titleColorLight;
-                // Abstract.textColor = Abstract.textColorLight;
-                // Abstract.btnColor = Abstract.btnColorLight;
-                // repaint();
-                // view.repaint();
                 view.goToTouche();
             }
         });
@@ -123,6 +131,14 @@ public class ParametrePane extends JPanel {
 
     }
 
+    private void setIconTheme() {
+        if (Abstract.lightTheme) {
+            themeBtn.setIcon(Abstract.iconLight);
+        } else {
+            themeBtn.setIcon(Abstract.iconDark);
+        }
+    }
+
     private void setStyle() {
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
@@ -130,6 +146,14 @@ public class ParametrePane extends JPanel {
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10,
                 Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
+        // setIconSound();
+        this.themeBtn.setBackground(Abstract.appColor);
+        this.themeBtn.setBorderPainted(false);
+        this.themeBtn.setBounds(Abstract.WIDTH - themeBtn.getPreferredSize().width, 10,
+                Abstract.iconDark.getIconWidth() + 10,
+                Abstract.iconDark.getIconHeight() + 10);
+        this.themeBtn.setFocusable(false);
+        this.add(themeBtn);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
         this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 50, Abstract.WIDTH, 50);
