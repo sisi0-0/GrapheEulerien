@@ -1,29 +1,20 @@
 package gui;
 
 import java.util.LinkedList;
-import java.util.Stack;
 
 public class Touches {
-    public static String entrer = "ENTER";
-    public static String retour = "R";
-    public static String echape = "Q";
-    public static String annuler = "A";
-    public static String indice = "I";
-    public static String prec = "P";
-    public static String sauv = "S";
-
     public LinkedList<String> toucheDispo;
     public String[] toucheTakan;
 
     public Touches() {
         toucheTakan = new String[8];
-        toucheTakan[0] = entrer;
-        toucheTakan[1] = retour;
-        toucheTakan[2] = echape;
-        toucheTakan[3] = indice;
-        toucheTakan[4] = annuler;
-        toucheTakan[5] = prec;
-        toucheTakan[6] = sauv;
+        toucheTakan[0] = "ENTER";
+        toucheTakan[1] = "R";
+        toucheTakan[2] = "Q";
+        toucheTakan[3] = "I";
+        toucheTakan[4] = "A";
+        toucheTakan[5] = "P";
+        toucheTakan[6] = "S";
         toucheTakan[7] = "N";
 
         toucheDispo = new LinkedList<>();
