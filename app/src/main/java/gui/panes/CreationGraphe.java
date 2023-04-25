@@ -88,55 +88,49 @@ public class CreationGraphe extends JPanel {
                     second.setBtnColor(Color.RED);
                 }
                 Graphics2D g2d = (Graphics2D) g;
-                for (int i = 0; i < matrice.size(); i++) {
+                /* for (int i = 0; i < matrice.size(); i++) {
                     for (int j : matrice.get(i)) {
                         // if (matrix[i][j] == 1) {
-                        g2d.setColor(Color.BLUE);
-                        g2d.setStroke(new BasicStroke(2));
-                        g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
-                                sommets.get(j).getX() + 8,
-                                sommets.get(j).getY() + 12);
-                        if (oriente) {
-                            g2d.setColor(Color.GREEN);
-                            double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
-                                    sommets.get(i).getX() - sommets.get(j).getX());
-
-                            int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
-                            int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
-
-                            AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
-
-                            transform.rotate(theta);
-                            Shape arrowhead = transform
-                                    .createTransformedShape(
-                                            new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
-                            g2d.fill(arrowhead);
-                        }
-
-                   // int [][] matrix = ListeToMatrice(); 
-                /*    for (int i = 0; i < sommets.size(); i++) {
-                        for (int j = i + 1; j < sommets.size(); j++) {
-                            if (matrix[i][j] == 1 || matrix[j][i] == 1) {
-                            // g2d.setColor(Color.BLUE);
-                            g2d.setStroke(new BasicStroke(4));
+                        g2d.setStroke(new BasicStroke(4));
                             new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize()).drawArrete(g, 3);
-                            if (matrix[j][i] == 1 && matrix[i][j] == 1) {
-                              new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),sommets.get(j).returnSize())
-                                  .drawFleche(g,oriente);
-                              new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize())
-                                  .drawFleche(g,oriente);
-                            } else {
-                              if (matrix[i][j] == 1) {
-                                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize())
-                                    .drawFleche(g,oriente);
-                              } else {
-                                new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),  sommets.get(j).returnSize())
-                                    .drawFleche(g,oriente);
-                              }
+                            new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize())
+                            .drawFleche(g,oriente);
+                            if(matrix.checkArrete(j, i)){//matrice.get(j).get(i).intValue() == 1
+                                new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),sommets.get(j).returnSize())
+                                .drawFleche(g,oriente);
                             }
-                          }*/
-                    }                        
-                }
+                        }*/
+
+                    int [][] matrix = ListeToMatrice(); 
+                   for (int i = 0; i < matrix.length; i++) {
+                        for (int j = 0; j < matrix[i].length; j++) {
+                            // if (matrix[i][j] == 1 || matrix[j][i] == 1) {
+                            // g2d.setColor(Color.BLUE);
+                            // g2d.setStroke(new BasicStroke(4));
+                            // new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize()).drawArrete(g, 3);
+                            // new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),sommets.get(j).returnSize())
+                            // .drawFleche(g,oriente);
+                            // new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize())
+                            // .drawFleche(g,oriente);
+                                
+
+                            g2d.setStroke(new BasicStroke(4));
+                            matrix[i][j] = 1 ;
+                            new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize()).drawArrete(g, 3);
+                            
+                            if(oriente){
+                                new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(),  sommets.get(j).returnSize()).drawFleche(g);
+                                // if(matrix[i][j] == 1){ 
+                                //     new Arrete(sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(i).getX(), sommets.get(i).getY(),sommets.get(j).returnSize())
+                                //     .drawFleche(g);
+                                // }
+
+                            }
+
+                        }
+                        // }
+                     }                        
+                // }
             }
         };
         // ----------------------Container pane------------------
@@ -248,12 +242,18 @@ public class CreationGraphe extends JPanel {
     public int [][] ListeToMatrice() {
         int n = matrice.size();
         int[][] matrix = new int[n][n];
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-            matrix[i][j] = matrice.get(i).get(j).intValue();
-            System.out.println(matrix[i][j]);
+        for (int i = 0 ; i<n ; i++) {
+            matrix[i] = new int[matrice.get(i).size()] ; 
+            for (int k = 0 ; k<matrix[i].length ; k++) {
+                matrix[i][k] = matrice.get(i).get(k).intValue() ; 
             }
         }
+        // for (int i = 0; i < n; i++) {
+        //     for (int j = 0; j < n; j++) {
+        //     matrix[i][j] = matrice.get(i).get(j).intValue();
+        //     System.out.println(matrix[i][j]);
+        //     }
+        // }
         System.out.println(matrix.length);
         System.out.println(n);
         return matrix ;

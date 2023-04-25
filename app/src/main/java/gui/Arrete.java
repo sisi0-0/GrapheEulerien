@@ -32,8 +32,7 @@ public class Arrete {
         g2d.drawLine(x1, y1, x2, y2);
 
     }
-    public void drawFleche(Graphics g, boolean oriente) {
-        if(oriente){
+    public void drawFleche(Graphics g) {
             Graphics2D g2d = (Graphics2D) g ;
             //le milieu
 
@@ -59,11 +58,6 @@ public class Arrete {
             g2d.fill(arrowHead);
             g2d.draw(arrowHead);
             g2d.setTransform(oldTransform);
-        }else {
-            String s ="";
-            if(oriente==true )s ="true";else s ="false";
-            System.out.println("le graphe est non-oriente"+s );
-        }
     }
     
 }

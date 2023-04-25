@@ -50,9 +50,10 @@ public class Court {
         this.depart = -1;
         this.sauv = new LinkedList<>();
         this.graphWeight = grapheWeight();
-        longestPath();
-        this.start =0;
-        this.end =1;
+        // longestPath();
+        int [] longestPath = longestPath();
+        this.start =longestPath[0];
+        this.end =longestPath[1];
         // int [] pathL = longestPath();
         // start = pathL[0];
         // end = pathL[1] ;
@@ -60,108 +61,41 @@ public class Court {
         // this.end =nbSommet-1;
     }
 
-
-   private void longestPath() {
+   private int [] longestPath() {
         int n = graphe.getNbSommets() ;
         boolean oriente = graphe.isOriented();
         int [] distance = new int[n];
         int [] prev = new int[n];
-            for(int i = 0 ; i<n ; i++) {
-                for(int j = 0 ; j<n ; j++) {
-                    if(!getGraphe().checkArrete(i, j)) {
-                        this.start = i;
-                        this.end = j;
-                        break;
-                    }
+        Arrays.fill(distance, Integer.MIN_VALUE);
+        PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.comparingInt(i -> -distance[i]));
+        pq.add(0);
+        distance[0] = 0;
+        while (!pq.isEmpty()) {
+            int u = pq.poll();
+            for (int v = 0; v < n; v++) {
+                if (v != u && graphWeight[u][v] > 0 && distance[u] + graphWeight[u][v] > distance[v]) {
+                    distance[v] = distance[u] + graphWeight[u][v];
+                    prev[v] = u;
+                    pq.add(v);
                 }
             }
-        // Arrays.fill(distance, Integer.MIN_VALUE);
-        // PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.comparingInt(i -> -distance[i]));
-        // pq.add(0);
-        // distance[0] = 0;
-        // while (!pq.isEmpty()) {
-        //     int u = pq.poll();
-        //     for (int v = 0; v < n; v++) {
-        //         if (v != u && graphWeight[u][v] > 0 && distance[u] + graphWeight[u][v] > distance[v]) {
-        //             distance[v] = distance[u] + graphWeight[u][v];
-        //             prev[v] = u;
-        //             pq.add(v);
-        //         }
-        //     }
-        // }
-        // int maxdistance = Integer.MIN_VALUE;
-        // int[] longestPath = new int[2];
-        // for (int i = 0; i < n; i++) {
-        //     for (int j = i + 1; j < n; j++) {
-        //         if (graphWeight[i][j] == 0 && distance[i] != Integer.MIN_VALUE && distance[j] != Integer.MIN_VALUE && distance[i] + distance[j] + graphWeight[i][j] > maxdistance) {
-        //             maxdistance = distance[i] + distance[j] + graphWeight[i][j];
-        //             longestPath[0] = i;
-        //             longestPath[1] = j;
-        //         }
-        //     }
-        // }
-        // return longestPath;
+        }
+        int maxdistance = Integer.MIN_VALUE;
+        int[] longestPath = new int[2];
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (graphWeight[i][j] == 0 && distance[i] != Integer.MIN_VALUE && distance[j] != Integer.MIN_VALUE && distance[i] + distance[j] + graphWeight[i][j] > maxdistance) {
+                    maxdistance = distance[i] + distance[j] + graphWeight[i][j];
+                    longestPath[0] = i;
+                    longestPath[1] = j;
+                }
+            }
+        }
+        return longestPath;
     }      /**/
 
 
-    private int [][] grapheWeight() {
-        int [][] weight = new int [graphe.getNbSommets()][graphe.getNbSommets()] ;
-        for(int i = 0 ; i < weight.length ; i++ ){
-            for(int j = 0 ; j < weight.length ; j++ ){
-                if(i != j  && graphe.checkArrete(i, j)){
-                    weight[i][j] = weightArrete( getPIXY(i,true), getPIXY(i,false),getPIXY(j,true),getPIXY(j,false));
-                }
-            }
-        }
-        return weight ;
-    }
 
-    public int getWeight(int i, int j) {
-        return graphWeight[i][j];
-    }
-
-    public void affiche(int [][] graphWeight) {
-        for (int i = 0 ; i< graphWeight.length ; i++) {
-            for (int j = 0 ; j< graphWeight.length ; j++) {
-                System.out.println(i+"  "+j+"  "+graphWeight[i][j]);
-            }
-            System.out.println();
-        }
-    }
-
-    private int getPIXY(int indice , boolean isX) {
-        //true si c'est x 
-        String position = getPositionString();
-        String coord = null ;
-        for(int i = 0 ; i<position.length() ; i++ ){
-            if(String.valueOf(position.charAt(i)).equals(String.valueOf(indice)) && String.valueOf(position.charAt(i-1)).equals("(") ){
-                i++;i++;
-                if(isX){coord = position.substring(i, i + 3);System.out.println(Integer.parseInt(coord));return Integer.parseInt(coord) ;}
-                else coord = position.substring(i+4, i + 7);System.out.println(Integer.parseInt(coord));return Integer.parseInt(coord);
-            }else {
-                i++ ;
-            }
-        }
-        return -1;
-    }
-
-        // System.out.println(position);
-        // String[] sous_chaine = position.replaceAll("\\(\\)", "").split(";");
-        // System.out.println(sous_chaine);
-        // String indiceC = null ;
-
-        // for(String chaine : sous_chaine ){
-        //     if(chaine.startsWith(indice+";")){
-        //         indiceC = chaine ;
-        //         System.out.println(chaine);
-        //         break ; 
-        //     }
-        // }
-        // if(indiceC != null ){
-        //     String[] xy = indiceC.split(";");
-        //     return Integer.parseInt(isX ? xy[1] : xy[2]);
-        // }
-        // return -1 ; 
 
     private void setDifficultePosi(char niv) {
         if (niv == 'd') {
@@ -368,10 +302,76 @@ public class Court {
 
 
 
-    private int weightArrete(int x1 , int y1 , int x2 , int y2) {
-        int dx = x2 - x1;
-        int dy = y2 - y1;
-        return (int) (Math.sqrt(dx * dx + dy * dy))/100;
+    private int [][] positions() {
+        int i = 0 ;
+        String position = getPositionString();
+        int [][] coordonees = new int [graphe.getNbSommets()][2];
+        while (i < position.length()) {
+            String id = "", x = "", y = "";
+            if (position.charAt(i) == '(') {
+                i++;
+                while (position.charAt(i) != ';') {
+                    id += position.charAt(i);
+                    i++;
+                }
+                i++;
+                while (position.charAt(i) != ';') {
+                    x += position.charAt(i);
+                    i++;
+                }
+                i++;
+                while (position.charAt(i) != ')') {
+                    y += position.charAt(i);
+                    i++;
+                }
+                coordonees[Integer.parseInt(String.valueOf(id))][0] = Integer.parseInt(String.valueOf(x));
+                coordonees[Integer.parseInt(String.valueOf(id))][0] = Integer.parseInt(String.valueOf(y));
+            }
+            i++;
+        }
+        return coordonees;
+    }
+
+    private int[] getCoords(int indice) {
+        return positions()[indice];
+    }
+
+    private int weightArrete(int i , int j) {
+        int[] coordsI = getCoords(i);
+    	int[] coordsJ = getCoords(j);
+        int dx = coordsI[0] - coordsJ[0];
+        int dy = coordsI[1] - coordsJ[1];
+        return (int) (Math.sqrt(dx * dx + dy * dy));
+    }
+
+    private int [][] grapheWeight() {
+        int [][] weight = new int [graphe.getNbSommets()][graphe.getNbSommets()] ;
+        for(int i = 0 ; i < weight.length ; i++ ){
+            for(int j = i+1 ; j < weight.length ; j++ ){
+                if(graphe.checkArrete(i, j)){
+                    if(graphe.isOriented()){
+                        weight[i][j] = weightArrete(i,j);
+                    }else{
+                        weight[i][j] = weightArrete(i,j);
+                        weight[j][i] = weight[i][j] ;
+                    }
+                }
+            }
+        }
+        return weight ;
+    }
+
+    public int getWeight(int i, int j) {
+        return graphWeight[i][j];
+    }
+
+    public void affiche(int [][] graphWeight) {
+        for (int i = 0 ; i< graphWeight.length ; i++) {
+            for (int j = 0 ; j< graphWeight.length ; j++) {
+                System.out.print(graphWeight[i][j]);
+            }
+            System.out.println();
+        }
     }
 
     public int getShortestDistance() {

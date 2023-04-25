@@ -170,10 +170,10 @@ public class View extends JFrame {
     remove(currentPane);
     currentPane = new JeuPane(this, false, database, mode, niveau, nGraphe);
     add(currentPane);
-    if(mode == 2 ){
-      JLabel start_end = new JLabel("getName()");
-      currentPane.add(start_end);
-    }
+    // if(mode == 2 ){
+    //   JLabel start_end = new JLabel("getName()");
+    //   currentPane.add(start_end);
+    // }
     revalidate();
     currentPane.setFocusable(true);
     currentPane.requestFocusInWindow();
