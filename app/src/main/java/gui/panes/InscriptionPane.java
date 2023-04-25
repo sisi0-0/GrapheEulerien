@@ -1,8 +1,8 @@
 package gui.panes;
 
 import gui.*;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.*;
 
 import javax.swing.Action;
@@ -44,8 +44,8 @@ public class InscriptionPane extends JPanel {
     private JLabel PseudoLabel = new JLabel(" Pseudo : ");
     private JLabel passwordlabel = new JLabel("mot de passe : ");
     private JLabel confirm_pass = new JLabel("confirmer : ");
-    private JButton reset = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight);
-    private JButton submit = Abstract.createbutton("enter", Abstract.bntWidth, Abstract.btnheight);
+    private JButton reset = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
+    private JButton submit = Abstract.createbutton("enter", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     private int TextHeight = 60;
     private int TextWight = 250;
     private int vgap = 100;
@@ -66,15 +66,15 @@ public class InscriptionPane extends JPanel {
         // ---------------touches-----------------------
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         this.entrer = new Entrer();
-        this.getInputMap().put(KeyStroke.getKeyStroke("ENTER"), "enterAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[0]), "enterAction");
         this.getActionMap().put("enterAction", entrer);
 
         this.database = data;

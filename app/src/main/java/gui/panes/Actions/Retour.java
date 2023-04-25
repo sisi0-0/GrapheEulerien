@@ -1,4 +1,4 @@
-package gui.panes.Touches;
+package gui.panes.Actions;
 
 import java.awt.event.ActionEvent;
 
@@ -6,17 +6,7 @@ import javax.swing.AbstractAction;
 import javax.swing.JPanel;
 
 import gui.View;
-import gui.panes.CreationGraphe;
-import gui.panes.InfoPane;
-import gui.panes.InscriptionPane;
-import gui.panes.JeuPane;
-import gui.panes.MenuPane;
-import gui.panes.ModeEdit;
-import gui.panes.ModeJeu;
-import gui.panes.ModeOriente;
-import gui.panes.Niveau;
-import gui.panes.NiveauGraphe;
-import gui.panes.ParametrePane;
+import gui.panes.*;
 
 public class Retour extends AbstractAction {
     View view;
@@ -32,8 +22,8 @@ public class Retour extends AbstractAction {
             view.goToConnection();
             return;
         }
-        if (currentPane.getClass() == ParametrePane.class || currentPane.getClass() == ModeEdit.class
-                || currentPane.getClass() == ModeJeu.class) {
+        if (currentPane.getClass() == ParametrePane.class || currentPane.getClass() == ModeJeu.class
+                || currentPane.getClass() == ModeOriente.class) {
             view.goToMenu();
             return;
         }
@@ -42,11 +32,7 @@ public class Retour extends AbstractAction {
             view.goToModeJeu();
             return;
         }
-        if (currentPane.getClass() == ModeOriente.class) {
-            view.goToModeEdit();
-            return;
-        }
-        if (currentPane.getClass() == InfoPane.class) {
+        if (currentPane.getClass() == InfoPane.class || currentPane.getClass() == TouchePane.class) {
             view.gotoParametrePane();
             return;
         }

@@ -3,8 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.Database;
 import model.Sound;
 
@@ -16,7 +16,7 @@ import java.util.HashMap;
 public class MenuPane extends JPanel {
 
   private JLabel title;
-  private JButton play, settings, exit, editGraphe;
+  private JButton play, settings, exit, grapheBtn;
   private JPanel buttons;
   JLabel ligne = Abstract.getDecoDragon();
   Database database;
@@ -36,21 +36,21 @@ public class MenuPane extends JPanel {
     this.view = view;
     this.database = data;
 
-    title = Abstract.titreJlabel("MENU", Abstract.textSize);
+    title = Abstract.titreJlabel("MENU", Abstract.titleSize);
 
     // ---------------touches-----------------------
 
     this.echape = new Echape(view);
-    this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+    this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
     this.getActionMap().put("echapeAction", echape);
 
     this.retourArr = new Retour(view, this);
-    this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+    this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
     this.getActionMap().put("retourArrAction", retourArr);
 
     buttons = new JPanel();
 
-    play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight);
+    play = Abstract.createbutton("JOUER", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     play.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.goToModeJeu();
@@ -58,7 +58,7 @@ public class MenuPane extends JPanel {
 
     });
 
-    settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight);
+    settings = Abstract.createbutton("Parametres", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     settings.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         view.gotoParametrePane();
@@ -66,25 +66,20 @@ public class MenuPane extends JPanel {
 
     });
 
-    editGraphe = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight);
-    editGraphe.addActionListener(new ActionListener() {
+    grapheBtn = Abstract.createbutton("GRAPHE", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
+    grapheBtn.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
-
         if (database.getUserInfo().get("id").equals("1")) {
-          Sound.btn();
-          view.goToModeEdit();
-
+          view.goToModeOriente();
         } else {
           Sound.warning();
           setMessageErreur("Access denied. Admin only");
-
         }
-
       }
 
     });
 
-    exit = Abstract.createbutton("Quitter", Abstract.bntWidth, Abstract.btnheight);
+    exit = Abstract.createbutton("Quitter", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     exit.addActionListener(new ActionListener() {
       public void actionPerformed(ActionEvent arg0) {
         Retour.retourArriere(view, MenuPane.this);
@@ -99,23 +94,23 @@ public class MenuPane extends JPanel {
     currentFrameHeight = 800;
     currentFrameWidth = 1000;
 
-    resize = new ResizeListener(this);
-    // this.updateScalesForAllComponent();
-    // change the size of currentScreenSize Value to resize all java components
-
-    addComponentListener(new ComponentAdapter() {
-      public void componentResized(ComponentEvent e) {
-        currentFrameWidth = e.getComponent().getWidth();
-        currentFrameHeight = e.getComponent().getHeight();
-        // System.out.println(e.getComponent());
-        resize.setCurrentH(currentFrameHeight);
-        resize.setCurrentW(currentFrameWidth);
-        resize.ResizeAllComponent();
-
-        resetAllComponentFont();
-
-      }
-    });
+    // resize = new ResizeListener(this);
+    // // this.updateScalesForAllComponent();
+    // // change the size of currentScreenSize Value to resize all java components
+    //
+    // addComponentListener(new ComponentAdapter() {
+    // public void componentResized(ComponentEvent e) {
+    // currentFrameWidth = e.getComponent().getWidth();
+    // currentFrameHeight = e.getComponent().getHeight();
+    // // System.out.println(e.getComponent());
+    // resize.setCurrentH(currentFrameHeight);
+    // resize.setCurrentW(currentFrameWidth);
+    // resize.ResizeAllComponent();
+    //
+    // resetAllComponentFont();
+    //
+    // }
+    // });
 
   }
 
@@ -139,7 +134,7 @@ public class MenuPane extends JPanel {
 
         }
         setIconSound();
-        resize.ResizeComponent(sonBtn, true);
+        // resize.ResizeComponent(sonBtn, true);
       }
     });
 
@@ -192,7 +187,7 @@ public class MenuPane extends JPanel {
     c.gridy++;
     buttons.add(settings, c);
     c.gridy++;
-    buttons.add(editGraphe, c);
+    buttons.add(grapheBtn, c);
     c.gridy++;
     buttons.add(exit, c);
   }
@@ -205,7 +200,7 @@ public class MenuPane extends JPanel {
     play.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     exit.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     settings.setFont(Abstract.changeSizeFontG(currentFrameWidth));
-    editGraphe.setFont(Abstract.changeSizeFontG(currentFrameWidth));
+    grapheBtn.setFont(Abstract.changeSizeFontG(currentFrameWidth));
     repaint();
   }
 

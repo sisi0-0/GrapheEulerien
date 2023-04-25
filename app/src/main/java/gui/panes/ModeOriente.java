@@ -3,8 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.Sound;
 import java.awt.*;
 import java.awt.event.*;
@@ -32,14 +32,14 @@ public class ModeOriente extends JPanel {
         Action echape, retourArr;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
-        title = new JLabel("Mode de graphe");
+        title = new JLabel("Graphe");
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setFont(Abstract.titleFont1);
         title.setForeground(Abstract.titleColor);
@@ -52,7 +52,7 @@ public class ModeOriente extends JPanel {
         });
 
         boutons = new JPanel();
-        nOriente = Abstract.createbutton("Non oriente", Abstract.bntWidth, Abstract.btnheight);
+        nOriente = Abstract.createbutton("Non oriente", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         nOriente.setHorizontalAlignment(JLabel.CENTER);
         nOriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
@@ -61,7 +61,7 @@ public class ModeOriente extends JPanel {
 
         });
 
-        oriente = Abstract.createbutton("Oriente", Abstract.bntWidth, Abstract.btnheight);
+        oriente = Abstract.createbutton("Oriente", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         oriente.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToCreationGraphe(true);
@@ -75,19 +75,19 @@ public class ModeOriente extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize = new ResizeListener(this);
-
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                // System.out.println(e.getComponent());
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-                resetAllComponentFont();
-            }
-        });
+        // resize = new ResizeListener(this);
+        //
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        // }
+        // });
 
     }
 

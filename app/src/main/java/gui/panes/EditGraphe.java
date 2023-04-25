@@ -14,8 +14,8 @@
 // import gui.Arrete;
 // import gui.SommetG;
 // import gui.View;
-// import gui.panes.Touches.Echape;
-// import gui.panes.Touches.Retour;
+// import gui.panes.Actions.Echape;
+// import gui.panes.Actions.Retour;
 
 // import java.awt.event.*;
 
@@ -299,7 +299,7 @@
 //       oriente = new JLabel("Oriente");
 //       comboOriente = new JComboBox<>(choixb);
 
-//       enter = Abstract.createbutton("Enter", 50, 20);
+//       enter = Abstract.createbutton("Enter", 50, 20, Abstract.textSize);
 //       enter.addActionListener(e -> {
 //         System.out.println("sommet s " + comboSource.getSelectedIndex() + " or " + comboOriente.getSelectedItem());
 //         if (addArreteMatrice(comboSource.getSelectedIndex(), comboDes.getSelectedIndex(),

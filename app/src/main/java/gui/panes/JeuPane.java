@@ -4,8 +4,8 @@ import javax.swing.*;
 import gui.Abstract;
 import gui.GrapheG;
 import gui.View;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.Court;
 import model.Database;
 import model.Sound;
@@ -48,23 +48,23 @@ public class JeuPane extends JPanel implements KeyListener {
         Action echape, retourArr, toucheIndice, touchePre, toucheAnnuler;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         toucheIndice = new ToucheIndice();
-        this.getInputMap().put(KeyStroke.getKeyStroke("I"), "toucheIndiceAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[3]), "toucheIndiceAction");
         this.getActionMap().put("toucheIndiceAction", toucheIndice);
 
         touchePre = new TouchePre();
-        this.getInputMap().put(KeyStroke.getKeyStroke("P"), "touchePreAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[5]), "touchePreAction");
         this.getActionMap().put("touchePreAction", touchePre);
 
         toucheAnnuler = new ToucheAnnuler();
-        this.getInputMap().put(KeyStroke.getKeyStroke("A"), "toucheAnnulerAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[4]), "toucheAnnulerAction");
         this.getActionMap().put("toucheAnnulerAction", toucheAnnuler);
 
         // -----------------navbar ---------------------
@@ -214,11 +214,6 @@ public class JeuPane extends JPanel implements KeyListener {
     private void addElementsNav() {
         navBar.setLayout(null);
         this.navBar.setBounds(0, 0, Abstract.WIDTH, 80);
-        // this.navBar.setLayout(new GridBagLayout());
-        // GridBagConstraints c = new GridBagConstraints();
-        // c.fill = GridBagConstraints.HORIZONTAL;
-        // c.gridx = 0;
-        // c.gridy = 0;
         if (mode != 1) {
             timerLable.setBounds(10, (navBar.getPreferredSize().height - timerLable.getPreferredSize().height) / 2,
                     timerLable.getPreferredSize().width + 20,

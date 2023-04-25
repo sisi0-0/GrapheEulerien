@@ -1,20 +1,22 @@
 package gui.panes;
 
 import gui.*;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.*;
 import javax.swing.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.awt.*;
 
 public class ParametrePane extends JPanel {
     private JLabel title = new JLabel("Parametre ");
     private JLabel ligne = Abstract.getDecoDragon();
-    private JButton retourner, son, indefini, infoButton;
+    private JButton retourner, son, touche, infoButton, themeBtn;
     private JPanel boutons;
 
     // attribut for the resizing java components
@@ -34,11 +36,11 @@ public class ParametrePane extends JPanel {
         Action echape, retourArr;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         this.retourner = new JButton();
@@ -51,7 +53,22 @@ public class ParametrePane extends JPanel {
         title.setFont(Abstract.titleFont1);
         title.setForeground(Abstract.titleColor);
         title.setHorizontalAlignment(JLabel.CENTER);
-        this.son = Abstract.createbutton("Son " + sonS, Abstract.bntWidth, Abstract.btnheight);
+
+        this.themeBtn = new JButton();
+        setIconTheme();
+        themeBtn.addMouseListener(new MouseAdapter() {
+            public void mouseClicked(MouseEvent evt) {
+                Abstract.lightTheme = !Abstract.lightTheme;
+                Abstract.changeTheme();
+                setIconTheme();
+                view.repaint();
+                view.gotoParametrePane();
+                // repaint();
+                // view.revalidate();
+            }
+        });
+
+        this.son = Abstract.createbutton("Son " + sonS, Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         testeSound();
         this.son.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -67,15 +84,14 @@ public class ParametrePane extends JPanel {
             }
         });
 
-        indefini = Abstract.createbutton("A voir", Abstract.bntWidth, Abstract.btnheight);
-        indefini.addActionListener(new ActionListener() {
+        touche = Abstract.createbutton("Touches", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
+        touche.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                Sound.btn();
-                System.out.println("indefini");
+                view.goToTouche();
             }
         });
 
-        infoButton = Abstract.createbutton("Information", Abstract.bntWidth, Abstract.btnheight);
+        infoButton = Abstract.createbutton("Information", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         infoButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 view.gotoInfoPane();
@@ -116,6 +132,14 @@ public class ParametrePane extends JPanel {
 
     }
 
+    private void setIconTheme() {
+        if (Abstract.lightTheme) {
+            themeBtn.setIcon(Abstract.iconLight);
+        } else {
+            themeBtn.setIcon(Abstract.iconDark);
+        }
+    }
+
     private void setStyle() {
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
@@ -123,6 +147,14 @@ public class ParametrePane extends JPanel {
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10,
                 Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
+        // setIconSound();
+        this.themeBtn.setBackground(Abstract.appColor);
+        this.themeBtn.setBorderPainted(false);
+        this.themeBtn.setBounds(Abstract.WIDTH - themeBtn.getPreferredSize().width, 10,
+                Abstract.iconDark.getIconWidth() + 10,
+                Abstract.iconDark.getIconHeight() + 10);
+        this.themeBtn.setFocusable(false);
+        this.add(themeBtn);
 
         title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
         this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 50, Abstract.WIDTH, 50);
@@ -142,7 +174,7 @@ public class ParametrePane extends JPanel {
         c.gridy = 0;
         boutons.add(son, c);
         c.gridy++;
-        boutons.add(indefini, c);
+        boutons.add(touche, c);
         c.gridy++;
         boutons.add(infoButton, c);
     }

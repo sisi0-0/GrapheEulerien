@@ -3,8 +3,6 @@ package gui;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.EventQueue;
-import java.awt.Image;
-
 import javax.swing.*;
 
 import gui.hamiltongame.JeuHamiltonien;
@@ -13,21 +11,25 @@ import model.Database;
 import model.Sound;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
-import java.io.File;
 
 public class View extends JFrame {
 
   private JPanel currentPane;
   private Database database;
   Action echape;
+  public static boolean themeLight = false;
+  public Touches touche;
 
   public View(GuiHandler guiHandler) {
+
     setTitle("2022-AL1-GB");
     setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     setResizable(true);
     setDefaultCloseOperation(EXIT_ON_CLOSE);
+
     this.setIconImage(getIconImage());
     Sound.playMusic();
+    touche = new Touches();
 
     addComponentListener(new ComponentAdapter() {
       public void componentResized(ComponentEvent e) {
@@ -50,6 +52,7 @@ public class View extends JFrame {
 
     // currentPane = new MenuPane(this, database);
     // currentPane = new CreationGraphe(this, false);
+    // currentPane = new TouchePane(this);
     currentPane.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
     // add(currentPane, BorderLayout.CENTER);
     currentPane.requestFocusInWindow();
@@ -104,6 +107,19 @@ public class View extends JFrame {
     currentPane.setFocusable(false);
     remove(currentPane);
     currentPane = new ParametrePane(this, database);
+    add(currentPane);
+    revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
+  }
+
+  // -------------Fenetre Pour Voir/modifications des touches -------------------
+
+  public void goToTouche() {
+    Sound.btn();
+    currentPane.setFocusable(false);
+    remove(currentPane);
+    currentPane = new TouchePane(this);
     add(currentPane);
     revalidate();
     currentPane.setFocusable(true);
@@ -201,18 +217,6 @@ public class View extends JFrame {
     }
   }
 
-  // -------------Fenetre pour les Graphes --------------------
-  public void goToModeEdit() {
-    Sound.btn();
-    currentPane.setFocusable(false);
-    remove(currentPane);
-    currentPane = new ModeEdit(this);
-    add(currentPane);
-    revalidate();
-    currentPane.setFocusable(true);
-    currentPane.requestFocusInWindow();
-  }
-
   // -------------Fenetre Pour la creation d'un graphe -------------------
 
   public void goToModeOriente() {
@@ -254,6 +258,13 @@ public class View extends JFrame {
     currentPane = new GameSelectionPane(this);
     add(currentPane);
     revalidate();
+  }
+
+  public void goToLabyrinthe() {
+    Sound.btn();
+    goToMenu();
+    setVisible(false);
+    Labyrinthe lab = new Labyrinthe();
   }
 
 }

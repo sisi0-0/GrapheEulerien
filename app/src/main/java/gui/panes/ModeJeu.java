@@ -3,8 +3,8 @@ package gui.panes;
 import javax.swing.*;
 
 import gui.*;
-import gui.panes.Touches.Echape;
-import gui.panes.Touches.Retour;
+import gui.panes.Actions.Echape;
+import gui.panes.Actions.Retour;
 import model.Sound;
 
 import java.awt.*;
@@ -31,11 +31,11 @@ public class ModeJeu extends JPanel {
         Action echape, retourArr;
 
         echape = new Echape(view);
-        this.getInputMap().put(KeyStroke.getKeyStroke("Q"), "echapeAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
         retourArr = new Retour(view, this);
-        this.getInputMap().put(KeyStroke.getKeyStroke("R"), "retourArrAction");
+        this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
         title = new JLabel("Mode");
@@ -51,14 +51,14 @@ public class ModeJeu extends JPanel {
         boutons.setBackground(Abstract.appColor);
         boutons.setLayout(new GridBagLayout());
 
-        normal = Abstract.createbutton("Classique", Abstract.bntWidth, Abstract.btnheight);
+        normal = Abstract.createbutton("Classique", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         normal.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToNiveau(1);
             }
         });
 
-        trouveChemin = Abstract.createbutton("trouve chemin", Abstract.bntWidth, Abstract.btnheight);
+        trouveChemin = Abstract.createbutton("trouve chemin", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         trouveChemin.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToNiveau(2);
@@ -66,7 +66,7 @@ public class ModeJeu extends JPanel {
 
         });
 
-        hamilton = Abstract.createbutton("hamiltonien", Abstract.bntWidth, Abstract.btnheight);
+        hamilton = Abstract.createbutton("hamiltonien", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         hamilton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent arg0) {
                 view.goToSelection();
@@ -80,20 +80,20 @@ public class ModeJeu extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize = new ResizeListener(this);
-
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                System.out.println(e.getComponent());
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-                resetAllComponentFont();
-
-            }
-        });
+        // resize = new ResizeListener(this);
+        //
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        // }
+        // });
 
     }
 

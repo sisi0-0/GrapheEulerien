@@ -10,9 +10,12 @@ import java.awt.event.*;
 import javax.swing.border.Border;
 
 public class Abstract {
+
+    public static boolean lightTheme = false;
+
     public static int WIDTH = 1000;
     public static int HEIGHT = 800;
-    public static int titleSize = 100;
+    public static int titleSize = 90;
     public static int textSize = 30;
     public static int gameTextSize = 40;
     public static int btnSize = 12;
@@ -25,21 +28,38 @@ public class Abstract {
     public static Font textFontGame = loadFontGame(gameTextSize);
     public static Font textFontNum = loadFontNum();
     public static Font textFontFantasy = loadFontFantasy();
-    public static Color appColor = new Color(0, 8, 20); // (68, 60, 104) //(37, 23, 73)
-    public static Color textColor = new Color(255, 195, 0); // (255, 251, 235) //(238, 238, 238)
-    public static Color titleColor = new Color(255, 214, 10); // (255, 251, 235)
-    public static Color btnColor = new Color(0, 29, 61); // (38, 49, 89)
-    public static Color btnHColorHover;
+
+    public static Color appColorLight = new Color(120, 161, 187);// new Color(184, 192, 255)120, 161, 187
+    public static Color textColorLight = new Color(0, 18, 25); // new Color(231, 198, 255)191, 168, 158
+    public static Color titleColorLight = new Color(40, 48, 68); // new Color(255, 214, 255)139, 120, 109
+    public static Color btnColorLight = new Color(235, 245, 238);
+    public static Color lineColorLight = new Color(0, 18, 25); // (38, 49, 89)
+
+    public static Color appColorDark = new Color(0, 8, 20);
+    public static Color textColorDark = new Color(255, 195, 0); // (255, 251, 235) //(238, 238, 238)
+    public static Color titleColorDark = new Color(255, 214, 10); // (255, 251, 235)
+    public static Color btnColorDark = new Color(0, 29, 61);
+    public static Color lineColorDark = Color.WHITE;
+
+    public static Color appColor = appColorDark;
+    public static Color textColor = textColorDark;
+    public static Color titleColor = titleColorDark;
+    public static Color btnColor = btnColorDark;
+    public static Color lineColor = lineColorDark;
+
     public static File fileSoundOn = new File("src/main/resources/sonOn.png");
     public static Icon iconSoundOn = new ImageIcon(fileSoundOn.getAbsolutePath());
     public static File fileSoundOff = new File("src/main/resources/sonOff.png");
     public static Icon iconSoundOff = new ImageIcon(fileSoundOff.getAbsolutePath());
     public static Icon iconRetour = new ImageIcon(new File("src/main/resources/retour.png").getAbsolutePath());
+    public static Icon iconLight = new ImageIcon(new File("src/main/resources/lightMode.png").getAbsolutePath());
+    public static Icon iconDark = new ImageIcon(new File("src/main/resources/darkMode.png").getAbsolutePath());
 
     // ------------------titres des fenetres -----------------------------
 
     public static JLabel titreJlabel(String s, int size) {
         JLabel texte = new JLabel(s);
+        texte.setHorizontalAlignment(JLabel.CENTER);
         texte.setForeground(titleColor);
         texte.setFont(loadFont(size));
         texte.setHorizontalAlignment(JLabel.CENTER);
@@ -125,17 +145,17 @@ public class Abstract {
     public static JLabel getDecoDragon() {
         JLabel text = new JLabel("II  II  II  II ");
         text.setFont(textFontFantasy);
-        text.setForeground(Color.WHITE);
+        text.setForeground(lineColor);
         return text;
     }
 
-    public static JButton createbutton(String text, int width, int height) {
+    public static JButton createbutton(String text, int width, int height, int size) {
         JButton btn = new JButton(text);
         btn.setForeground(Abstract.textColor);
-        btn.setFont(Abstract.textFont);
+        btn.setFont(loadFont(size));
         btn.setBackground(Abstract.btnColor);
         btn.setHorizontalAlignment(JButton.CENTER);
-        btn.setBorder(new RoundedBorder(20));
+        btn.setBorder(new RoundedBorder(5));
         btn.setPreferredSize(new Dimension(width, height));
         btn.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent evt) {
@@ -144,6 +164,7 @@ public class Abstract {
             }
 
             public void mouseExited(MouseEvent evt) {
+                btn.setFocusable(false);
                 btn.setBackground(Abstract.btnColor);
                 btn.getGraphics().setColor(btnColor);
             }
@@ -175,6 +196,8 @@ public class Abstract {
                 int width, int height) {
             g.setColor(textColor);
             g.drawRoundRect(x, y, width - 1, height - 1, r, r);
+            ((Graphics2D) g).setStroke(new BasicStroke(6));
+
         }
     }
 
@@ -193,7 +216,6 @@ public class Abstract {
                 setFont(loadFont(16));
             }
 
-            setFocusable(false);
             btnC = appColor;
             Dimension size = getPreferredSize();
             size.width = size.height = Math.max(size.width, size.height);
@@ -206,6 +228,7 @@ public class Abstract {
 
                 public void mouseExited(MouseEvent evt) {
                     btnC = appColor;
+                    setFocusable(false);
                 }
             });
         }
@@ -221,6 +244,24 @@ public class Abstract {
             g.drawOval(0, 0, getSize().width - 1, getSize().height - 1);
         }
 
+    }
+
+    public static void changeTheme() {
+        if (lightTheme) {
+            System.out.println("light theme");
+            appColor = appColorLight;
+            textColor = textColorLight;
+            titleColor = titleColorLight;
+            btnColor = btnColorLight;
+            lineColor = lineColorLight;
+        } else {
+            System.out.println("dark theme ");
+            appColor = appColorDark;
+            textColor = textColorDark;
+            titleColor = titleColorDark;
+            btnColor = btnColorDark;
+            lineColor = lineColorDark;
+        }
     }
 
     public static Font changeSizeFontG(int width) {
