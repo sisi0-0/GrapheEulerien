@@ -16,7 +16,7 @@ import java.awt.*;
 public class ParametrePane extends JPanel {
     private JLabel title = new JLabel("Parametre ");
     private JLabel ligne = Abstract.getDecoDragon();
-    private JButton retourner, son, touche, infoButton, themeBtn;
+    private JButton retourner, son, touche, infoButton, themeBtn,sonControl;
     private JPanel boutons;
 
     // attribut for the resizing java components
@@ -83,7 +83,12 @@ public class ParametrePane extends JPanel {
                 }
             }
         });
-
+        sonControl=Abstract.createbutton("Sons", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
+        sonControl.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                view.goToSoundPane();
+            }
+        });
         touche = Abstract.createbutton("Touches", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         touche.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
@@ -108,18 +113,18 @@ public class ParametrePane extends JPanel {
         this.currentFrameWidth = Abstract.WIDTH;
         resize = new ResizeListener(this);
 
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
+         addComponentListener(new ComponentAdapter() {
+           public void componentResized(ComponentEvent e) {
+           currentFrameWidth = e.getComponent().getWidth();
+           currentFrameHeight = e.getComponent().getHeight();
         // // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        // }
-        // });
+           resize.setCurrentH(currentFrameHeight);
+           resize.setCurrentW(currentFrameWidth);
+           resize.ResizeAllComponent();
+           resetAllComponentFont();
+         
+          }
+         });
 
     }
 
@@ -173,6 +178,9 @@ public class ParametrePane extends JPanel {
         c.gridx = 0;
         c.gridy = 0;
         boutons.add(son, c);
+        
+        c.gridy++;
+        boutons.add(sonControl,c);
         c.gridy++;
         boutons.add(touche, c);
         c.gridy++;

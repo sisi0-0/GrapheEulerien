@@ -163,6 +163,16 @@ public class View extends JFrame {
     currentPane.setFocusable(true);
     currentPane.requestFocusInWindow();
   }
+  public void goToSoundPane() {
+	Sound.btn();
+	currentPane.setFocusable(false);
+    remove(currentPane);
+    currentPane = new SoundsControlPane(this);
+    add(currentPane);
+    revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
+}
 
   // -------------Fenetre pour le choix du graphes -------------------
 
@@ -235,6 +245,7 @@ public class View extends JFrame {
     currentPane.setFocusable(true);
     currentPane.requestFocusInWindow();
   }
+  
 
   // -------------Fenetre pour Editer les graphes --------------------
 
@@ -261,5 +272,6 @@ public class View extends JFrame {
     setVisible(false);
     Labyrinthe lab = new Labyrinthe();
   }
+  
 
 }

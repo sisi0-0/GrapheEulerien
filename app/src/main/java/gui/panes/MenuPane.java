@@ -23,7 +23,6 @@ public class MenuPane extends JPanel {
   private JButton sonBtn;
   JPanel panel = new JPanel();
 
-  HashMap<Component, ArrayList<Double>> scales = new HashMap<Component, ArrayList<Double>>();
 
   private int currentFrameWidth, currentFrameHeight;
   private ResizeListener resize;
@@ -94,23 +93,22 @@ public class MenuPane extends JPanel {
     currentFrameHeight = 800;
     currentFrameWidth = 1000;
 
-    // resize = new ResizeListener(this);
-    // // this.updateScalesForAllComponent();
-    // // change the size of currentScreenSize Value to resize all java components
-    //
-    // addComponentListener(new ComponentAdapter() {
-    // public void componentResized(ComponentEvent e) {
-    // currentFrameWidth = e.getComponent().getWidth();
-    // currentFrameHeight = e.getComponent().getHeight();
-    // // System.out.println(e.getComponent());
-    // resize.setCurrentH(currentFrameHeight);
-    // resize.setCurrentW(currentFrameWidth);
-    // resize.ResizeAllComponent();
-    //
-    // resetAllComponentFont();
-    //
-    // }
-    // });
+    resize = new ResizeListener(this);
+   // change the size of currentScreenSize Value to resize all java components
+     addComponentListener(new ComponentAdapter() {
+       public void componentResized(ComponentEvent e) {
+    	   
+    	   currentFrameWidth = e.getComponent().getWidth();
+    	   currentFrameHeight = e.getComponent().getHeight();
+     
+    	   resize.setCurrentH(currentFrameHeight);
+    	   resize.setCurrentW(currentFrameWidth);
+    	   resize.ResizeAllComponent();
+    
+    	   resetAllComponentFont();
+    
+       }
+    });
 
   }
 
@@ -134,7 +132,7 @@ public class MenuPane extends JPanel {
 
         }
         setIconSound();
-        // resize.ResizeComponent(sonBtn, true);
+        resize.ResizeComponent(sonBtn, true);
       }
     });
 
@@ -149,10 +147,10 @@ public class MenuPane extends JPanel {
   private void setIconSound() {
     if (Sound.soundOff) {
       sonBtn.setIcon(Abstract.iconSoundOff);
-      // Sound.stopMusic();
+      
     } else {
       sonBtn.setIcon(Abstract.iconSoundOn);
-      // Sound.playMusic();
+      
     }
   }
 
@@ -171,7 +169,8 @@ public class MenuPane extends JPanel {
     this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
     this.panel.add(ligne);
 
-    this.buttons.setBounds((Abstract.WIDTH / 2) - 250, ligne.getY() + ligne.getHeight() - 100, 500, 700);
+
+    buttons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 40, 400, 400);
     this.panel.add(buttons);
 
     this.add(panel);
@@ -179,7 +178,7 @@ public class MenuPane extends JPanel {
 
   private void addButtons() {
     GridBagConstraints c = new GridBagConstraints();
-    c.insets = new Insets(0, 100, 20, 100);
+    c.insets = new Insets(20, 100, 0, 100);
     c.fill = GridBagConstraints.HORIZONTAL;
     c.gridx = 0;
     c.gridy = 0;

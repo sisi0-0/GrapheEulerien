@@ -77,24 +77,23 @@ public class ModeJeu extends JPanel {
         setStyle();
         addElements();
 
-        // To resize all component after JFrame resized
+     // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize = new ResizeListener(this);
-        //
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        // }
-        // });
+        resize = new ResizeListener(this);
 
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
+
+            }
+        });
     }
 
     private void setStyle() {
@@ -148,7 +147,6 @@ public class ModeJeu extends JPanel {
             if (this.getComponent(i).getClass() == JPanel.class) {
                 resetComponentFont((JPanel) this.getComponent(i));
             }
-            // panel.getComponent(i).setPreferredSize(new Dimension(300,60));
         }
 
         ligne.setFont(Abstract.changeSizeFontFantasy(currentFrameWidth));
