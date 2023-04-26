@@ -66,6 +66,13 @@ public class Abstract {
         return texte;
     }
 
+    public static JLabel textJlabel(String s, int size) {
+        JLabel texte = new JLabel(s);
+        texte.setForeground(textColor);
+        texte.setFont(loadFont(size));
+        return texte;
+    }
+
     public static JLabel gameJlabel(String s, int size) {
         JLabel texte = new JLabel(s);
         texte.setForeground(textColor);

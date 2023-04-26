@@ -37,19 +37,20 @@ public class InscriptionPane extends JPanel {
     private JTextField pseudo = new JTextField();
     private int newUserId;
     private JButton retourner = new JButton("retourner");
-    private JLabel IconLabel = new JLabel(" Icon :");
-    private JLabel IDLabel = new JLabel(" ID :");
-    private JLabel userid = new JLabel();
+    private JLabel IconLabel = Abstract.textJlabel("Icon :", Abstract.textSize);
+    private JLabel IDLabel = Abstract.textJlabel("ID :", Abstract.textSize);
+    private JLabel userid = Abstract.textJlabel("", Abstract.textSize);
     private JButton icon = new JButton("Photo");
-    private JLabel PseudoLabel = new JLabel(" Pseudo : ");
-    private JLabel passwordlabel = new JLabel("mot de passe : ");
-    private JLabel confirm_pass = new JLabel("confirmer : ");
+    private JLabel pseudoLabel = Abstract.textJlabel("Pseudo : ", Abstract.textSize);
+    private JLabel passwordlabel = Abstract.textJlabel("mot de passe : ", Abstract.textSize);
+    private JLabel confirm_pass = Abstract.textJlabel("confirmer : ", Abstract.textSize);
+
     private JButton reset = Abstract.createbutton("RESET", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     private JButton submit = Abstract.createbutton("enter", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
     private int TextHeight = 60;
     private int TextWight = 250;
     private int vgap = 100;
-    private int hgap = 120;
+    private int hgap = 150;
 
     private View view;
     private Database database;
@@ -61,7 +62,6 @@ public class InscriptionPane extends JPanel {
     private int currentFrameWidth, currentFrameHeight;
 
     public InscriptionPane(View view, Database data) {
-        this.setLayout(null);
 
         // ---------------touches-----------------------
 
@@ -118,27 +118,27 @@ public class InscriptionPane extends JPanel {
         });
 
         userid.setText("" + newUserId);
-        addComponentsToContainer();
-        setSizeAndLocation();
         this.setStyle();
+        setSizeAndLocation();
+        addComponentsToContainer();
 
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize = new ResizeListener(this);
-
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                // System.out.println(e.getComponent());
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-                resetAllComponentFont();
-
-            }
-        });
+        // resize = new ResizeListener(this);
+        //
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        // }
+        // });
 
     }
 
@@ -182,38 +182,46 @@ public class InscriptionPane extends JPanel {
     }
 
     private void setSizeAndLocation() {
+        this.setLayout(null);
+
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
         retourner.setBorderPainted(false);
-        retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
+        retourner.setBounds(20, 10, Abstract.iconRetour.getIconWidth() + 15, Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
 
         icon.setBounds(370 + hgap, 11 + vgap, 200, 200);
         // IconLabel.setLocation(120, 71 + vgap);
-        IconLabel.setBounds(120, 71 + vgap, TextWight, TextHeight);
+        IconLabel.setBounds(150, 71 + vgap, TextWight, TextHeight);
 
         vgap += 50;
-        // IDLabel.setLocation(120, 147 + vgap);
-        IDLabel.setBounds(120, 147 + vgap, TextWight, TextHeight);
+        // IDLabel.setLocation(150, 147 + vgap);
 
-        PseudoLabel.setBounds(120, 234 + vgap, TextWight, TextHeight);
+        IDLabel.setBounds(150, icon.getY() + icon.getHeight() + 10, IDLabel.getPreferredSize().width + 10,
+                IDLabel.getPreferredSize().height + 10);
 
-        passwordlabel.setBounds(120, 310 + vgap, TextWight, TextHeight);
+        userid.setBounds(icon.getX(), IDLabel.getY(), TextWight, TextHeight);
 
-        password.setBounds(370 + hgap, 325 + vgap, TextWight, TextHeight);
+        pseudoLabel.setBounds(150, IDLabel.getY() + IDLabel.getPreferredSize().height + 30,
+                pseudoLabel.getPreferredSize().width + 10, TextHeight);
 
-        confirm_pass.setBounds(120, 396 + vgap, TextWight, TextHeight);
+        pseudo.setBounds(icon.getX(), pseudoLabel.getY(), TextWight, TextHeight);
 
-        confirm_password.setBounds(370 + hgap, 396 + vgap, TextWight, TextHeight);
+        passwordlabel.setBounds(150, pseudoLabel.getY() + pseudoLabel.getHeight() + 30,
+                passwordlabel.getPreferredSize().width + 10,
+                TextHeight);
 
-        reset.setBounds(120, 501 + vgap, TextWight, TextHeight);
+        password.setBounds(icon.getX(), passwordlabel.getY(), TextWight, TextHeight);
 
-        submit.setBounds(370 + hgap, 501 + vgap, TextWight, TextHeight);
+        confirm_pass.setBounds(150, passwordlabel.getY() + passwordlabel.getHeight() + 30, TextWight,
+                TextHeight);
 
-        userid.setBounds(370 + hgap, 147 + vgap, TextWight, TextHeight);
+        confirm_password.setBounds(icon.getX(), confirm_pass.getY(), TextWight, TextHeight);
 
-        pseudo.setBounds(370 + hgap, 224 + vgap, TextWight, TextHeight);
-        pseudo.setColumns(10);
+        reset.setBounds(150, confirm_pass.getY() + confirm_pass.getHeight() + 20, TextWight, TextHeight);
+
+        submit.setBounds(icon.getX(), reset.getY(), TextWight, TextHeight);
+
     }
 
     private void addComponentsToContainer() {
@@ -222,7 +230,7 @@ public class InscriptionPane extends JPanel {
         add(icon);
         add(IDLabel);
         add(userid);
-        add(PseudoLabel);
+        add(pseudoLabel);
         add(pseudo);
         add(passwordlabel);
         add(password);
@@ -275,11 +283,12 @@ public class InscriptionPane extends JPanel {
 
     public void setStyle() {
         this.setBackground(Abstract.appColor);
-        for (int i = 1; i < this.getComponentCount() - 2; i++) {
-            this.getComponent(i).setFont(Abstract.textFont);
-            this.getComponent(i).setForeground(Abstract.textColor);
-            this.getComponent(i).setBackground(Abstract.appColor);
-        }
+
+        icon.setFont(Abstract.textFont);
+        icon.setForeground(Abstract.textColor);
+        icon.setBackground(Abstract.appColor);
+        pseudo.setFont(Abstract.textFont);
+        password.setFont(Abstract.textFont);
         confirm_password.setEchoChar('*');
         confirm_password.setCaretColor(Abstract.titleColor);
         password.setEchoChar('*');

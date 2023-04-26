@@ -12,7 +12,7 @@ import java.awt.event.*;
 
 public class Connexion extends JPanel {
 
-    JLabel userLabel = new JLabel("ID :");
+    JLabel userLabel = Abstract.gameJlabel("ID :  ", Abstract.textSize);
     JLabel passwordLabel = new JLabel("Mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();
@@ -83,7 +83,6 @@ public class Connexion extends JPanel {
         panel.setBounds(100, 60, 800, 700);
         this.add(panel);
 
-        this.setBackground(Abstract.appColor);
         panel.setLayout(new GridBagLayout());
         panel.setBackground(Abstract.appColor);
         panel.setBorder(new TitledBorder(
@@ -153,6 +152,7 @@ public class Connexion extends JPanel {
     }
 
     private void setStyle() {
+        this.setBackground(Abstract.appColor);
         for (int i = 1; i < panel.getComponentCount() - 3; i++) {
             Component tmp = panel.getComponent(i);
             tmp.setFont(Abstract.textFont);
