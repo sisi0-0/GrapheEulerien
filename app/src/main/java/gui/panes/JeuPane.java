@@ -51,7 +51,7 @@ public class JeuPane extends JPanel implements KeyListener {
         this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[2]), "echapeAction");
         this.getActionMap().put("echapeAction", echape);
 
-        retourArr = new Retour(view, this);
+        retourArr = new ToucheRetour();
         this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
@@ -191,7 +191,7 @@ public class JeuPane extends JPanel implements KeyListener {
             timer.stop();
 
         grapheTmp.stopTimer();
-        Retour.retourArriere(view, JeuPane.this);
+        view.goToModeJeu();
     }
 
     private void addElements() {
@@ -304,6 +304,14 @@ public class JeuPane extends JPanel implements KeyListener {
             Sound.btn();
             court.annuler();
             repaint();
+        }
+    }
+
+    private class ToucheRetour extends AbstractAction {
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            System.out.println("abondonner");
+            abandonFonc();
         }
     }
 

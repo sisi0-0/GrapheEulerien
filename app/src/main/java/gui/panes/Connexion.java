@@ -12,7 +12,7 @@ import java.awt.event.*;
 
 public class Connexion extends JPanel {
 
-    JLabel userLabel = Abstract.gameJlabel("ID :  ", Abstract.textSize);
+    JLabel userLabel = Abstract.textJlabel("ID :  ", Abstract.textSize);
     JLabel passwordLabel = new JLabel("Mot de passe :");
     JTextField userTextField = new JTextField();
     JPasswordField passwordField = new JPasswordField();

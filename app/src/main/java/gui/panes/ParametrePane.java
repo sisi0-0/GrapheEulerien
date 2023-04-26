@@ -14,9 +14,9 @@ import java.awt.event.MouseEvent;
 import java.awt.*;
 
 public class ParametrePane extends JPanel {
-    private JLabel title = new JLabel("Parametre ");
+    private JLabel title = Abstract.titreJlabel("PARAMETRE", Abstract.titleSize);
     private JLabel ligne = Abstract.getDecoDragon();
-    private JButton retourner, son, touche, infoButton, themeBtn,sonControl;
+    private JButton retourner, son, touche, infoButton, themeBtn, sonControl;
     private JPanel boutons;
 
     // attribut for the resizing java components
@@ -50,10 +50,6 @@ public class ParametrePane extends JPanel {
             }
         });
 
-        title.setFont(Abstract.titleFont1);
-        title.setForeground(Abstract.titleColor);
-        title.setHorizontalAlignment(JLabel.CENTER);
-
         this.themeBtn = new JButton();
         setIconTheme();
         themeBtn.addMouseListener(new MouseAdapter() {
@@ -83,7 +79,7 @@ public class ParametrePane extends JPanel {
                 }
             }
         });
-        sonControl=Abstract.createbutton("Sons", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
+        sonControl = Abstract.createbutton("Sons", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         sonControl.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 view.goToSoundPane();
@@ -111,20 +107,20 @@ public class ParametrePane extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize = new ResizeListener(this);
-
-         addComponentListener(new ComponentAdapter() {
-           public void componentResized(ComponentEvent e) {
-           currentFrameWidth = e.getComponent().getWidth();
-           currentFrameHeight = e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
-           resize.setCurrentH(currentFrameHeight);
-           resize.setCurrentW(currentFrameWidth);
-           resize.ResizeAllComponent();
-           resetAllComponentFont();
-         
-          }
-         });
+        // resize = new ResizeListener(this);
+        //
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        // }
+        // });
 
     }
 
@@ -159,28 +155,30 @@ public class ParametrePane extends JPanel {
                 Abstract.iconDark.getIconWidth() + 10,
                 Abstract.iconDark.getIconHeight() + 10);
         this.themeBtn.setFocusable(false);
-        this.add(themeBtn);
 
-        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 50, Abstract.WIDTH, 50);
-        this.add(ligne);
+        title.setBounds((Abstract.WIDTH - title.getPreferredSize().width) / 2, retourner.getY() + 40,
+                title.getPreferredSize().width + 10,
+                title.getPreferredSize().height + 10);
+
+        this.ligne.setBounds(200, this.title.getY() + this.title.getPreferredSize().height + 30, Abstract.WIDTH,
+                ligne.getPreferredSize().height);
 
         boutons.setBackground(Abstract.appColor);
-        boutons.setBounds((Abstract.WIDTH / 2) - 200, ligne.getY() + ligne.getHeight() + 40, 400, 400);
+        boutons.setBounds(((Abstract.WIDTH - 800) / 2), ligne.getY() + ligne.getHeight() + 40, 800, 400);
 
     }
 
     private void addButtons() {
         boutons.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(0, 100, 20, 100);
+        c.insets = new Insets(20, 0, 0, 0);
         c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0;
         c.gridy = 0;
         boutons.add(son, c);
-        
+
         c.gridy++;
-        boutons.add(sonControl,c);
+        boutons.add(sonControl, c);
         c.gridy++;
         boutons.add(touche, c);
         c.gridy++;
@@ -189,8 +187,10 @@ public class ParametrePane extends JPanel {
 
     private void addElements() {
         addButtons();
+        this.add(themeBtn);
         this.add(retourner);
         this.add(title);
+        this.add(ligne);
         this.add(boutons);
     }
 

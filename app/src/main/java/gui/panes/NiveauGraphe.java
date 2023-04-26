@@ -1,6 +1,7 @@
 package gui.panes;
 
 import javax.swing.*;
+import javax.swing.table.AbstractTableModel;
 
 import gui.*;
 import gui.panes.Actions.Echape;
@@ -64,10 +65,7 @@ public class NiveauGraphe extends JPanel {
 
         this.view = view;
 
-        title = new JLabel("Niveau");
-        title.setHorizontalAlignment(JLabel.CENTER);
-        title.setFont(Abstract.titleFont1);
-        title.setForeground(Abstract.titleColor);
+        title = Abstract.titreJlabel("Niveau", Abstract.titleSize);
 
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
@@ -86,20 +84,20 @@ public class NiveauGraphe extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize = new ResizeListener(this);
-
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                // System.out.println(e.getComponent());
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-                resetAllComponentFont();
-
-            }
-        });
+        // resize = new ResizeListener(this);
+        //
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // // System.out.println(e.getComponent());
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // resetAllComponentFont();
+        //
+        // }
+        // });
 
     }
 
@@ -121,12 +119,15 @@ public class NiveauGraphe extends JPanel {
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
 
-        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight() + 25, Abstract.WIDTH, 100);
-        this.add(ligne);
+        title.setBounds((Abstract.WIDTH - title.getPreferredSize().width) / 2, retourner.getY() + 40,
+                title.getPreferredSize().width + 10,
+                title.getPreferredSize().height + 10);
+
+        this.ligne.setBounds(200, this.title.getY() + this.title.getPreferredSize().height + 30, Abstract.WIDTH,
+                ligne.getPreferredSize().height);
 
         boutons.setBackground(Abstract.appColor);
-        boutons.setBounds((Abstract.WIDTH / 2) - 400, ligne.getY() + ligne.getHeight() + 80, 800,
+        boutons.setBounds(((Abstract.WIDTH - 800) / 2), ligne.getY() + ligne.getHeight() + 40, 800,
                 (nbgraphe / 2 + 1) * 90);
 
     }
@@ -134,8 +135,8 @@ public class NiveauGraphe extends JPanel {
     private void addButtons() {
         boutons.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(10, 15, 5, 15);
-        c.fill = GridBagConstraints.BOTH;
+        c.insets = new Insets(20, 5, 0, 0);
+        c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0;
         c.gridy = 0;
         for (int i = 0; i < nbgraphe - 1; i++) {
@@ -164,6 +165,7 @@ public class NiveauGraphe extends JPanel {
         addButtons();
         this.add(retourner);
         this.add(title);
+        this.add(ligne);
         this.add(boutons);
     }
 

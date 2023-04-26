@@ -183,6 +183,7 @@ public class InscriptionPane extends JPanel {
 
     private void setSizeAndLocation() {
         this.setLayout(null);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
