@@ -20,7 +20,7 @@ public class GrapheG extends JPanel implements ActionListener {
     // Liste qui suavegarde les positions des sommets en fonction de leur indice;
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
     private Timer timer;
-    private Image finger;
+    private Image finger , rabbit , carrot;
     private double x = 0, y = 0, x2 = 0, y2 = 0;
     private double xVelocity = 1, yVelocity = 1;
     private boolean indice = false;
@@ -46,6 +46,13 @@ public class GrapheG extends JPanel implements ActionListener {
         /// charger l'image du pointeur
         File f = new File("src/main/resources/finger.png");
         finger = new ImageIcon(f.getAbsolutePath()).getImage();
+        //charger l'imae de rabbit 
+        File r = new File("src/main/resources/rabbit.png");
+        rabbit = new ImageIcon(r.getAbsolutePath()).getImage();
+
+        //charger l'image de carot 
+        File c = new File("src/main/resources/carrot.png");
+        carrot = new ImageIcon(c.getAbsolutePath()).getImage();
         timer = new Timer(10, this); // Timer(int delay,ActionListener actionlistener);
     }
 
@@ -57,8 +64,8 @@ public class GrapheG extends JPanel implements ActionListener {
         gr.setStroke(new BasicStroke(4));
         boolean oriente = court.getGraphe().isOriented();
         for (int i = 0; i < sommets.size(); i++) {
-            for (int j = i + 1; j < sommets.size(); j++) {
-                if (court.getGraphe().checkArrete(i, j)) {
+            for (int j = 0; j < sommets.size(); j++) {
+                if (i != j && court.getGraphe().checkArrete(i, j)) {
                     if (court.isRoadToken(i, j)) {
                         System.out.println("les positions sont :: ");
                             System.out.println(court.getPositionString());
@@ -77,6 +84,7 @@ public class GrapheG extends JPanel implements ActionListener {
                 }
             }
         }
+        drawRabbit(gr);
         drawInteger(gr);
         if (indice) {
             g.drawImage(finger, (int) Math.round(x), (int) Math.round(y), null);
@@ -226,6 +234,18 @@ public class GrapheG extends JPanel implements ActionListener {
 
     public void stopTimer() {
         timer.stop();
+    }
+
+    private void drawRabbit(Graphics g) {
+        Graphics2D gr = (Graphics2D) g;
+        if(court.getMode() == 2) {
+            int d = court.getStart() ;System.out.println("je suis à la ligne 89 "+sommets.get(d).getX()+ sommets.get(d).getY());
+            int e = court.getEnd() ;System.out.println("je suis à la ligne 90 "+sommets.get(e).getX()+ sommets.get(e).getY());
+            // g.drawImage(rabbit, sommets.get(d).getX(), sommets.get(d).getY(), null);
+            g.drawImage(rabbit, sommets.get(d).getX() - (rabbit.getWidth(null)/2), sommets.get(d).getY() - rabbit.getHeight(null), null);
+            g.drawImage(carrot, sommets.get(e).getX() - (rabbit.getWidth(null)/2), sommets.get(e).getY() - rabbit.getHeight(null), null);
+
+        }
     }
 
     private void drawInteger(Graphics g) {

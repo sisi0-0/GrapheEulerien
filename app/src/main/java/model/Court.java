@@ -150,6 +150,14 @@ public class Court {
         return this.graphe;
     }
 
+    public int getStart() {
+        return this.start ;
+    }
+
+    public int getEnd() {
+        return this.end ;
+    }
+
     public String getPositionString() {
         ArrayList<String> gPositions = Database.readFile(positionFile);
         return gPositions.get(gra);
