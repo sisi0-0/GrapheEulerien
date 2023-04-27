@@ -144,8 +144,8 @@ public class Graphe {
         int impaire = 0;
         if (!allConnected())
             return -1; // faux
-
-        for (int i = 0; i < nbSommets; i++) { // on check si le nombre d'arrtes pour chaque sommet est pair ou on trouv
+        for (int i = 0; i < nbSommets; i++) { // on check si le nombre d'arrtes pour chaque sommet est pair ou on
+                                              // trouv
                                               // impaires
             if (nbArete(i) % 2 != 0) {
                 impaire++;
@@ -158,6 +158,7 @@ public class Graphe {
             return 1; // y'a 2 sommets avec nb impair d'aretes
         }
         return 0; // tous paire
+
     }
 
     public boolean allConnected() { // pour checké si tous nos sommets sont bien relies entre eux

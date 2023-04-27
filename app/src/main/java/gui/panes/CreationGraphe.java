@@ -267,10 +267,19 @@ public class CreationGraphe extends JPanel implements KeyListener {
     private void validerFonc() {
         this.graphe = new Graphe(oriente, sauvMatrice());
         String msg;
-        if (graphe.isEulirian() == -1)
-            msg = "votre Graphe n'est pas eulerian ";
-        else
-            msg = "Votre graphe est bien eulerian";
+        if (oriente) {
+            if (graphe.isEulerianDG()) {
+                msg = "Votre graphe est bien eulerian";
+            } else {
+                msg = "votre Graphe n'est pas eulerian ";
+            }
+        } else {
+            if (graphe.isEulirian() == -1)
+                msg = "votre Graphe n'est pas eulerian ";
+            else
+                msg = "Votre graphe est bien eulerian";
+        }
+
         JOptionPane.showMessageDialog(this, msg, "INFORMATION",
                 JOptionPane.INFORMATION_MESSAGE);
     }

@@ -207,7 +207,7 @@ public class GrapheG extends JPanel implements ActionListener {
     public void updateposition(int compt) {
         System.out.println("comt:" + compt);
         if (compt + 1 < cheminEulerien.size()) {
-            System.out.println("comt:" + compt);
+            // System.out.println("comt:" + compt);
             x = cheminEulerien.get(compt).getX();
             y = cheminEulerien.get(compt).getY();
             x2 = cheminEulerien.get(compt + 1).getX();
