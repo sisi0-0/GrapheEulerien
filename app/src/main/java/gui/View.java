@@ -194,7 +194,7 @@ public class View extends JFrame {
     Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
-    currentPane = new JeuPane(this, false, database, mode, niveau, nGraphe);
+    currentPane = new JeuPane(this, database, mode, niveau, nGraphe);
     add(currentPane);
     revalidate();
     currentPane.setFocusable(true);

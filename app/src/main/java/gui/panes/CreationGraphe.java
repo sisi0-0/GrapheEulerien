@@ -368,13 +368,22 @@ public class CreationGraphe extends JPanel implements KeyListener {
 
             msg = Abstract.gameJlabel("veuillez chosir le niveau", 20);
             msg.setHorizontalAlignment(JLabel.CENTER);
-
-            String[] choixb = { "Facile", "Moyen", "Difficile" };
+            // LinkedList<String> choixb = new LinkedList<>();
+            String[] choixb;
+            if (!oriente) {
+                choixb = new String[] { "Facile", "Moyen" };
+            } else {
+                choixb = new String[] { "Difficile" };
+            }
             choix = new JComboBox<>(choixb);
 
-            enter = Abstract.createbutton(view.touche.toucheTakan[0], 50, 30, Abstract.textSize);
+            enter = Abstract.createbutton(view.touche.toucheTakan[0], 50, 30, 20);
             enter.addActionListener(e -> {
-                sauvegardeFile(choix.getSelectedIndex());
+                if (choixb.length == 1) {
+                    sauvegardeFile(2);
+                } else
+                    sauvegardeFile(choix.getSelectedIndex());
+
                 dispose();
                 JOptionPane.showMessageDialog(Sauv.this, "Sauvegarde terminee ", "INFORMATION",
                         JOptionPane.INFORMATION_MESSAGE);
@@ -416,7 +425,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
             // this.msg.setFont(Abstract.textFont);
             // this.msg.setForeground(Abstract.textColor);
 
-            this.choix.setFont(Abstract.textFont);
+            this.choix.setFont(Abstract.loadFont(20));
             this.choix.setForeground(Abstract.textColor);
             this.choix.setBackground(Abstract.appColor);
 

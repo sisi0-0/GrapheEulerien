@@ -81,9 +81,6 @@ public class Niveau extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // To resize all component after JFrame resized
-        this.currentFrameHeight = Abstract.HEIGHT;
-        this.currentFrameWidth = Abstract.WIDTH;
         resize = new ResizeListener(this);
 
         addComponentListener(new ComponentAdapter() {

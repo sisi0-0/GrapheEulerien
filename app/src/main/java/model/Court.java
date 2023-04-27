@@ -19,8 +19,9 @@ public class Court {
     Database database;
     String difficulteFile;
     String positionFile;
+    boolean oriente;
 
-    public Court(boolean bidirection, Database data, int mode, char niveau, int gra) {
+    public Court(Database data, int mode, char niveau, int gra) {
         // this.players = new LinkedList<>();
         setDifficultePosi(niveau);
         this.gra = gra;
@@ -40,7 +41,7 @@ public class Court {
 
         // -------- avec stringToMatrice on a la matrice et nbSommet------
 
-        this.graphe = new Graphe(bidirection, gMatrices.get(gra));
+        this.graphe = new Graphe(oriente, gMatrices.get(gra));
         nbSommet = this.graphe.getNbSommets();
 
         this.mode = mode;
@@ -56,6 +57,7 @@ public class Court {
         if (niv == 'd') {
             difficulteFile = "grapheD.txt";
             positionFile = "PositionsD.txt";
+            oriente = true;
         } else {
             if (niv == 'm') {
                 difficulteFile = "grapheM.txt";
@@ -64,6 +66,7 @@ public class Court {
                 difficulteFile = "grapheF.txt";
                 positionFile = "PositionsF.txt";
             }
+            oriente = false;
         }
     }
 

@@ -32,9 +32,9 @@ public class JeuPane extends JPanel implements KeyListener {
     private int currentFrameWidth, currentFrameHeight;
     private View view;
 
-    public JeuPane(View view, boolean oriente, Database data, int mode, char niveau, int gra) {
+    public JeuPane(View view, Database data, int mode, char niveau, int gra) {
 
-        this.court = new Court(oriente, data, mode, niveau, gra); // init court
+        this.court = new Court(data, mode, niveau, gra); // init court
         this.mode = mode;
         this.view = view;
         // ----------------------pane------------------
@@ -136,20 +136,20 @@ public class JeuPane extends JPanel implements KeyListener {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize = new ResizeListener(this);
-        //
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        // }
-        // });
+        resize = new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
+
+            }
+        });
 
     }
 
@@ -254,6 +254,7 @@ public class JeuPane extends JPanel implements KeyListener {
 
     private void setstyle() {
         this.setLayout(null);
+        this.setBackground(Color.RED);
 
         navBar.setBackground(Abstract.appColor);
 
@@ -277,7 +278,7 @@ public class JeuPane extends JPanel implements KeyListener {
 
     private void resetAllComponentFont() {
         nomP.setFont(Abstract.changeSizeFontPix(currentFrameWidth));
-        pointP.setFont(Abstract.changeSizeTextFont2(currentFrameWidth));
+        pointP.setFont(Abstract.changeSizeFontPix(currentFrameWidth));
     }
 
     private class ToucheIndice extends AbstractAction {

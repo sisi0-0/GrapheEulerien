@@ -139,6 +139,7 @@ public class NiveauGraphe extends JPanel {
         c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0;
         c.gridy = 0;
+        System.out.println("nbb graphes " + nbgraphe);
         for (int i = 0; i < nbgraphe - 1; i++) {
             JButton b = Abstract.createbutton("Graphe " + (i + 1), Abstract.bntWidth, Abstract.btnheight,
                     Abstract.textSize);
