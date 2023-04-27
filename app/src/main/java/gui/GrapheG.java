@@ -54,31 +54,19 @@ public class GrapheG extends JPanel implements ActionListener {
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D gr = (Graphics2D) g;
+        Arrete arrete;
         for (int i = 0; i < sommets.size(); i++) {
-            for (int j = i + 1; j < sommets.size(); j++) {
+            int debutJ = court.isgGrapheOriented() ? 0 : i + 1;
+            for (int j = debutJ; j < sommets.size(); j++) {
                 if (court.getGraphe().checkArrete(i, j)) {
+                    arrete = new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
+                            sommets.get(j).getY());
                     if (court.isRoadToken(i, j)) {
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
-                                sommets.get(j).getY()).drawArrete(gr, 2);
-
+                        arrete.drawArrete(gr, 2);
                     } else {
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
-                                sommets.get(j).getY()).drawArrete(gr, 1);
+                        arrete.drawArrete(gr, 1);
                         if (court.isgGrapheOriented()) {
-                            gr.setColor(Color.GREEN);
-                            double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
-                                    sommets.get(i).getX() - sommets.get(j).getX());
-
-                            int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
-                            int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
-
-                            AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
-
-                            transform.rotate(theta);
-                            Shape arrowhead = transform
-                                    .createTransformedShape(
-                                            new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
-                            gr.fill(arrowhead);
+                            arrete.drawFleche(gr);
                         }
                     }
                     // gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
