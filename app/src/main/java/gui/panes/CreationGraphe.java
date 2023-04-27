@@ -14,6 +14,7 @@ import java.util.LinkedList;
 import javax.swing.*;
 
 import gui.Abstract;
+import gui.Arrete;
 import gui.SommetG;
 import gui.View;
 import gui.panes.Actions.Echape;
@@ -85,6 +86,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
             public void paintComponent(Graphics g) {
                 super.paintComponent(g);
                 Graphics2D g2d = (Graphics2D) g;
+                Arrete arrete;
                 for (int i = 0; i < matrice.size(); i++) {
                     if (premier != null) {
                         premier.setBtnColor(Color.red); // remettre les boutons a leur couleur normal
@@ -93,26 +95,16 @@ public class CreationGraphe extends JPanel implements KeyListener {
                         second.setBtnColor(Color.red);
                     }
                     for (int j : matrice.get(i)) {
-                        g2d.setColor(Color.BLUE);
-                        g2d.setStroke(new BasicStroke(2));
-                        g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
-                                sommets.get(j).getX() + 8,
-                                sommets.get(j).getY() + 12);
+                        arrete = new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
+                                sommets.get(j).getY());
+                        arrete.drawArrete(g2d, 2);
+                        // g2d.setColor(Color.BLUE);
+                        // g2d.setStroke(new BasicStroke(2));
+                        // g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
+                        // sommets.get(j).getX() + 8,
+                        // sommets.get(j).getY() + 12);
                         if (oriente) {
-                            g2d.setColor(Color.GREEN);
-                            double theta = Math.atan2(sommets.get(i).getY() - sommets.get(j).getY(),
-                                    sommets.get(i).getX() - sommets.get(j).getX());
-
-                            int x = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
-                            int y = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
-
-                            AffineTransform transform = AffineTransform.getTranslateInstance(x, y);
-
-                            transform.rotate(theta);
-                            Shape arrowhead = transform
-                                    .createTransformedShape(
-                                            new Polygon(new int[] { 0, -25, -25 }, new int[] { 0, 10, -10 }, 3));
-                            g2d.fill(arrowhead);
+                            arrete.drawFleche(g2d);
                         }
                     }
                 }
