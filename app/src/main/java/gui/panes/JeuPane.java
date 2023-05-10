@@ -27,7 +27,7 @@ public class JeuPane extends JPanel implements KeyListener {
     private JButton abandon, prec, indice, annuler;
     private int mode;
     Timer timer;
-    int count = 20;
+    int count = 60;
     private ResizeListener resize;
     private int currentFrameWidth, currentFrameHeight;
     private View view;
@@ -37,6 +37,15 @@ public class JeuPane extends JPanel implements KeyListener {
         this.court = new Court(data, mode, niveau, gra); // init court
         this.mode = mode;
         this.view = view;
+
+        // ----------------------timer-----------------
+        switch(niveau){
+            case 'f' : this.count = 75 ; break ;
+            case 'm' : this.count = 70 ; break ;
+            case 'd' : this.count = 60 ; break ;
+        }
+
+
         // ----------------------pane------------------
         this.setLayout(null);
         this.setBackground(Color.RED);
@@ -83,8 +92,19 @@ public class JeuPane extends JPanel implements KeyListener {
                     // System.out.println(count);
                     if (count >= 0) {
                         timerLable.setText("00 : " + String.format("%02d", count));
+                                // if (court.fini()) {
+                                //     court.getPlayerI(0).incScore(50);
+                                //     court.updateBonus(court.getPlayerScore());
+                    
+                                //     repaint();
+                                //     Sound.victory();
+                    
+                                //     JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+                                //         // Thread.sleep(5000);
+                                // }
                     } else {
                         ((Timer) (e.getSource())).stop();
+                        Retour.retourArriere(view, JeuPane.this);
                         JOptionPane.showMessageDialog(JeuPane.this, "Ce mode n'est pas encore disponible.", "ERREUR",
                                 JOptionPane.ERROR_MESSAGE);
 

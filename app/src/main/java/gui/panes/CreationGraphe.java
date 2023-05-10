@@ -82,14 +82,15 @@ public class CreationGraphe extends JPanel implements KeyListener {
                 for (int i = 0; i < matrice.size(); i++) {
                     for (int j : matrice.get(i)) {
                         arrete = new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
-                                sommets.get(j).getY());
-                        arrete.drawArrete(g2d, 2);
+                                sommets.get(j).getY(), sommets.get(j).returnSize());
+                        arrete.drawArrete(g2d, 3);
                         if (oriente) {
                             arrete.drawFleche(g2d);
                         }
+
                     }
                 }
-            }
+            };
         };
 
         // ------------------------bottomPart -------------------------
@@ -186,6 +187,20 @@ public class CreationGraphe extends JPanel implements KeyListener {
             }
         }
         return -1;
+    }
+
+    public int[][] ListeToMatrice() {
+        int n = matrice.size();
+        int[][] matrix = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            matrix[i] = new int[matrice.get(i).size()];
+            for (int k = 0; k < matrix[i].length; k++) {
+                matrix[i][k] = matrice.get(i).get(k).intValue();
+            }
+        }
+        System.out.println(matrix.length);
+        System.out.println(n);
+        return matrix;
     }
 
     private String sauvPosition() {

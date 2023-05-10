@@ -14,7 +14,7 @@ public class SommetG extends JButton {
     private int id;
     private int x;
     private int y;
-    private final int size = 40;
+    private int size = 40;
     private boolean creationEnCours;
     private Color bntC;
 
@@ -114,6 +114,10 @@ public class SommetG extends JButton {
     @Override
     public String toString() {
         return "id: " + id + ",x : " + x + ", y: " + y;
+    }
+
+    public int returnSize() {
+        return size;
     }
 
     public void setBtnColor(Color c) {

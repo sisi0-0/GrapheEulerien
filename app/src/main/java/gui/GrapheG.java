@@ -5,6 +5,8 @@ import java.util.LinkedList;
 import javax.swing.*;
 import javax.swing.event.*;
 
+import org.checkerframework.checker.units.qual.C;
+
 import gui.panes.JeuPane;
 
 import java.awt.*;
@@ -21,7 +23,8 @@ public class GrapheG extends JPanel implements ActionListener {
     // Liste qui suavegarde les positions des sommets en fonction de leur indice;
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
     private Timer timer;
-    private Image finger;
+    private Image finger , rabbit , carrot;
+    // private ImageIcon carrot;
     private double x = 0, y = 0, x2 = 0, y2 = 0;
     private double xVelocity = 1, yVelocity = 1;
     private boolean indice = false;
@@ -47,27 +50,38 @@ public class GrapheG extends JPanel implements ActionListener {
         /// charger l'image du pointeur
         File f = new File("src/main/resources/finger.png");
         finger = new ImageIcon(f.getAbsolutePath()).getImage();
-        timer = new Timer(10, this); // Timer(int delay,ActionListener actionlistener);
+        //charger l'imae de rabbit 
+        File r = new File("src/main/resources/rabbit.png");
+        rabbit = new ImageIcon(r.getAbsolutePath()).getImage();
 
+        //charger l'image de carot 
+        File c = new File("src/main/resources/carrot.png");
+        carrot = new ImageIcon(c.getAbsolutePath()).getImage();
+        // carrot = new ImageIcon(c.getAbsolutePath());
+        timer = new Timer(10, this); // Timer(int delay,ActionListener actionlistener);
     }
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D gr = (Graphics2D) g;
-        Arrete arrete;
+        // drawInteger(gr);
+        System.out.println("je suis à la ligne 56");
+        gr.setStroke(new BasicStroke(4));
+        boolean oriente = court.getGraphe().isOriented();
         for (int i = 0; i < sommets.size(); i++) {
-            int debutJ = court.isgGrapheOriented() ? 0 : i + 1;
-            for (int j = debutJ; j < sommets.size(); j++) {
-                if (court.getGraphe().checkArrete(i, j)) {
-                    arrete = new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
-                            sommets.get(j).getY());
+            for (int j = 0; j < sommets.size(); j++) {
+                if (i != j && court.getGraphe().checkArrete(i, j)) {
                     if (court.isRoadToken(i, j)) {
-                        arrete.drawArrete(gr, 2);
+                        System.out.println("les positions sont :: ");
+                            System.out.println(court.getPositionString());
+                            System.out.println("e weight des arretes  :: ");
+                            court.affiche(court.graphWeight);
+                            System.out.println("_________________________________");
+                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,2);
+                        if(oriente) new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr);
                     } else {
-                        arrete.drawArrete(gr, 1);
-                        if (court.isgGrapheOriented()) {
-                            arrete.drawFleche(gr);
-                        }
+                        if(oriente)new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr);
+                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,1);
                     }
                     // gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
                     // sommets.get(j).getX() + 10,
@@ -75,6 +89,8 @@ public class GrapheG extends JPanel implements ActionListener {
                 }
             }
         }
+        drawRabbitCarrot(gr);
+        drawInteger(gr);
         if (indice) {
             g.drawImage(finger, (int) Math.round(x), (int) Math.round(y), null);
         }
@@ -110,26 +126,32 @@ public class GrapheG extends JPanel implements ActionListener {
     // }
 
     public boolean jeuUpdate(int id) {
-        if (court.updateSommet(id)) {
-            repaint();
-            jeu.repaint();
-            if (court.fini()) {
-                court.getPlayerI(0).incScore(50);
-                court.updateBonus(court.getPlayerScore());
-
+        // if(court.getMode() == 2 && court.getEnd() == id ){
+        //     return true;
+        // }else{
+            if (court.updateSommet(id)) {
                 repaint();
-                Sound.victory();
-
-                JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-                try {
-                    Thread.sleep(5000);
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
+                jeu.repaint();
+                if (court.fini()) {
+                    court.getPlayerI(0).incScore(50);
+                    court.updateBonus(court.getPlayerScore());
+    
+                    repaint();
+                    Sound.victory();
+    
+                    JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
+                    try {
+                        Thread.sleep(5000);
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                    return true;
                 }
-                return true;
             }
-        }
+
+        // }
         return false;
+
     }
 
     // @Override
@@ -225,6 +247,58 @@ public class GrapheG extends JPanel implements ActionListener {
         timer.stop();
     }
 
+    private void drawRabbitCarrot(Graphics g) {
+        Graphics2D gr = (Graphics2D) g;
+        if(court.getMode() == 2) {
+            int d = court.getStart() ;System.out.println("je suis à la ligne 89 "+sommets.get(d).getX()+ sommets.get(d).getY());
+            int e = court.getEnd() ;System.out.println("je suis à la ligne 90 "+sommets.get(e).getX()+ sommets.get(e).getY());
+            // g.drawImage(rabbit, sommets.get(d).getX(), sommets.get(d).getY(), null);
+            g.drawImage(rabbit, sommets.get(d).getX() - (rabbit.getWidth(null)/2), sommets.get(d).getY() - rabbit.getHeight(null), null);
+            g.drawImage(carrot, sommets.get(e).getX() - 3, sommets.get(e).getY() - 3, null);
+            
+        }
+    }
+
+    private void drawInteger(Graphics g) {
+        //Le panel coloré 
+        
+        // super.paintComponent(g);
+        Graphics2D gr = (Graphics2D) g;
+        for (int i = 0; i < sommets.size(); i++) {
+            for (int j = i + 1; j < sommets.size(); j++) {
+                if (court.getGraphe().checkArrete(i, j)) {
+                        if(court.getMode() == 2) {
+                            int milieuX = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
+                            int milieuY = (sommets.get(i).getY() + sommets.get(j).getY()) / 2; 
+                            gr.setColor(Color.BLUE);
+                            gr.setStroke(new BasicStroke(4));
+                            gr.drawString(Integer.toString(court.getWeight(i,j)), milieuX, milieuY);
+                            // JPanel coloredPanel = new JPanel();
+                            // coloredPanel.setPreferredSize(new Dimension(20, 20)); // définir la taille souhaitée du mini panel coloré
+                            // coloredPanel.setBackground(Color.RED);
+                            
+                            // GridBagConstraints gbc2 = new GridBagConstraints();
+                            // gbc2.gridx = milieuX;
+                            // gbc2.gridy = milieuY;
+                            // gbc2.fill = GridBagConstraints.HORIZONTAL;
+
+
+                            // JLabel integerLabel = new JLabel(Integer.toString(court.getWeight(i,j)));
+                            // coloredPanel.add(integerLabel);
+
+                            // coloredPanel.setLayout(new FlowLayout(FlowLayout.CENTER, 0, 0));
+                            // jeu.add(coloredPanel,gbc2);
+
+                        }
+                }
+            }
+        }
+    }
+
+    public Court getCourt() {
+        return this.court ; 
+    }
+
     private boolean drawSommet() {
         String position = court.getPositionString();
         if (position == null)
@@ -249,15 +323,34 @@ public class GrapheG extends JPanel implements ActionListener {
                     i++;
                 }
 
-                SommetG s = new SommetG(Integer.parseInt(String.valueOf(id)),
-                        Integer.parseInt(String.valueOf(x)),
-                        Integer.parseInt(String.valueOf(y)), false, this);
-                sommets.add(s);
-                this.add(s);
+
+
+                if(court.getMode() == 2 && Integer.parseInt(String.valueOf(id)) == court.getEnd()){
+                //     // new Sommet(id,x,y) ;
+                //     JButton bouton = new JButton(carrot);
+                //     this.add(bouton);
+                //     System.out.println("la carrote is here "+ bouton.getX());
+                SommetG ss = new SommetG(Integer.parseInt(String.valueOf(id)),
+                Integer.parseInt(String.valueOf(x)),
+                Integer.parseInt(String.valueOf(y)), false, this);
+                sommets.add(ss);
+                this.add(ss);
+                }else{
+                    SommetG s = new SommetG(Integer.parseInt(String.valueOf(id)),
+                    Integer.parseInt(String.valueOf(x)),
+                    Integer.parseInt(String.valueOf(y)), false, this);
+                    sommets.add(s);
+                    this.add(s);
+                }
+
             }
             i++;
         }
         return true;
+    }
+
+    public Image getCarrot() {
+        return carrot;
     }
 
 }

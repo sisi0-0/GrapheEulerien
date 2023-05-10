@@ -30,6 +30,7 @@ public class InfoPane extends JPanel {
     private JLabel nbr_indice = new JLabel("New label");
     private JLabel ID = new JLabel("New label");
     private JLabel pseudo = new JLabel("New label");
+    // private JLabel start_end = new JLabel("Find the shortest path between ");
     private int TextHeight = 60;
     private int TextWight = 300;
     private int vgap = 50;
