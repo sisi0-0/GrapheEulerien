@@ -165,6 +165,17 @@ public class View extends JFrame {
     currentPane.requestFocusInWindow();
   }
 
+  public void goToSoundPane() {
+    Sound.btn();
+    currentPane.setFocusable(false);
+    remove(currentPane);
+    currentPane = new SoundsControlPane(this);
+    add(currentPane);
+    revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
+  }
+
   // -------------Fenetre pour le choix du graphes -------------------
 
   public void goToNiveauGraphe(int modeDeJeu, char niveau) {
@@ -184,7 +195,7 @@ public class View extends JFrame {
     Sound.btn();
     currentPane.setFocusable(false);
     remove(currentPane);
-    currentPane = new JeuPane(this, false, database, mode, niveau, nGraphe);
+    currentPane = new JeuPane(this, database, mode, niveau, nGraphe);
     add(currentPane);
     // if(mode == 2 ){
     //   JLabel start_end = new JLabel("getName()");

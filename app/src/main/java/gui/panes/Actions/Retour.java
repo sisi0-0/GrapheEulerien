@@ -27,8 +27,7 @@ public class Retour extends AbstractAction {
             view.goToMenu();
             return;
         }
-        if (currentPane.getClass() == Niveau.class || currentPane.getClass() == NiveauGraphe.class
-                || currentPane.getClass() == JeuPane.class) {
+        if (currentPane.getClass() == Niveau.class || currentPane.getClass() == NiveauGraphe.class) {
             view.goToModeJeu();
             return;
         }

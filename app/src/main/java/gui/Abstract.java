@@ -26,7 +26,7 @@ public class Abstract {
     // public static Font textFont1 = loadFont1();
     public static Font textFont = loadFont(textSize);
     public static Font textFontGame = loadFontGame(gameTextSize);
-    public static Font textFontNum = loadFontNum();
+    // public static Font textFontNum = loadFontNum();
     public static Font textFontFantasy = loadFontFantasy();
 
     public static Color appColorLight = new Color(120, 161, 187);// new Color(184, 192, 255)120, 161, 187
@@ -66,6 +66,13 @@ public class Abstract {
         return texte;
     }
 
+    public static JLabel textJlabel(String s, int size) {
+        JLabel texte = new JLabel(s);
+        texte.setForeground(textColor);
+        texte.setFont(loadFont(size));
+        return texte;
+    }
+
     public static JLabel gameJlabel(String s, int size) {
         JLabel texte = new JLabel(s);
         texte.setForeground(textColor);
@@ -74,7 +81,7 @@ public class Abstract {
         return texte;
     }
 
-    private static Font loadFont(int size) {
+    public static Font loadFont(int size) {
         if (size == 0)
             size = 30;
         try {
@@ -117,17 +124,18 @@ public class Abstract {
             return new Font("Montserrat", Font.BOLD, size);
         }
     }
-
-    private static Font loadFontNum() {
-        try {
-            Font customFont = Font
-                    .createFont(Font.TRUETYPE_FONT, new File("src/main/resources/Gamingdicestandard-8532.ttf"))
-                    .deriveFont(20f);
-            return customFont;
-        } catch (Exception e) {
-            return new Font("Montserrat", Font.BOLD, 30);
-        }
-    }
+    //
+    // private static Font loadFontNum() {
+    // try {
+    // Font customFont = Font
+    // .createFont(Font.TRUETYPE_FONT, new
+    // File("src/main/resources/Gamingdicestandard-8532.ttf"))
+    // .deriveFont(20f);
+    // return customFont;
+    // } catch (Exception e) {
+    // return new Font("Montserrat", Font.BOLD, 30);
+    // }
+    // }
 
     private static Font loadFontFantasy() {
         try {
@@ -144,7 +152,7 @@ public class Abstract {
 
     public static JLabel getDecoDragon() {
         JLabel text = new JLabel("II  II  II  II ");
-        text.setFont(textFontFantasy);
+        text.setFont(loadFontFantasy());
         text.setForeground(lineColor);
         return text;
     }

@@ -11,6 +11,7 @@ import gui.panes.JeuPane;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.awt.geom.AffineTransform;
 import java.io.File;
 
 import model.Court;
@@ -228,7 +229,7 @@ public class GrapheG extends JPanel implements ActionListener {
     public void updateposition(int compt) {
         System.out.println("comt:" + compt);
         if (compt + 1 < cheminEulerien.size()) {
-            System.out.println("comt:" + compt);
+            // System.out.println("comt:" + compt);
             x = cheminEulerien.get(compt).getX();
             y = cheminEulerien.get(compt).getY();
             x2 = cheminEulerien.get(compt + 1).getX();

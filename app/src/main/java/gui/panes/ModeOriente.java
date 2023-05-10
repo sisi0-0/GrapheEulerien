@@ -39,10 +39,7 @@ public class ModeOriente extends JPanel {
         this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[1]), "retourArrAction");
         this.getActionMap().put("retourArrAction", retourArr);
 
-        title = new JLabel("Graphe");
-        title.setHorizontalAlignment(JLabel.CENTER);
-        title.setFont(Abstract.titleFont1);
-        title.setForeground(Abstract.titleColor);
+        title = Abstract.titreJlabel("Graphe", Abstract.titleSize);
 
         this.retourner = new JButton("");
         retourner.addActionListener(new ActionListener() {
@@ -98,22 +95,26 @@ public class ModeOriente extends JPanel {
         retourner.setBounds(10, 10, Abstract.iconRetour.getIconWidth() + 10, Abstract.iconRetour.getIconHeight() + 10);
         this.retourner.setFocusable(false);
 
-        title.setBounds(Abstract.WIDTH / 2 - 400, retourner.getY() + 60, 800, 100);
-        this.ligne.setBounds(200, this.title.getY() + this.title.getHeight(), Abstract.WIDTH, 50);
-        this.add(ligne);
+        title.setBounds((Abstract.WIDTH - title.getPreferredSize().width) / 2, retourner.getY() + 40,
+                title.getPreferredSize().width + 10,
+                title.getPreferredSize().height + 10);
+
+        this.ligne.setBounds(200, this.title.getY() + this.title.getPreferredSize().height + 30, Abstract.WIDTH,
+                ligne.getPreferredSize().height);
 
         boutons.setBackground(Abstract.appColor);
-        boutons.setBounds((Abstract.WIDTH / 2) - 300, ligne.getY() + ligne.getHeight() + 100, 600, 300);
+        boutons.setBounds(((Abstract.WIDTH - 400) / 2), ligne.getY() + ligne.getHeight() + 40, 400, 300);
 
     }
 
     private void addButtons() {
         boutons.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
-        c.insets = new Insets(0, 5, 20, 0);
+        c.insets = new Insets(20, 0, 0, 0);
         c.fill = GridBagConstraints.HORIZONTAL;
         c.gridx = 0;
         c.gridy = 0;
+        c.fill = GridBagConstraints.HORIZONTAL;
         boutons.add(nOriente, c);
         c.gridy++;
         boutons.add(oriente, c);
@@ -123,6 +124,7 @@ public class ModeOriente extends JPanel {
         addButtons();
         this.add(retourner);
         this.add(title);
+        this.add(ligne);
         this.add(boutons);
     }
 

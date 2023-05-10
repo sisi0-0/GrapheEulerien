@@ -3,6 +3,7 @@ package model;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
+import javax.sound.sampled.FloatControl;
 import javax.sound.sampled.LineEvent;
 import javax.sound.sampled.LineListener;
 import javax.sound.sampled.LineUnavailableException;
@@ -17,86 +18,76 @@ import java.util.LinkedList;
 public class Sound {
     public static boolean soundOff = false;
     private static LinkedList<String> BGM = new LinkedList<String>();
-    private static Clip clip;
+    
+    private static Clip BGMclip;
+    private static Float bgmCurVolume=6.0f;
+    private static FloatControl bgmControl;
+    
+    private static Clip effetclip;
+    private static Float effetCurVolume=6.0f;
+    private static FloatControl effetControl;
+    
+    
     private static int currentIndex = 0;
     private static int frameLength = 0;
 
     public static void btn() {
-        try {
-            if (!soundOff) {
-                File f = new File("src/main/resources/button_click.wav");
-                // URL url = this.getClass().getClassLoader().getResource("gameover.wav");
-                AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
-                // Get a sound clip resource.
-                Clip clip = AudioSystem.getClip();
-                // Open audio clip and load samples from the audio input stream.
-                clip.open(audioIn);
-                clip.start();
-            }
-
-        } catch (UnsupportedAudioFileException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (LineUnavailableException e) {
-            e.printStackTrace();
+    	if (!soundOff) {
+            
+            effetSound("src/main/resources/button_click.wav");
+            effetclip.start();
         }
+        
     }
 
     public static void warning() {
-        try {
+    
             if (!soundOff) {
-                File f = new File("src/main/resources/warning.wav");
-                // URL url = this.getClass().getClassLoader().getResource("gameover.wav");
-                AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
-                // Get a sound clip resource.
-                Clip clip = AudioSystem.getClip();
-                // Open audio clip and load samples from the audio input stream.
-                clip.open(audioIn);
-                clip.start();
+                
+                effetSound("src/main/resources/warning.wav");
+                effetclip.start();
             }
-            // Open an audio input stream.
 
-        } catch (UnsupportedAudioFileException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (LineUnavailableException e) {
-            e.printStackTrace();
-        }
     }
-
-    public static void GameFinished() {
-        try {
-            File f = new File("src/main/resources/button_click.wav");
-            // URL url = this.getClass().getClassLoader().getResource("gameover.wav");
-            AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
-            // Get a sound clip resource.
-            Clip clip = AudioSystem.getClip();
-            // Open audio clip and load samples from the audio input stream.
-            clip.open(audioIn);
-
-            clip.start();
-
-        } catch (UnsupportedAudioFileException e) {
-            e.printStackTrace();
-        } catch (IOException e) {
-            e.printStackTrace();
-        } catch (LineUnavailableException e) {
-            e.printStackTrace();
-        }
-    }
-
+    
     private static void bgMusic(String path) {
         try {
             File f = new File(path);
             AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
             // Get a sound clip resource.
-            clip = AudioSystem.getClip();
+            BGMclip = AudioSystem.getClip();
+          
 
             // Open audio clip and load samples from the audio input stream.
-            clip.open(audioIn);
+            BGMclip.open(audioIn);
+          //Control volume
+            bgmControl=(FloatControl)BGMclip.getControl(FloatControl.Type.MASTER_GAIN);
+            bgmControl.setValue(Sound.bgmCurVolume);
+           
 
+        } catch (UnsupportedAudioFileException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (LineUnavailableException e) {
+            e.printStackTrace();
+        }
+    }
+    private static void effetSound(String path) {
+        try {
+            File f = new File(path);
+            AudioInputStream audioIn = AudioSystem.getAudioInputStream(f);
+            // Get a sound clip resource.
+            effetclip = AudioSystem.getClip();
+            
+            // Open audio clip and load samples from the audio input stream.
+            
+            effetclip.open(audioIn);
+            
+           //Control volume
+            effetControl=(FloatControl)effetclip.getControl(FloatControl.Type.MASTER_GAIN);
+            effetControl.setValue(Sound.effetCurVolume);
+            
         } catch (UnsupportedAudioFileException e) {
             e.printStackTrace();
         } catch (IOException e) {
@@ -112,17 +103,17 @@ public class Sound {
     }
 
     public static void playMusic() {
-        if (clip == null) {
+        if (BGMclip == null) {
             iniListofBGM();
         }
         bgMusic(BGM.get(0));
-        if (!clip.isRunning()) {
+        if (!BGMclip.isRunning()) {
             System.out.println("audio play");
-            frameLength = clip.getFrameLength();
-            clip.setFramePosition(0);
-            clip.start();
+            frameLength = BGMclip.getFrameLength();
+            BGMclip.setFramePosition(0);
+            BGMclip.start();
         }
-        clip.addLineListener(new LineListener() {
+        BGMclip.addLineListener(new LineListener() {
 
             @Override
             public void update(LineEvent event) {
@@ -138,28 +129,43 @@ public class Sound {
     }
 
     public static void stopMusic() {
-        if (clip.isRunning()) {
-            clip.stop();
+        if (BGMclip.isRunning()) {
+            BGMclip.stop();
         }
-        clip.close();
+        BGMclip.close();
     }
 
     public static void playNextBgm() {
         currentIndex = (currentIndex + 1) % BGM.size();
         bgMusic(BGM.get(currentIndex));
-        frameLength = clip.getFramePosition();
-        clip.start();
+        frameLength = BGMclip.getFramePosition();
+        BGMclip.start();
     }
 
     public static void victory() {
-        bgMusic("src/main/resources/win.wav");
-        clip.start();
+        effetSound("src/main/resources/win.wav");
+        effetclip.start();
 
     }
 
     public static void fail() {
-        bgMusic("src/main/resources/echec.wav");
-        clip.start();
+        effetSound("src/main/resources/echec.wav");
+        effetclip.start();
     }
+    public static void seteffetVolume(Float v) {
+    	effetCurVolume=v;
+    	if(!effetclip.isRunning()) {
+    		Sound.victory();
+    	}else {
+    		effetControl.setValue(v);
+    	}
+    	
+    	
+    }
+    public static void setBGMVolume(Float v) {
+    	bgmCurVolume=v;
+    	bgmControl.setValue(v);
+    }
+   
 
 }

@@ -120,12 +120,14 @@ public class TouchePane extends JPanel {
                 this.retourner.setFocusable(false);
                 this.add(retourner);
 
-                title.setBounds((Abstract.WIDTH - title.getPreferredSize().width) / 2,
-                                retourner.getY() + 40,
-                                title.getPreferredSize().width + 20, title.getPreferredSize().height + 20);
+                title.setBounds((Abstract.WIDTH - title.getPreferredSize().width) / 2, retourner.getY() + 40,
+                                title.getPreferredSize().width + 10,
+                                title.getPreferredSize().height + 10);
+
+                this.ligne.setBounds(200, this.title.getY() + this.title.getPreferredSize().height + 30, Abstract.WIDTH,
+                                ligne.getPreferredSize().height);
                 this.add(title);
-                this.ligne.setBounds((Abstract.WIDTH - ligne.getPreferredSize().width - 10) / 2,
-                                this.title.getY() + this.title.getPreferredSize().height, Abstract.WIDTH, 100);
+
                 this.add(ligne);
 
                 this.enterLabel.setBounds(150, ligne.getY() + ligne.getHeight() + 20,
