@@ -61,7 +61,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
 
         // ------------add Sommet check box----------------------
         addSommet = new JCheckBox("Sommet");
-        addSommet.setFocusable(false);
         addSommet.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (addSommet.isSelected()) {
@@ -288,7 +287,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
         }
     }
 
-    public static void reInitSommet() {
+    private static void reInitSommet() {
         if (premier != null) {
             premier.setBtnColor(Abstract.appColor); // remettre les boutons a leur couleur normal
         }
@@ -302,6 +301,8 @@ public class CreationGraphe extends JPanel implements KeyListener {
     private void setstyle() {
         this.setLayout(null);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        addSommet.setFocusable(false);
 
         navBar.setBackground(Abstract.appColor);
         JLabel titre = Abstract.titreJlabel("Creation", 50);
@@ -451,23 +452,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
         System.out.println("event keycode " + e.getKeyChar());
         if (e.getKeyChar() >= '0' && e.getKeyChar() <= '9') {
             SommetG s = sommets.get((Integer.parseInt(e.getKeyChar() + "")));
-            if (CreationGraphe.premier == null) {
-                CreationGraphe.premier = s;
-                CreationGraphe.premier.setBtnColor(Color.RED);
-            } else {
-                if (CreationGraphe.premier != s) {
-                    // if (CreationGraphe.second != null)
-                    CreationGraphe.second.setBtnColor(Color.RED);
-                    CreationGraphe.second = s;
-                    System.out.println("secooond");
-                } else {
-                    CreationGraphe.reInitSommet();
-                    // bntC = Abstract.appColor;
-                    System.out.println("reiiniit");
-                }
-            }
-
-            repaint();
+            setSommets(s);
         }
     }
 
