@@ -1,7 +1,5 @@
 package gui.panes;
 
-import java.awt.BasicStroke;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -31,7 +29,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
     private int currentFrameWidth, currentFrameHeight;
     private ResizeListener resize;
     LinkedList<LinkedList<Integer>> matrice;
-    public static SommetG premier, second;
+    private static SommetG premier, second;
     private Sauv sauv;
     private boolean oriente;
     private View view;
@@ -42,9 +40,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
 
         this.view = view;
         this.oriente = oriente;
-        this.setLayout(null);
-        this.setBackground(Color.red);
-        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         // ---------------touches----------------------
 
@@ -88,21 +83,10 @@ public class CreationGraphe extends JPanel implements KeyListener {
                 Graphics2D g2d = (Graphics2D) g;
                 Arrete arrete;
                 for (int i = 0; i < matrice.size(); i++) {
-                    if (premier != null) {
-                        premier.setBtnColor(Color.red); // remettre les boutons a leur couleur normal
-                    }
-                    if (second != null) {
-                        second.setBtnColor(Color.red);
-                    }
                     for (int j : matrice.get(i)) {
                         arrete = new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
                                 sommets.get(j).getY());
                         arrete.drawArrete(g2d, 2);
-                        // g2d.setColor(Color.BLUE);
-                        // g2d.setStroke(new BasicStroke(2));
-                        // g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
-                        // sommets.get(j).getX() + 8,
-                        // sommets.get(j).getY() + 12);
                         if (oriente) {
                             arrete.drawFleche(g2d);
                         }
@@ -199,17 +183,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
         return false;
     }
 
-    public static void reInitSommet() {
-        if (premier != null) {
-            premier.setBtnColor(Abstract.appColor); // remettre les boutons a leur couleur normal
-        }
-        if (second != null) {
-            second.setBtnColor(Abstract.appColor);
-        }
-        premier = null;
-        second = null;
-    }
-
     private int rechMatrice(int s, int d) {
         for (int i = 0; i < matrice.get(s).size(); i++) {
             if (matrice.get(s).get(i) == d) {
@@ -301,7 +274,39 @@ public class CreationGraphe extends JPanel implements KeyListener {
             sauv.setVisible(true);
     }
 
+    public static void setSommets(SommetG s) {
+        if (premier == null) {
+            premier = s;
+            premier.setBtnColor(Color.red);
+            System.out.println("premier init");
+        } else {
+            if (premier != s && second != s) {
+                if (second != null)
+                    second.setBtnColor(Abstract.appColor);
+                second = s;
+                second.setBtnColor(Color.red);
+            } else {
+                reInitSommet();
+                System.out.println("reiiniit");
+            }
+        }
+    }
+
+    public static void reInitSommet() {
+        if (premier != null) {
+            premier.setBtnColor(Abstract.appColor); // remettre les boutons a leur couleur normal
+        }
+        if (second != null) {
+            second.setBtnColor(Abstract.appColor);
+        }
+        premier = null;
+        second = null;
+    }
+
     private void setstyle() {
+        this.setLayout(null);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
         navBar.setBackground(Abstract.appColor);
         JLabel titre = Abstract.titreJlabel("Creation", 50);
 
@@ -435,12 +440,10 @@ public class CreationGraphe extends JPanel implements KeyListener {
     }
 
     private class ToucheSauv extends AbstractAction {
-
         @Override
         public void actionPerformed(ActionEvent e) {
             sauvFonc();
         }
-
     }
 
     @Override
