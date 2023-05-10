@@ -167,7 +167,6 @@ public class Court {
         System.out.println(" id source " + sId);
         if (depart == -1) {
             depart = sId;
-
             sauv.add(depart);
             System.out.println("depart : " + depart);
         } else {
