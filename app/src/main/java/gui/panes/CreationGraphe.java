@@ -3,14 +3,12 @@ package gui.panes;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.geom.AffineTransform;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.LinkedList;
 import javax.swing.*;
-
 import gui.Abstract;
 import gui.Arrete;
 import gui.SommetG;
@@ -28,7 +26,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
     private JCheckBox addSommet;
     private int currentFrameWidth, currentFrameHeight;
     private ResizeListener resize;
-    LinkedList<LinkedList<Integer>> matrice;
+    private LinkedList<LinkedList<Integer>> matrice;
     private static SommetG premier, second;
     private Sauv sauv;
     private boolean oriente;
@@ -94,7 +92,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
                 }
             }
         };
-        // ----------------------Container pane------------------
 
         // ------------------------bottomPart -------------------------
         navBar = new JPanel();
@@ -107,7 +104,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
 
         sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png", "");
         sauvegarder.addActionListener(e -> {
-            sauvFonc();
+            sauvFenetre();
         });
 
         recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png", "");
@@ -129,17 +126,17 @@ public class CreationGraphe extends JPanel implements KeyListener {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize = new ResizeListener(this);
-        //
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // }
-        // });
+        resize = new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+            }
+        });
 
     }
 
@@ -159,7 +156,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
             if (addArreteMatrice(premier.getId(), second.getId())) { // on ajoute un 1 dans la matrice
                 System.out.println("Matrice actuelle " + sauvMatrice());
                 reInitSommet(); // on remet premier et secon a null
-                grapheTmp.repaint();
+                // grapheTmp.repaint();
                 CreationGraphe.this.repaint();
             }
 
@@ -231,10 +228,9 @@ public class CreationGraphe extends JPanel implements KeyListener {
             f = "grapheD.txt";
             p = "PositionsD.txt";
         }
-        String m = sauvMatrice();
-        System.out.println(m);
         Database.appendLineInFile(f, sauvMatrice());
         Database.appendLineInFile(p, sauvPosition());
+        System.out.println("sauv in a fine succ");
     }
 
     private void validerFonc() {
@@ -267,7 +263,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
         System.out.println("removes " + matrice.removeAll(matrice));
     }
 
-    private void sauvFonc() {
+    private void sauvFenetre() {
         if (sauv == null) {
             sauv = new Sauv();
         } else
@@ -442,7 +438,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
     private class ToucheSauv extends AbstractAction {
         @Override
         public void actionPerformed(ActionEvent e) {
-            sauvFonc();
+            sauvFenetre();
         }
     }
 
