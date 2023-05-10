@@ -35,7 +35,7 @@ public class Arrete {
                 g2d.setColor(Color.BLACK);
                 break;
         }
-
+        g2d.setStroke(new BasicStroke(3));
         g2d.drawLine(x1, y1, x2, y2);
 
     }
