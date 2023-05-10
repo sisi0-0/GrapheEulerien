@@ -26,27 +26,27 @@ public class SommetG extends JButton {
         this.y = y;
         this.creationEnCours = creationEnCours;
         this.grapheG = grapheG;
-        if(grapheG.getCourt().getMode() == 2 && grapheG.getCourt().getEnd() == id ){
-            this.x = x ;
-            this.y = y;
-            // JButton bouton = new JButton(grapheG.getCarrot());
-            // bouton.setBounds(this.x, this.y, 50, 50);
-            // this.add(bouton);
-            // System.out.println("Le lapin est la "+x+" "+y+"  "+bouton.getSize());
-            Color transparente = new Color(0,0,0,0);
-            this.setFont(new Font("Montserrat", Font.ITALIC, 10));
-            this.setForeground(transparente);
+        // if(grapheG.getCourt().getMode() == 2 && grapheG.getCourt().getEnd() == id ){
+        //     this.x = x ;
+        //     this.y = y;
+        //     // JButton bouton = new JButton(grapheG.getCarrot());
+        //     // bouton.setBounds(this.x, this.y, 50, 50);
+        //     // this.add(bouton);
+        //     // System.out.println("Le lapin est la "+x+" "+y+"  "+bouton.getSize());
+        //     Color transparente = new Color(0,0,0,0);
+        //     this.setFont(new Font("Montserrat", Font.ITALIC, 10));
+        //     this.setForeground(transparente);
 
     
 
-            this.bntC = transparente;
+        //     this.bntC = transparente;
             
-            this.setBounds(x, y, size, size);
-            setFocusable(false);
+        //     this.setBounds(x, y, size, size);
+        //     setFocusable(false);
 
 
-        }
-        else{
+        // }
+        // else{
 
             this.setFont(new Font("Montserrat", Font.BOLD, 10));
             this.setForeground(Abstract.textColor);
@@ -58,7 +58,7 @@ public class SommetG extends JButton {
             this.setBounds(x, y, size, size);
             setFocusable(false);
 
-        }
+        // }
 
 
         Dimension size = getPreferredSize();
