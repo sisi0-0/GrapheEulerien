@@ -263,6 +263,7 @@ public class Court {
     }
 
     public LinkedList<Integer> dijkstra() {
+        boolean oriente = graphe.isOriented();
         LinkedList<Integer> path = new LinkedList<>();
         dist = new int[graphe.getNbSommets()];
         int[] sommets = new int[graphe.getNbSommets()];
@@ -277,11 +278,19 @@ public class Court {
             visited[curr] = true;
             for (int j = 0; j < graphWeight.length; j++) {
                 int weight = graphWeight[curr][j];
-                if (weight > 0 && !visited[j]) {
-                    int newDist = dist[curr] + weight;
-                    if (newDist < dist[j]) {
-                        dist[j] = newDist;
-                        sommets[j] = curr;
+                // if (weight > 0 && !visited[j]) {
+                //     int newDist = dist[curr] + weight;
+                //     if (newDist < dist[j]) {
+                //         dist[j] = newDist;
+                //         sommets[j] = curr;
+                //     }
+                // }
+                // si il est non-oriente 
+                if(!oriente && weight > 0 || (oriente && weight != 0 && !visited[curr])) {
+                    int newDist = dist[j] + weight ;
+                    if(newDist < dist[curr]) {
+                        dist[curr] = newDist ; 
+                        sommets[curr] = j;
                     }
                 }
             }
