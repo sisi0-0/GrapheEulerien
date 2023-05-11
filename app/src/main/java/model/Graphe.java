@@ -13,22 +13,6 @@ public class Graphe {
     public int out[];
     public int edges = 0;
 
-    // public Graphe(int nbSommets, boolean oriente) {
-    // this.nbSommets = nbSommets;
-    // iden++;
-    // this.matrice = new int[nbSommets][nbSommets];
-    // in = new int[nbSommets];
-    // out = new int[nbSommets];
-    //
-    // this.oriente = oriente;
-    // if (oriente)
-    // in = new int[nbSommets];
-    // genererMatriceRd();
-    // while (isEulirian() == -1) {
-    // genererMatriceRd();
-    // }
-    // }
-
     public Graphe(boolean oriente, String matriceS) {
         this.oriente = oriente;
         iden++;

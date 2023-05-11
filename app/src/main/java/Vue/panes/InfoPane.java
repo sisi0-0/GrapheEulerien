@@ -1,6 +1,5 @@
 package Vue.panes;
 
-
 import model.*;
 import javax.swing.*;
 
@@ -22,7 +21,7 @@ import javax.swing.border.EtchedBorder;
 
 public class InfoPane extends JPanel {
     private JButton retourner;
-    private JLabel title = Abstract.titreJlabel("Info du Joueur", 0);
+    private JLabel title = Abstract.titreJlabel("Info du Joueur", Abstract.titleSize);
     private JPanel panel = new JPanel();
     private JLabel img = new JLabel("Photo");
     private JLabel idlabel = new JLabel("ID :");

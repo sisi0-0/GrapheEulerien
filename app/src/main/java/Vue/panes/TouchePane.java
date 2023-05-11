@@ -24,7 +24,6 @@ public class TouchePane extends JPanel {
         private Database database;
         private JButton sonBtn;
 
-
         private int currentFrameWidth, currentFrameHeight;
         private Resize resize;
         private ViewController view;
@@ -81,23 +80,23 @@ public class TouchePane extends JPanel {
                 currentFrameHeight = 800;
                 currentFrameWidth = 1000;
 
-                // resize = new ResizeListener(this);
-                // this.updateScalesForAllComponent();
+                resize = new Resize(this);
+
                 // change the size of currentScreenSize Value to resize all java components
 
-                // addComponentListener(new ComponentAdapter() {
-                // public void componentResized(ComponentEvent e) {
-                // currentFrameWidth = e.getComponent().getWidth();
-                // currentFrameHeight = e.getComponent().getHeight();
-                // // System.out.println(e.getComponent());
-                // resize.setCurrentH(currentFrameHeight);
-                // resize.setCurrentW(currentFrameWidth);
-                // resize.ResizeAllComponent();
-                //
-                // resetAllComponentFont();
-                //
-                // }
-                // });
+                addComponentListener(new ComponentAdapter() {
+                        public void componentResized(ComponentEvent e) {
+                                currentFrameWidth = e.getComponent().getWidth();
+                                currentFrameHeight = e.getComponent().getHeight();
+                                // System.out.println(e.getComponent());
+                                resize.setCurrentH(currentFrameHeight);
+                                resize.setCurrentW(currentFrameWidth);
+                                resize.ResizeAllComponent();
+
+                                resetAllComponentFont();
+
+                        }
+                });
 
         }
 

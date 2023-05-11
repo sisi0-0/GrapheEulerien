@@ -1,6 +1,5 @@
 package Vue.panes;
 
-
 import model.*;
 import javax.swing.*;
 
@@ -60,7 +59,6 @@ public class ParametrePane extends JPanel {
                 Abstract.lightTheme = !Abstract.lightTheme;
                 Abstract.changeTheme();
                 setIconTheme();
-                view.repaint();
                 view.gotoParametrePane();
                 // repaint();
                 // view.revalidate();
