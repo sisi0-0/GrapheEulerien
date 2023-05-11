@@ -53,7 +53,7 @@ public class Abstract {
     public static Icon iconLight = new ImageIcon(new File("src/main/resources/lightMode.png").getAbsolutePath());
     public static Icon iconDark = new ImageIcon(new File("src/main/resources/darkMode.png").getAbsolutePath());
     public static Icon rabbit = new ImageIcon(new File("src/main/resources/rabbit.png").getAbsolutePath());
-    public static Icon carrot = new ImageIcon(new File("src/main/resources/carrot.png").getAbsolutePath());
+    public static Icon carrot = new ImageIcon(new File("src/main/resources/carotte.png").getAbsolutePath());
 
     // ------------------titres des fenetres -----------------------------
 

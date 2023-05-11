@@ -175,9 +175,11 @@ public class GrapheG extends JPanel implements ActionListener {
             int d = court.getStart();
             SommetG r = sommets.get(d);
             r.setIcon(Abstract.rabbit);
+            r.setImage(true);
             int e = court.getEnd();
             SommetG c = sommets.get(e);
-            c.setIcon(Abstract.rabbit);
+            c.setIcon(Abstract.carrot);
+            c.setImage(true);
         }
     }
 

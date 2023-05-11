@@ -46,12 +46,14 @@ public class Court {
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
         this.sauv = new LinkedList<>();
-        this.graphWeight = grapheWeight();
         // longestPath();
         if (mode == 2) {
+            this.graphWeight = grapheWeight();
+            System.out.println("avant");
             int[] longestPath = longestPath();
             this.start = longestPath[0];
             this.end = longestPath[1];
+            System.out.println(start + " " + end);
         }
 
     }
