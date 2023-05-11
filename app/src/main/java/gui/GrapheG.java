@@ -165,6 +165,7 @@ public class GrapheG extends JPanel implements ActionListener {
             indice = false;
             this.compt = -1;
             stopTimer();
+            // jeu.getCourt().database.go
         }
 
     }

@@ -54,8 +54,9 @@ public class Court {
             // int[] longestPath = longestPath();
             // this.start = longestPath[0];
             // this.end = longestPath[1];
-            this.start = 0 ;
-            this.end = 3 ;
+            int [] l =find(graphe.getMatrice(),graphWeight);
+            this.start = l[0];
+            this.end = l[1];
             this.depart = start;
             System.out.println(start + " " + end);
         }
@@ -71,65 +72,33 @@ public class Court {
         // this.end =nbSommet-1;
     }
 
-  
-    /*  private int [] longestPath() {
-        int n = graphe.getNbSommets() ;
-        boolean oriente = graphe.isOriented();
-        int [] distance = new int[n];
-        int [] prev = new int[n];
-        Arrays.fill(distance, Integer.MIN_VALUE);
-        PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.comparingInt(i -> -distance[i]));
-        pq.add(0);
-        distance[0] = 0;
-        while (!pq.isEmpty()) {
-            int u = pq.poll();
-            for (int v = 0; v < n; v++) {
-                if (v != u && graphWeight[u][v] > 0 && distance[u] + graphWeight[u][v] > distance[v]) {
-                    distance[v] = distance[u] + graphWeight[u][v];
-                    prev[v] = u;
-                    pq.add(v);
-                }
-            }
-        }
-        int maxdistance = Integer.MIN_VALUE;
-        int[] longestPath = new int[2];
+
+
+
+
+
+    private int[] find(int[][] graph, int[][] graphWeight) {
+        int n = graph.length;
+        int maxWeight = Integer.MIN_VALUE;
+        int[] maxWeightVertices = new int[2];
+    
         for (int i = 0; i < n; i++) {
             for (int j = i + 1; j < n; j++) {
-                if (graphWeight[i][j] == 0 && distance[i] != Integer.MIN_VALUE && distance[j] != Integer.MIN_VALUE
-                        && distance[i] + distance[j] + graphWeight[i][j] > maxdistance) {
-                    maxdistance = distance[i] + distance[j] + graphWeight[i][j];
-                    longestPath[0] = i;
-                    longestPath[1] = j;
+                if (graph[i][j] == 0 && graph[j][i] == 0 && graphWeight[i][j] > maxWeight) {
+                    maxWeight = graphWeight[i][j];
+                    maxWeightVertices[0] = i;
+                    maxWeightVertices[1] = j;
                 }
             }
         }
-        return longestPath;
-    } /**/
-
-    // private int[] longestPath() {
-    //     int n = graphe.getNbSommets();
-    //     boolean oriente = graphe.isOriented();
-    //     int[] nonAdjacentVertices = new int[2];
-    //     Random random = new Random();
-        
-    //     int u = random.nextInt((n-1) + 1);
-    //     int v = random.nextInt((n-1) + 1);
-        
-    //     while (v == u || (oriente && graphWeight[u][v] > 0) || (oriente && graphWeight[v][u] > 0) || (!oriente && graphWeight[u][v] != 0)){
-    //         u = random.nextInt((n-1) + 1);
-    //         v = random.nextInt((n-1) + 1);
-    //     }
-        
-    //     nonAdjacentVertices[0] = u;
-    //     nonAdjacentVertices[1] = v;
-        
-    //     return nonAdjacentVertices;
-    // }
-
-
-
-
-
+        if(maxWeightVertices[0] == maxWeightVertices[1]) {
+            maxWeightVertices[0] = 0 ;
+            maxWeightVertices[1] = graph.length -1;
+        }
+    
+        return maxWeightVertices;
+    }
+    
     private void setDifficultePosi(char niv) {
         if (niv == 'd') {
             difficulteFile = "grapheD.txt";
