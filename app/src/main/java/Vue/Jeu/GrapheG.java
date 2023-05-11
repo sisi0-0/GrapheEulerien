@@ -1,16 +1,16 @@
 package Vue.Jeu;
 
-import java.util.ArrayList;
 import java.util.LinkedList;
 import javax.swing.*;
 import javax.swing.event.*;
 
 import Controller.*;
 import Vue.Jeu.JeuPane;
+import Abstrait.*;
+
 
 import java.awt.*;
 import java.awt.event.*;
-import java.awt.geom.AffineTransform;
 import java.io.File;
 
 import model.*;
@@ -22,6 +22,7 @@ public class GrapheG extends JPanel implements ActionListener {
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
     private Timer timer;
     private Image finger;
+    // private ImageIcon carrot;
     private double x = 0, y = 0, x2 = 0, y2 = 0;
     private double xVelocity = 1, yVelocity = 1;
     private boolean indice = false;
@@ -35,8 +36,6 @@ public class GrapheG extends JPanel implements ActionListener {
         this.court = jeu.getCourt();
         // this.requestFocusInWindow();
 
-        System.out.println(court.getGraphe().toString());
-        System.out.println("est eulerian " + court.getGraphe().isEulirian());
         // --------grapheG -----------------------
         this.setBounds(0, 80, width, height);
         this.setLayout(null);
@@ -47,67 +46,36 @@ public class GrapheG extends JPanel implements ActionListener {
         /// charger l'image du pointeur
         File f = new File("src/main/resources/finger.png");
         finger = new ImageIcon(f.getAbsolutePath()).getImage();
-        timer = new Timer(10, this); // Timer(int delay,ActionListener actionlistener);
-
+        // carrot = new ImageIcon(c.getAbsolutePath());
+        timer = new Timer(5, this); // Timer(int delay,ActionListener actionlistener);
+        drawRabbitCarrot();
     }
 
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D gr = (Graphics2D) g;
+        gr.setStroke(new BasicStroke(4));
         Arrete arrete;
         for (int i = 0; i < sommets.size(); i++) {
             int debutJ = court.isgGrapheOriented() ? 0 : i + 1;
             for (int j = debutJ; j < sommets.size(); j++) {
-                if (court.getGraphe().checkArrete(i, j)) {
+                if (i != j && court.getGraphe().checkArrete(i, j)) {
                     arrete = new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
-                            sommets.get(j).getY());
-                    if (court.isRoadToken(i, j)) {
+                            sommets.get(j).getY(), sommets.get(j).returnSize());
+                    if (court.isRoadToken(i, j))
                         arrete.drawArrete(gr, 2);
-                    } else {
+                    else
                         arrete.drawArrete(gr, 1);
-                        if (court.isgGrapheOriented()) {
-                            arrete.drawFleche(gr);
-                        }
+                    if (court.isgGrapheOriented()) {
+                        arrete.drawFleche(gr);
                     }
-                    // gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
-                    // sommets.get(j).getX() + 10,
-                    // sommets.get(j).getY());
                 }
             }
         }
-        if (indice) {
+        // drawInteger(gr);
+        if (indice)
             g.drawImage(finger, (int) Math.round(x), (int) Math.round(y), null);
-        }
     }
-
-    // @Override
-    // public void mouseClicked(MouseEvent e) {
-    // }
-    //
-    // @Override
-    // public void mouseEntered(MouseEvent arg0) {
-    // }
-    //
-    // @Override
-    // public void mouseExited(MouseEvent arg0) {
-    // }
-    //
-    // @Override
-    // public void mousePressed(MouseEvent e) {
-    // System.out.println("mouse pressd");
-    // int x = e.getX();
-    // int y = e.getY();
-    // System.out.println("x:" + x + " y : " + y);
-    // for (SommetG s : sommets) {
-    // System.out.println("SSid == " + s.getId() + " x " + s.getX() + " y : " +
-    // s.getY());
-    // if (x >= (s.getX()) - 40 && x <= (s.getX()) + 40 && y >= (s.getY() - 80)
-    // && y <= (s.getY() + 80) + 40) {
-    // System.out.println("sommet " + s.getId());
-    // jeuUpdate(s.getId());
-    // }
-    // }
-    // }
 
     public boolean jeuUpdate(int id) {
         if (court.updateSommet(id)) {
@@ -116,10 +84,8 @@ public class GrapheG extends JPanel implements ActionListener {
             if (court.fini()) {
                 court.getPlayerI(0).incScore(50);
                 court.updateBonus(court.getPlayerScore());
-
                 repaint();
                 Sound.victory();
-
                 JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
                 try {
                     Thread.sleep(5000);
@@ -132,18 +98,6 @@ public class GrapheG extends JPanel implements ActionListener {
         return false;
     }
 
-    // @Override
-    // public void mouseReleased(MouseEvent arg0) {
-    // }
-    //
-    // @Override
-    // public void mouseDragged(MouseEvent e) {
-    // }
-    //
-    // @Override
-    // public void mouseMoved(MouseEvent arg0) {
-    // }
-
     @Override
     public void actionPerformed(ActionEvent e) {
         if (x == x2)
@@ -155,8 +109,6 @@ public class GrapheG extends JPanel implements ActionListener {
         }
         if (y != y2) {
             y = y + yVelocity;
-            // System.out.println("yvelocity:" + yVelocity);
-            // System.out.println("y:" + y + "y2:" + y2);
         }
         repaint();
     }
@@ -225,6 +177,44 @@ public class GrapheG extends JPanel implements ActionListener {
         timer.stop();
     }
 
+    private void drawRabbitCarrot() {
+        if (court.getMode() == 2) {
+            int d = court.getStart();
+            SommetG r = sommets.get(d);
+            r.setIcon(Abstract.rabbit);
+            r.setImage(true);
+            int e = court.getEnd();
+            SommetG c = sommets.get(e);
+            c.setIcon(Abstract.carrot);
+            c.setImage(true);
+        }
+    }
+
+    private void drawInteger(Graphics g) {
+        // Le panel coloré
+
+        // super.paintComponent(g);
+        Graphics2D gr = (Graphics2D) g;
+        for (int i = 0; i < sommets.size(); i++) {
+            for (int j = i + 1; j < sommets.size(); j++) {
+                if (court.getGraphe().checkArrete(i, j)) {
+                    if (court.getMode() == 2) {
+                        int milieuX = (sommets.get(i).getX() + sommets.get(j).getX()) / 2;
+                        int milieuY = (sommets.get(i).getY() + sommets.get(j).getY()) / 2;
+                        gr.setColor(Color.BLUE);
+                        gr.setStroke(new BasicStroke(4));
+                        gr.drawString(Integer.toString(court.getWeight(i, j)), milieuX, milieuY);
+
+                    }
+                }
+            }
+        }
+    }
+
+    public Court getCourt() {
+        return this.court;
+    }
+
     private boolean drawSommet() {
         String position = court.getPositionString();
         if (position == null)
@@ -249,11 +239,20 @@ public class GrapheG extends JPanel implements ActionListener {
                     i++;
                 }
 
-                SommetG s = new SommetG(Integer.parseInt(String.valueOf(id)),
-                        Integer.parseInt(String.valueOf(x)),
-                        Integer.parseInt(String.valueOf(y)), false, this);
-                sommets.add(s);
-                this.add(s);
+                if (court.getMode() == 2 && Integer.parseInt(String.valueOf(id)) == court.getEnd()) {
+                    SommetG ss = new SommetG(Integer.parseInt(String.valueOf(id)),
+                            Integer.parseInt(String.valueOf(x)),
+                            Integer.parseInt(String.valueOf(y)), false, this);
+                    sommets.add(ss);
+                    this.add(ss);
+                } else {
+                    SommetG s = new SommetG(Integer.parseInt(String.valueOf(id)),
+                            Integer.parseInt(String.valueOf(x)),
+                            Integer.parseInt(String.valueOf(y)), false, this);
+                    sommets.add(s);
+                    this.add(s);
+                }
+
             }
             i++;
         }

@@ -7,11 +7,8 @@ import Abstrait.Actions.*;
 import Controller.ViewController;
 import model.Database;
 import model.Sound;
-
 import java.awt.*;
 import java.awt.event.*;
-import java.util.ArrayList;
-import java.util.HashMap;
 
 public class MenuPane extends JPanel {
 
@@ -134,10 +131,6 @@ public class MenuPane extends JPanel {
         resize.ResizeComponent(sonBtn, true);
       }
     });
-
-    // title.setHorizontalAlignment(JLabel.CENTER);
-    // title.setFont(Abstract.titleFont1);
-    // title.setForeground(Abstract.titleColor);
 
     buttons.setBackground(Abstract.appColor);
     buttons.setLayout(new GridBagLayout());

@@ -23,10 +23,8 @@ public class Abstract {
     public static int btnheight = 60;
 
     public static Font titleFont1 = loadFont(titleSize);
-    // public static Font textFont1 = loadFont1();
     public static Font textFont = loadFont(textSize);
     public static Font textFontGame = loadFontGame(gameTextSize);
-    // public static Font textFontNum = loadFontNum();
     public static Font textFontFantasy = loadFontFantasy();
 
     public static Color appColorLight = new Color(120, 161, 187);// new Color(184, 192, 255)120, 161, 187
@@ -54,6 +52,8 @@ public class Abstract {
     public static Icon iconRetour = new ImageIcon(new File("src/main/resources/retour.png").getAbsolutePath());
     public static Icon iconLight = new ImageIcon(new File("src/main/resources/lightMode.png").getAbsolutePath());
     public static Icon iconDark = new ImageIcon(new File("src/main/resources/darkMode.png").getAbsolutePath());
+    public static Icon rabbit = new ImageIcon(new File("src/main/resources/rabbit.png").getAbsolutePath());
+    public static Icon carrot = new ImageIcon(new File("src/main/resources/carotte.png").getAbsolutePath());
 
     // ------------------titres des fenetres -----------------------------
 

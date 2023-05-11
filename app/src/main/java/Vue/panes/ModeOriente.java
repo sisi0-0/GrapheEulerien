@@ -7,6 +7,7 @@ import Controller.ViewController;
 import Abstrait.*;
 
 import model.Sound;
+
 import java.awt.*;
 import java.awt.event.*;
 
@@ -73,19 +74,19 @@ public class ModeOriente extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize = new ResizeListener(this);
-        //
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        // }
-        // });
+        resize = new Resize(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
+            }
+        });
 
     }
 

@@ -1,11 +1,8 @@
 package Vue.Jeu;
 
-import java.awt.BasicStroke;
-
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.geom.AffineTransform;
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.awt.event.KeyEvent;
@@ -17,6 +14,7 @@ import Abstrait.Actions.*;
 import Abstrait.*;
 import Controller.ViewController;
 import Vue.panes.*;
+
 import model.Database;
 import model.Graphe;
 
@@ -41,9 +39,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
 
         this.view = view;
         this.oriente = oriente;
-        this.setLayout(null);
-        this.setBackground(Color.red);
-        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         // ---------------touches----------------------
 
@@ -67,7 +62,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
 
         // ------------add Sommet check box----------------------
         addSommet = new JCheckBox("Sommet");
-        addSommet.setFocusable(false);
         addSommet.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 if (addSommet.isSelected()) {
@@ -87,29 +81,18 @@ public class CreationGraphe extends JPanel implements KeyListener {
                 Graphics2D g2d = (Graphics2D) g;
                 Arrete arrete;
                 for (int i = 0; i < matrice.size(); i++) {
-                    if (premier != null) {
-                        premier.setBtnColor(Color.red); // remettre les boutons a leur couleur normal
-                    }
-                    if (second != null) {
-                        second.setBtnColor(Color.red);
-                    }
                     for (int j : matrice.get(i)) {
                         arrete = new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
-                                sommets.get(j).getY());
-                        arrete.drawArrete(g2d, 2);
-                        // g2d.setColor(Color.BLUE);
-                        // g2d.setStroke(new BasicStroke(2));
-                        // g2d.drawLine(sommets.get(i).getX() + 12, sommets.get(i).getY() + 12,
-                        // sommets.get(j).getX() + 8,
-                        // sommets.get(j).getY() + 12);
+                                sommets.get(j).getY(), sommets.get(j).returnSize());
+                        arrete.drawArrete(g2d, 3);
                         if (oriente) {
                             arrete.drawFleche(g2d);
                         }
+
                     }
                 }
-            }
+            };
         };
-        // ----------------------Container pane------------------
 
         // ------------------------bottomPart -------------------------
         navBar = new JPanel();
@@ -122,7 +105,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
 
         sauvegarder = Abstract.createbuttonJeu2("src/main/resources/sauvegarder.png", "");
         sauvegarder.addActionListener(e -> {
-            sauvFonc();
+            sauvFenetre();
         });
 
         recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png", "");
@@ -144,17 +127,17 @@ public class CreationGraphe extends JPanel implements KeyListener {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize = new ResizeListener(this);
-        //
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // }
-        // });
+        resize = new Resize(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+            }
+        });
 
     }
 
@@ -174,7 +157,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
             if (addArreteMatrice(premier.getId(), second.getId())) { // on ajoute un 1 dans la matrice
                 System.out.println("Matrice actuelle " + sauvMatrice());
                 reInitSommet(); // on remet premier et secon a null
-                grapheTmp.repaint();
+                // grapheTmp.repaint();
                 CreationGraphe.this.repaint();
             }
 
@@ -198,17 +181,6 @@ public class CreationGraphe extends JPanel implements KeyListener {
         return false;
     }
 
-    public static void reInitSommet() {
-        if (premier != null) {
-            premier.setBtnColor(Abstract.appColor); // remettre les boutons a leur couleur normal
-        }
-        if (second != null) {
-            second.setBtnColor(Abstract.appColor);
-        }
-        premier = null;
-        second = null;
-    }
-
     private int rechMatrice(int s, int d) {
         for (int i = 0; i < matrice.get(s).size(); i++) {
             if (matrice.get(s).get(i) == d) {
@@ -216,6 +188,20 @@ public class CreationGraphe extends JPanel implements KeyListener {
             }
         }
         return -1;
+    }
+
+    public int[][] ListeToMatrice() {
+        int n = matrice.size();
+        int[][] matrix = new int[n][n];
+        for (int i = 0; i < n; i++) {
+            matrix[i] = new int[matrice.get(i).size()];
+            for (int k = 0; k < matrix[i].length; k++) {
+                matrix[i][k] = matrice.get(i).get(k).intValue();
+            }
+        }
+        System.out.println(matrix.length);
+        System.out.println(n);
+        return matrix;
     }
 
     private String sauvPosition() {
@@ -257,10 +243,9 @@ public class CreationGraphe extends JPanel implements KeyListener {
             f = "grapheD.txt";
             p = "PositionsD.txt";
         }
-        String m = sauvMatrice();
-        System.out.println(m);
         Database.appendLineInFile(f, sauvMatrice());
         Database.appendLineInFile(p, sauvPosition());
+        System.out.println("sauv in a fine succ");
     }
 
     private void validerFonc() {
@@ -293,14 +278,48 @@ public class CreationGraphe extends JPanel implements KeyListener {
         System.out.println("removes " + matrice.removeAll(matrice));
     }
 
-    private void sauvFonc() {
+    private void sauvFenetre() {
         if (sauv == null) {
             sauv = new Sauv();
         } else
             sauv.setVisible(true);
     }
 
+    public static void setSommets(SommetG s) {
+        if (premier == null) {
+            premier = s;
+            premier.setBtnColor(Color.red);
+            System.out.println("premier init");
+        } else {
+            if (premier != s && second != s) {
+                if (second != null)
+                    second.setBtnColor(Abstract.appColor);
+                second = s;
+                second.setBtnColor(Color.red);
+            } else {
+                reInitSommet();
+                System.out.println("reiiniit");
+            }
+        }
+    }
+
+    private static void reInitSommet() {
+        if (premier != null) {
+            premier.setBtnColor(Abstract.appColor); // remettre les boutons a leur couleur normal
+        }
+        if (second != null) {
+            second.setBtnColor(Abstract.appColor);
+        }
+        premier = null;
+        second = null;
+    }
+
     private void setstyle() {
+        this.setLayout(null);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
+        addSommet.setFocusable(false);
+
         navBar.setBackground(Abstract.appColor);
         JLabel titre = Abstract.titreJlabel("Creation", 50);
 
@@ -434,12 +453,10 @@ public class CreationGraphe extends JPanel implements KeyListener {
     }
 
     private class ToucheSauv extends AbstractAction {
-
         @Override
         public void actionPerformed(ActionEvent e) {
-            sauvFonc();
+            sauvFenetre();
         }
-
     }
 
     @Override
@@ -451,23 +468,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
         System.out.println("event keycode " + e.getKeyChar());
         if (e.getKeyChar() >= '0' && e.getKeyChar() <= '9') {
             SommetG s = sommets.get((Integer.parseInt(e.getKeyChar() + "")));
-            if (CreationGraphe.premier == null) {
-                CreationGraphe.premier = s;
-                CreationGraphe.premier.setBtnColor(Color.RED);
-            } else {
-                if (CreationGraphe.premier != s) {
-                    // if (CreationGraphe.second != null)
-                    CreationGraphe.second.setBtnColor(Color.RED);
-                    CreationGraphe.second = s;
-                    System.out.println("secooond");
-                } else {
-                    CreationGraphe.reInitSommet();
-                    // bntC = Abstract.appColor;
-                    System.out.println("reiiniit");
-                }
-            }
-
-            repaint();
+            setSommets(s);
         }
     }
 

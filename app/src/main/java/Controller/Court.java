@@ -2,7 +2,9 @@ package Controller;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.LinkedList;
+import java.util.PriorityQueue;
 
 import model.*;
 
@@ -14,10 +16,10 @@ public class Court {
     private LinkedList<Integer> sauv; // pour sauvegarder chaque mouvement du joueur
     private int mode, nbSommet, gra;
 
-    private int[][] graphWeight;
+    public int[][] graphWeight;
     private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
     private boolean[] visited;//
-    private int start, end;
+    private int start = -1, end = -1;
     private Database database;
     private String difficulteFile;
     private String positionFile;
@@ -37,9 +39,6 @@ public class Court {
 
         // -------Recupe les matrices et les positions des bons fichiers -------
         ArrayList<String> gMatrices = Database.readFile(difficulteFile);
-        System.out.println("mmmmmmm" + gMatrices.size());
-
-        // il faut une condition si gra > nbde graphe dans le fichier ...
 
         // -------- avec stringToMatrice on a la matrice et nbSommet------
 
@@ -50,10 +49,51 @@ public class Court {
         this.matriceAretes = new boolean[nbSommet][nbSommet];
         this.depart = -1;
         this.sauv = new LinkedList<>();
+        // longestPath();
+        if (mode == 2) {
+            this.graphWeight = grapheWeight();
+            System.out.println("avant");
+            int[] longestPath = longestPath();
+            this.start = longestPath[0];
+            this.end = longestPath[1];
+            this.depart = start;
+            System.out.println(start + " " + end);
+        }
 
-        start = 0;
-        graphWeight = graphe.getMatrice();
     }
+
+    private int[] longestPath() {
+        int n = graphe.getNbSommets();
+        int[] distance = new int[n];
+        int[] prev = new int[n];
+        Arrays.fill(distance, Integer.MIN_VALUE);
+        PriorityQueue<Integer> pq = new PriorityQueue<>(Comparator.comparingInt(i -> -distance[i]));
+        pq.add(0);
+        distance[0] = 0;
+        while (!pq.isEmpty()) {
+            int u = pq.poll();
+            for (int v = 0; v < n; v++) {
+                if (v != u && graphWeight[u][v] > 0 && distance[u] + graphWeight[u][v] > distance[v]) {
+                    distance[v] = distance[u] + graphWeight[u][v];
+                    prev[v] = u;
+                    pq.add(v);
+                }
+            }
+        }
+        int maxdistance = Integer.MIN_VALUE;
+        int[] longestPath = new int[2];
+        for (int i = 0; i < n; i++) {
+            for (int j = i + 1; j < n; j++) {
+                if (graphWeight[i][j] == 0 && distance[i] != Integer.MIN_VALUE && distance[j] != Integer.MIN_VALUE
+                        && distance[i] + distance[j] + graphWeight[i][j] > maxdistance) {
+                    maxdistance = distance[i] + distance[j] + graphWeight[i][j];
+                    longestPath[0] = i;
+                    longestPath[1] = j;
+                }
+            }
+        }
+        return longestPath;
+    } /**/
 
     private void setDifficultePosi(char niv) {
         if (niv == 'd') {
@@ -86,11 +126,15 @@ public class Court {
             }
         } else {
             if (mode == 2) {
+                // for(int i = 0 ; i<dijkstra().size()-1;i++) {
+                // if(!isRoadToken(i, i+1))return false;
+                // }
                 LinkedList<Integer> d = dijkstra();
                 int i = 0;
                 while (i < d.size() - 1) {
                     if (!isRoadToken(d.get(i), d.get(i + 1)))
                         return false;
+                    i += 1;
                 }
 
             }
@@ -107,6 +151,14 @@ public class Court {
         return this.graphe;
     }
 
+    public int getStart() {
+        return this.start;
+    }
+
+    public int getEnd() {
+        return this.end;
+    }
+
     public String getPositionString() {
         ArrayList<String> gPositions = Database.readFile(positionFile);
         return gPositions.get(gra);
@@ -114,30 +166,60 @@ public class Court {
 
     public boolean updateSommet(int sId) {
         System.out.println(" id source " + sId);
-        if (depart == -1) {
-            depart = sId;
-
-            sauv.add(depart);
-            System.out.println("depart : " + depart);
-        } else {
-            if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
-                this.matriceAretes[depart][sId] = true;
-                if (!graphe.isOriented())
-                    this.matriceAretes[sId][depart] = true;
+        if (mode == 1) {
+            if (depart == -1) {
                 depart = sId;
+                sauv.add(depart);
+                System.out.println("depart : " + depart);
+            } else {
+                if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
+                    this.matriceAretes[depart][sId] = true;
+                    if (!graphe.isOriented())
+                        this.matriceAretes[sId][depart] = true;
+                    depart = sId;
 
-                sauv.addLast(depart);
-                System.out.println("arrive");
+                    sauv.addLast(depart);
+                    System.out.println("arrive");
 
-                return true;
+                    return true;
+                }
             }
+            return false;
+        } else {
+            if (depart == -1) {
+                if (sId == start) {
+                    depart = start;
+                    sauv.add(depart);
+                    System.out.println("depart : " + depart);
+                }
+            } else {
+                if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
+                    this.matriceAretes[depart][sId] = true;
+                    if (!graphe.isOriented())
+                        this.matriceAretes[sId][depart] = true;
+                    depart = sId;
+
+                    sauv.addLast(depart);
+                    System.out.println("arrive");
+
+                    return true;
+                }
+            }
+            return false;
         }
-        return false;
+
     }
 
     public boolean isRoadToken(int s, int d) {
         return this.matriceAretes[s][d]; // si retourne faux == le joueur n'est pas encore passer
     }
+
+    // public boolean fini() {
+    // for(int i = 0 ; i<dijkstra().size()-1;i++) {
+    // if(!isRoadToken(i, i+1))return false;
+    // }
+    // return true;
+    // }
 
     public boolean indice() {
         if (p.getScore() >= 50) {
@@ -146,7 +228,7 @@ public class Court {
             if (mode == 1)
                 graphe.trouveCheminEulerian();
             else
-                dijkstra();
+                System.out.println(dijkstra());
             return true;
         }
         return false;
@@ -203,6 +285,7 @@ public class Court {
     }
 
     public LinkedList<Integer> dijkstra() {
+        boolean oriente = graphe.isOriented();
         LinkedList<Integer> path = new LinkedList<>();
         dist = new int[graphe.getNbSommets()];
         int[] sommets = new int[graphe.getNbSommets()];
@@ -217,19 +300,24 @@ public class Court {
             visited[curr] = true;
             for (int j = 0; j < graphWeight.length; j++) {
                 int weight = graphWeight[curr][j];
-                if (weight > 0 && !visited[j]) {
-                    int newDist = dist[curr] + weight;
-                    if (newDist < dist[j]) {
-                        dist[j] = newDist;
-                        sommets[j] = curr;
+                // if (weight > 0 && !visited[j]) {
+                // int newDist = dist[curr] + weight;
+                // if (newDist < dist[j]) {
+                // dist[j] = newDist;
+                // sommets[j] = curr;
+                // }
+                // }
+                // si il est non-oriente
+                if (!oriente && weight > 0 || (oriente && weight != 0 && !visited[curr])) {
+                    int newDist = dist[j] + weight;
+                    if (newDist < dist[curr]) {
+                        dist[curr] = newDist;
+                        sommets[curr] = j;
                     }
                 }
             }
         }
-        path = getPath(sommets);
-        for (int ele : path)
-            System.out.print(ele + " -> ");
-        return path;
+        return this.getPath(sommets);
     }
 
     private int getMinVertex() {
@@ -251,6 +339,78 @@ public class Court {
         }
         path.addFirst(start);
         return path;
+    }
+
+    private int[][] positions() {
+        int i = 0;
+        String position = getPositionString();
+        int[][] coordonees = new int[graphe.getNbSommets()][2];
+        while (i < position.length()) {
+            String id = "", x = "", y = "";
+            if (position.charAt(i) == '(') {
+                i++;
+                while (position.charAt(i) != ';') {
+                    id += position.charAt(i);
+                    i++;
+                }
+                i++;
+                while (position.charAt(i) != ';') {
+                    x += position.charAt(i);
+                    i++;
+                }
+                i++;
+                while (position.charAt(i) != ')') {
+                    y += position.charAt(i);
+                    i++;
+                }
+                coordonees[Integer.parseInt(String.valueOf(id))][0] = Integer.parseInt(String.valueOf(x));
+                coordonees[Integer.parseInt(String.valueOf(id))][0] = Integer.parseInt(String.valueOf(y));
+            }
+            i++;
+        }
+        return coordonees;
+    }
+
+    private int[] getCoords(int indice) {
+        return positions()[indice];
+    }
+
+    private int weightArrete(int i, int j) {
+        int[] coordsI = getCoords(i);
+        int[] coordsJ = getCoords(j);
+        int dx = coordsI[0] - coordsJ[0];
+        int dy = coordsI[1] - coordsJ[1];
+        return (int) (Math.sqrt((dx * dx) + (dy * dy)));
+    }
+
+    private int[][] grapheWeight() {
+        int[][] weight = new int[graphe.getNbSommets()][graphe.getNbSommets()];
+        for (int i = 0; i < weight.length; i++) {
+            for (int j = i + 1; j < weight.length; j++) {
+                if (graphe.checkArrete(i, j)) {
+                    if (graphe.isOriented()) {
+                        weight[i][j] = weightArrete(i, j);
+                    } else {
+                        weight[i][j] = weightArrete(i, j);
+                        weight[j][i] = weight[i][j];
+                    }
+                }
+            }
+        }
+        return weight;
+    }
+
+    public int getWeight(int i, int j) {
+        return graphWeight[i][j];
+    }
+
+    public void affiche(int[][] graphWeight) {
+        for (int i = 0; i < graphWeight.length; i++) {
+            for (int j = 0; j < graphWeight.length; j++) {
+                System.out.print(graphWeight[i][j]);
+            }
+            System.out.println();
+        }
     }
 
     public int getShortestDistance() {

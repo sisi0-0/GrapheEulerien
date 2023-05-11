@@ -15,25 +15,28 @@ public class SommetG extends JButton {
     private int id;
     private int x;
     private int y;
-    private final int size = 40;
+    private int size = 40;
     private boolean creationEnCours;
-    private GrapheG grapheG;
     private Color bntC;
 
     public SommetG(int id, int x, int y, boolean creationEnCours, GrapheG grapheG) {
+
         super(Integer.toString(id));
         this.setFont(new Font("Montserrat", Font.BOLD, 10));
         this.setForeground(Abstract.textColor);
         this.creationEnCours = creationEnCours;
 
-        this.grapheG = grapheG;
         this.bntC = Abstract.appColor;
 
         this.id = id;
         this.x = x;
         this.y = y;
+
         this.setBounds(x, y, size, size);
         setFocusable(false);
+
+        // ---------------pour mettre le bouton comme un cercle ----------------------
+
         Dimension size = getPreferredSize();
         size.width = size.height = Math.max(size.width, size.height);
         setPreferredSize(size);
@@ -54,25 +57,8 @@ public class SommetG extends JButton {
                 if (creationEnCours) {
                     SommetG.this.x = e.getX();
                     SommetG.this.y = e.getY();
-                    System.out.println("sommet pressed ");
-                    if (CreationGraphe.premier == null) {
-                        CreationGraphe.premier = SommetG.this;
-                        CreationGraphe.premier.setBtnColor(Color.red);
-                        System.out.println("premiere");
-                    } else {
-                        if (CreationGraphe.premier != SommetG.this) {
-                            if (CreationGraphe.second != SommetG.this) {
-                                CreationGraphe.second = SommetG.this;
-                                bntC = Color.RED;
-                                System.out.println("secooond");
-                                return;
-                            }
-                        }
-                        // bntC = Color.RED;
-                        CreationGraphe.reInitSommet();
-                        bntC = Abstract.appColor;
-                        System.out.println("reiiniit");
-                    }
+                    System.out.println("sommet " + id + " pressed");
+                    CreationGraphe.setSommets(SommetG.this);
                 } else { // dans le mode jeu
                     System.out.println("sommet clicked jeu");
                     grapheG.jeuUpdate(id);
@@ -80,20 +66,14 @@ public class SommetG extends JButton {
             }
 
             public void mouseEntered(MouseEvent evt) {
-                if (CreationGraphe.second != SommetG.this && CreationGraphe.premier != SommetG.this)
-                    bntC = Abstract.appColor;
+                // if (CreationGraphe.second != SommetG.this && CreationGraphe.premier !=
+                // SommetG.this)
+                // bntC = Abstract.appColor;
             }
 
             public void mouseExited(MouseEvent e) {
                 setFocusable(false);
-                // if (CreationGraphe.second == SommetG.this || CreationGraphe.premier ==
-                // SommetG.this) {
-                // bntC = Color.RED;
-                // } else {
-                // bntC = Abstract.appColor;
-                // }
             }
-
         });
 
         repaint();
@@ -137,7 +117,21 @@ public class SommetG extends JButton {
         return "id: " + id + ",x : " + x + ", y: " + y;
     }
 
+    public int returnSize() {
+        return size;
+    }
+
     public void setBtnColor(Color c) {
         this.bntC = c;
+    }
+
+    public void setImage(boolean b) {
+        if (b) {
+            this.bntC = Color.WHITE;
+            super.setText("");
+        } else {
+            super.setText(Integer.toString(id));
+            this.bntC = Abstract.appColor;
+        }
     }
 }
