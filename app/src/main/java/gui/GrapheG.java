@@ -18,7 +18,7 @@ import model.Court;
 import model.Database;
 import model.Sound;
 
-public class GrapheG extends JPanel implements ActionListener {
+public class GrapheG extends JPanel implements ActionListener, Escape {
     private LinkedList<SommetG> sommets;
     // Liste qui suavegarde les positions des sommets en fonction de leur indice;
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
@@ -68,20 +68,28 @@ public class GrapheG extends JPanel implements ActionListener {
         System.out.println("je suis à la ligne 56");
         gr.setStroke(new BasicStroke(4));
         boolean oriente = court.getGraphe().isOriented();
+        Arrete arrete;
         for (int i = 0; i < sommets.size(); i++) {
             for (int j = 0; j < sommets.size(); j++) {
                 if (i != j && court.getGraphe().checkArrete(i, j)) {
+                    // if(court.isRoadToken(i, j) && court.isRoadToken(j, j))
                     if (court.isRoadToken(i, j)) {
                         System.out.println("les positions sont :: ");
                             System.out.println(court.getPositionString());
                             System.out.println("e weight des arretes  :: ");
                             court.affiche(court.graphWeight);
                             System.out.println("_________________________________");
-                        new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,2);
-                        if(oriente) new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr);
+                        arrete = new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(),
+                        sommets.get(j).getY(), sommets.get(j).returnSize());
+                        arrete.drawArrete(gr, 2);
+                        // new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,2);
+                        if(oriente) {
+                            arrete.drawFleche(gr);
+                        }
+                            // new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr);
                     } else {
-                        if(oriente)new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr);
                         new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawArrete(gr,1);
+                        if(oriente)new Arrete(sommets.get(i).getX(), sommets.get(i).getY(), sommets.get(j).getX(), sommets.get(j).getY(), sommets.get(j).returnSize()).drawFleche(gr);  
                     }
                     // gr.drawLine(sommets.get(i).getX() + 10, sommets.get(i).getY() + 25,
                     // sommets.get(j).getX() + 10,
@@ -90,8 +98,8 @@ public class GrapheG extends JPanel implements ActionListener {
             }
         }
         drawRabbitCarrot(gr);
-        drawInteger(gr);
         if (indice) {
+            drawInteger(gr);
             g.drawImage(finger, (int) Math.round(x), (int) Math.round(y), null);
         }
     }

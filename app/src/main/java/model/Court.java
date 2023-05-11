@@ -5,6 +5,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.PriorityQueue;
+import java.util.Random;
 
 public class Court {
     private Player p;
@@ -52,9 +53,11 @@ public class Court {
         this.sauv = new LinkedList<>();
         this.graphWeight = grapheWeight();
         // longestPath();
-        int [] longestPath = longestPath();
-        this.start =longestPath[0];
-        this.end =longestPath[1];
+        // int [] longestPath = longestPath();
+        this.start = 0 ;
+        this.end = 3 ;
+        // this.start =longestPath[0];
+        // this.end =longestPath[1];
         // int [] pathL = longestPath();
         // start = pathL[0];
         // end = pathL[1] ;
@@ -62,7 +65,8 @@ public class Court {
         // this.end =nbSommet-1;
     }
 
-   private int [] longestPath() {
+  
+    /*  private int [] longestPath() {
         int n = graphe.getNbSommets() ;
         boolean oriente = graphe.isOriented();
         int [] distance = new int[n];
@@ -94,6 +98,27 @@ public class Court {
         }
         return longestPath;
     }      /**/
+
+    // private int[] longestPath() {
+    //     int n = graphe.getNbSommets();
+    //     boolean oriente = graphe.isOriented();
+    //     int[] nonAdjacentVertices = new int[2];
+    //     Random random = new Random();
+        
+    //     int u = random.nextInt((n-1) + 1);
+    //     int v = random.nextInt((n-1) + 1);
+        
+    //     while (v == u || (oriente && graphWeight[u][v] > 0) || (oriente && graphWeight[v][u] > 0) || (!oriente && graphWeight[u][v] != 0)){
+    //         u = random.nextInt((n-1) + 1);
+    //         v = random.nextInt((n-1) + 1);
+    //     }
+        
+    //     nonAdjacentVertices[0] = u;
+    //     nonAdjacentVertices[1] = v;
+        
+    //     return nonAdjacentVertices;
+    // }
+
 
 
 
@@ -135,8 +160,10 @@ public class Court {
                 LinkedList<Integer> d = dijkstra();
                 int i = 0;
                 while (i < d.size() - 1) {
-                    if (!isRoadToken(d.get(i), d.get(i + 1)))
+                    if (!isRoadToken(d.get(i), d.get(i + 1))){
                         return false;
+                    }
+                    i++;
                 }
 
             }
@@ -278,21 +305,21 @@ public class Court {
             visited[curr] = true;
             for (int j = 0; j < graphWeight.length; j++) {
                 int weight = graphWeight[curr][j];
-                // if (weight > 0 && !visited[j]) {
-                //     int newDist = dist[curr] + weight;
-                //     if (newDist < dist[j]) {
-                //         dist[j] = newDist;
-                //         sommets[j] = curr;
-                //     }
-                // }
-                // si il est non-oriente 
-                if(!oriente && weight > 0 || (oriente && weight != 0 && !visited[curr])) {
-                    int newDist = dist[j] + weight ;
-                    if(newDist < dist[curr]) {
-                        dist[curr] = newDist ; 
-                        sommets[curr] = j;
+                if (weight > 0 && !visited[j]) {
+                    int newDist = dist[curr] + weight;
+                    if (newDist < dist[j]) {
+                        dist[j] = newDist;
+                        sommets[j] = curr;
                     }
                 }
+                // si il est non-oriente 
+                // if(!oriente && weight > 0 || (oriente && weight != 0 && !visited[curr])) {
+                //     int newDist = dist[j] + weight ;
+                //     if(newDist < dist[curr]) {
+                //         dist[curr] = newDist ; 
+                //         sommets[curr] = j;
+                //     }
+                // }
             }
         }
         return this.getPath(sommets);
