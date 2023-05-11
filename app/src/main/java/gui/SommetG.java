@@ -123,4 +123,14 @@ public class SommetG extends JButton {
     public void setBtnColor(Color c) {
         this.bntC = c;
     }
+
+    public void setImage(boolean b) {
+        if (b) {
+            this.bntC = Color.WHITE;
+            super.setText("");
+        } else {
+            super.setText(Integer.toString(id));
+            this.bntC = Abstract.appColor;
+        }
+    }
 }

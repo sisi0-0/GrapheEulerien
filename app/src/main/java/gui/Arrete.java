@@ -35,7 +35,7 @@ public class Arrete {
                 g2d.setColor(Color.BLACK);
                 break;
         }
-
+        g2d.setStroke(new BasicStroke(3));
         g2d.drawLine(x1, y1, x2, y2);
 
     }
@@ -45,7 +45,6 @@ public class Arrete {
         // le milieu
 
         int miX = (x1 + x2) / 2;
-        System.out.println("x1 est " + x1 + "x2 est : " + x2 + " leur mid est   :");
         int miY = (y1 + y2) / 2;
 
         // l'angle de la fleche

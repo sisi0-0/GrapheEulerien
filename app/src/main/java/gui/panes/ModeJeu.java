@@ -1,13 +1,9 @@
 package gui.panes;
 
 import javax.swing.*;
-import javax.swing.table.AbstractTableModel;
-
 import gui.*;
 import gui.panes.Actions.Echape;
 import gui.panes.Actions.Retour;
-import model.Sound;
-
 import java.awt.*;
 import java.awt.event.*;
 

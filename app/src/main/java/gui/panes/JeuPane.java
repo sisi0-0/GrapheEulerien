@@ -20,16 +20,14 @@ import java.awt.event.KeyListener;
 
 public class JeuPane extends JPanel implements KeyListener {
     GrapheG grapheTmp;
-    private JPanel navBar;
-    private JPanel bottomBar;
+    private JPanel navBar, bottomBar;
     private Court court;
     private JLabel nomP, pointP, timerLable, deco;
     private JButton abandon, prec, indice, annuler;
-    private int mode;
     Timer timer;
     int count = 60;
     private ResizeListener resize;
-    private int currentFrameWidth, currentFrameHeight;
+    private int mode, currentFrameWidth, currentFrameHeight;
     private View view;
 
     public JeuPane(View view, Database data, int mode, char niveau, int gra) {
@@ -39,17 +37,19 @@ public class JeuPane extends JPanel implements KeyListener {
         this.view = view;
 
         // ----------------------timer-----------------
-        switch(niveau){
-            case 'f' : this.count = 75 ; break ;
-            case 'm' : this.count = 70 ; break ;
-            case 'd' : this.count = 60 ; break ;
+        switch (niveau) {
+            case 'f':
+                this.count = 60;
+                break;
+            case 'm':
+                this.count = 50;
+                break;
+            case 'd':
+                this.count = 35;
+                break;
         }
 
-
         // ----------------------pane------------------
-        this.setLayout(null);
-        this.setBackground(Color.RED);
-        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         this.addKeyListener(this);
 
@@ -76,7 +76,7 @@ public class JeuPane extends JPanel implements KeyListener {
         this.getInputMap().put(KeyStroke.getKeyStroke(view.touche.toucheTakan[4]), "toucheAnnulerAction");
         this.getActionMap().put("toucheAnnulerAction", toucheAnnuler);
 
-        // -----------------navbar ---------------------
+        // -----------------navbar elements---------------------
         nomP = Abstract.gameJlabel(court.getPlayerI(0).getNom(), 40);
 
         pointP = Abstract.gameJlabel(data.getUserInfo().get("nbr_indice"), 40);
@@ -92,22 +92,9 @@ public class JeuPane extends JPanel implements KeyListener {
                     // System.out.println(count);
                     if (count >= 0) {
                         timerLable.setText("00 : " + String.format("%02d", count));
-                                // if (court.fini()) {
-                                //     court.getPlayerI(0).incScore(50);
-                                //     court.updateBonus(court.getPlayerScore());
-                    
-                                //     repaint();
-                                //     Sound.victory();
-                    
-                                //     JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-                                //         // Thread.sleep(5000);
-                                // }
                     } else {
                         ((Timer) (e.getSource())).stop();
                         Retour.retourArriere(view, JeuPane.this);
-                        JOptionPane.showMessageDialog(JeuPane.this, "Ce mode n'est pas encore disponible.", "ERREUR",
-                                JOptionPane.ERROR_MESSAGE);
-
                     }
                 }
             });
@@ -231,8 +218,6 @@ public class JeuPane extends JPanel implements KeyListener {
             timer.start();
             // c.gridx++;
         }
-        // c.insets = new Insets(0, 100, 0, 100);
-        // this.navBar.add(nomP, c);
         nomP.setBounds((Abstract.WIDTH - nomP.getPreferredSize().width) / 2 - 100,
                 (navBar.getPreferredSize().height - nomP.getPreferredSize().height) / 2, nomP.getPreferredSize().width,
                 nomP.getPreferredSize().height);
@@ -269,12 +254,12 @@ public class JeuPane extends JPanel implements KeyListener {
         this.bottomBar.add(annuler, c);
         c.gridx++;
         this.bottomBar.add(indice, c);
-
     }
 
     private void setstyle() {
         this.setLayout(null);
-        this.setBackground(Color.RED);
+        this.setBackground(Color.WHITE);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         navBar.setBackground(Abstract.appColor);
 
@@ -311,20 +296,14 @@ public class JeuPane extends JPanel implements KeyListener {
     private class TouchePre extends AbstractAction {
         @Override
         public void actionPerformed(ActionEvent e) {
-            System.out.println("precedant");
-            Sound.btn();
-            court.prec();
-            repaint();
+            precFonc();
         }
     }
 
     private class ToucheAnnuler extends AbstractAction {
         @Override
         public void actionPerformed(ActionEvent e) {
-            System.out.println("annuler");
-            Sound.btn();
-            court.annuler();
-            repaint();
+            annulerFonc();
         }
     }
 
@@ -347,12 +326,10 @@ public class JeuPane extends JPanel implements KeyListener {
             grapheTmp.jeuUpdate(Integer.parseInt(e.getKeyChar() + ""));
             repaint();
         }
-
     }
 
     @Override
     public void keyReleased(KeyEvent e) {
-
     }
 
 }

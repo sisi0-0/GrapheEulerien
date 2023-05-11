@@ -93,9 +93,9 @@ public class Connexion extends JPanel {
         this.setStyle();
 
         // resize = new ResizeListener(this);
-
-        // resize automatic java component after frame is resized
-
+        //
+        // // resize automatic java component after frame is resized
+        //
         // addComponentListener(new ComponentAdapter() {
         // public void componentResized(ComponentEvent e) {
         // currentFrameWidth = e.getComponent().getWidth();
