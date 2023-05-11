@@ -62,7 +62,7 @@ public class GameSelectionPane extends JPanel {
     c.gridy++;
     buttons.add(hamilton, c);
 
-    labyrinthe = new JButton("Jeu Hamiltonien en Labyrinthe");
+    labyrinthe = new JButton("Labyrinthe");
     labyrinthe.setBackground(new Color(238, 238, 238));
     labyrinthe.setFont(buttonFont);
     labyrinthe.setHorizontalAlignment(JButton.CENTER);
