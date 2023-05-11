@@ -45,7 +45,6 @@ public class Arrete {
         // le milieu
 
         int miX = (x1 + x2) / 2;
-        System.out.println("x1 est " + x1 + "x2 est : " + x2 + " leur mid est   :");
         int miY = (y1 + y2) / 2;
 
         // l'angle de la fleche

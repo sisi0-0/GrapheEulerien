@@ -53,6 +53,7 @@ public class Court {
             int[] longestPath = longestPath();
             this.start = longestPath[0];
             this.end = longestPath[1];
+            this.depart = start;
             System.out.println(start + " " + end);
         }
 
@@ -162,24 +163,48 @@ public class Court {
 
     public boolean updateSommet(int sId) {
         System.out.println(" id source " + sId);
-        if (depart == -1) {
-            depart = sId;
-            sauv.add(depart);
-            System.out.println("depart : " + depart);
-        } else {
-            if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
-                this.matriceAretes[depart][sId] = true;
-                if (!graphe.isOriented())
-                    this.matriceAretes[sId][depart] = true;
+        if (mode == 1) {
+            if (depart == -1) {
                 depart = sId;
+                sauv.add(depart);
+                System.out.println("depart : " + depart);
+            } else {
+                if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
+                    this.matriceAretes[depart][sId] = true;
+                    if (!graphe.isOriented())
+                        this.matriceAretes[sId][depart] = true;
+                    depart = sId;
 
-                sauv.addLast(depart);
-                System.out.println("arrive");
+                    sauv.addLast(depart);
+                    System.out.println("arrive");
 
-                return true;
+                    return true;
+                }
             }
+            return false;
+        } else {
+            if (depart == -1) {
+                if (sId == start) {
+                    depart = start;
+                    sauv.add(depart);
+                    System.out.println("depart : " + depart);
+                }
+            } else {
+                if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
+                    this.matriceAretes[depart][sId] = true;
+                    if (!graphe.isOriented())
+                        this.matriceAretes[sId][depart] = true;
+                    depart = sId;
+
+                    sauv.addLast(depart);
+                    System.out.println("arrive");
+
+                    return true;
+                }
+            }
+            return false;
         }
-        return false;
+
     }
 
     public boolean isRoadToken(int s, int d) {
