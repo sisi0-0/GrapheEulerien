@@ -18,7 +18,6 @@ import Vue.panes.*;
 import model.Database;
 import model.Graphe;
 
-
 public class CreationGraphe extends JPanel implements KeyListener {
     private int idS;
     private JButton retour, sauvegarder, recommencer, addArreteB, valider;
@@ -127,17 +126,17 @@ public class CreationGraphe extends JPanel implements KeyListener {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        resize = new Resize(this);
-
-        addComponentListener(new ComponentAdapter() {
-            public void componentResized(ComponentEvent e) {
-                currentFrameWidth = e.getComponent().getWidth();
-                currentFrameHeight = e.getComponent().getHeight();
-                resize.setCurrentH(currentFrameHeight);
-                resize.setCurrentW(currentFrameWidth);
-                resize.ResizeAllComponent();
-            }
-        });
+        // resize = new Resize(this);
+        //
+        // addComponentListener(new ComponentAdapter() {
+        // public void componentResized(ComponentEvent e) {
+        // currentFrameWidth = e.getComponent().getWidth();
+        // currentFrameHeight = e.getComponent().getHeight();
+        // resize.setCurrentH(currentFrameHeight);
+        // resize.setCurrentW(currentFrameWidth);
+        // resize.ResizeAllComponent();
+        // }
+        // });
 
     }
 
