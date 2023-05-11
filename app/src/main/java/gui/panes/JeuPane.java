@@ -92,16 +92,6 @@ public class JeuPane extends JPanel implements KeyListener {
                     // System.out.println(count);
                     if (count >= 0) {
                         timerLable.setText("00 : " + String.format("%02d", count));
-                        // if (court.fini()) {
-                        // court.getPlayerI(0).incScore(50);
-                        // court.updateBonus(court.getPlayerScore());
-
-                        // repaint();
-                        // Sound.victory();
-
-                        // JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-                        // // Thread.sleep(5000);
-                        // }
                     } else {
                         ((Timer) (e.getSource())).stop();
                         Retour.retourArriere(view, JeuPane.this);
@@ -268,7 +258,7 @@ public class JeuPane extends JPanel implements KeyListener {
 
     private void setstyle() {
         this.setLayout(null);
-        this.setBackground(Color.RED);
+        this.setBackground(Color.WHITE);
         this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         navBar.setBackground(Abstract.appColor);

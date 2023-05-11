@@ -17,10 +17,9 @@ public class Court {
     public int[][] graphWeight;
     private int[] dist;// pour enregistrer les distances , puis la plus courte est à l'inidice de end
     private boolean[] visited;//
-    private int start, end;
+    private int start = -1, end = -1;
     Database database;
-    String difficulteFile;
-    String positionFile;
+    String difficulteFile, positionFile;
     boolean oriente;
 
     public Court(Database data, int mode, char niveau, int gra) {
@@ -37,9 +36,6 @@ public class Court {
 
         // -------Recupe les matrices et les positions des bons fichiers -------
         ArrayList<String> gMatrices = Database.readFile(difficulteFile);
-        System.out.println("mmmmmmm" + gMatrices.size());
-
-        // il faut une condition si gra > nbde graphe dans le fichier ...
 
         // -------- avec stringToMatrice on a la matrice et nbSommet------
 
@@ -52,19 +48,16 @@ public class Court {
         this.sauv = new LinkedList<>();
         this.graphWeight = grapheWeight();
         // longestPath();
-        int[] longestPath = longestPath();
-        this.start = longestPath[0];
-        this.end = longestPath[1];
-        // int [] pathL = longestPath();
-        // start = pathL[0];
-        // end = pathL[1] ;
-        // this.start =0;
-        // this.end =nbSommet-1;
+        if (mode == 2) {
+            int[] longestPath = longestPath();
+            this.start = longestPath[0];
+            this.end = longestPath[1];
+        }
+
     }
 
     private int[] longestPath() {
         int n = graphe.getNbSommets();
-        boolean oriente = graphe.isOriented();
         int[] distance = new int[n];
         int[] prev = new int[n];
         Arrays.fill(distance, Integer.MIN_VALUE);
@@ -135,6 +128,7 @@ public class Court {
                 while (i < d.size() - 1) {
                     if (!isRoadToken(d.get(i), d.get(i + 1)))
                         return false;
+                    i += 1;
                 }
 
             }

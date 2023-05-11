@@ -1,14 +1,10 @@
 package gui.panes;
 
 import javax.swing.*;
-import javax.swing.table.AbstractTableModel;
-
 import gui.*;
 import gui.panes.Actions.Echape;
 import gui.panes.Actions.Retour;
 import model.Database;
-import model.Sound;
-
 import java.awt.*;
 import java.awt.event.*;
 
@@ -46,22 +42,6 @@ public class NiveauGraphe extends JPanel {
         setFile(niveau);
         this.niveau = niveau;
         this.nbgraphe = Database.getNbrGraph(file);
-        // switch (niveau) {
-        // case 'f':
-        // this.nbgraphe = 4; // le nombre de graphe == le nombre de ligne dans le
-        // fichier niveau
-        // break;
-        // case 'm':
-        // this.nbgraphe = 2;
-        // break;
-        // case 'd':
-        // this.nbgraphe = 2;
-        // break;
-        // }
-
-        this.setLayout(null);
-        this.setBackground(Abstract.appColor);
-        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         this.view = view;
 
@@ -84,20 +64,20 @@ public class NiveauGraphe extends JPanel {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize = new ResizeListener(this);
-        //
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        // }
-        // });
+        resize = new ResizeListener(this);
+
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                // System.out.println(e.getComponent());
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+                resetAllComponentFont();
+
+            }
+        });
 
     }
 
@@ -113,6 +93,10 @@ public class NiveauGraphe extends JPanel {
     }
 
     private void setStyle() {
+        this.setLayout(null);
+        this.setBackground(Abstract.appColor);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
+
         retourner.setIcon(Abstract.iconRetour);
         retourner.setBackground(Abstract.appColor);
         retourner.setBorderPainted(false);
