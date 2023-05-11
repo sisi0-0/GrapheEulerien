@@ -14,11 +14,15 @@ import java.io.IOException;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+
+import Abstrait.GuiHandler;
+import Controller.ViewController;
 import Vue.Labyrinthe.Path.Vertex;
 import java.util.*;
 
 public class Labyrinthe extends JFrame implements Runnable{
   private Game game;
+  private ViewController view;
   private boolean running = true;
 
   public class Player extends JPanel { // Classe interne Player -> représente le cercle que contrôle le joueur
@@ -425,9 +429,9 @@ public class Labyrinthe extends JFrame implements Runnable{
     }
   }
 
-  public Labyrinthe() {
+  public Labyrinthe(ViewController view) {
     game = new Game();
-
+    this.view = view;
     game.setFocusable(true);
     game.requestFocusInWindow();
 
@@ -441,13 +445,19 @@ public class Labyrinthe extends JFrame implements Runnable{
     setVisible(true);
   }
 
+  public void retour() {
+    removeAll();
+    setVisible(false);
+    view.goToMenu();
+  }
+
   public void run() { 
     while (running) {
       game.getPlayer().update(game.getPath()); 
       game.repaint();
-      if (game.getPath().end() && game.getCurrentLevel() == 2) {
+      if (game.getPath().end() && game.getCurrentLevel() == 3) {
         JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-        game.reset();
+        retour();
       }
       else if (game.getPath().end()) {
         game.nextLevel();

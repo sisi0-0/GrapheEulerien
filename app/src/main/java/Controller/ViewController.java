@@ -278,7 +278,7 @@ public class ViewController extends JFrame {
     Sound.btn();
     goToMenu();
     setVisible(false);
-    Labyrinthe lab = new Labyrinthe();
+    Labyrinthe lab = new Labyrinthe(this);
   }
 
 }
