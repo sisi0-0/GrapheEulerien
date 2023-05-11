@@ -51,16 +51,17 @@ public class Court {
         if (mode == 2) {
             this.graphWeight = grapheWeight();
             System.out.println("avant");
-            int[] longestPath = longestPath();
-            this.start = longestPath[0];
-            this.end = longestPath[1];
+            // int[] longestPath = longestPath();
+            // this.start = longestPath[0];
+            // this.end = longestPath[1];
+            this.start = 0 ;
+            this.end = 3 ;
             this.depart = start;
             System.out.println(start + " " + end);
         }
 
         // int [] longestPath = longestPath();
-        this.start = 0 ;
-        this.end = 3 ;
+
         // this.start =longestPath[0];
         // this.end =longestPath[1];
         // int [] pathL = longestPath();
@@ -168,6 +169,7 @@ public class Court {
                 while (i < d.size() - 1) {
                     if (!isRoadToken(d.get(i), d.get(i + 1))){
                         return false;
+                    }
                     i += 1;
                 }
 

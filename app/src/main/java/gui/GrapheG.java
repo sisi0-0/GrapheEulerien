@@ -9,7 +9,7 @@ import gui.panes.JeuPane;
 import model.Court;
 import model.Sound;
 
-public class GrapheG extends JPanel implements ActionListener, Escape {
+public class GrapheG extends JPanel implements ActionListener {
     private LinkedList<SommetG> sommets;
     // Liste qui suavegarde les positions des sommets en fonction de leur indice;
     private LinkedList<SommetG> cheminEulerien = new LinkedList<>();
