@@ -8,13 +8,11 @@ import Controller.*;
 import Vue.Jeu.JeuPane;
 import Abstrait.*;
 
-
 import java.awt.*;
 import java.awt.event.*;
 import java.io.File;
 
 import model.*;
-
 
 public class GrapheG extends JPanel implements ActionListener {
     private LinkedList<SommetG> sommets;
@@ -72,7 +70,7 @@ public class GrapheG extends JPanel implements ActionListener {
                 }
             }
         }
-        // drawInteger(gr);
+        drawInteger(gr);
         if (indice)
             g.drawImage(finger, (int) Math.round(x), (int) Math.round(y), null);
     }
