@@ -1,5 +1,7 @@
 package model;
 
+import Controller.Court;
+
 public class Player {
     private String nom;
     private int id;
