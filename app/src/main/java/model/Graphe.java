@@ -366,7 +366,7 @@ public class Graphe {
 
     }
 
-    public void dfsDG(int node, int[][] matrice, LinkedList<Integer> path) {
+    private void dfsDG(int node, int[][] matrice, LinkedList<Integer> path) {
         while (out[node] != 0) {
             int succ = successeurs(node, matrice);
             dfsDG(succ, matrice, path);
@@ -375,7 +375,7 @@ public class Graphe {
         path.addFirst(node);
     }
 
-    public int successeurs(int pred, int[][] matrice) {
+    private int successeurs(int pred, int[][] matrice) {
         for (int j = 0; j < nbSommets; j++) {
             if (matrice[pred][j] > 0) {
                 matrice[pred][j]--;
