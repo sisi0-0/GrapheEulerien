@@ -88,12 +88,17 @@ public class JeuPane extends JPanel implements KeyListener {
             timer = new Timer(1000, new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
-                    count--;
+                    if(count == 0 ){
+                        view.goToNiveau(mode);
+                        ((Timer) (e.getSource())).stop();
+                    }
+                    if(count>0)count--;
                     // System.out.println(count);
                     if (count >= 0) {
                         timerLable.setText("00 : " + String.format("%02d", count));
                     } else {
                         ((Timer) (e.getSource())).stop();
+                        
                         Retour.retourArriere(view, JeuPane.this);
                     }
                 }
@@ -205,6 +210,10 @@ public class JeuPane extends JPanel implements KeyListener {
         this.add(navBar);
         this.add(grapheTmp);
         this.add(bottomBar);
+    }
+
+    public View getView() {
+        return view;
     }
 
     private void addElementsNav() {

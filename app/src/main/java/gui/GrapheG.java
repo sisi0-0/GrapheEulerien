@@ -85,6 +85,7 @@ public class GrapheG extends JPanel implements ActionListener {
                 JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
                 try {
                     Thread.sleep(5000);
+                    jeu.getView().goToNiveau(court.getMode());
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }

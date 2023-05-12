@@ -93,9 +93,9 @@ public class Court {
         }
         if(maxWeightVertices[0] == maxWeightVertices[1]) {
             maxWeightVertices[0] = 0 ;
-            maxWeightVertices[1] = graph.length -1;
+            maxWeightVertices[1] = graph.length -2;
         }
-    
+        
         return maxWeightVertices;
     }
     
