@@ -95,7 +95,6 @@ public class Court {
             maxWeightVertices[0] = 0 ;
             maxWeightVertices[1] = graph.length -2;
         }
-        
         return maxWeightVertices;
     }
     
