@@ -1,10 +1,10 @@
 package model.hamiltongame;
 
 import java.util.LinkedList;
-import model.Player;
+import model.hamiltongame.PlayerHamilton;
 
 public class CourtHamilton {
-    private Player player;
+    private PlayerHamilton player;
     private GrapheHamiltonien graphe;
     private int depart;
     private int wordsGuessed;
@@ -14,7 +14,7 @@ public class CourtHamilton {
     private LinkedList<SommetHamiltonien> plays;
 
     public CourtHamilton() {
-        this.player = new Player();
+        this.player = new PlayerHamilton();
         this.player.setScore(100);
         currentLevel = 1;
         this.graphe = new GrapheHamiltonien(currentLevel);
@@ -25,7 +25,7 @@ public class CourtHamilton {
     }
 
     public CourtHamilton(int lvl) {
-      this.player = new Player();
+      this.player = new PlayerHamilton();
       this.player.setScore(100);
       currentLevel = lvl;
       this.graphe = new GrapheHamiltonien(currentLevel);
@@ -108,7 +108,7 @@ public class CourtHamilton {
       this.sauv.clear();
     }
 
-    public Player getPlayer() {
+    public PlayerHamilton getPlayer() {
       return player;
     }
 

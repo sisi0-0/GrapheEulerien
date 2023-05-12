@@ -150,20 +150,17 @@ public class JeuPane extends JPanel implements KeyListener {
         // To resize all component after JFrame resized
         this.currentFrameHeight = Abstract.HEIGHT;
         this.currentFrameWidth = Abstract.WIDTH;
-        // resize = new ResizeListener(this);
-        //
-        // addComponentListener(new ComponentAdapter() {
-        // public void componentResized(ComponentEvent e) {
-        // currentFrameWidth = e.getComponent().getWidth();
-        // currentFrameHeight = e.getComponent().getHeight();
-        // System.out.println(e.getComponent());
-        // resize.setCurrentH(currentFrameHeight);
-        // resize.setCurrentW(currentFrameWidth);
-        // resize.ResizeAllComponent();
-        // resetAllComponentFont();
-        //
-        // }
-        // });
+        resize = new Resize(this);
+        
+        addComponentListener(new ComponentAdapter() {
+            public void componentResized(ComponentEvent e) {
+                currentFrameWidth = e.getComponent().getWidth();
+                currentFrameHeight = e.getComponent().getHeight();
+                resize.setCurrentH(currentFrameHeight);
+                resize.setCurrentW(currentFrameWidth);
+                resize.ResizeAllComponent();
+            }
+        });
 
     }
 
@@ -203,7 +200,7 @@ public class JeuPane extends JPanel implements KeyListener {
         System.out.println("abandon");
         if (timer != null)
             timer.stop();
-
+        
         grapheTmp.stopTimer();
         view.goToModeJeu();
     }
@@ -251,7 +248,7 @@ public class JeuPane extends JPanel implements KeyListener {
 
     private void addElementsbottom() {
         bottomBar.setBackground(Abstract.appColor);
-        this.bottomBar.setBounds(0, Abstract.HEIGHT - 115, Abstract.WIDTH, 80);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
         this.bottomBar.setLayout(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;

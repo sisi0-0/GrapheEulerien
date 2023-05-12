@@ -15,10 +15,12 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import Vue.Labyrinthe.Path.Vertex;
-import java.util.*;
+import Controller.ViewController;
+import Abstrait.Abstract;
 
 public class Labyrinthe extends JFrame implements Runnable{
   private Game game;
+  private ViewController view;
   private boolean running = true;
 
   public class Player extends JPanel { // Classe interne Player -> représente le cercle que contrôle le joueur
@@ -80,7 +82,7 @@ public class Labyrinthe extends JFrame implements Runnable{
       path.paintImmediately(0,0,path.getWidth(),path.getHeight());
       path.paintComponent(pathImage.getGraphics());
       int color = pathImage.getRGB((x+dx*2), (y+dy*2));
-      if (color == Color.DARK_GRAY.getRGB() || color == Color.RED.getRGB()) {
+      if (color == Abstract.appColorDark.getRGB() || color == Color.RED.getRGB()) {
         x -= dx;
         y -= dy;
       }
@@ -88,7 +90,7 @@ public class Labyrinthe extends JFrame implements Runnable{
         currentVertex = path.getClosestVertex(x,y);
         currentVertex.playerCrossing();
       }
-      if (currentVertex.isPlayerCrossing() && color == Color.WHITE.getRGB()) {
+      if (currentVertex.isPlayerCrossing() && color == Abstract.appColorLight.getRGB()) {
         currentVertex.cross();
         path.setLast(currentVertex);
       }
@@ -105,12 +107,12 @@ public class Labyrinthe extends JFrame implements Runnable{
 
     public void paintComponent(Graphics g) {
       super.paintComponent(g);
-      g.setColor(Color.GRAY);
+      g.setColor(Abstract.appColorDark);
       Graphics2D g2 = (Graphics2D) g;
       g2.setStroke(new BasicStroke(18, BasicStroke.CAP_ROUND, BasicStroke.JOIN_MITER));
       //g2.drawLine(x, y, (1000 / 2), (600 / 2)-10);
 
-      g.setColor(new Color(0,204,204));
+      g.setColor(Color.BLUE);
       drawCenteredCircle(g,x,y,15);
     }
 
@@ -217,7 +219,7 @@ public class Labyrinthe extends JFrame implements Runnable{
       last = null;
       currentLevel = level;
       int nbVertex;
-      setBackground(Color.DARK_GRAY);
+      setBackground(Abstract.appColorDark);
       setBounds(0, 0, 1000, 600);
       requestFocus();
       try { 
@@ -273,10 +275,10 @@ public class Labyrinthe extends JFrame implements Runnable{
 
     public void paintComponent(Graphics g) {
       super.paintComponent(g);
-      g.setColor(Color.WHITE);
+      g.setColor(Abstract.appColorLight);
       g.setFont(new Font("Courier", Font.PLAIN, 20));
       g.drawString("R pour recommencer.",20,20);
-      g.drawString("↑↓←→ pour se déplacer",20,50);
+      g.drawString("fleches pour se déplacer",20,50);
       g.drawString("U pour annuler le dernier vertex",20,80);
       Graphics2D g2 = (Graphics2D) g;
       g2.setStroke(new BasicStroke(18, BasicStroke.CAP_ROUND,BasicStroke.JOIN_MITER));
@@ -425,9 +427,9 @@ public class Labyrinthe extends JFrame implements Runnable{
     }
   }
 
-  public Labyrinthe() {
+  public Labyrinthe(ViewController view) {
     game = new Game();
-
+    this.view = view;
     game.setFocusable(true);
     game.requestFocusInWindow();
 
@@ -441,13 +443,20 @@ public class Labyrinthe extends JFrame implements Runnable{
     setVisible(true);
   }
 
+  public void retour() {
+    removeAll();
+    setVisible(false);
+    view.goToMenu();
+  }
+
   public void run() { 
     while (running) {
       game.getPlayer().update(game.getPath()); 
       game.repaint();
       if (game.getPath().end() && game.getCurrentLevel() == 2) {
         JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
-        game.reset();
+        running = false;
+        retour();
       }
       else if (game.getPath().end()) {
         game.nextLevel();

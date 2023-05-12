@@ -70,9 +70,10 @@ public class GrapheG extends JPanel implements ActionListener {
                 }
             }
         }
-        drawInteger(gr);
-        if (indice)
+        if (indice){
+            drawInteger(gr);
             g.drawImage(finger, (int) Math.round(x), (int) Math.round(y), null);
+        }
     }
 
     public boolean jeuUpdate(int id) {
@@ -87,6 +88,7 @@ public class GrapheG extends JPanel implements ActionListener {
                 JOptionPane.showMessageDialog(null, "Bravo vous avez reussi");
                 try {
                     Thread.sleep(5000);
+                    jeu.getView().goToNiveau(court.getMode());
                 } catch (InterruptedException e) {
                     e.printStackTrace();
                 }

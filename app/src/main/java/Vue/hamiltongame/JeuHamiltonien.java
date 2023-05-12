@@ -4,12 +4,14 @@ import java.io.IOException;
 
 import javax.swing.*;
 
+import Abstrait.Abstract;
 import Controller.ViewController;
+import model.Sound;
 import model.hamiltongame.CourtHamilton;
 
 import java.awt.*;
 
-public class JeuHamiltonien extends JFrame {
+public class JeuHamiltonien extends JPanel {
     GrapheHamiltonienGUI g;
     private JPanel panel;
     private JPanel navBar;
@@ -20,77 +22,67 @@ public class JeuHamiltonien extends JFrame {
     private JButton abandon, valider, recommencer;
     private int level = 1;
 
-    public JeuHamiltonien(ViewController view, int width, int height) throws IOException {
+    public JeuHamiltonien(ViewController view) {
         this.court = new CourtHamilton(); // init court
-        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setTitle("GAME");
-        this.setMinimumSize(new Dimension(width, height));
+        this.setMinimumSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
 
         // ----------------------Container pane------------------
-        this.panel = new JPanel();
-        this.panel.setBackground(Color.WHITE);
-        this.panel.setLayout(new GridBagLayout());
+        this.setLayout(null);
+        this.setBackground(Color.WHITE);
+        this.setPreferredSize(new Dimension(Abstract.WIDTH, Abstract.HEIGHT));
         c = new GridBagConstraints();
-
-        this.setContentPane(panel);
 
         // -----------------navbar ---------------------
 
         navBar = new JPanel();
-        navBar.setPreferredSize(new Dimension(width, 80));
-        navBar.setBackground(new Color(68, 60, 104));
+        navBar.setLayout(null);
+        navBar.setBounds(0, 0, Abstract.WIDTH, 80);
+        navBar.setBackground(Abstract.appColor);
         this.navBar.setLayout(new GridBagLayout());
         c.fill = GridBagConstraints.HORIZONTAL;
         c.insets = new Insets(0, 100, 0, 100);
 
-        nomP = new JLabel(court.getPlayer().getNom());
-        nomP.setFont(new Font("Courier", Font.BOLD, 35));
-        nomP.setForeground(new Color(238, 238, 238));
+        nomP = Abstract.textJlabel(court.getPlayer().getNom(), 40);
         c.gridx = 0;
         c.gridy = 0;
         this.navBar.add(nomP, c);
 
-        pointP = new JLabel(Integer.toString(court.getPlayer().getScore()));
-        pointP.setFont(new Font("Courier", Font.BOLD, 35));
-        pointP.setForeground(new Color(238, 238, 238));// new Color(245, 237, 206)
+        pointP = Abstract.textJlabel(String.valueOf(court.getPlayer().getScore()), 40);
         c.gridx++;
         this.navBar.add(pointP, c);
 
-
-        GrapheHamiltonienGUI grapheTmp = new GrapheHamiltonienGUI(width, height - 20 - (navBar.getPreferredSize().height * 2), court);
         // ------------------------bottomPart -------------------------
         c.insets = new Insets(0, 40, 0, 40);
         bottomBar = new JPanel();
-        bottomBar.setPreferredSize(new Dimension(width, 80));
-        bottomBar.setBackground(new Color(68, 60, 104));
+        bottomBar.setBackground(Abstract.appColor);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 115, Abstract.WIDTH, 80);
         this.bottomBar.setLayout(new GridBagLayout());
 
-        abandon = new JButton("Abandon");
-        abandon.setFont(new Font("Courier", Font.BOLD, 20));
-        abandon.setBackground(new Color(238, 238, 238));
-        // Image img = ImageIO.read(getClass().getResource("./Ressources/abandon.png"));
-        // Icon icon = new
-        // ImageIcon(getClass().getResource("./Ressources/abandon.png"));
-        // Icon icon = new
-        // ImageIcon("C:/Users/larei/Downloads/2022-al1-gb/app/src/main/Ressources/abandon.png");
-        // abandon.setIcon(icon);
-        abandon.addActionListener(e -> {
-            System.out.println("abandon");
-            JeuHamiltonien.this.dispose();
-            view.setVisible(true);
-        });
+        abandon = Abstract.createbuttonJeu2("src/main/resources/exit.png", "");
         c.gridx = 0;
         c.gridy = 0;
         this.bottomBar.add(abandon, c);
 
-        valider = new JButton("Valider");
-        valider.setFont(new Font("Courier", Font.BOLD, 20));
-        valider.setBackground(new Color(238, 238, 238));
-        // Icon icon = new ImageIcon("./Ressources/pause.png");
-        // // new ImageIcon("../Ressources/pause.png");
-        // // new ImageIcon(getClass().getResource("logoo.png"));
-        // annuler.setIcon(icon);
+        valider = Abstract.createbuttonJeu2("", "Valider");
+        c.gridx++;
+        this.bottomBar.add(valider, c);
+
+        recommencer = Abstract.createbuttonJeu2("src/main/resources/recommencer.png", "");
+        c.gridx++;
+        this.bottomBar.add(recommencer, c);
+
+        GrapheHamiltonienGUI grapheTmp = new GrapheHamiltonienGUI(Abstract.WIDTH, bottomBar.getY() - navBar.getHeight(), court);
+
+        abandon.addActionListener(e -> {
+            Sound.btn();
+            System.out.println("abandon");
+            view.goToMenu();
+            view.setVisible(true);
+        });
+
+
         valider.addActionListener(e -> {
+            Sound.btn();
             court.computePlay();
             court.newStart();
             repaint();
@@ -105,22 +97,14 @@ public class JeuHamiltonien extends JFrame {
               repaint();
             }
         });
-        c.gridx++;
-        this.bottomBar.add(valider, c);
 
-        recommencer = new JButton("Recommencer");
-        recommencer.setFont(new Font("Courier", Font.BOLD, 20));
-        recommencer.setBackground(new Color(238, 238, 238));
-        // Icon icon = new ImageIcon("./Ressources/recommencer.png");
-        // recommencer.setIcon(icon);
         recommencer.addActionListener(e -> {
+            Sound.btn();
             System.out.println("recommencer");
             court.recommencer();
             repaint();
             revalidate();
         });
-        c.gridx++;
-        this.bottomBar.add(recommencer, c);
 
         // ------------ un panel tomporaire ------------
         this.addMouseListener(grapheTmp);
@@ -130,11 +114,11 @@ public class JeuHamiltonien extends JFrame {
         c.gridy = 0;
         c.fill = GridBagConstraints.VERTICAL;
         c.insets = new Insets(0, 0, 0, 0);
-        this.getContentPane().add(navBar, c);
+        this.add(navBar, c);
         c.gridy++;
-        this.getContentPane().add(grapheTmp, c);
+        this.add(grapheTmp, c);
         c.gridy++;
-        this.getContentPane().add(bottomBar, c);
+        this.add(bottomBar, c);
 
         Dimension dim = Toolkit.getDefaultToolkit().getScreenSize(); // pour mettre au centre de l'ecrant
         this.setLocation(dim.width / 2 - this.getSize().width / 2,

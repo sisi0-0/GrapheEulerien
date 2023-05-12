@@ -98,6 +98,7 @@ public class Court {
             maxWeightVertices[0] = 0 ;
             maxWeightVertices[1] = graph.length -2;
         }
+        // System.out.println()
         return maxWeightVertices;
     }
     
@@ -173,49 +174,35 @@ public class Court {
 
     public boolean updateSommet(int sId) {
         System.out.println(" id source " + sId);
-        if (mode == 1) {
             if (depart == -1) {
-                depart = sId;
+                if(mode != 1){
+                    if (sId == start) {
+                        depart = start;
+                    }else {
+                        return false;
+                    }
+                }
+                else{
+                    depart = sId;
+                }
+
                 sauv.add(depart);
                 System.out.println("depart : " + depart);
             } else {
                 if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
                     this.matriceAretes[depart][sId] = true;
-                    if (!graphe.isOriented())
+                    if (!graphe.isOriented()){
                         this.matriceAretes[sId][depart] = true;
+                    }  
                     depart = sId;
-
                     sauv.addLast(depart);
                     System.out.println("arrive");
-
                     return true;
                 }
             }
-            return false;
-        } else {
-            if (depart == -1) {
-                if (sId == start) {
-                    depart = start;
-                    sauv.add(depart);
-                    System.out.println("depart : " + depart);
-                }
-            } else {
-                if (graphe.checkArrete(depart, sId) && !isRoadToken(depart, sId)) {
-                    this.matriceAretes[depart][sId] = true;
-                    if (!graphe.isOriented())
-                        this.matriceAretes[sId][depart] = true;
-                    depart = sId;
-
-                    sauv.addLast(depart);
-                    System.out.println("arrive");
-
-                    return true;
-                }
-            }
-            return false;
-        }
-
+        return false;
     }
+
 
     public boolean isRoadToken(int s, int d) {
         return this.matriceAretes[s][d]; // si retourne faux == le joueur n'est pas encore passer

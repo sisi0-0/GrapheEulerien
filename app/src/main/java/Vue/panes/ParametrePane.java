@@ -80,7 +80,7 @@ public class ParametrePane extends JPanel {
                 }
             }
         });
-        sonControl = Abstract.createbutton("SonsControl", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
+        sonControl = Abstract.createbutton("Sons Control", Abstract.bntWidth, Abstract.btnheight, Abstract.textSize);
         sonControl.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 view.goToSoundPane();

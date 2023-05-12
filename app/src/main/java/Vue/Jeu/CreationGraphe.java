@@ -13,7 +13,6 @@ import javax.swing.*;
 import Abstrait.Actions.*;
 import Abstrait.*;
 import Controller.ViewController;
-import Vue.panes.*;
 
 import model.Database;
 import model.Graphe;
@@ -333,7 +332,7 @@ public class CreationGraphe extends JPanel implements KeyListener {
         this.navBar.add(valider);
 
         bottomBar.setBackground(Abstract.appColor);
-        this.bottomBar.setBounds(0, Abstract.HEIGHT - 115, Abstract.WIDTH, 80);
+        this.bottomBar.setBounds(0, Abstract.HEIGHT - 80, Abstract.WIDTH, 80);
         this.bottomBar.setLayout(new GridBagLayout());
         addElementsbottom();
 

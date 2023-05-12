@@ -94,6 +94,7 @@ public class ViewController extends JFrame {
   // -------------Fenetre pour Le Menu--------------------z
   public void goToMenu() {
     Sound.btn();
+    setVisible(true);
     this.setFocusable(false);
     currentPane.setFocusable(false);
     remove(currentPane);
@@ -217,18 +218,13 @@ public class ViewController extends JFrame {
   // }
   public void goToHamilton() {
     Sound.btn();
-    try {
-      dispose();
-      JeuHamiltonien jeu = new JeuHamiltonien(this, Abstract.WIDTH, Abstract.HEIGHT);
-      jeu.pack();
-      jeu.setVisible(true);
-      EventQueue.invokeLater(() -> {
-        jeu.setVisible(true);
-      });
-    } catch (Exception e) {
-      e.printStackTrace();
-      JOptionPane.showMessageDialog(null, "This Window is not available right now.");
-    }
+    currentPane.setFocusable(false);
+    remove(currentPane);
+    currentPane = new JeuHamiltonien(this);
+    add(currentPane);
+    revalidate();
+    currentPane.setFocusable(true);
+    currentPane.requestFocusInWindow();
   }
 
   // -------------Fenetre Pour la creation d'un graphe -------------------
@@ -278,7 +274,8 @@ public class ViewController extends JFrame {
     Sound.btn();
     goToMenu();
     setVisible(false);
-    Labyrinthe lab = new Labyrinthe();
+    Labyrinthe lab = new Labyrinthe(this);
   }
 
 }
+  
